@@ -13,4 +13,9 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface UserService extends IService<User> {
 
+    User getByNameAndPassword(String name,String password);
+
+    User getByName(String name);
+
+    void addUser(User user);
 }
