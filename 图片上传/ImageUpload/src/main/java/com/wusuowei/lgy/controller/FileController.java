@@ -3,10 +3,7 @@ package com.wusuowei.lgy.controller;
 import com.wusuowei.lgy.utils.R;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomStringUtils;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
@@ -26,29 +23,27 @@ import java.util.List;
 public class FileController {
 
     @PostMapping("/file")
-    public R uploadFile(@RequestParam("files") MultipartFile[] multipartFiles) throws IOException {
+    public R uploadFile(@RequestParam("files")  MultipartFile[] multipartFiles) throws IOException {
         String parentFile = System.getProperty("user.dir") + "/image/";//服务器保存图片的路径
         //如果父文件夹不存在，就创建
         File parent = new File(parentFile);
         if (!parent.getParentFile().exists()) {
             parent.mkdirs();
         }
+        if(multipartFiles == null){
+            return R.error("文件为空");
+        }
         for (MultipartFile file : multipartFiles) {
-            String filename = file.getOriginalFilename();  //获取上传文件的文件名，包含后缀
-            String suffixName = filename.substring(filename.lastIndexOf("."));//文件后缀
+            String filename = file.getOriginalFilename();  //获取上传图片的文件名，包含后缀
+            String suffixName = filename.substring(filename.lastIndexOf("."));//图片后缀
             String randomFileName = RandomStringUtils.random(6, true, true);//生成6个字符的随机串
             String nowName = randomFileName + suffixName;//最后保存在服务器时的文件名
 
             File file1 = new File(parent, nowName);
-            //将文件保存入服务器
+            //将图片保存入服务器
             file.transferTo(file1);
         }
-        return R.ok("文件上传成功");
-    }
-
-    @GetMapping("/test")
-    public String aa() {
-        return "afaf";
+        return R.ok("图片上传成功");
     }
 
     @GetMapping("/filelist")

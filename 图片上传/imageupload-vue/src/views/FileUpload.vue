@@ -5,7 +5,7 @@
                 :limit="3"
                 class="file-box"
                 ref="upload"
-                action="http://localhost:8088/file"
+                action="#"
                 :on-preview="handlePreview"
                 :on-remove="handleRemove"
                 :on-change="handleChange"
