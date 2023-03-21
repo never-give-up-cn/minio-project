@@ -1,0 +1,15 @@
+server:
+  servlet:
+    context-path: /api
+  port: 8080
+spring:
+  application:
+    name: springboot
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/数据库名?serverTimezone=UTC&userUnicode=true&useSSL=false
+    username: root
+    password: mysql
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
