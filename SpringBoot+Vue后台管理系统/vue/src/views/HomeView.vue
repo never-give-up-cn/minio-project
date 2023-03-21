@@ -1,7 +1,8 @@
 <template>
     <div class="home" style="height: 100%;">
         <el-container style="height: 100%;">
-            <el-aside :width="sideWidth+'px'" style="background-color: rgb(238, 241, 246);height: 100%;box-shadow: 2px 0 6px rgba(0,21,41,.35);">
+            <el-aside :width="sideWidth+'px'"
+                      style="background-color: rgb(238, 241, 246);height: 100%;box-shadow: 2px 0 6px rgba(0,21,41,.35);">
                 <el-menu style="height: 100%;overflow-x: hidden;"
                          background-color="rgb(48,65,86)"
                          text-color="#fff"
@@ -85,8 +86,10 @@
                     </div>
                     <div style="margin: 10px 0">
                         <el-input style="width: 200px" placeholder="请输入名称" suffix-icon="el-icon-search"></el-input>
-                        <el-input style="width: 200px" placeholder="请输入邮箱" suffix-icon="el-icon-message" class="ml-5"></el-input>
-                        <el-input style="width: 200px" placeholder="请输入地址" suffix-icon="el-icon-position" class="ml-5"></el-input>
+                        <el-input style="width: 200px" placeholder="请输入邮箱" suffix-icon="el-icon-message"
+                                  class="ml-5"></el-input>
+                        <el-input style="width: 200px" placeholder="请输入地址" suffix-icon="el-icon-position"
+                                  class="ml-5"></el-input>
                         <el-button class="ml-5" type="primary">搜索</el-button>
                     </div>
                     <div style="margin: 10px 0">
@@ -97,13 +100,13 @@
                     </div>
 
                     <el-table :data="tableData" border stripe :header-cell-style="{background:'#eee',color:'#000000'}">
-                        <el-table-column prop="date" label="日期" width="140">
-                        </el-table-column>
-                        <el-table-column prop="name" label="姓名" width="120">
-                        </el-table-column>
-                        <el-table-column prop="address" label="地址">
-                        </el-table-column>
-                        <el-table-column label="操作"  width="200" align="center">
+                        <el-table-column prop="id" label="ID" width="80"></el-table-column>
+                        <el-table-column prop="username" label="用户名" width="140"></el-table-column>
+                        <el-table-column prop="nickname" label="昵称" width="120"></el-table-column>
+                        <el-table-column prop="email" label="邮箱"></el-table-column>
+                        <el-table-column prop="phonenumber" label="电话"></el-table-column>
+                        <el-table-column prop="address" label="地址"></el-table-column>
+                        <el-table-column label="操作" width="200" align="center">
                             <template slot-scope="scope">
                                 <el-button type="success">编辑 <i class="el-icon-edit"></i></el-button>
                                 <el-button type="danger">删除 <i class="el-icon-remove-outline"></i></el-button>
@@ -112,10 +115,13 @@
                     </el-table>
                     <div style="padding: 10px 0">
                         <el-pagination
+                                @size-change="handleSizeChange"
+                                @current-change="handleCurrentChange"
+                                :current-page="pagequery.pageNum"
                                 :page-sizes="[5, 10, 15, 20]"
-                                :page-size="100"
+                                :page-size="pagequery.pageSize"
                                 layout="total, sizes, prev, pager, next, jumper"
-                                :total="400">
+                                :total="total">
                         </el-pagination>
                     </div>
                 </el-main>
@@ -127,24 +133,43 @@
 <script>
     // @ is an alias to /src
     import HelloWorld from '@/components/HelloWorld.vue'
+    import request from "@/util/request";
+    import qs from 'qs'
 
     export default {
         name: 'HomeView',
         data() {
-            const item = {
-                date: '2016-05-02',
-                name: '王小虎',
-                address: '上海市普陀区金沙江路 1518 弄'
-            };
             return {
                 collapseBtnClass: 'el-icon-s-fold',
                 isCollapse: false,//是否隐藏导航栏
                 sideWidth: 200,//隐藏后导航栏的宽度
                 logoText: true,//是否隐藏项目名称
-                tableData: Array(10).fill(item)
+                tableData: [],
+                total: 0,
+                pagequery: {
+                    pageNum: 1,
+                    pageSize: 5,
+                    username: "",
+                }
             }
         },
         methods: {
+            load() {
+                request.get("/user/page?"+qs.stringify(this.pagequery)).then(res => {
+                    this.total = res.total
+                    this.tableData = res.data
+                })
+            },
+            handleSizeChange(pageSize) {
+                console.log(pageSize)
+                this.pagequery.pageSize = pageSize
+                this.load()
+            },
+            handleCurrentChange(pageNum) {
+                console.log(pageNum)
+                this.pagequery.pageNum = pageNum
+                this.load()
+            },
             collapse() {
                 this.isCollapse = !this.isCollapse
                 if (this.isCollapse) { //隐藏导航栏
@@ -157,6 +182,9 @@
                     this.collapseBtnClass = "el-icon-s-fold"
                 }
             }
+        },
+        created() {
+            this.load()
         }
     }
 </script>
@@ -165,16 +193,18 @@
     .el-menu-item:hover {
         background-color: #001528 !important;
     }
+
     /*菜单父级悬停颜色*/
-    .el-submenu /deep/.el-submenu__title:hover {
-        background-color: rgb(45,61,81) !important;
+    .el-submenu /deep/ .el-submenu__title:hover {
+        background-color: rgb(45, 61, 81) !important;
     }
+
     /*.el-menu-item.is-active {*/
     /*    background-color: #001528 !important;*/
     /*}*/
     /*子菜单的背景色*/
     .el-menu-item {
-        background-color:#1F2D3D !important;
+        background-color: #1F2D3D !important;
     }
 
 </style>
