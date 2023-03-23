@@ -22,8 +22,17 @@
             >
                 <el-button type="danger" slot="reference">批量删除 <i class="el-icon-remove-outline"></i></el-button>
             </el-popconfirm>
-            <el-button type="primary" class="ml-5">导入 <i class="el-icon-bottom"></i></el-button>
-            <el-button type="primary">导出 <i class="el-icon-top"></i></el-button>
+            <el-upload
+                    class="upload-demo"
+                    style="display: inline-block"
+                    accept="xlsx"
+                    :show-file-list="false"
+                    :on-success="handleExcelImportSuccess"
+                    action="http://localhost:9090/excel/import">
+                <el-button type="primary"  class="ml-5">导入 <i class="el-icon-bottom"></i></el-button>
+            </el-upload>
+
+            <el-button type="primary" @click="exp" class="ml-5">导出 <i class="el-icon-top"></i></el-button>
         </div>
 
         <el-table @selection-change="handleSelectionChange" :data="tableData" border stripe :header-cell-style="{background:'#eee',color:'#000000'}">
@@ -113,6 +122,16 @@
         computed: {},
         watch: {},
         methods: {
+            //excel导入
+            handleExcelImportSuccess(){
+                this.$message.success("导入成功")
+                this.load()
+            },
+            //excel导出
+            exp() {
+                window.location.href = "http://localhost:9090/excel/export"
+              //  window.open("http://localhost:9090/excel/export")
+            },
             //新增对话框的初始化
             handleAdd() {
                 this.dialogFormVisible = true

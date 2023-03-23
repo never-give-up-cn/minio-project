@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @Slf4j
 @RestController
-@Api(value = "用户管理接口1",tags = "用户管理接口2")
+@Api(value = "用户管理接口",tags = "用户管理接口")
 @RequestMapping("sysUser")
 public class SysUserController {
 

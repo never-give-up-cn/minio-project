@@ -23,7 +23,7 @@ import java.util.Map;
  */
 @Slf4j
 @RestController
-@Api(value = "管理接口", tags = "管理接口")
+@Api(value = "管理接口", tags = "用户管理接口")
 @RequestMapping("user")
 public class UserController {
 

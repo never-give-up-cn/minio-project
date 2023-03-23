@@ -54,5 +54,8 @@ public class User implements Serializable {
     @TableField("address")
     private String address;
 
+    @ApiModelProperty(value = "头像")
+    @TableField("avatarUrl")
+    private String avatarUrl;
 
 }
