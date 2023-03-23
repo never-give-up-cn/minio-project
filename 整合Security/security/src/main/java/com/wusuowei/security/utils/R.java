@@ -1,29 +1,44 @@
 package com.wusuowei.security.utils;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.TypeReference;
+import org.apache.http.HttpStatus;
+
 import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 页面响应entity
- * @author java1234_小锋
- * @site www.java1234.com
- * @company Java知识分享网
- * @create 2019-08-13 上午 10:00
+ * 返回数据
+ *
+ * @author Mark sunlightcs@gmail.com
  */
 public class R extends HashMap<String, Object> {
-
     private static final long serialVersionUID = 1L;
+
+    public R setData(Object data) {
+        put("data",data);
+        return this;
+    }
+
+    //利用fastjson进行反序列化
+    public <T> T getData(TypeReference<T> typeReference) {
+        Object data = get("data");	//默认是map
+        String jsonString = JSON.toJSONString(data);
+        T t = JSON.parseObject(jsonString, typeReference);
+        return t;
+    }
 
     public R() {
         put("code", 200);
+        put("msg", "success");
     }
 
     public static R error() {
-        return error(500, "未知异常，请联系管理员");
+        return error(HttpStatus.SC_INTERNAL_SERVER_ERROR, "未知异常，请联系管理员");
     }
 
     public static R error(String msg) {
-        return error(500, msg);
+        return error(HttpStatus.SC_INTERNAL_SERVER_ERROR, msg);
     }
 
     public static R error(int code, String msg) {
@@ -53,4 +68,9 @@ public class R extends HashMap<String, Object> {
         super.put(key, value);
         return this;
     }
+    public  Integer getCode() {
+
+        return (Integer) this.get("code");
+    }
+
 }

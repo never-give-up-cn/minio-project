@@ -1,7 +1,5 @@
 <template>
-    <div style="background: aqua">
-        <h1>HelloWorld</h1>
-    </div>
+    <div>首页</div>
 </template>
 
 <script>

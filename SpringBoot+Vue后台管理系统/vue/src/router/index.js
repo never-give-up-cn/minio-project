@@ -1,29 +1,48 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import HomeView from '../views/HomeView.vue'
 
 Vue.use(VueRouter)
 
+// 解决ElementUI导航栏中的vue-router在3.0版本以上重复点菜单报错问题
+const originalPush = VueRouter.prototype.push
+VueRouter.prototype.push = function push(location) {
+    return originalPush.call(this, location).catch(err => err)
+}
+
 const routes = [
-  {
-    path: '/',
-    name: 'home',
-    component: HomeView
-  },
-  {
-    path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
-  }
+    {
+        path: '/',
+        component: () => import('../views/Manage.vue'),
+        redirect: "/home",
+        children: [
+            {path: 'home', name: '首页', component: () => import('../views/Home.vue')},
+            {
+                path: 'sys',
+                name: '系统管理',
+                redirect: 'user',
+                component: () => import('../layout/index.vue'),
+                children: [
+                    {
+                        path: '/user',
+                        name: '用户管理',
+                        component: () => import('../views/User.vue')
+                    },
+                ]
+            },
+            {
+                path: '/login',
+                name: 'Login',
+                component: () => import('../views/Login.vue')
+            }
+        ]
+    },
+
 ]
 
 const router = new VueRouter({
-  mode: 'history',
-  base: process.env.BASE_URL,
-  routes
+    mode: 'history',
+    base: process.env.BASE_URL,
+    routes
 })
 
 export default router

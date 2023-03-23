@@ -1,43 +1,51 @@
-import { createRouter, createWebHashHistory, RouteRecordRaw } from 'vue-router';
-import layout from '@/views/layout/index.vue';
+import Vue from 'vue'
+import VueRouter from 'vue-router'
+import HomeView from '../views/HomeView.vue'
 
-const routes = [
-  {
-    path: '/',
-    redirect: '/home/index'
-  },
-  {
-    path: '/home',
-    name: 'home',
-    component: layout,
-    meta: { title: '首页1' },
-    redirect: '/home/homeIndex',
-    children: [
-      {
-        path: 'index',
-        name: 'homeIndex',
-        component: () => import('../views/home/index.vue'),
-        meta: { title: '首页' }
-      }
-    ]
-  },
-  {
-    path: '/login',
-    name: 'login',
-    component: () => import('../views/login/index.vue'),
-    meta: { title: '登录' }
-  },
-  {
-    path: '/404',
-    name: '404',
-    component: () => import('../views/errorPage/404.vue'),
-    meta: { title: '404' }
-  }
-];
+Vue.use(VueRouter)
 
-const router = createRouter({
-  history: createWebHashHistory(),
-  routes
-});
+const constantRoutes = [
+    {
+        path: '/',
+        name: 'Home',
+        component: HomeView,
+        redirect: '/index',
+        children: [
+            {
+                path: 'index',
+                name: 'Index',
+                component: () => import("@/views/Index")
+            },
+            {
+                path: 'user',
+                name: 'user',
+                component: () => import("@/views/sys/user")
+            },
+        ]
+    },
+    {
+        path: '/login',
+        name: 'login',
+        component: () => import("@/views/Login.vue")
+    },
+    {
+        path: '/404',
+        component: () =>import("@/views/404Error.vue")
+    }
+]
 
-export default router;
+const createRouter = () => new VueRouter({
+    mode: 'history',
+    routes: constantRoutes
+})
+
+const router = createRouter()
+
+
+// 重置路由
+export function resetRouter() {
+    const newRouter = createRouter()
+    router.matcher = newRouter.matcher
+}
+
+export default router

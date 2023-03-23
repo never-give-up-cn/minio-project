@@ -1,5 +1,5 @@
 <template>
-    <div style="background: red">404</div>
+    <div>登录</div>
 </template>
 
 <script>
