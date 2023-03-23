@@ -1,4 +1,4 @@
-export const routes = [
+export const admin = [
     {
         "icon": "el-icon-user-solid",
         "orderNum": 1,
@@ -311,6 +311,58 @@ export const routes = [
         "perms": "",
         "id": 1
     },
+    {
+        "icon": "el-icon-s-finance",
+        "orderNum": 2,
+        "updateTime": 1656917985000,
+        "remark": "业务管理目录",
+        "parentId": 0,
+        "path": "/bsns",
+        "component": "",
+        "children": [
+            {
+                "icon": "el-icon-turn-off",
+                "orderNum": 1,
+                "updateTime": 1656919484000,
+                "remark": "部门管理菜单",
+                "parentId": 2,
+                "path": "/bsns/department",
+                "component": "bsns/Department",
+                "children": [
+
+                ],
+                "createTime": 1656919480000,
+                "name": "部门管理",
+                "menuType": "C",
+                "perms": "",
+                "id": 6
+            },
+            {
+                "icon": "el-icon-price-tag",
+                "orderNum": 2,
+                "updateTime": 1656919486000,
+                "remark": "岗位管理菜单",
+                "parentId": 2,
+                "path": "/bsns/post",
+                "component": "bsns/Post",
+                "children": [
+
+                ],
+                "createTime": 1656919482000,
+                "name": "岗位管理",
+                "menuType": "C",
+                "perms": "",
+                "id": 7
+            }
+        ],
+        "createTime": 1656917983000,
+        "name": "业务管理",
+        "menuType": "M",
+        "perms": "",
+        "id": 2
+    }
+]
+export const user = [
     {
         "icon": "el-icon-s-finance",
         "orderNum": 2,

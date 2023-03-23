@@ -26,7 +26,7 @@
 </template>
 <script>
     import {generateRoutes} from '../util/index'
-    import {routes} from '@/router/dynamicRoutes'
+    import {admin,user} from '@/router/dynamicRoutes'
     import store from '@/store'
 
     export default {
@@ -54,10 +54,17 @@
                 //为表单绑定验证功能
                 this.$refs [formName].validate((valid) => {
                     if (valid) {
-
-                        store.commit('SET_MENULIST', routes);
-                        store.commit('SET_TOKEN', '123456');
-                        console.log('登录成功')
+                        if(this.form.username==="user"&&this.form.password==="user"){
+                            store.commit('SET_MENULIST', user);
+                            store.commit('SET_TOKEN', 'user');
+                        }else if(this.form.username==="admin"&&this.form.password==="admin"){
+                            store.commit('SET_MENULIST', admin);
+                            store.commit('SET_TOKEN', 'admin');
+                        }else{
+                            this.$message.error("登录失败")
+                            return
+                        }
+                        this.$message.success("登录成功")
                         generateRoutes()
                         this.$router.replace('/')
 

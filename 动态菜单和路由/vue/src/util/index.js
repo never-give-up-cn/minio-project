@@ -16,10 +16,6 @@ export function generateRoutes() {
             })
         }
     })
-    router.addRoute({
-        path: '*',
-        redirect: '/404'
-    })
 }
 
 //将菜单转换成router可以识别的路由

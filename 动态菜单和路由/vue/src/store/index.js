@@ -11,7 +11,7 @@ export default new Vuex.Store({
   },
   getters: {
     GET_TOKEN:state => {
-      state.token = JSON.parse(sessionStorage.getItem("token")||'[]')
+      state.token = sessionStorage.getItem("token")
       return state.token
     },
     GET_MENULIST:state => {
