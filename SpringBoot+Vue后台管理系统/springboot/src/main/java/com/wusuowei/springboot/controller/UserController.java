@@ -1,5 +1,6 @@
 package com.wusuowei.springboot.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.wusuowei.springboot.model.po.User;
 import com.wusuowei.springboot.service.UserService;
@@ -33,7 +34,7 @@ public class UserController {
     @PostMapping
     public R save(@RequestBody User user) {
         // 新增或者更新
-        userService.save(user);
+        userService.saveOrUpdate(user);
         return R.ok();
     }
 
@@ -50,11 +51,31 @@ public class UserController {
         return R.ok();
     }
 
+    @PostMapping("/del/batch")
+    public R deleteBatch(@RequestBody List<Integer> ids){
+        userService.removeBatchByIds(ids);
+        return R.ok();
+    }
     @GetMapping("/page")
     public Map<String, Object> findPage(@RequestParam Integer pageNum,
                                         @RequestParam Integer pageSize,
-                                        @RequestParam(required = false) String username) {
-        Page<User> page = userService.page(new Page<User>(pageNum, pageSize));
+                                        @RequestParam(required = false) String username,
+                                        @RequestParam(required = false) String email,
+                                        @RequestParam(required = false) String address) {
+
+        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+        if (!"".equals(username)) {
+            queryWrapper.like("username", username);
+        }
+        if (!"".equals(email)) {
+            queryWrapper.like("email", email);
+        }
+        if (!"".equals(address)) {
+            queryWrapper.like("address", address);
+        }
+        queryWrapper.orderByDesc("id");
+
+        Page<User> page = userService.page(new Page<User>(pageNum, pageSize),queryWrapper);
         long total = page.getTotal();
         Map<String, Object> res = new HashMap<>();
         res.put("data", page.getRecords());

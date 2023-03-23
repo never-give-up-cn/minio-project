@@ -5,9 +5,10 @@ import store from './store'
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
 import './assets/gloable.css';
+import request from "@/util/request";
 
 Vue.config.productionTip = false
-
+Vue.prototype.request = request
 Vue.use(ElementUI,{size:"small"});
 
 new Vue({

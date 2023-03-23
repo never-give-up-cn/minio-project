@@ -1,21 +1,33 @@
 <template>
     <div>
         <div style="margin: 10px 0">
-            <el-input style="width: 200px" placeholder="请输入名称" suffix-icon="el-icon-search"></el-input>
+            <el-input style="width: 200px" placeholder="请输入名称" suffix-icon="el-icon-search"
+                      v-model="pagequery.username"></el-input>
             <el-input style="width: 200px" placeholder="请输入邮箱" suffix-icon="el-icon-message"
-                      class="ml-5"></el-input>
+                      class="ml-5" v-model="pagequery.email"></el-input>
             <el-input style="width: 200px" placeholder="请输入地址" suffix-icon="el-icon-position"
-                      class="ml-5"></el-input>
-            <el-button class="ml-5" type="primary">搜索</el-button>
+                      class="ml-5" v-model="pagequery.address"></el-input>
+            <el-button class="ml-5" type="primary" @click="load">搜索</el-button>
+            <el-button class="ml-5" type="info" @click="reset">重置</el-button>
         </div>
         <div style="margin: 10px 0">
-            <el-button type="primary">新增 <i class="el-icon-circle-plus-outline"></i></el-button>
-            <el-button type="danger">批量删除 <i class="el-icon-remove-outline"></i></el-button>
-            <el-button type="primary">导入 <i class="el-icon-bottom"></i></el-button>
+            <el-button type="primary" @click="handleAdd">新增 <i class="el-icon-circle-plus-outline"></i></el-button>
+            <el-popconfirm class="ml-5"
+                           confirm-button-text='确定'
+                           cancel-button-text='我再想想'
+                           icon="el-icon-info"
+                           icon-color="red"
+                           title="您确定批量删除这些数据吗？"
+                           @confirm="delBatch"
+            >
+                <el-button type="danger" slot="reference">批量删除 <i class="el-icon-remove-outline"></i></el-button>
+            </el-popconfirm>
+            <el-button type="primary" class="ml-5">导入 <i class="el-icon-bottom"></i></el-button>
             <el-button type="primary">导出 <i class="el-icon-top"></i></el-button>
         </div>
 
-        <el-table :data="tableData" border stripe :header-cell-style="{background:'#eee',color:'#000000'}">
+        <el-table @selection-change="handleSelectionChange" :data="tableData" border stripe :header-cell-style="{background:'#eee',color:'#000000'}">
+            <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column prop="id" label="ID" width="80"></el-table-column>
             <el-table-column prop="username" label="用户名" width="140"></el-table-column>
             <el-table-column prop="nickname" label="昵称" width="120"></el-table-column>
@@ -24,8 +36,18 @@
             <el-table-column prop="address" label="地址"></el-table-column>
             <el-table-column label="操作" width="200" align="center">
                 <template slot-scope="scope">
-                    <el-button type="success">编辑 <i class="el-icon-edit"></i></el-button>
-                    <el-button type="danger">删除 <i class="el-icon-remove-outline"></i></el-button>
+                    <el-button type="success" @click="handleEdit(scope.row)">编辑 <i class="el-icon-edit"></i></el-button>
+                    <el-popconfirm
+                            class="ml-5"
+                            confirm-button-text='确定'
+                            cancel-button-text='我再想想'
+                            icon="el-icon-info"
+                            icon-color="red"
+                            title="您确定删除吗？"
+                            @confirm="del(scope.row.id)"
+                    >
+                        <el-button type="danger" slot="reference">删除 <i class="el-icon-remove-outline"></i></el-button>
+                    </el-popconfirm>
                 </template>
             </el-table-column>
         </el-table>
@@ -40,40 +62,117 @@
                     :total="total">
             </el-pagination>
         </div>
+        <el-dialog title="用户信息" :visible.sync="dialogFormVisible" width="30%">
+            <el-form label-width="80px" size="small">
+                <el-form-item label="用户名">
+                    <el-input v-model="form.username" autocomplete="off"></el-input>
+                </el-form-item>
+                <el-form-item label="昵称">
+                    <el-input v-model="form.nickname" autocomplete="off"></el-input>
+                </el-form-item>
+                <el-form-item label="邮箱">
+                    <el-input v-model="form.email" autocomplete="off"></el-input>
+                </el-form-item>
+                <el-form-item label="电话">
+                    <el-input v-model="form.phonenumber" autocomplete="off"></el-input>
+                </el-form-item>
+                <el-form-item label="地址">
+                    <el-input v-model="form.address" autocomplete="off"></el-input>
+                </el-form-item>
+            </el-form>
+            <div slot="footer" class="dialog-footer">
+                <el-button @click="dialogFormVisible = false">取 消</el-button>
+                <el-button type="primary" @click="save">确 定</el-button>
+            </div>
+        </el-dialog>
     </div>
 </template>
 
 <script>
-    //这里可以导入其他文件（比如：组件，工具js，第三方插件js，json文件，图片文件等等）
-    //例如：import 《组件名称》 from '《组件路径》';
-
-    import request from "@/util/request";
     import qs from "qs";
 
     export default {
-        //import引入的组件需要注入到对象中才能使用
         components: {},
         props: {},
         data() {
-            //这里存放数据
             return {
-                tableData: [],
+                dialogFormVisible: false,//新增的对话框
+                multipleSelection: [],//批量删除传递id
+                form: {},//新增的表单
+                tableData: [],//表格数据
                 total: 0,
-                pagequery: {
+                pagequery: {  //分页查询条件
                     pageNum: 1,
                     pageSize: 5,
                     username: "",
+                    email: "",
+                    address: "",
                 }
             };
         },
-        //监听属性 类似于data概念
         computed: {},
-        //监控data中的数据变化
         watch: {},
-        //方法集合
         methods: {
+            //新增对话框的初始化
+            handleAdd() {
+                this.dialogFormVisible = true
+                this.form = {}
+            },
+            //编辑对话框初始化
+            handleEdit(row) {
+                this.form = row
+                this.dialogFormVisible = true
+            },
+            //新增
+            save() {
+                console.log(this.form)
+                this.request.post("/user", this.form).then(res => {
+                    console.log("@", res)
+                    if (res) {
+                        this.$message.success("保存成功")
+                        this.dialogFormVisible = false
+                        this.load()
+                    } else {
+                        this.$message.error("保存失败")
+                    }
+                })
+            },
+            //单个删除
+            del(id) {
+                this.request.delete("/user/" + id).then(res => {
+                    console.log(res)
+                    if (res) {
+                        this.$message.success("删除成功")
+                        this.load()
+                    } else {
+                        this.$message.error("删除失败")
+                    }
+                })
+            },
+            //批量删除
+            delBatch() {
+                let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
+                this.request.post("/user/del/batch", ids).then(res => {
+                    if (res) {
+                        this.$message.success("批量删除成功")
+                        this.load()
+                    } else {
+                        this.$message.error("批量删除失败")
+                    }
+                })
+            },
+            reset() {
+                this.pagequery = {
+                    pageNum: 1,
+                    pageSize: 5,
+                    username: "",
+                    email: "",
+                    address: "",
+                }
+                this.load()
+            },
             load() {
-                request.get("/user/page?"+qs.stringify(this.pagequery)).then(res => {
+                this.request.get("/user/page?" + qs.stringify(this.pagequery)).then(res => {
                     this.total = res.total
                     this.tableData = res.data
                 })
@@ -88,6 +187,9 @@
                 this.pagequery.pageNum = pageNum
                 this.load()
             },
+            handleSelectionChange(val) {
+                this.multipleSelection = val;
+            }
         },
         //生命周期 - 创建完成（可以访问当前this实例）
         created() {
