@@ -41,7 +41,7 @@ request.interceptors.response.use(
             //     message: res.msg,
             //     type: 'error'
             // });
-            router.push("/login")
+            router.replace("/login")
         }
         return res;
     },

@@ -1,8 +1,7 @@
 <template>
     <div class="home" style="height: 100%;">
         <el-container style="height: 100%;">
-            <el-aside :width="sideWidth+'px'"
-                      style="background-color: rgb(238, 241, 246);height: 100%;box-shadow: 2px 0 6px rgba(0,21,41,.35);">
+            <el-aside :width="sideWidth+'px'">
                 <Aside :isCollapse="isCollapse" :logoTextShow="logoTextShow" />
             </el-aside>
 
@@ -55,22 +54,6 @@
     }
 </script>
 <style scoped>
-    /*子菜单悬停颜色*/
-    .el-menu-item:hover {
-        background-color: #001528 !important;
-    }
 
-    /*菜单父级悬停颜色*/
-    .el-submenu /deep/ .el-submenu__title:hover {
-        background-color: rgb(45, 61, 81) !important;
-    }
-
-    /*.el-menu-item.is-active {*/
-    /*    background-color: #001528 !important;*/
-    /*}*/
-    /*子菜单的背景色*/
-    .el-menu-item {
-        background-color: #1F2D3D !important;
-    }
 
 </style>

@@ -35,8 +35,9 @@ public class WebAppConfigurer implements WebMvcConfigurer {
                 .allowedHeaders("*");
     }
 
+    //静态资源映射
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/image/userAvatar/**").addResourceLocations("file:F:\\project\\security_vue3\\src\\main\\resources\\static\\userAvatar\\");
+        registry.addResourceHandler("/image/userAvatar/**").addResourceLocations("file:E:\\Java\\springboot-vue\\SpringBoot+Vue后台管理系统\\springboot\\src\\main\\resources\\static\\userAvatar\\");
     }
 }

@@ -1,7 +1,9 @@
 package com.wusuowei.springboot.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.wusuowei.springboot.model.dto.UserDTO;
 import com.wusuowei.springboot.model.po.User;
 import com.wusuowei.springboot.service.UserService;
 import com.wusuowei.springboot.utils.R;
@@ -30,7 +32,58 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    // 新增和修改
+    // 用户登录
+    @PostMapping("/login")
+    public R login(@RequestBody UserDTO user) {
+        // 新增或者更新
+        UserDTO userDTO = userService.login(user);
+        return R.ok().setData(userDTO);
+    }
+
+    @PostMapping("/register")
+    public R register(@RequestBody UserDTO user) {
+        // 新增或者更新
+        userService.register(user);
+        return R.ok();
+    }
+
+    /**
+     * @description 根据用户名返回用户
+     * @param username 用户名
+     * @return {@link R }
+     * @author LGY
+     * @date 2023/03/24 21:09
+     */
+    @GetMapping("/username/{username}")
+    public R getByUsername(@PathVariable String username) {
+        User one = userService.getOne(new LambdaQueryWrapper<User>().eq(User::getUsername, username));
+        return R.ok().setData(one);
+    }
+
+
+    /**
+     * @description 检查用户名
+     * @param username 用户名
+     * @return {@link R }
+     * @author LGY
+     * @date 2023/03/24 21:09
+     */
+    @GetMapping("/check")
+    public R countByUsername(@RequestParam String username) {
+        long count = userService.count(new LambdaQueryWrapper<User>().eq(User::getUsername, username));
+        if(count!=0){
+            return R.error("用户名已存在");
+        }
+        return R.ok();
+    }
+
+    /**
+     * @description 新增和修改
+     * @param user 使用者
+     * @return {@link R }
+     * @author LGY
+     * @date 2023/03/24 21:10
+     */
     @PostMapping
     public R save(@RequestBody User user) {
         // 新增或者更新
@@ -38,7 +91,14 @@ public class UserController {
         return R.ok();
     }
 
-    // 查询所有数据
+
+    /**
+     * @description 查询所有用户
+     *
+     * @return {@link R }
+     * @author LGY
+     * @date 2023/03/24 21:10
+     */
     @GetMapping
     public R findAll() {
         List<User> all = userService.list();
@@ -51,11 +111,30 @@ public class UserController {
         return R.ok();
     }
 
+    /**
+     * @description 批量删除
+     * @param ids
+     * @return {@link R }
+     * @author LGY
+     * @date 2023/03/24 21:10
+     */
     @PostMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids){
         userService.removeBatchByIds(ids);
         return R.ok();
     }
+
+    /**
+     * @description 查找页面
+     * @param pageNum 书籍页码
+     * @param pageSize 页面大小
+     * @param username 用户名
+     * @param email 电子邮件
+     * @param address 住址
+     * @return {@link Map }<{@link String }, {@link Object }>
+     * @author LGY
+     * @date 2023/03/24 21:11
+     */
     @GetMapping("/page")
     public Map<String, Object> findPage(@RequestParam Integer pageNum,
                                         @RequestParam Integer pageSize,

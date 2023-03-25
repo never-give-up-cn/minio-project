@@ -30,11 +30,21 @@ const routes = [
                 ]
             },
             {
-                path: '/login',
-                name: 'Login',
-                component: () => import('../views/Login.vue')
-            }
+                path: '/person',
+                name: 'Person',
+                component: () => import('../views/Person.vue')
+            },
         ]
+    },
+    {
+        path: '/login',
+        name: 'Login',
+        component: () => import('../views/Login.vue')
+    },
+    {
+        path: '/register',
+        name: 'Register',
+        component: () => import('../views/Register.vue')
     },
 
 ]

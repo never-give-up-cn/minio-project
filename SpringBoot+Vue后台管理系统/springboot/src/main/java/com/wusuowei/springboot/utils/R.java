@@ -29,7 +29,7 @@ public class R extends HashMap<String, Object> {
     }
 
     public R() {
-        put("code", 200);
+        put("code", HttpStatus.SC_OK);
         put("msg", "success");
     }
 

@@ -1,6 +1,7 @@
 package com.wusuowei.springboot.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.wusuowei.springboot.model.dto.UserDTO;
 import com.wusuowei.springboot.model.po.User;
 
 /**
@@ -13,4 +14,7 @@ import com.wusuowei.springboot.model.po.User;
  */
 public interface UserService extends IService<User> {
 
+    UserDTO login(UserDTO userDTO);
+
+    User register(UserDTO userDTO);
 }

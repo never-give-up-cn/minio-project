@@ -48,7 +48,7 @@ public class User implements Serializable {
 
     @ApiModelProperty(value = "昵称")
     @TableField("nickname")
-    private String nickname;
+    private String nickname = "";
 
     @ApiModelProperty(value = "地址")
     @TableField("address")

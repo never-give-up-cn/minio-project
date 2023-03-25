@@ -1,47 +1,72 @@
 <template>
-    <div>登录</div>
+    <div class="wrapper">
+        <div style="margin: 200px auto; background-color: #fff; width: 350px; padding: 20px; border-radius: 10px">
+            <div style="margin: 20px 0; text-align: center; font-size: 24px"><b>登 录</b></div>
+            <el-form :model="user" :rules="rules" ref="userForm">
+                <el-form-item prop="username">
+                    <el-input size="medium" style="margin: 10px 0" prefix-icon="el-icon-user"
+                              v-model="user.username"></el-input>
+                </el-form-item>
+                <el-form-item prop="password">
+                    <el-input size="medium" style="margin: 10px 0" prefix-icon="el-icon-lock" show-password
+                              v-model="user.password"></el-input>
+                </el-form-item>
+                <el-form-item style="margin: 10px 0; text-align: right">
+                    <el-button type="primary" size="medium" autocomplete="off" @click="login">登录</el-button>
+                    <el-button type="warning" size="medium" autocomplete="off" @click="$router.push('/register')">注册</el-button>
+                </el-form-item>
+            </el-form>
+        </div>
+    </div>
 </template>
 
 <script>
-    //这里可以导入其他文件（比如：组件，工具js，第三方插件js，json文件，图片文件等等）
-    //例如：import 《组件名称》 from '《组件路径》';
-
     export default {
-        //import引入的组件需要注入到对象中才能使用
-        components: {},
-        props: {},
+        name: "Login",
         data() {
-            //这里存放数据
-            return {};
+            return {
+                user: {
+                    username: "admin",
+                    password: "admin"
+                },
+                rules: {
+                    username: [
+                        {required: true, message: '请输入用户名', trigger: 'blur'},
+                        {min: 3, max: 10, message: '长度在 3 到 5 个字符', trigger: 'blur'}
+                    ],
+                    password: [
+                        {required: true, message: '请输入密码', trigger: 'blur'},
+                        {min: 1, max: 20, message: '长度在 1 到 20 个字符', trigger: 'blur'}
+                    ],
+                }
+            }
         },
-        //监听属性 类似于data概念
-        computed: {},
-        //监控data中的数据变化
-        watch: {},
-        //方法集合
-        methods: {},
-        //生命周期 - 创建完成（可以访问当前this实例）
-        created() {
-        },
-        //生命周期 - 挂载完成（可以访问DOM元素）
-        mounted() {
-        },
-        beforeCreate() {
-        }, //生命周期 - 创建之前
-        beforeMount() {
-        }, //生命周期 - 挂载之前
-        beforeUpdate() {
-        }, //生命周期 - 更新之前
-        updated() {
-        }, //生命周期 - 更新之后
-        beforeDestroy() {
-        }, //生命周期 - 销毁之前
-        destroyed() {
-        }, //生命周期 - 销毁完成
-        activated() {
-        }, //如果页面有keep-alive缓存功能，这个函数会触发
-    };
+        methods: {
+            login() {
+                this.$refs['userForm'].validate((valid) => {
+                    if (valid) {  // 表单校验合法
+                        this.request.post("/user/login", this.user).then(res => {
+                            if (res.code !== 200) {
+                                this.$message.error("用户名或密码错误")
+                            } else {
+                                localStorage.setItem("userInfo",JSON.stringify(res.data))
+                                this.$message.success("登录成功")
+                                this.$router.replace("/")
+                            }
+                        })
+                    } else {
+                        return false;
+                    }
+                });
+            }
+        }
+    }
 </script>
-<style scoped>
 
+<style>
+    .wrapper {
+        height: 100vh;
+        background-image: linear-gradient(to bottom right, #FC466B, #3F5EFB);
+        overflow: hidden;
+    }
 </style>
