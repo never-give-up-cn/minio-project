@@ -1,8 +1,7 @@
 package com.wusuowei.lgy.mapper;
 
-import com.wusuowei.lgy.model.po.User;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.springframework.stereotype.Repository;
+import com.wusuowei.lgy.model.po.User;
 
 /**
  * <p>

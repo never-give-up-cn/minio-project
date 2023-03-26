@@ -9,6 +9,7 @@ import com.wusuowei.springboot.mapper.UserMapper;
 import com.wusuowei.springboot.model.dto.UserDTO;
 import com.wusuowei.springboot.model.po.User;
 import com.wusuowei.springboot.service.UserService;
+import com.wusuowei.springboot.utils.TokenUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -22,17 +23,20 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
+
     @Override
     public UserDTO login(UserDTO userDTO) {
         User one = getUserInfo(userDTO);
         if (one != null) {
             BeanUtil.copyProperties(one, userDTO, true);
+            // 设置token
+            String token = TokenUtils.genToken(one.getId().toString(), one.getPassword());
+            userDTO.setToken(token);
             return userDTO;
         } else {
             throw new ServiceException(Constants.CODE_600, "用户名或密码错误");
         }
     }
-
     @Override
     public User register(UserDTO userDTO) {
         User one = getUserInfo(userDTO);

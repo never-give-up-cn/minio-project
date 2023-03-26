@@ -34,6 +34,7 @@ router.beforeEach((to, from, next) => {
                 store.commit('SET_ISLOADROUTERS', true)
                 //添加动态路由
                 generateRoutes(menuList)
+
                 next({...to, replace: true})
             }
         } else {

@@ -40,6 +40,7 @@ public class UserController {
         return R.ok().setData(userDTO);
     }
 
+
     @PostMapping("/register")
     public R register(@RequestBody UserDTO user) {
         // 新增或者更新
