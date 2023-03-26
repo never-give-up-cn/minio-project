@@ -6,8 +6,8 @@
             <el-button type="danger" @click="logout">退出登录</el-button>
         </div>
         <div style="width: 600px; height:100px;margin: 40px auto">
-            <el-descriptions title="用户信息">
-                <el-descriptions-item label="用户名">{{ nickname }}</el-descriptions-item>
+            <el-descriptions title="作者信息">
+                <el-descriptions-item label="昵称">{{ nickname }}</el-descriptions-item>
                 <el-descriptions-item label="CSDN">  <el-link v-show="url" :href=url type="success">主页地址</el-link></el-descriptions-item>
                 <el-descriptions-item label="居住地">{{ address }}</el-descriptions-item>
                 <el-descriptions-item label="简介">

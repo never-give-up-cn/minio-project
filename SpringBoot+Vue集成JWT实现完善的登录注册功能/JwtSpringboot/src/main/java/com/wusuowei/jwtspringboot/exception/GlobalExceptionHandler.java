@@ -1,5 +1,6 @@
-package com.wusuowei.lgy.exception;
+package com.wusuowei.jwtspringboot.exception;
 
+import com.wusuowei.lgy.exception.ServiceException;
 import com.wusuowei.lgy.utils.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -22,8 +23,8 @@ public class GlobalExceptionHandler {
      * @param se 业务异常
      * @return Result
      */
-    @ExceptionHandler(com.wusuowei.lgy.exception.ServiceException.class)
-    public R handle(com.wusuowei.lgy.exception.ServiceException se){
+    @ExceptionHandler(ServiceException.class)
+    public R handle(ServiceException se){
         return R.error(se.getCode(), se.getMessage());
     }
 

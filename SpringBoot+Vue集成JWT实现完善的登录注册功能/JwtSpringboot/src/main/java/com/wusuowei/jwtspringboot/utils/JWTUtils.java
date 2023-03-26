@@ -1,10 +1,10 @@
-package com.wusuowei.lgy.utils;
+package com.wusuowei.jwtspringboot.utils;
 
 import cn.hutool.core.date.DateUtil;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
-import com.wusuowei.lgy.model.po.User;
-import com.wusuowei.lgy.service.UserService;
+import com.wusuowei.jwtspringboot.model.po.User;
+import com.wusuowei.jwtspringboot.service.UserService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;

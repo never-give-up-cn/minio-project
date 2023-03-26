@@ -3,7 +3,7 @@
         <el-form :model="form" :rules="rules" label width=" 80px" class="login-box" status-icon style="background-color: #fff;border-radius: 10px;position: relative;top:100px" ref="loginForm">
             <h3 class="login-title">欢迎登录</h3>
             <el-form-item label="用户名" prop="username">
-                <el-input prefix-icon="el-icon-user" type="text" placeholder=" 请输入账号" v-model="form.username"/>
+                <el-input prefix-icon="el-icon-user" type="text" placeholder=" 请输入用户名" v-model="form.username"/>
             </el-form-item>
             <el-form-item label="密码" prop="password">
                 <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码" v-model=" form.password"/>
@@ -65,7 +65,6 @@
                                     this.$router.replace("/index")
                                     this.$message.success(res.msg)
                                 }else{
-                                    console.log(res);
                                     this.$message.error(this.form.username+res.msg)
                                 }
                             })

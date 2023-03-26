@@ -5,7 +5,7 @@ import com.wusuowei.jwtspringboot.constant.Constants;
 import com.wusuowei.jwtspringboot.model.po.User;
 import com.wusuowei.jwtspringboot.model.vo.UserVo;
 import com.wusuowei.jwtspringboot.service.UserService;
-import com.wusuowei.lgy.utils.JWTUtils;
+import com.wusuowei.jwtspringboot.utils.JWTUtils;
 import com.wusuowei.lgy.utils.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -76,6 +76,18 @@ public class UserController {
         if(count!=0){
             return R.error("用户名已存在");
         }
+        return R.ok();
+    }
+
+    /**
+     * @description 身份验证
+     *
+     * @return {@link R }
+     * @author LGY
+     * @date 2023/03/26 22:09
+     */
+    @PostMapping("/authentication")
+    public R authentication(){
         return R.ok();
     }
 
