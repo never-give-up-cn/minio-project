@@ -27,6 +27,11 @@ const routes = [
                         name: '用户管理',
                         component: () => import('../views/User.vue')
                     },
+                    {
+                        path: '/file',
+                        name: '文件管理',
+                        component: () => import('../views/File.vue')
+                    },
                 ]
             },
             {

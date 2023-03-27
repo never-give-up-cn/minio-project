@@ -10,9 +10,12 @@
                 </el-breadcrumb-item>
             </el-breadcrumb>
         </div>
-        <el-dropdown style="width: 70px; cursor: pointer">
-            <span>{{ user.nickname }}</span><i class="el-icon-arrow-down"
-                                                                    style="margin-left: 5px"></i>
+        <el-dropdown style="width: 150px; cursor: pointer;text-align: right">
+            <div style="display: inline-block">
+                <img :src="user.avatarUrl" alt=""
+                     style="width: 30px; border-radius: 50%; position: relative; top: 10px; right: 5px">
+                <span>{{ user.nickname }}</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
+            </div>
             <el-dropdown-menu slot="dropdown" style="width: 100px; text-align: center">
                 <el-dropdown-item style="font-size: 14px; padding: 5px 0">
                     <span style="text-decoration: none" @click="toPerson">个人信息</span>
@@ -54,7 +57,11 @@
             },
         },
         //监控data中的数据变化
-        watch: {},
+        watch: {
+            '$store.state.avatarUrl'(newVal,oldVal){
+                this.user.avatarUrl = newVal
+            },
+        },
         //方法集合
         methods: {
             collapse() {

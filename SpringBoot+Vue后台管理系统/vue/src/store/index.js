@@ -5,10 +5,17 @@ Vue.use(Vuex)
 
 export default new Vuex.Store({
   state: {
+    avatarUrl:JSON.parse(localStorage.getItem("userInfo")).avatarUrl
   },
   getters: {
   },
   mutations: {
+    changeAvatarUrl(){
+      let user = JSON.parse(localStorage.getItem("userInfo"))
+      console.log(this.state.avatarUrl)
+      console.log(user.avatarUrl)
+      this.state.avatarUrl = user.avatarUrl
+    }
   },
   actions: {
   },

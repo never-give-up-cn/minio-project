@@ -37,7 +37,10 @@ public class UserController {
     public R login(@RequestBody UserDTO user) {
         // 新增或者更新
         UserDTO userDTO = userService.login(user);
-        return R.ok().setData(userDTO);
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("token",userDTO.getToken());
+        map.put("user",userDTO);
+        return R.ok().setData(map);
     }
 
 

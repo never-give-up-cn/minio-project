@@ -49,7 +49,8 @@
                             if (res.code !== 200) {
                                 this.$message.error("用户名或密码错误")
                             } else {
-                                localStorage.setItem("userInfo",JSON.stringify(res.data))
+                                localStorage.setItem("userInfo",JSON.stringify(res.data.user))
+                                localStorage.setItem("token",JSON.stringify(res.data.token))
                                 this.$message.success("登录成功")
                                 this.$router.replace("/")
                             }

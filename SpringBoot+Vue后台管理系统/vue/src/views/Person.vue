@@ -6,6 +6,8 @@
                     action="http://localhost:9090/file/upload"
                     :show-file-list="false"
                     :on-success="handleAvatarSuccess"
+                    :headers="uploadHeaders"
+                    :with-credentials="true"
             >
                 <img v-if="form.avatarUrl" :src="form.avatarUrl" class="avatar">
                 <i v-else class="el-icon-plus avatar-uploader-icon"></i>
@@ -39,6 +41,7 @@
         name: "Person",
         data() {
             return {
+                uploadHeaders: {"token": localStorage.getItem("token").replace('"', '')},
                 form: {},
                 user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {}
             }
@@ -50,6 +53,7 @@
             })
         },
         methods: {
+
             async getUser() {
                 return (await this.request.get("/user/username/" + this.user.username)).data
             },
@@ -66,6 +70,7 @@
                             res = JSON.parse(localStorage.getItem("userInfo"))
                             localStorage.setItem("userInfo", JSON.stringify(res))
                         })
+                        this.$store.commit("changeAvatarUrl")
 
                     } else {
                         this.$message.error("保存失败")
@@ -74,7 +79,10 @@
             },
             handleAvatarSuccess(res) {
                 console.log(res.data)
-                this.form.avatarUrl = "http://localhost:9090/" + res.data
+                let user = JSON.parse(localStorage.getItem("userInfo"))
+                this.form.avatarUrl = res.data
+                user.avatarUrl = res.data
+                localStorage.setItem("userInfo",JSON.stringify(user))
                 this.save()
             }
         }

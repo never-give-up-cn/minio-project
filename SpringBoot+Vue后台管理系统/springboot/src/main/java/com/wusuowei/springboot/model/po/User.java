@@ -1,6 +1,7 @@
 package com.wusuowei.springboot.model.po;
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -30,6 +31,7 @@ public class User implements Serializable {
     @TableField("username")
     private String username;
 
+    @JsonIgnore
     @ApiModelProperty(value = "密码")
     @TableField("password")
     private String password;
