@@ -25,15 +25,9 @@ public class TokenUtils {
 
     @PostConstruct
     public void setUserService() {
-        System.err.println(2);
         staticUserService = userService;
     }
-static {
-    System.err.println(3);
-}
-    public TokenUtils(){
-        System.err.println(1);
-    }
+
     /**
      * 生成token
      *
