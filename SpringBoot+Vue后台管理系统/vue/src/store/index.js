@@ -5,7 +5,7 @@ Vue.use(Vuex)
 
 export default new Vuex.Store({
   state: {
-    avatarUrl:JSON.parse(localStorage.getItem("userInfo")).avatarUrl
+    avatarUrl:localStorage.getItem("userInfo")===null ? "" : JSON.parse(localStorage.getItem("userInfo"||"[]")).avatarUrl
   },
   getters: {
   },
