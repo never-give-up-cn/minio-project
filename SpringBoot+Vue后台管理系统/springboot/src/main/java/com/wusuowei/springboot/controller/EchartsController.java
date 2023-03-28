@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.sql.Date;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,7 +40,6 @@ public class EchartsController {
         int q3 = 0; // 第三季度
         int q4 = 0; // 第四季度
         for (User user : list) {
-
             Date createTime = user.getCreateTime();
             Quarter quarter = DateUtil.quarterEnum(createTime);
             switch (quarter) {

@@ -1,11 +1,58 @@
 <template>
-    <div style="display: flex">
-        <span id="main" style="flex:1;width: 500px; height: 400px">aaa</span>
-        <span id="pie" style="flex:1;width: 500px; height: 400px"></span>
+    <div>
+        <el-row :gutter="10" style="margin-bottom: 40px">
+            <el-col :span="6">
+                <el-card style="color: #409EFF">
+                    <div><i class="el-icon-user-solid" />用户总数</div>
+                    <div style="padding: 10px 0; text-align: center; font-weight: bold">
+                        100
+                    </div>
+                </el-card>
+            </el-col>
+
+            <el-col :span="6">
+                <el-card style="color: #F56C6C">
+                    <div><i class="el-icon-money" />销售总量</div>
+                    <div style="padding: 10px 0; text-align: center; font-weight: bold">
+                        ￥1000000
+                    </div>
+                </el-card>
+            </el-col>
+
+            <el-col :span="6">
+                <el-card style="color: #E6A23C">
+                    <div><i class="el-icon-bank-card" />收获总额</div>
+                    <div style="padding: 10px 0; text-align: center; font-weight: bold">
+                        100
+                    </div>
+                </el-card>
+            </el-col>
+
+            <el-col :span="6">
+                <el-card style="color: #67C23A">
+                    <div><i class="el-icon-s-shop" />门店总数</div>
+                    <div style="padding: 10px 0; text-align: center; font-weight: bold">
+                        100
+                    </div>
+                </el-card>
+            </el-col>
+
+        </el-row>
+
+
+
+        <el-row>
+            <el-col :span="12">
+                <div id="main" style="width: 500px; height: 400px"></div>
+            </el-col>
+            <el-col :span="12">
+                <div id="pie" style="width: 500px; height: 400px"></div>
+            </el-col>
+        </el-row>
     </div>
 
-
 </template>
+
 
 <script>
     //这里可以导入其他文件（比如：组件，工具js，第三方插件js，json文件，图片文件等等）
