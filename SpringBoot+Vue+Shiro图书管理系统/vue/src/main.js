@@ -5,6 +5,7 @@ import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
 import './assets/gloable.css';
 import request from "@/util/request";
+import store from './store/index'
 // 设置反向代理，前端请求默认发送到 http://localhost:8443/api
 Vue.use(ElementUI);
 
@@ -16,6 +17,7 @@ Vue.prototype.request = request
 
 new Vue({
   router,
+  store,
   render: h => h(App)
 }).$mount("#app")
 

@@ -38,7 +38,7 @@ public class WebAppConfigurer implements WebMvcConfigurer {
     //静态资源映射
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/files/**").addResourceLocations("file:E:\\Java\\springboot-vue\\SpringBoot+Vue+Shiro图书管理系统\\libraryspringboot\\src\\main\\resources\\static\\file\\");
+        registry.addResourceHandler("/file/**").addResourceLocations("file:E:\\Java\\springboot-vue\\SpringBoot+Vue+Shiro图书管理系统\\libraryspringboot\\src\\resources\\static\\file\\");
     }
 
 //    @Override

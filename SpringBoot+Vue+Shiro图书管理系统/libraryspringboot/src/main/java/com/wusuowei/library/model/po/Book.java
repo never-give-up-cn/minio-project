@@ -1,11 +1,13 @@
 package com.wusuowei.library.model.po;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.sql.Date;
 
 /**
  * <p>
@@ -29,7 +31,7 @@ public class Book implements Serializable {
 
     private String author;
 
-    private String date;
+    private Date date;
 
     private String press;
 
@@ -37,5 +39,6 @@ public class Book implements Serializable {
 
     private Integer cid;
 
-
+    @TableField(exist = false)
+    private Category category;
 }
