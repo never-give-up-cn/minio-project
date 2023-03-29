@@ -32,6 +32,16 @@ const routes = [
                         name: '文件管理',
                         component: () => import('../views/File.vue')
                     },
+                    {
+                        path: '/role',
+                        name: '文件管理',
+                        component: () => import('../views/Role.vue')
+                    },
+                    {
+                        path: '/menu',
+                        name: '菜单管理',
+                        component: () => import('../views/Menu.vue')
+                    },
                 ]
             },
             {

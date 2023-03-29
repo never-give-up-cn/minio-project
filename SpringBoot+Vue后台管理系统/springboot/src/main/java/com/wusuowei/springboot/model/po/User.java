@@ -57,7 +57,16 @@ public class User implements Serializable {
     private String address;
 
     @ApiModelProperty(value = "头像")
-    @TableField("avatarUrl")
+    @TableField("avatar_url")
     private String avatarUrl;
 
+    @ApiModelProperty("角色")
+    @TableField("role")
+    private String role;
+
+//    @TableField(exist = false)
+//    private List<Course> courses;
+//
+//    @TableField(exist = false)
+//    private List<Course> stuCourses;
 }

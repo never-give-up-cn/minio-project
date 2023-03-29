@@ -8,4 +8,8 @@ public interface Constants {
     int CODE_500 = 500; // 系统错误
     int CODE_600 = 600; // 其他业务异常
 
+    String DICT_TYPE_ICON = "icon";
+
+    String FILES_KEY = "FILES_FRONT_ALL";
+
 }
