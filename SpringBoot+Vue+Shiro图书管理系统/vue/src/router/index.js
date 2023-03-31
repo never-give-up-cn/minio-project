@@ -44,6 +44,12 @@ const router =  new Router({
       name: 'Register',
       component: ()=>import('@/components/Register')
     },
+    {
+      path: '/test',
+      name: 'Test',
+      component: ()=>import('@/views/Test')
+    },
+
   ]
 })
 
