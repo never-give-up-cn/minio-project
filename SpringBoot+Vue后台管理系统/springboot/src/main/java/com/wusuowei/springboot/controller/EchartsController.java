@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -40,7 +42,11 @@ public class EchartsController {
         int q3 = 0; // 第三季度
         int q4 = 0; // 第四季度
         for (User user : list) {
-            Date createTime = user.getCreateTime();
+            LocalDateTime localDateTime = user.getCreateTime();
+            Date createTime = Date.from( localDateTime.atZone( ZoneId.systemDefault()).toInstant());
+            System.out.println(createTime);
+
+            //Date createTime = user.getCreateTime();
             Quarter quarter = DateUtil.quarterEnum(createTime);
             switch (quarter) {
                 case Q1: q1 += 1; break;
