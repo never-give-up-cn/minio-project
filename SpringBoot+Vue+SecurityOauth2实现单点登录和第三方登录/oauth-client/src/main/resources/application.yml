@@ -1,0 +1,27 @@
+server:
+  port: 8081
+  servlet:
+    session:
+      cookie:
+        name: OAUTH2-CLIENT-SESSIONID01
+spring:
+  application:
+    name: client-hello
+
+# oauth2的认证 appid appsecret
+sso-server-url: http://localhost:8080
+security:
+  oauth2:
+    client:
+      client-id: client
+      client-secret: 112233
+      #认证服务器接受认证的接口地址，这里的地址和端口要与认证服务器中的配置一致
+      user-authorization-uri: ${sso-server-url}/oauth/authorize
+      #获取根据授权码去请求令牌的地址
+      access-token-uri: ${sso-server-url}/oauth/token
+    #去认证服务器获取解析JWT的密钥的地址
+    resource:
+      jwt:
+        # 获取公钥的地址，验证token需使用，系统启动时会初始化，不会每次验证都请求
+        key-uri: ${sso-server-url}/oauth/token_key
+
