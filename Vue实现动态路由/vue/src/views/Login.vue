@@ -37,12 +37,12 @@
                     username: 'admin',
                     password: 'admin'
                 },
-// 表单验证， 需要在el-form-item- 元素中增加prop属性
+                // 表单验证， 需要在el-form-item- 元素中增加prop属性
                 rules: {
                     username: [{required: true, message: '账号不可为空', trigger: 'blur'}],
                     password: [{required: true, message: '密码不可为空', trigger: 'blur'}]
                 },
-//对话框显示和隐藏
+                //对话框显示和隐藏
                 dialogVisible: false
             }
         },
