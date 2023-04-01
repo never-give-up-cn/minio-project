@@ -28,6 +28,7 @@ public class WebAppConfigurer implements WebMvcConfigurer {
 //                .maxAge(3600);
 //    }
 
+
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")

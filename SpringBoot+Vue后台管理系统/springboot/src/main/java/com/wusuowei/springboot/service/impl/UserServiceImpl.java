@@ -7,11 +7,16 @@ import com.wusuowei.springboot.constant.Constants;
 import com.wusuowei.springboot.exception.ServiceException;
 import com.wusuowei.springboot.mapper.UserMapper;
 import com.wusuowei.springboot.model.dto.UserDTO;
+import com.wusuowei.springboot.model.po.Menu;
 import com.wusuowei.springboot.model.po.User;
+import com.wusuowei.springboot.service.MenuService;
 import com.wusuowei.springboot.service.UserService;
 import com.wusuowei.springboot.utils.TokenUtils;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * <p>
@@ -24,11 +29,16 @@ import org.springframework.stereotype.Service;
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
 
+    @Autowired
+    private MenuService menuService;
+
     @Override
     public UserDTO login(UserDTO userDTO) {
         User one = getUserInfo(userDTO);
         if (one != null) {
             BeanUtil.copyProperties(one, userDTO, true);
+            List<Menu> userMenus = menuService.getUserMenus(one.getId());
+            userDTO.setMenus(userMenus);
             // 设置token
             String token = TokenUtils.genToken(one.getId().toString(), one.getPassword());
             userDTO.setToken(token);

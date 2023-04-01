@@ -1,6 +1,9 @@
 package com.wusuowei.springboot.model.dto;
 
+import com.wusuowei.springboot.model.po.Menu;
 import lombok.Data;
+
+import java.util.List;
 
 /**
  * 接受前端登录请求的参数
@@ -12,4 +15,5 @@ public class UserDTO {
     private String nickname;
     private String avatarUrl;
     private String token;
+    private List<Menu> menus;
 }

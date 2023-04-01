@@ -32,6 +32,7 @@ public class UserController {
     @Autowired
     private UserService userService;
 
+
     // 用户登录
     @PostMapping("/login")
     public R login(@RequestBody UserDTO user) {
@@ -40,6 +41,7 @@ public class UserController {
         HashMap<String, Object> map = new HashMap<>();
         map.put("token",userDTO.getToken());
         map.put("user",userDTO);
+        map.put("menus",userDTO.getMenus());
         return R.ok().setData(map);
     }
 
@@ -156,7 +158,7 @@ public class UserController {
         if (!"".equals(address)) {
             queryWrapper.like("address", address);
         }
-        queryWrapper.orderByDesc("id");
+        queryWrapper.orderByAsc("id");
 
         Page<User> page = userService.page(new Page<User>(pageNum, pageSize),queryWrapper);
         long total = page.getTotal();
