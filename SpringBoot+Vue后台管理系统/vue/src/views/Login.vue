@@ -51,6 +51,7 @@
                             } else {
                                 localStorage.setItem("userInfo",JSON.stringify(res.data.user))
                                 localStorage.setItem("token",JSON.stringify(res.data.token))
+                                localStorage.setItem("menus",JSON.stringify(res.data.menus))
                                 this.$message.success("登录成功")
                                 this.$router.replace("/")
                             }

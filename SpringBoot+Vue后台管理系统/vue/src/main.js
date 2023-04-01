@@ -7,6 +7,7 @@ import 'element-ui/lib/theme-chalk/index.css';
 import './assets/gloable.css';
 import request from "@/util/request";
 import * as echarts from 'echarts'
+import 'default-passive-events'
 
 Vue.config.productionTip = false
 Vue.prototype.request = request

@@ -3,7 +3,7 @@
         <el-row :gutter="10" style="margin-bottom: 40px">
             <el-col :span="6">
                 <el-card style="color: #409EFF">
-                    <div><i class="el-icon-user-solid" />用户总数</div>
+                    <div><i class="el-icon-user-solid"/>用户总数</div>
                     <div style="padding: 10px 0; text-align: center; font-weight: bold">
                         100
                     </div>
@@ -12,7 +12,7 @@
 
             <el-col :span="6">
                 <el-card style="color: #F56C6C">
-                    <div><i class="el-icon-money" />销售总量</div>
+                    <div><i class="el-icon-money"/>销售总量</div>
                     <div style="padding: 10px 0; text-align: center; font-weight: bold">
                         ￥1000000
                     </div>
@@ -21,7 +21,7 @@
 
             <el-col :span="6">
                 <el-card style="color: #E6A23C">
-                    <div><i class="el-icon-bank-card" />收获总额</div>
+                    <div><i class="el-icon-bank-card"/>收获总额</div>
                     <div style="padding: 10px 0; text-align: center; font-weight: bold">
                         100
                     </div>
@@ -30,7 +30,7 @@
 
             <el-col :span="6">
                 <el-card style="color: #67C23A">
-                    <div><i class="el-icon-s-shop" />门店总数</div>
+                    <div><i class="el-icon-s-shop"/>门店总数</div>
                     <div style="padding: 10px 0; text-align: center; font-weight: bold">
                         100
                     </div>
@@ -38,7 +38,6 @@
             </el-col>
 
         </el-row>
-
 
 
         <el-row>
@@ -58,6 +57,7 @@
     //这里可以导入其他文件（比如：组件，工具js，第三方插件js，json文件，图片文件等等）
     //例如：import 《组件名称》 from '《组件路径》';
     import * as echarts from 'echarts'
+
     export default {
         //import引入的组件需要注入到对象中才能使用
         components: {},
@@ -130,17 +130,13 @@
                     {
                         type: 'pie',
                         radius: '60%',
-                        label:{            //饼图图形上的文本标签
-                            normal:{
-                                show:true,
-                                position:'inner', //标签的位置
-                                textStyle : {
-                                    fontWeight : 300 ,
-                                    fontSize : 14,    //文字的字体大小
-                                    color: "#fff"
-                                },
-                                formatter:'{d}%'
-                            }
+                        label: {            //饼图图形上的文本标签
+                            show: true,
+                            position: 'inner', //标签的位置
+                            fontWeight: 300,
+                            fontSize: 14,    //文字的字体大小
+                            color: "#fff",
+                            formatter: '{d}%'
                         },
                         data: [],  // 填空
                         emphasis: {
