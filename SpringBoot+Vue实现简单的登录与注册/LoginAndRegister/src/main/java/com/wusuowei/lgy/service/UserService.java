@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
  *  服务类
  * </p>
  *
- * @author lgy
+ * @author LGY
  * @since 2023-03-09
  */
 public interface UserService extends IService<User> {
