@@ -1,13 +1,26 @@
 package com.wusuowei.oauthserver;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @SpringBootTest
 class OauthServerApplicationTests {
 
+    @Autowired
+    PasswordEncoder passwordEncoder;
+
     @Test
     void contextLoads() {
+        String encode = passwordEncoder.encode("123");
+        System.err.println(encode);
     }
+
+    @Test
+    void pring(){
+        System.out.println("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOlsic3NvZGVtbyJdLCJ1c2VyX25hbWUiOiJ7XCJhdmF0YXJcIjpcIjIwMjIwNzI3MTEyNTU2MDAwMDAwMzI1LmpwZ1wiLFwiY3JlYXRlVGltZVwiOjE2NTQ3MzU2NzIwMDAsXCJlbWFpbFwiOlwiY2FvZmVuZzQwMTdAMTI2LmNvbVwiLFwiaWRcIjoxLFwibG9naW5EYXRlXCI6MTY2MTc4MjI1MjAwMCxcInBlcm1pc3Npb25zXCI6W10sXCJwaG9uZW51bWJlclwiOlwiMTg4NjI4NTc0MTNcIixcInJlbWFya1wiOlwi5aSH5rOoXCIsXCJzdGF0dXNcIjpcIjBcIixcInVwZGF0ZVRpbWVcIjoxNjc4ODg4NzE0MDAwLFwidXNlcm5hbWVcIjpcImFkbWluXCJ9Iiwic2NvcGUiOlsiYWxsIl0sImV4cCI6MTY4MDMwOTY3OSwiYXV0aG9yaXRpZXMiOlsiUk9MRV9zeXN0ZW06cm9sZTpkZWxldGUiLCJST0xFXyIsIlJPTEVfc3lzdGVtOnJvbGU6ZWRpdCIsIlJPTEVfc3lzdGVtOnVzZXI6YWRkIiwiUk9MRV9zeXN0ZW06bWVudTplZGl0IiwiUk9MRV9zeXN0ZW06dXNlcjpkZWxldGUiLCJST0xFX3N5c3RlbTpyb2xlOmFkZCIsIlJPTEVfc3lzdGVtOnVzZXI6cm9sZSIsIlJPTEVfc3lzdGVtOm1lbnU6cXVlcnkiLCJST0xFX3N5c3RlbTp1c2VyOmxpc3QiLCJST0xFX3N5c3RlbTpyb2xlOmxpc3QiLCJST0xFX3N5c3RlbTpyb2xlOm1lbnUiLCJST0xFX3N5c3RlbTpyb2xlOnF1ZXJ5IiwiUk9MRV9zeXN0ZW06bWVudTphZGQiLCJST0xFX3N5c3RlbTp1c2VyOmVkaXQiLCJST0xFX3N5c3RlbTp1c2VyOnF1ZXJ5IiwiUk9MRV9zeXN0ZW06dXNlcjpyZXNldFB3ZCIsIlJPTEVfc3lzdGVtOm1lbnU6ZGVsZXRlIiwiUk9MRV9zeXN0ZW06bWVudTpsaXN0Il0sImp0aSI6ImYyN2FjOGJhLWU2MDktNDYwYS05MmM4LTVkYTA3MDU2ZWZjYyIsImNsaWVudF9pZCI6ImNsaWVudCJ9.URDqyaKTXnqRJhxCc3tiyWYCWd3m7R6hXpg1rMzxR2A".length());
+    }
+
 
 }

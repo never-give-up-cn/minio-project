@@ -25,6 +25,6 @@ public class DaoAuthenticationProviderCustom extends DaoAuthenticationProvider {
 
     //不再校验密码
     protected void additionalAuthenticationChecks(UserDetails userDetails, UsernamePasswordAuthenticationToken authentication) throws AuthenticationException {
-        System.out.println("不在进行密码校验");
+       // System.out.println("不在进行密码校验");
     }
 }

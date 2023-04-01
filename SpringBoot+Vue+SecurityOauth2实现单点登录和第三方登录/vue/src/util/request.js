@@ -13,9 +13,10 @@ const request = axios.create({
 // 比如统一加token，对请求参数统一加密
 request.interceptors.request.use(config => {
     config.headers['Content-Type'] = 'application/json;charset=utf-8';
-    let token = sessionStorage.getItem("token") ? sessionStorage.getItem("token") : null
+    let token = localStorage.getItem("token") ? localStorage.getItem("token") : null
     if (token) {
-        config.headers['token'] = token;  // 设置请求头
+        console.log("fasf")
+        config.headers['Authorization'] ="bearer " + token;  // 设置请求头
     }
 
     return config

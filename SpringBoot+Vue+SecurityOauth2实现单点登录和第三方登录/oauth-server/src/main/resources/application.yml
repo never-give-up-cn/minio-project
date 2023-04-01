@@ -1,5 +1,18 @@
 server:
-  port: 8088
-#日志文件配置路径
-#logging:
-#  config: classpath:log4j2-dev.xml
+  port: 8160
+spring:
+  application:
+    name: oauth2SSO
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/oauth2_sso?serverTimezone=UTC&userUnicode=true&useSSL=false
+    username: root
+    password: mysql
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+weixin:
+  appid: wxed9954c01bb89b47
+  secret: a7482517235173ddb4083788de60b90e

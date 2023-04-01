@@ -1,9 +1,13 @@
 package com.wusuowei.oauthserver.auth.config;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.oauth2.config.annotation.web.configuration.EnableResourceServer;
 import org.springframework.security.oauth2.config.annotation.web.configuration.ResourceServerConfigurerAdapter;
+import org.springframework.security.oauth2.config.annotation.web.configurers.ResourceServerSecurityConfigurer;
+import org.springframework.security.web.access.channel.ChannelProcessingFilter;
+import org.springframework.web.filter.CorsFilter;
 
 
 /**
@@ -16,12 +20,22 @@ import org.springframework.security.oauth2.config.annotation.web.configuration.R
 @EnableResourceServer//开启资源服务器
 public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
 
+    @Autowired
+    CorsFilter corsFilter;
+
+    @Override
+    public void configure(ResourceServerSecurityConfigurer resources) {
+        resources.resourceId("ssodemo");
+    }
+
     @Override
     public void configure(HttpSecurity http) throws Exception {
-        http.authorizeRequests()
-                .anyRequest().authenticated()
+        http.authorizeRequests().antMatchers( "/wx/**").permitAll();
+        http.csrf().disable()
+                .authorizeRequests()
+                .antMatchers("/**").authenticated()//所有/**的请求必须认证通过
                 .and()
-                .requestMatchers().antMatchers("/user/**")
+                .addFilterBefore(corsFilter, ChannelProcessingFilter.class)
         ;
     }
 }

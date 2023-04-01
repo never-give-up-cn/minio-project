@@ -1,6 +1,6 @@
 package com.wusuowei.oauthserver.auth.config;
 
-import com.wusuowei.oauthserver.auth.service.UserService;
+import com.wusuowei.oauthserver.ucenter.service.impl.UserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -35,7 +35,7 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
     private AuthenticationManager authenticationManager;
 
     @Autowired
-    private UserService userService;
+    private UserServiceImpl userService;
 
     @Autowired
     // @Qualifier("jwtTokenStore")

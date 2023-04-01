@@ -3,16 +3,30 @@
         <el-form :model="form" :rules="rules" label width=" 80px" class="login-box" status-icon
                  style="background-color: #fff;border-radius: 10px;position: relative;top:100px" ref="loginForm">
             <h3 class="login-title">欢迎登录</h3>
-            <el-form-item label="用户名" prop="username">
+            <el-form-item prop="username">
                 <el-input prefix-icon="el-icon-user" type="text" placeholder=" 请输入用户名" v-model="form.username"/>
             </el-form-item>
-            <el-form-item label="密码" prop="password">
+            <el-form-item prop="password">
                 <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码" v-model=" form.password"/>
             </el-form-item>
+<!--            <el-form-item>-->
+<!--                <p>验证码</p>-->
+<!--                <p>-->
+<!--                    <img :src="checkcode_img"/>-->
+<!--                    <el-input type="text" name="checkcode" v-model="usernamejson.checkcode"/>-->
+<!--                    <el-input type="hidden" name="checkcodekey" v-model="usernamejson.checkcodekey"/>-->
+<!--                </p>-->
+<!--            </el-form-item>-->
             <el-form-item style="text-align: center">
-                <el-button type="primary" v-on:click="onSubmit('loginForm')">登录</el-button>
-                <el-button type="primary" v-on:click="$router.push('/register')">注册</el-button>
+                <el-button style="width: 100%" type="primary" v-on:click="onSubmit('loginForm')">登录</el-button>
+
             </el-form-item>
+            <span >
+                <a @click="wechatLogin" href="javascript:void(0);"><img src="../assets/img/weixin.png" width="40" height="40"/></a>
+                <a style="margin-left: 10px" href='/wxsign.html'><img src="../assets/img/QQ.png" width="40" height="40"/></a>
+                <a style="margin-left: 10px" href='/wxsign.html'><img src="../assets/img/gitee.png" width="40" height="40"/></a>
+                <el-link style="position: relative;left: 150px;bottom:10px" type="primary" v-on:click="$router.push('/register')">立即注册</el-link>
+            </span>
         </el-form>
         <el-dialog
                 title="温馨提示"
@@ -27,16 +41,24 @@
     </div>
 </template>
 <script>
-    import qs from 'qs'
+    import {getToken} from "@/api/login";
 
     export default {
         name: "Login",
         data() {
             return {
-
+                usernamejson:{
+                    username: '',
+                    grant_type:'password',
+                    client_secret:'112233',
+                    client_id:'client'
+                },
                 form: {
-                    username: 'admin',
-                    password: 'admin'
+                    username:'admin',
+                    password:'123',
+                    checkcode:'',
+                    checkcodekey:'',
+                    authType:'password'
                 },
 // 表单验证， 需要在el-form-item- 元素中增加prop属性
                 rules: {
@@ -48,32 +70,32 @@
             }
         },
         methods: {
+            wechatLogin(){
+                window.location.href = `
+          	https://open.weixin.qq.com/connect/qrconnect
+			?appid=wxed9954c01bb89b47
+			&redirect_uri=http://localhost:8160/wx/callback
+			&response_type=code
+			&scope=snsapi_login`
+                console.log("11")
+            },
             handleClose: function () {
                 console.log("Handle Close，空函数");
             },
             onSubmit(formName) {
+                this.usernamejson.username = JSON.stringify(this.form)
                 //为表单绑定验证功能
                 this.$refs [formName].validate((valid) => {
                     if (valid) {
-                        this.request.post('/oauth/token?' + qs.stringify({
-                            username: 'admin',
-                            password:'123',
-                            grant_type: 'password',
-                            client_secret: '112233',
-                            client_id: 'client'
-                        }))
-                            .then(res => {
-                                if (res.code === 200) {
-                                    console.log(res);
-                                    sessionStorage.setItem("user", res.data.username)
-                                    sessionStorage.setItem("token", res.data.token)
-                                    //使用vue-router 路由到指定页面，该方式称之为编程式导航
-                                    this.$router.replace("/index")
-                                    this.$message.success(res.msg)
-                                } else {
-                                    this.$message.error(this.form.username + res.msg)
-                                }
-                            })
+                        getToken(this.usernamejson).then(res=>{
+                            if(res){
+                                localStorage.setItem("token",res.access_token)
+                                this.$router.replace("/index")
+                            }
+
+
+                        })
+
                     } else {
                         this.dialogVisible = true;
                         return false;
@@ -81,6 +103,9 @@
                 });
             },
 
+        },
+        created() {
+            console.log("dfafasfsadf")
         }
     }
 </script>

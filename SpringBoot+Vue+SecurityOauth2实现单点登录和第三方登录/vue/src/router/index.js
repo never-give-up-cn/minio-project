@@ -23,7 +23,7 @@ const routes = [
         path: '/index',
         name: 'Index',
         component: () => import("@/views/Index.vue")
-    }
+    },
 ]
 
 const router = new VueRouter({
@@ -33,7 +33,7 @@ const router = new VueRouter({
 
 // 检查是否存在于免登陆白名单
 function inWhiteList(toPath) {
-    const whiteList = ['/login', '/register', '/404']
+    const whiteList = ['/login', '/register', '/404','/wxsign.html']
     const path = whiteList.find((value) => {
         // 使用正则匹配
         const reg = new RegExp('^' + value)
@@ -43,20 +43,16 @@ function inWhiteList(toPath) {
 }
 
 router.beforeEach((to, from, next) => {
-    const token = sessionStorage.getItem("token")
+    const token = localStorage.getItem("token")
 
     if (inWhiteList(to.path)) {
+        console.log("1")
         next()
     } else {
+        console.log("2")
         //用户已登录
         if (token) {
-            request.post("/authentication").then(res=>{
-                if(res.code===200){
-                    next()
-                }else{
-                    next("/login")
-                }
-            })
+            next()
         } else {
             next(`/login`)
         }

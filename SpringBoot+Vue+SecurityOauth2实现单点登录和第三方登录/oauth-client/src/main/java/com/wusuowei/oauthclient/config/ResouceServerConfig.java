@@ -1,11 +1,16 @@
 package com.wusuowei.oauthclient.config;
 
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.oauth2.config.annotation.web.configuration.EnableResourceServer;
 import org.springframework.security.oauth2.config.annotation.web.configuration.ResourceServerConfigurerAdapter;
 import org.springframework.security.oauth2.config.annotation.web.configurers.ResourceServerSecurityConfigurer;
+import org.springframework.security.web.access.channel.ChannelProcessingFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.CorsFilter;
 
 
 /**
@@ -20,9 +25,6 @@ import org.springframework.security.oauth2.config.annotation.web.configurers.Res
 public class ResouceServerConfig extends ResourceServerConfigurerAdapter {
 
 
-    //资源服务标识
-    //public static final String RESOURCE_ID = "xuecheng-plus";
-
     @Override
     public void configure(ResourceServerSecurityConfigurer resources) {
         resources.resourceId("ssodemo");
@@ -33,8 +35,21 @@ public class ResouceServerConfig extends ResourceServerConfigurerAdapter {
         http.csrf().disable()
                 .authorizeRequests()
                 .antMatchers("/**").authenticated()//所有/**的请求必须认证通过
-                .anyRequest().permitAll()
+                .and()
+                .addFilterBefore(corsFilter(), ChannelProcessingFilter.class);
         ;
+
+    }
+    @Bean
+    public CorsFilter corsFilter() {
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowCredentials(true);
+        config.addAllowedOrigin("*");
+        config.addAllowedHeader("*");
+        config.addAllowedMethod("*");
+        source.registerCorsConfiguration("/**", config);
+        return new CorsFilter(source);
     }
 
 }

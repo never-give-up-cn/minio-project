@@ -6,6 +6,12 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
 
+/**
+ * @description 跨域配置
+ * @author LGY
+ * @date 2023/03/31 16:05
+ * @version 1.0.0
+ */
 @Configuration
 public class MyCorsConfiguration {
 
