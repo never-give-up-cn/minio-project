@@ -52,7 +52,6 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .and()
                 .csrf().disable()
         ;
-
     // session禁用配置
         http.sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS) ; // 无状态

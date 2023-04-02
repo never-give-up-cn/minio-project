@@ -10,13 +10,8 @@ import org.springframework.security.oauth2.config.annotation.web.configuration.A
 import org.springframework.security.oauth2.config.annotation.web.configuration.EnableAuthorizationServer;
 import org.springframework.security.oauth2.config.annotation.web.configurers.AuthorizationServerEndpointsConfigurer;
 import org.springframework.security.oauth2.config.annotation.web.configurers.AuthorizationServerSecurityConfigurer;
-import org.springframework.security.oauth2.provider.token.TokenEnhancer;
-import org.springframework.security.oauth2.provider.token.TokenEnhancerChain;
 import org.springframework.security.oauth2.provider.token.TokenStore;
 import org.springframework.security.oauth2.provider.token.store.JwtAccessTokenConverter;
-
-import java.util.ArrayList;
-import java.util.List;
 
 
 /**
@@ -44,26 +39,27 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
     @Autowired
     private JwtAccessTokenConverter jwtAccessTokenConverter;
 
-    @Autowired
-    private JwtTokenEnhancer jwtTokenEnhancer;
+//    @Autowired
+//    private JwtTokenEnhancer jwtTokenEnhancer;
 
     //默认除了密码模式都实现了，这里配置密码模式
     @Override
     public void configure(AuthorizationServerEndpointsConfigurer endpoints) throws Exception {
 
         //设置jwt增强内容
-        TokenEnhancerChain chain = new TokenEnhancerChain();
-        List<TokenEnhancer> delegates = new ArrayList<>();
-        delegates.add(jwtTokenEnhancer);
-        delegates.add(jwtAccessTokenConverter);
-        chain.setTokenEnhancers(delegates);
+//        TokenEnhancerChain chain = new TokenEnhancerChain();
+//        List<TokenEnhancer> delegates = new ArrayList<>();
+//        delegates.add(jwtTokenEnhancer);
+//        delegates.add(jwtAccessTokenConverter);
+//        chain.setTokenEnhancers(delegates);
 
         endpoints.authenticationManager(authenticationManager)
                 .userDetailsService(userService)
                 //accessToken转成JWTtoken
                 .tokenStore(tokenStore)
-                //.accessTokenConverter(jwtAccessTokenConverter)
-                .tokenEnhancer(chain)
+                .accessTokenConverter(jwtAccessTokenConverter)
+        //.tokenEnhancer(chain)//扩展jwt存储的内容
+
         ;
     }
 
@@ -81,7 +77,7 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
                 .redirectUris("http://localhost:8081/login") //回调地址 重定向去你请求前被拦截的地址
                 .scopes("all")// 作用域
                 //.accessTokenValiditySeconds(60)//设置accessToken失效时间为60秒
-               // .refreshTokenValiditySeconds(6000)//刷新令牌的失效时间
+                // .refreshTokenValiditySeconds(6000)//刷新令牌的失效时间
                 .autoApprove(true)//自动授权
                 // 资源的id
                 .resourceIds("ssodemo")
@@ -89,13 +85,14 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
                 .authorizedGrantTypes("authorization_code", "password", "refresh_token")
         ;
     }
+
     //令牌端点的安全配置
     @Override
-    public void configure(AuthorizationServerSecurityConfigurer security){
+    public void configure(AuthorizationServerSecurityConfigurer security) {
         security
                 .tokenKeyAccess("permitAll()")                    //oauth/token_key是公开  开启/oauth/token_key验证端口无权限访问
                 .checkTokenAccess("isAuthenticated()")                  //oauth/check_token  开启/oauth/check_token验证端口认证权限访问
-                .allowFormAuthenticationForClients();			//表单认证（申请令牌） 请求/oauth/token的，如果不配置这个/oauth/token访问就会显示没有认证
+                .allowFormAuthenticationForClients();            //表单认证（申请令牌） 请求/oauth/token的，如果不配置这个/oauth/token访问就会显示没有认证
 
     }
 

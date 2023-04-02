@@ -24,6 +24,7 @@
 
 <script>
     import {getUser} from "@/api/login";
+    import Cookies from 'js-cookie'
 
     export default {
         name: "Index",
@@ -47,18 +48,21 @@
             },
             logout() {
                 localStorage.clear()
+                Cookies.remove("username");
+                Cookies.remove("password");
+                Cookies.remove("token");
                 this.$router.replace("/login")
             },
         },
         created() {
             getUser().then(res => {
-                if (res) {
+                if (res.code!==401) {
                     console.log(res)
                     this.user.username = JSON.parse(res.data).username
                     localStorage.setItem("user", res.data)
                 }
             })
-            this.user.username = localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")).username : ''
+            //this.user.username = localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")).username : ''
         },
     }
 </script>
