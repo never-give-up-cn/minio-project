@@ -57,7 +57,6 @@
         created() {
             getUser().then(res => {
                 if (res.code!==401) {
-                    console.log(res)
                     this.user.username = JSON.parse(res.data).username
                     localStorage.setItem("user", res.data)
                 }

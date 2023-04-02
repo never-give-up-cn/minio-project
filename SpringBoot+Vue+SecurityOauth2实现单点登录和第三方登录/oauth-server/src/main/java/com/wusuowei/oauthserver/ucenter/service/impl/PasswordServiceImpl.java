@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service("password_authservice")
 public class PasswordServiceImpl implements AuthService {
 
@@ -40,8 +42,11 @@ public class PasswordServiceImpl implements AuthService {
         if(!matches){
             throw new RuntimeException("账号或密码错误");
         }
+        user.setLoginDate(LocalDateTime.now());
+        userMapper.updateById(user);
         UserExt xcUserExt = new UserExt();
         BeanUtils.copyProperties(user,xcUserExt);
         return xcUserExt;
     }
+
 }

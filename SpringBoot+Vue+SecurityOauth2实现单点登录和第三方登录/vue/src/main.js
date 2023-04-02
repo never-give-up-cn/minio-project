@@ -13,7 +13,6 @@ Vue.prototype.request = request
 
 //注册插件
 Vue.use(ElementUI)
-
 new Vue({
   router,
   store,

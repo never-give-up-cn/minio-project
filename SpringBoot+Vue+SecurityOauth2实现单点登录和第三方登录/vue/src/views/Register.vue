@@ -34,8 +34,7 @@
         data() {
             var checkUsername = (rule, value, callback) => {
                 if (value) {
-                    this.request.get("/check?" + "username=" + value).then(res => {
-                        console.log(res)
+                    this.request.get("/user/check?" + "username=" + value).then(res => {
                         if(res.code!==200){
                             return callback(new Error(res.msg));
                         }else {
@@ -87,7 +86,7 @@
                 //为表单绑定验证功能
                 this.$refs [formName].validate((valid) => {
                     if (valid) {
-                        this.request.post('/register', {
+                        this.request.post('/user/register', {
                             username: this.form.username,
                             password: this.form.password
                         })
@@ -95,10 +94,9 @@
                                 if(res.code===200){
                                     //使用vue-router 路由到指定页面，该方式称之为编程式导航
                                     this.$router.push("/login");
-                                    this.$message.success(res.msg)
+                                    this.$message.success("注册成功")
                                 }else{
-                                    console.log(res.data);
-                                    this.$message.error(this.form.username+"已被注册")
+                                    this.$message.error("注册失败")
                                 }
                             })
 
@@ -111,9 +109,6 @@
             },
 
         },
-        created() {
-            console.log(this)
-        }
     }
 </script>
 <style scoped>

@@ -36,7 +36,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
 
     @Override
     public void configure(HttpSecurity http) throws Exception {
-        http.authorizeRequests().antMatchers( "/wx/**","/gitee/**").permitAll();
+        http.authorizeRequests().antMatchers( "/oauth/**","/user/check","/user/register").permitAll();
         http.csrf().disable()
                 .authorizeRequests()
                 .antMatchers("/**").authenticated()//所有/**的请求必须认证通过

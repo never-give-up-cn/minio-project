@@ -24,9 +24,9 @@
                 <el-button style="width: 100%" type="primary" v-on:click="onSubmit('loginForm')">登录</el-button>
             </el-form-item>
             <span >
-                <a @click="wechatLogin" href="javascript:void(0);"><img src="../assets/img/weixin.png" width="40" height="40"/></a>
-                <a @click="giteeLogin" style="margin-left: 10px" href="javascript:void(0);"><img src="../assets/img/QQ.png" width="40" height="40"/></a>
-                <a @click="giteeLogin" style="margin-left: 10px" href="javascript:void(0);"><img src="../assets/img/gitee.png" width="40" height="40"/></a>
+                <a  href="http://localhost:8160/oauth/login/wechat_open"><img src="../assets/img/weixin.png" width="40" height="40"/></a>
+                <a  style="margin-left: 10px" href="javascript:void(0);"><img src="../assets/img/QQ.png" width="40" height="40"/></a>
+                <a  style="margin-left: 10px" href="http://localhost:8160/oauth/login/gitee"><img src="../assets/img/gitee.png" width="40" height="40"/></a>
                 <el-link style="position: relative;left: 150px;bottom:10px" type="primary" v-on:click="$router.push('/register')">立即注册</el-link>
             </span>
         </el-form>
@@ -51,7 +51,7 @@
         name: "Login",
         data() {
             return {
-                checked: true,
+                checked: false,
                 usernamejson:{
                     username: '',
                     grant_type:'password',
@@ -59,8 +59,8 @@
                     client_id:'client'
                 },
                 form: {
-                    username:'admin',
-                    password:'123',
+                    username:Cookies.get('username') ? Cookies.get('username') : '',
+                    password:Cookies.get('password') ? decrypt(Cookies.get('password')): '',
                     checkcode:'',
                     checkcodekey:'',
                     authType:'password'
@@ -76,12 +76,6 @@
             }
         },
         methods: {
-            wechatLogin(){
-                window.location.href = `https://open.weixin.qq.com/connect/qrconnect?appid=wxed9954c01bb89b47&redirect_uri=http://localhost:8160/wx/callback&response_type=code&scope=snsapi_login`
-            },
-            giteeLogin(){
-                window.location.href=`https://gitee.com/oauth/authorize?client_id=b8260932d91d89076f59ed2dfd477ec00c242da0f02e3179f06f02942b9cb2f8&redirect_uri=http://localhost:8160/gitee/callback&response_type=code`
-            },
             handleClose: function () {
                 console.log("Handle Close，空函数");
             },
@@ -120,8 +114,8 @@
         created() {
             //this.$route.query
             let authType = this.$route.query.authType
-            if(authType === 'wx'){
-                this.form.authType = 'wx'
+            if(authType === 'wx'|| authType === 'gitee'){
+                this.form.authType = this.$route.query.authType
                 this.form.unionId = this.$route.query.unionId
                 this.login()
                 this.flag = false
