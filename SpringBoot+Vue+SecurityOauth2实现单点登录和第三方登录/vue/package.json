@@ -12,6 +12,8 @@
     "core-js": "^3.8.3",
     "default-passive-events": "^2.0.0",
     "element-ui": "^2.15.13",
+    "js-cookie": "^3.0.1",
+    "jsencrypt": "^3.3.2",
     "qs": "^6.11.1",
     "vue": "^2.6.14",
     "vue-router": "^3.5.1",

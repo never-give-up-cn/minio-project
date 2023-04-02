@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 
+import java.io.UnsupportedEncodingException;
 import java.time.LocalDateTime;
 import java.util.Map;
 
@@ -40,7 +41,7 @@ public class WxAuthServiceImpl implements AuthService {
     WxAuthServiceImpl currentProxy;
 
     //拿授权码申请令牌，查询用户
-    public User wxAuth(String code) {
+    public User wxAuth(String code){
         //拿授权码获取access_token
         Map<String, String> access_token_map = getAccess_token(code);
         System.out.println(access_token_map);
@@ -58,7 +59,7 @@ public class WxAuthServiceImpl implements AuthService {
     }
 
     @Transactional
-    public User addWxUser(Map userInfo_map){
+    public User addWxUser(Map userInfo_map) {
 
         //先取出unionid
         String unionid = (String) userInfo_map.get("unionid");
@@ -74,10 +75,15 @@ public class WxAuthServiceImpl implements AuthService {
 //        user.setId(id);
         user.setUnionid(unionid);
         //记录从微信得到的昵称
-        user.setNickName(userInfo_map.get("nickname").toString());
+        String nickname = String.valueOf(userInfo_map.get("nickname"));
+        try {
+            nickname = new String(nickname.getBytes("ISO-8859-1"), "UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            throw new RuntimeException("昵称转换异常");
+        }
+        user.setNickName(nickname);
         user.setAvatar(userInfo_map.get("headimgurl").toString());
-        user.setUsername(userInfo_map.get("nickname").toString());
-        user.setUsername(unionid);
+        user.setUsername(nickname);
         user.setPassword(unionid);
         user.setStatus("1");//用户状态
         user.setCreateTime(LocalDateTime.now());
@@ -154,8 +160,8 @@ public class WxAuthServiceImpl implements AuthService {
     @Override
     public UserExt execute(AuthParamsVo authParamsVo) {
         //获取账号
-        String username = authParamsVo.getUsername();
-        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getUsername,username));
+        String unionId = authParamsVo.getUnionId();
+        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getUnionid,unionId));
         if(user==null){
             throw new RuntimeException("用户不存在");
         }

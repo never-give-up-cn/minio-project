@@ -1,5 +1,5 @@
 <template>
-    <div class="wrapper">
+    <div class="wrapper" v-if="flag">
         <el-form :model="form" :rules="rules" label width=" 80px" class="login-box" status-icon
                  style="background-color: #fff;border-radius: 10px;position: relative;top:100px" ref="loginForm">
             <h3 class="login-title">欢迎登录</h3>
@@ -8,6 +8,9 @@
             </el-form-item>
             <el-form-item prop="password">
                 <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码" v-model=" form.password"/>
+            </el-form-item>
+            <el-form-item>
+                <el-checkbox v-model="checked">30天自动登录</el-checkbox>
             </el-form-item>
 <!--            <el-form-item>-->
 <!--                <p>验证码</p>-->
@@ -19,7 +22,6 @@
 <!--            </el-form-item>-->
             <el-form-item style="text-align: center">
                 <el-button style="width: 100%" type="primary" v-on:click="onSubmit('loginForm')">登录</el-button>
-
             </el-form-item>
             <span >
                 <a @click="wechatLogin" href="javascript:void(0);"><img src="../assets/img/weixin.png" width="40" height="40"/></a>
@@ -42,11 +44,14 @@
 </template>
 <script>
     import {getToken} from "@/api/login";
+    import Cookies from 'js-cookie'
+    import {encrypt, decrypt} from "@/util/jsencrypt";
 
     export default {
         name: "Login",
         data() {
             return {
+                checked: true,
                 usernamejson:{
                     username: '',
                     grant_type:'password',
@@ -60,6 +65,7 @@
                     checkcodekey:'',
                     authType:'password'
                 },
+                flag:true,
 // 表单验证， 需要在el-form-item- 元素中增加prop属性
                 rules: {
                     username: [{required: true, message: '账号不可为空', trigger: 'blur'}],
@@ -77,35 +83,54 @@
 			&redirect_uri=http://localhost:8160/wx/callback
 			&response_type=code
 			&scope=snsapi_login`
-                console.log("11")
             },
             handleClose: function () {
                 console.log("Handle Close，空函数");
             },
             onSubmit(formName) {
-                this.usernamejson.username = JSON.stringify(this.form)
                 //为表单绑定验证功能
                 this.$refs [formName].validate((valid) => {
                     if (valid) {
-                        getToken(this.usernamejson).then(res=>{
-                            if(res){
-                                localStorage.setItem("token",res.access_token)
-                                this.$router.replace("/index")
-                            }
-
-
-                        })
-
+                        this.login()
                     } else {
                         this.dialogVisible = true;
                         return false;
                     }
                 });
             },
-
+            login(){
+                this.usernamejson.username = JSON.stringify(this.form)
+                getToken(this.usernamejson).then(res=>{
+                    if(res){
+                        // 勾选了需要记住密码设置在 cookie 中设置记住用户名和密码
+                        this.$message.success('登录成功')
+                        if(this.checked){
+                            Cookies.set("username", this.form.username, {expires: 30});//设置30天
+                            Cookies.set("password", encrypt(this.form.password), {expires: 30});
+                            Cookies.set("token", res.access_token, {expires: 30});//设置30天
+                        }else{
+                            // 否则移除
+                            Cookies.remove("username");
+                            Cookies.remove("password");
+                            Cookies.set("token", res.access_token, {expires: 0});//设置30天
+                        }
+                        this.$router.push("/index")
+                    }
+                })
+            },
         },
         created() {
-            console.log("dfafasfsadf")
+            //this.$route.query
+            let authType = this.$route.query.authType
+            if(authType === 'wx'){
+                this.form.authType = 'wx'
+                this.form.unionId = this.$route.query.unionId
+                this.login()
+                this.flag = false
+            }else{
+                this.flag = true
+            }
+
         }
     }
 </script>

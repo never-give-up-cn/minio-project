@@ -10,6 +10,7 @@ import 'default-passive-events'
 
 Vue.config.productionTip = false
 Vue.prototype.request = request
+
 //注册插件
 Vue.use(ElementUI)
 

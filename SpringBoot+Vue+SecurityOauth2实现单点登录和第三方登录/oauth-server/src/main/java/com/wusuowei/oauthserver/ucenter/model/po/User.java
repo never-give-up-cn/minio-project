@@ -59,7 +59,7 @@ public class User implements Serializable {
     private String email;
 
     @ApiModelProperty(value = "最后登录时间")
-    @TableField("login_date")
+    @TableField(value = "login_date", fill = FieldFill.INSERT)
     private LocalDateTime loginDate;
 
     @ApiModelProperty(value = "帐号状态（0正常 1停用）")

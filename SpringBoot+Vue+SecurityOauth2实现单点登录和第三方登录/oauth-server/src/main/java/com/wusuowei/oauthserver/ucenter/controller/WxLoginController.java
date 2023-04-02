@@ -22,9 +22,9 @@ public class WxLoginController {
             //重定向到一个错误页面
             return "redirect:http://www.xuecheng-plus.com/error.html";
         } else {
-            String username = user.getUsername();
+            String unionId = user.getUnionid();
             //重定向到登录页面，自动登录
-            return "redirect:http://localhost:8080/login?username=" + username + "&authType=wx";
+            return "redirect:http://localhost:8080/login?unionId=" + unionId + "&authType=wx";
         }
 
     }

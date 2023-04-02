@@ -1,7 +1,12 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import request from "@/util/request";
+import Cookies from 'js-cookie'
 
+const originalPush = VueRouter.prototype.push
+VueRouter.prototype.push = function push(location, resolve, reject) {
+    if ( resolve || reject ) return originalPush.call(this, location, resolve, reject)
+    return originalPush.call(this, location).catch((e) => {})
+}
 Vue.use(VueRouter)
 
 const routes = [
@@ -43,13 +48,11 @@ function inWhiteList(toPath) {
 }
 
 router.beforeEach((to, from, next) => {
-    const token = localStorage.getItem("token")
+    const token = Cookies.get("token")
 
     if (inWhiteList(to.path)) {
-        console.log("1")
         next()
     } else {
-        console.log("2")
         //用户已登录
         if (token) {
             next()

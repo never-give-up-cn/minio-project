@@ -1,9 +1,10 @@
 import axios from 'axios'
 import router from "@/router";
 import ElementUI from "element-ui";
+import Cookies from 'js-cookie'
 
 const request = axios.create({
-    baseURL: `http://localhost:8088`,
+    baseURL: `http://localhost:8160`,
     timeout: 30000,
     withCredentials:true    //设置跨域携带cookie
 })
@@ -13,9 +14,8 @@ const request = axios.create({
 // 比如统一加token，对请求参数统一加密
 request.interceptors.request.use(config => {
     config.headers['Content-Type'] = 'application/json;charset=utf-8';
-    let token = localStorage.getItem("token") ? localStorage.getItem("token") : null
+    let token = Cookies.get("token") ? Cookies.get("token") : null
     if (token) {
-        console.log("fasf")
         config.headers['Authorization'] ="bearer " + token;  // 设置请求头
     }
 
