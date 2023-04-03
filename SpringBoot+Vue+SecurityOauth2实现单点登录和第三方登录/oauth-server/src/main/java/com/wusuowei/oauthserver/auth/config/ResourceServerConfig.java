@@ -1,5 +1,7 @@
 package com.wusuowei.oauthserver.auth.config;
 
+import com.wusuowei.oauthserver.auth.exception.MyAccessDeniedHandler;
+import com.wusuowei.oauthserver.auth.exception.MyAuthenticationEntryPoint;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -31,6 +33,8 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
 
         resources.resourceId("ssodemo")
                 .tokenStore(tokenStore)//令牌策略
+                .authenticationEntryPoint(new MyAuthenticationEntryPoint())
+                .accessDeniedHandler(new MyAccessDeniedHandler())
         ;
     }
 
@@ -42,6 +46,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
                 .antMatchers("/**").authenticated()//所有/**的请求必须认证通过
                 .and()
                 .addFilterBefore(corsFilter, ChannelProcessingFilter.class)
+
         ;
 
     }

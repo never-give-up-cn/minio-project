@@ -1,5 +1,6 @@
 package com.wusuowei.oauthserver.auth.config;
 
+import com.wusuowei.oauthserver.auth.exception.MyWebResponseExceptionTranslator;
 import com.wusuowei.oauthserver.ucenter.service.impl.UserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
@@ -58,6 +59,7 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
                 //accessToken转成JWTtoken
                 .tokenStore(tokenStore)
                 .accessTokenConverter(jwtAccessTokenConverter)
+                .exceptionTranslator(new MyWebResponseExceptionTranslator());
         //.tokenEnhancer(chain)//扩展jwt存储的内容
 
         ;

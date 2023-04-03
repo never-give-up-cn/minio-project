@@ -60,6 +60,10 @@
                     this.user.username = JSON.parse(res.data).username
                     localStorage.setItem("user", res.data)
                 }
+            }).catch(res=>{
+                console.log(res.response.data)
+                this.$message.error(res.response.data.msg)
+                this.$router.replace("/login")
             })
             //this.user.username = localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")).username : ''
         },

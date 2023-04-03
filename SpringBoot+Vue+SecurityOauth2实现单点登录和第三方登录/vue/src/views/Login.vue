@@ -108,6 +108,9 @@
                         }
                         this.$router.replace("/index")
                     }
+                }).catch(res=>{
+                    console.log(res.response.data)
+                    this.$message.error(res.response.data.msg)
                 })
             },
         },
