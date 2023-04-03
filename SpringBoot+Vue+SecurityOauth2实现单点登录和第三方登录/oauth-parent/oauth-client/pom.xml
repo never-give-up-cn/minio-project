@@ -3,21 +3,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.3.1.RELEASE</version>
-        <relativePath/> <!-- 不写这个就是从本地获取parent，写了这个标签就是从仓库中获取 -->
-        <!-- lookup parent from repository -->
+        <artifactId>oauth-parent</artifactId>
+        <groupId>com.wusuowei</groupId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath>../../oauth-parent</relativePath>
     </parent>
-    <groupId>com.wusuowei</groupId>
     <artifactId>oauth-client</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>oauth-client</name>
-    <description>oauth-client</description>
-    <properties>
-        <java.version>1.8</java.version>
-        <spring-cloud.version>Greewich.SR2</spring-cloud.version>
-    </properties>
 
     <dependencies>
         <dependency>
@@ -28,11 +19,7 @@
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-security</artifactId>
         </dependency>
-        <dependency>
-            <groupId>io.jsonwebtoken</groupId>
-            <artifactId>jjwt</artifactId>
-            <version>0.9.1</version>
-        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -40,7 +27,6 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.26</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -48,18 +34,6 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-dependencies</artifactId>
-                <version>Greenwich.SR2</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
     <build>
         <plugins>

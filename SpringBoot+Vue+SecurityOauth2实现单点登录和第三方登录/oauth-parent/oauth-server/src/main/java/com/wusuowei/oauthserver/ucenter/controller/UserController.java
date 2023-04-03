@@ -5,6 +5,7 @@ import com.wusuowei.oauthserver.ucenter.mapper.UserMapper;
 import com.wusuowei.oauthserver.ucenter.model.po.User;
 import com.wusuowei.oauthserver.ucenter.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 
+@RefreshScope
 @RestController
 @RequestMapping("user")
 public class UserController {
@@ -22,9 +24,13 @@ public class UserController {
     @Autowired
     PasswordEncoder passwordEncoder;
 
+//    @Value("${}")
+//    String aa;
+
     @PostMapping("/getUser")
     public R getUser(Authentication authentication, HttpServletRequest httpServletRequest){
 
+     //   System.err.println(aa);
         return R.ok().setData(authentication.getPrincipal());
     }
 
