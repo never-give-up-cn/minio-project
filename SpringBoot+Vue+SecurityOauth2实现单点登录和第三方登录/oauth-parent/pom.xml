@@ -11,6 +11,7 @@
     <modules>
         <module>oauth-client</module>
         <module>oauth-server</module>
+        <module>oauth-checkcode</module>
     </modules>
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
@@ -27,6 +28,7 @@
         <httpcore-version>4.4.12</httpcore-version>
         <okhttp-version>4.9.1</okhttp-version>
         <justauth-version>1.4.0</justauth-version>
+        <kaptcha-version>2.3.2</kaptcha-version>
     </properties>
     <!--SpringCloud,BOM,依赖清单导入，所有依赖管理的坐标-->
     <dependencyManagement>
@@ -81,6 +83,12 @@
                 <groupId>cn.hutool</groupId>
                 <artifactId>hutool-all</artifactId>
                 <version>${hutool-version}</version>
+            </dependency>
+            <!--验证码工具-->
+            <dependency>
+                <groupId>com.github.penggle</groupId>
+                <artifactId>kaptcha</artifactId>
+                <version>${kaptcha-version}</version>
             </dependency>
             <!--高效的http客户端-->
             <dependency>

@@ -15,3 +15,10 @@ export const getUser = () => {
         url: "/user/getUser"
     })
 }
+/*验证码*/
+export const getCheckCodeSubmit = () => {
+    return request({
+        method:"post",
+        url:"http://localhost:4000/checkcode/pic"
+    });
+}

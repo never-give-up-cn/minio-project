@@ -1,5 +1,6 @@
 package com.wusuowei.oauthserver.ucenter.mapper;
 
+
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.wusuowei.oauthserver.ucenter.model.po.Menu;
 import org.apache.ibatis.annotations.Select;

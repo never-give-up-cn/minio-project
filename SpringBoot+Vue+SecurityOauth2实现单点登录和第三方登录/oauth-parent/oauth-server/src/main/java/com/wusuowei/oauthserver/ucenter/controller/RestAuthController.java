@@ -1,5 +1,6 @@
 package com.wusuowei.oauthserver.ucenter.controller;
 
+
 import com.wusuowei.oauthserver.ucenter.mapper.UserMapper;
 import com.wusuowei.oauthserver.ucenter.model.po.User;
 import com.wusuowei.oauthserver.ucenter.service.impl.ThreeUserServiceImpl;

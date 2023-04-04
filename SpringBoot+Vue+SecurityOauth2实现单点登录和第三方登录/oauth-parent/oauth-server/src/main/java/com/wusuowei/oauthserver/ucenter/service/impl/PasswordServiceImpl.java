@@ -1,11 +1,13 @@
 package com.wusuowei.oauthserver.ucenter.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.wusuowei.oauthserver.ucenter.feignclient.CheckCodeClient;
 import com.wusuowei.oauthserver.ucenter.mapper.UserMapper;
 import com.wusuowei.oauthserver.ucenter.model.dto.UserExt;
 import com.wusuowei.oauthserver.ucenter.model.po.User;
 import com.wusuowei.oauthserver.ucenter.model.vo.AuthParamsVo;
 import com.wusuowei.oauthserver.ucenter.service.AuthService;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -22,10 +24,24 @@ public class PasswordServiceImpl implements AuthService {
 
     @Autowired
     PasswordEncoder passwordEncoder;
-    
+
+    @Autowired
+    CheckCodeClient checkCodeClient;
+
     @Override
     public UserExt execute(AuthParamsVo authParamsVo) {
+        //得到验证码
+        String checkcode = authParamsVo.getCheckcode();
+        String checkcodekey = authParamsVo.getCheckcodekey();
+        if(StringUtils.isBlank(checkcodekey) || StringUtils.isBlank(checkcode)){
+            throw new RuntimeException("验证码为空");
 
+        }
+        //校验验证码,请求验证码服务进行校验
+        Boolean result = checkCodeClient.verify(checkcodekey, checkcode);
+        if(result==null || !result){
+            throw new RuntimeException("验证码错误");
+        }
 
         //账号
         String username = authParamsVo.getUsername();

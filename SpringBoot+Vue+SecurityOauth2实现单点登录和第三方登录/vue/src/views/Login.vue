@@ -9,25 +9,31 @@
             <el-form-item prop="password">
                 <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码" v-model=" form.password"/>
             </el-form-item>
+            <div style="display: flex">
+                <el-form-item prop="checkcode">
+                    <input type="hidden" v-model="form.checkcodekey">
+                    <el-input size="medium" prefix-icon="el-icon-message" placeholder="请输入验证码" v-model="form.checkcode"
+                              style="width: 220px"></el-input>
+                </el-form-item>
+                <img @click="getCheckCode" style="flex: 1;margin-left: 10px;width: 70px;height: 40px"
+                     :src="checkcode_img"/>
+            </div>
+
             <el-form-item>
                 <el-checkbox v-model="checked">30天自动登录</el-checkbox>
             </el-form-item>
-<!--            <el-form-item>-->
-<!--                <p>验证码</p>-->
-<!--                <p>-->
-<!--                    <img :src="checkcode_img"/>-->
-<!--                    <el-input type="text" name="checkcode" v-model="usernamejson.checkcode"/>-->
-<!--                    <el-input type="hidden" name="checkcodekey" v-model="usernamejson.checkcodekey"/>-->
-<!--                </p>-->
-<!--            </el-form-item>-->
             <el-form-item style="text-align: center">
                 <el-button style="width: 100%" type="primary" v-on:click="onSubmit('loginForm')">登录</el-button>
             </el-form-item>
-            <span >
-                <a  href="http://localhost:8160/oauth/login/wechat_open"><img src="../assets/img/weixin.png" width="40" height="40"/></a>
-                <a  style="margin-left: 10px" href="javascript:void(0);"><img src="../assets/img/QQ.png" width="40" height="40"/></a>
-                <a  style="margin-left: 10px" href="http://localhost:8160/oauth/login/gitee"><img src="../assets/img/gitee.png" width="40" height="40"/></a>
-                <el-link style="position: relative;left: 150px;bottom:10px" type="primary" v-on:click="$router.push('/register')">立即注册</el-link>
+            <span>
+                <a href="http://localhost:8160/oauth/login/wechat_open"><img src="../assets/img/weixin.png" width="40"
+                                                                             height="40"/></a>
+                <a style="margin-left: 10px" href="javascript:void(0);"><img src="../assets/img/QQ.png" width="40"
+                                                                             height="40"/></a>
+                <a style="margin-left: 10px" href="http://localhost:8160/oauth/login/gitee"><img
+                        src="../assets/img/gitee.png" width="40" height="40"/></a>
+                <el-link style="position: relative;left: 150px;bottom:10px" type="primary"
+                         v-on:click="$router.push('/register')">立即注册</el-link>
             </span>
         </el-form>
         <el-dialog
@@ -43,7 +49,7 @@
     </div>
 </template>
 <script>
-    import {getToken} from "@/api/login";
+    import {getToken, getCheckCodeSubmit} from "@/api/login";
     import Cookies from 'js-cookie'
     import {encrypt, decrypt} from "@/util/jsencrypt";
 
@@ -52,24 +58,27 @@
         data() {
             return {
                 checked: false,
-                usernamejson:{
+                usernamejson: {
                     username: '',
-                    grant_type:'password',
-                    client_secret:'112233',
-                    client_id:'client'
+                    grant_type: 'password',
+                    client_secret: '112233',
+                    client_id: 'client'
                 },
                 form: {
-                    username:Cookies.get('username') ? Cookies.get('username') : '',
-                    password:Cookies.get('password') ? decrypt(Cookies.get('password')): '',
-                    checkcode:'',
-                    checkcodekey:'',
-                    authType:'password'
+                    username: Cookies.get('username') ? Cookies.get('username') : '',
+                    password: Cookies.get('password') ? decrypt(Cookies.get('password')) : '',
+                    checkcode: '',
+                    checkcodekey: '',
+                    authType: 'password'
                 },
-                flag:true,
+                checkcode_img: '',
+                getcheckcodeflag: true,
+                flag: true,
 // 表单验证， 需要在el-form-item- 元素中增加prop属性
                 rules: {
                     username: [{required: true, message: '账号不可为空', trigger: 'blur'}],
-                    password: [{required: true, message: '密码不可为空', trigger: 'blur'}]
+                    password: [{required: true, message: '密码不可为空', trigger: 'blur'}],
+                    checkcode: [{required: true, message: '验证码不可为空', trigger: 'blur'}]
                 },
 //对话框显示和隐藏
                 dialogVisible: false
@@ -90,17 +99,17 @@
                     }
                 });
             },
-            login(){
+            login() {
                 this.usernamejson.username = JSON.stringify(this.form)
-                getToken(this.usernamejson).then(res=>{
-                    if(res){
+                getToken(this.usernamejson).then(res => {
+                    if (res) {
                         // 勾选了需要记住密码设置在 cookie 中设置记住用户名和密码
                         this.$message.success('登录成功')
-                        if(this.checked){
+                        if (this.checked) {
                             Cookies.set("username", this.form.username, {expires: 30});//设置30天
                             Cookies.set("password", encrypt(this.form.password), {expires: 30});
                             Cookies.set("token", res.access_token, {expires: 30});//设置30天
-                        }else{
+                        } else {
                             // 否则移除
                             Cookies.remove("username");
                             Cookies.remove("password");
@@ -108,24 +117,46 @@
                         }
                         this.$router.replace("/index")
                     }
-                }).catch(res=>{
+                }).catch(res => {
                     console.log(res.response.data)
                     this.$message.error(res.response.data.msg)
                 })
+            },
+            getCheckCode() {
+                if(this.getcheckcodeflag){
+                    getCheckCodeSubmit().then(res => {
+                        //console.log(res)
+                        if (res && res.aliasing) {
+                            this.checkcode_img = res.aliasing
+                            this.getcheckcodeflag = false
+                            setTimeout(()=>{
+                                this.getcheckcodeflag = true
+                            },10000)
+                        }
+                        if (res && res.key) {
+                            this.form.checkcodekey = res.key
+                        } else {
+                            this.$message.error('加载验证码出错')
+                        }
+                    })
+                }else{
+                    this.$message.warning("请求太频繁")
+                }
+
             },
         },
         created() {
             //this.$route.query
             let authType = this.$route.query.authType
-            if(authType === 'wx'|| authType === 'gitee'){
+            if (authType === 'wx' || authType === 'gitee') {
                 this.form.authType = this.$route.query.authType
                 this.form.unionId = this.$route.query.unionId
                 this.login()
                 this.flag = false
-            }else{
+            } else {
+                this.getCheckCode();
                 this.flag = true
             }
-
         }
     }
 </script>
