@@ -7,7 +7,7 @@ import 'element-ui/lib/theme-chalk/index.css';
 import './assets/gloable.css'
 import request from "@/util/request";
 import 'default-passive-events'
-
+import '@/assets/iconfont/iconfont.css'
 Vue.config.productionTip = false
 Vue.prototype.request = request
 
@@ -18,3 +18,4 @@ new Vue({
   store,
   render: h => h(App)
 }).$mount('#app')
+

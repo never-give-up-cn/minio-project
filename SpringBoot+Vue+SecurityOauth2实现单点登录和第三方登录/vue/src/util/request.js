@@ -13,7 +13,7 @@ const request = axios.create({
 // 可以自请求发送前对请求做一些处理
 // 比如统一加token，对请求参数统一加密
 request.interceptors.request.use(config => {
-    config.headers['Content-Type'] = 'application/json;charset=utf-8';
+    //config.headers['Content-Type'] = 'application/json;charset=utf-8';
     let token = Cookies.get("token") ? Cookies.get("token") : null
     if (token) {
         config.headers['Authorization'] ="bearer " + token;  // 设置请求头
@@ -34,9 +34,9 @@ request.interceptors.response.use(
             return res
         }
         // 兼容服务端返回的字符串数据
-        if (typeof res === 'string') {
-            res = res ? JSON.parse(res) : res
-        }
+        // if (typeof res === 'string') {
+        //     res = res ? JSON.parse(res) : res
+        // }
         // 当权限验证不通过的时候给出提示
         if (res.code === 401) {
             ElementUI.Message({

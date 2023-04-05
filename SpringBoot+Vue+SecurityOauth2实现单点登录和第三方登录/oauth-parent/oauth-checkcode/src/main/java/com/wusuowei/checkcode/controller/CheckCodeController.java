@@ -14,12 +14,12 @@ import javax.annotation.Resource;
 
 
 /**
- * @description 验证码服务接口
+ * @description 图片验证码服务接口
  * @author LGY
  * @date 2023/04/04 14:29
  * @version 1.0.0
  */
-@Api(value = "验证码服务接口")
+@Api(value = "图片验证码服务接口",tags = "图片验证码服务接口")
 @RestController
 public class CheckCodeController {
 

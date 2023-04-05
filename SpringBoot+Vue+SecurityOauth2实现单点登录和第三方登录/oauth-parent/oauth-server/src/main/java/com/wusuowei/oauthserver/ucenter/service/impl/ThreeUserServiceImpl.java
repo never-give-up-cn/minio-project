@@ -22,29 +22,29 @@ import java.time.LocalDateTime;
 @Service
 public class ThreeUserServiceImpl implements ThreeUserService {
 
-  @Autowired
-  UserMapper userMapper;
+    @Autowired
+    UserMapper userMapper;
 
-  @Override
-  @Transactional
-  public User addUser(AuthUser authUser) {
-    //先取出unionid
-    String unionid = authUser.getUuid();
-    //根据unionid查询数据库
-    User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getUnionid, unionid));
-    if (user != null) {
-      //该用户在系统存在
-      user.setLoginDate(LocalDateTime.now());
-      userMapper.updateById(user);
-      return user;
+    @Override
+    @Transactional
+    public User addUser(AuthUser authUser) {
+        //先取出unionid
+        String unionid = authUser.getUuid();
+        //根据unionid查询数据库
+        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getUnionid, unionid));
+        if (user != null) {
+            //该用户在系统存在
+            user.setLoginDate(LocalDateTime.now());
+            userMapper.updateById(user);
+            return user;
+        }
+        user = new User();
+        BeanUtils.copyProperties(authUser, user);
+        user.setUnionid(unionid);
+        user.setPassword(unionid);
+        user.setStatus("1");//用户状态
+        user.setLoginDate(LocalDateTime.now());
+        userMapper.insert(user);
+        return user;
     }
-    user = new User();
-    BeanUtils.copyProperties(authUser, user);
-    user.setUnionid(unionid);
-    user.setPassword(unionid);
-    user.setStatus("1");//用户状态
-    user.setLoginDate(LocalDateTime.now());
-    userMapper.insert(user);
-    return user;
-  }
 }

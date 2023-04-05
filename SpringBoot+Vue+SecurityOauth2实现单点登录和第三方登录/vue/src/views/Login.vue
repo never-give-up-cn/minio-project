@@ -1,63 +1,122 @@
 <template>
     <div class="wrapper" v-if="flag">
+
         <el-form :model="form" :rules="rules" label width=" 80px" class="login-box" status-icon
                  style="background-color: #fff;border-radius: 10px;position: relative;top:100px" ref="loginForm">
-            <h3 class="login-title">欢迎登录</h3>
-            <el-form-item prop="username">
-                <el-input prefix-icon="el-icon-user" type="text" placeholder=" 请输入用户名" v-model="form.username"/>
-            </el-form-item>
-            <el-form-item prop="password">
-                <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码" v-model=" form.password"/>
-            </el-form-item>
-            <div style="display: flex">
-                <el-form-item prop="checkcode">
-                    <input type="hidden" v-model="form.checkcodekey">
-                    <el-input size="medium" prefix-icon="el-icon-message" placeholder="请输入验证码" v-model="form.checkcode"
-                              style="width: 220px"></el-input>
-                </el-form-item>
-                <img @click="getCheckCode" style="flex: 1;margin-left: 10px;width: 70px;height: 40px"
-                     :src="checkcode_img"/>
-            </div>
+            <!--            <h3 class="login-title">欢迎登录</h3>-->
+            <el-tabs v-model="activeName" @tab-click="handleClick">
+                <el-tab-pane label="密码登录" name="first">
+                    <div v-show="showLoginType===1">
+                        <el-form-item prop="username">
+                            <el-input prefix-icon="el-icon-user" type="text" placeholder=" 请输入用户名"
+                                      v-model="form.username"/>
+                        </el-form-item>
+                        <el-form-item prop="password">
+                            <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码"
+                                      v-model=" form.password"/>
+                        </el-form-item>
+                        <div style="display: flex">
+                            <el-form-item prop="checkcode">
+                                <input type="hidden" v-model="form.checkcodekey">
+                                <el-input size="medium" prefix-icon="iconfont icon-yanzhengyanzhengma"
+                                          placeholder="请输入验证码"
+                                          v-model="form.checkcode"
+                                          style="width: 220px"></el-input>
+                            </el-form-item>
+                            <img @click="getCheckCode" style="flex: 1;margin-left: 10px;width: 70px;height: 40px"
+                                 :src="checkcode_img"/>
+                        </div>
 
-            <el-form-item>
-                <el-checkbox v-model="checked">30天自动登录</el-checkbox>
-            </el-form-item>
-            <el-form-item style="text-align: center">
-                <el-button style="width: 100%" type="primary" v-on:click="onSubmit('loginForm')">登录</el-button>
-            </el-form-item>
-            <span>
+                        <el-form-item>
+                            <el-checkbox v-model="checked">30天自动登录</el-checkbox>
+                        </el-form-item>
+                        <el-form-item style="text-align: center">
+                            <el-button style="width: 100%" type="primary" v-on:click="onSubmit('loginForm')">登录
+                            </el-button>
+                        </el-form-item>
+                        <span>
                 <a href="http://localhost:8160/oauth/login/wechat_open"><img src="../assets/img/weixin.png" width="40"
                                                                              height="40"/></a>
                 <a style="margin-left: 10px" href="javascript:void(0);"><img src="../assets/img/QQ.png" width="40"
                                                                              height="40"/></a>
                 <a style="margin-left: 10px" href="http://localhost:8160/oauth/login/gitee"><img
                         src="../assets/img/gitee.png" width="40" height="40"/></a>
-                <el-link style="position: relative;left: 150px;bottom:10px" type="primary"
+                <el-link id="sign" style="position: relative;left: 150px;bottom:10px" type="primary"
                          v-on:click="$router.push('/register')">立即注册</el-link>
             </span>
+                    </div>
+                </el-tab-pane>
+                <el-tab-pane label="免密码登录" name="second">
+                    <div v-show="showLoginType===2">
+                        <!--                        <el-form-item prop="username">-->
+                        <!--                            <el-input prefix-icon="el-icon-user" type="text" placeholder=" 请输入邮箱" v-model="form.username"/>-->
+                        <!--                        </el-form-item>-->
+                        <el-form-item prop="email">
+                            <el-autocomplete prefix-icon="el-icon-message" style="width: 100%"
+                                             v-model="form.email"
+                                             :fetch-suggestions="querySearchEmail"
+                                             :trigger-on-focus="false"
+                                             placeholder="接收邮件邮箱"
+                            >
+                            </el-autocomplete>
+                        </el-form-item>
+
+                        <!--                        <EmailInput/>-->
+                        <div>
+                            <el-form-item prop="checkcode">
+                                <input type="hidden" v-model="form.checkcodekey">
+                                <el-input size="medium" prefix-icon="iconfont icon-yanzhengyanzhengma"
+                                          placeholder="请输入6位验证码"
+                                          v-model="form.checkcode"
+                                          style="width: 220px"></el-input>
+                                <el-button style="float: right" :disabled="disabled" @click="getEmailCode">{{ valiBtn }}</el-button>
+                            </el-form-item>
+<!--                            <el-link id="emailcode" ref="emailLink"-->
+<!--                                     style="flex: 1;margin-left: 10px;width: 70px;height: 40px"-->
+<!--                                     type="primary">获取邮箱验证码-->
+<!--                            </el-link>-->
+                        </div>
+                        <el-form-item style="text-align: center">
+                            <el-button style="width: 100%" type="primary" v-on:click="onSubmit('loginForm')">登录
+                            </el-button>
+                        </el-form-item>
+                        <span>
+                <a href="http://localhost:8160/oauth/login/wechat_open"><img src="../assets/img/weixin.png" width="40"
+                                                                             height="40"/></a>
+                <a style="margin-left: 10px" href="javascript:void(0);"><img src="../assets/img/QQ.png" width="40"
+                                                                             height="40"/></a>
+                <a style="margin-left: 10px" href="http://localhost:8160/oauth/login/gitee"><img
+                        src="../assets/img/gitee.png" width="40" height="40"/></a>
+                <el-link id="sign" style="position: relative;left: 150px;bottom:10px" type="primary"
+                         v-on:click="$router.push('/register')">立即注册</el-link>
+            </span>
+                    </div>
+                </el-tab-pane>
+            </el-tabs>
+
         </el-form>
-        <el-dialog
-                title="温馨提示"
-                :visible.sync="dialogVisible"
-                width="30%"
-                :before-close="handleClose">
-            <span>请输入用户名和密码</span>
-            <span slot="footer" class="dialog-footer">
-<el-button type="primary" @click="dialogVisible = false">确 定</el-button>
-      </span>
-        </el-dialog>
     </div>
 </template>
 <script>
-    import {getToken, getCheckCodeSubmit} from "@/api/login";
+    import {getToken, getCheckCodeSubmit,getEmailCodeSubmit} from "@/api/login";
     import Cookies from 'js-cookie'
     import {encrypt, decrypt} from "@/util/jsencrypt";
 
     export default {
         name: "Login",
+        components: {},
         data() {
+            var validateEmail = (rule, value, callback) => {
+                console.log(this.form.email)
+                if (value === '') {
+                    callback(new Error('请输入邮箱'));
+                } else if (!this.emailPattern.test(value)) {
+                    callback(new Error('邮箱格式不正确'));
+                } else {
+                    callback()
+                }
+            };
             return {
-                checked: false,
                 usernamejson: {
                     username: '',
                     grant_type: 'password',
@@ -65,40 +124,50 @@
                     client_id: 'client'
                 },
                 form: {
-                    username: Cookies.get('username') ? Cookies.get('username') : '',
-                    password: Cookies.get('password') ? decrypt(Cookies.get('password')) : '',
+                    email: '2553229176@qq.com',
+                    username: Cookies.get('username') ? Cookies.get('username') : 'admin',
+                    password: Cookies.get('password') ? decrypt(Cookies.get('password')) : '123',
                     checkcode: '',
                     checkcodekey: '',
                     authType: 'password'
                 },
-                checkcode_img: '',
-                getcheckcodeflag: true,
-                flag: true,
-// 表单验证， 需要在el-form-item- 元素中增加prop属性
+                checkcode_img: '', //验证码图片
+                emailPattern: /^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/,// 表单验证， 需要在el-form-item- 元素中增加prop属性
                 rules: {
                     username: [{required: true, message: '账号不可为空', trigger: 'blur'}],
                     password: [{required: true, message: '密码不可为空', trigger: 'blur'}],
-                    checkcode: [{required: true, message: '验证码不可为空', trigger: 'blur'}]
+                    checkcode: [{required: true, message: '验证码不可为空', trigger: 'blur'}],
+                    email: [{validator: validateEmail, trigger: 'change'}]
                 },
-//对话框显示和隐藏
-                dialogVisible: false
+                valiBtn: '获取验证码',
+                disabled: false,//倒数60秒
+                checked: false,//是否30天登录
+                flag: true,//登录成功后台跳转到登录页就不显示登录组件
+                showLoginType: 1,//切换登录方式
+                activeName: 'first',
+                getcheckcodeflag: true, //防止频繁申请验证码
             }
         },
         methods: {
-            handleClose: function () {
-                console.log("Handle Close，空函数");
-            },
+            //表单提交
             onSubmit(formName) {
                 //为表单绑定验证功能
                 this.$refs [formName].validate((valid) => {
                     if (valid) {
                         this.login()
-                    } else {
-                        this.dialogVisible = true;
+                        return true;
+                    } else if (this.showLoginType === 1) {
+                        if (this.form.checkcode === '')
+                            this.$message.warning("请输入验证码")
+                        else
+                            this.$message.warning("请输入用户名和密码")
                         return false;
+                    } else {
+                        this.$message.warning("请输入邮箱和验证码")
                     }
                 });
             },
+            //登录方法
             login() {
                 this.usernamejson.username = JSON.stringify(this.form)
                 getToken(this.usernamejson).then(res => {
@@ -118,20 +187,40 @@
                         this.$router.replace("/index")
                     }
                 }).catch(res => {
+                    this.form.checkcode = ''
+                    this.form.checkcodekey = ''
+                    this.getCheckCode()
                     console.log(res.response.data)
                     this.$message.error(res.response.data.msg)
                 })
             },
+            //获取邮箱验证码
+            getEmailCode() {
+                this.$refs['loginForm'].validateField('email', (err) => {
+                    if (err) {
+                        //this.$message.warning("请输入邮箱")
+                        return;
+                    } else {
+                        // console.log('已通过')
+                        console.log(this.form.email)
+                        getEmailCodeSubmit(this.form.email).then(res=>{
+                            console.log(res)
+                        })
+                        this.tackBtn();   //验证码倒数60秒
+                    }
+                })
+            },
+            //获取图片验证码
             getCheckCode() {
-                if(this.getcheckcodeflag){
+                if (this.getcheckcodeflag) {
                     getCheckCodeSubmit().then(res => {
                         //console.log(res)
                         if (res && res.aliasing) {
                             this.checkcode_img = res.aliasing
                             this.getcheckcodeflag = false
-                            setTimeout(()=>{
+                            setTimeout(() => {
                                 this.getcheckcodeflag = true
-                            },10000)
+                            }, 10000)
                         }
                         if (res && res.key) {
                             this.form.checkcodekey = res.key
@@ -139,14 +228,73 @@
                             this.$message.error('加载验证码出错')
                         }
                     })
-                }else{
+                } else {
                     this.$message.warning("请求太频繁")
                 }
 
             },
+            //验证码倒数60秒
+            tackBtn() {
+                let time = 60;
+                let timer = setInterval(() => {
+                    if (time == 0) {
+                        clearInterval(timer);
+                        this.valiBtn = '获取验证码';
+                        this.disabled = false;
+                    } else {
+                        this.disabled = true;
+                        this.valiBtn = time + '秒后重试';
+                        time--;
+                    }
+                }, 1000);
+            },
+            //切换登录方式
+            handleClick(tab) {
+                if (tab.name === 'first') {
+                    this.form.authType = 'password'
+                    this.showLoginType = 1
+                } else if (tab.name === 'second') {
+                    this.form.authType = 'email'
+                    this.showLoginType = 2
+                }
+
+            },
+            // 邮箱自动填充后缀名
+            querySearchEmail(queryString, callback) {
+                this.errorMsg = ''
+                const emailList = [
+                    {value: '@qq.com'},
+                    {value: '@126.com'},
+                    {value: '@163.com'},
+                    {value: '@sina.com'},
+                    {value: '@21cn.com'},
+                    {value: '@sohu.com'},
+                    {value: '@yahoo.com.cn'},
+                    {value: '@tom.com'},
+                    {value: '@etang.com'},
+                    {value: '@eyou.com'},
+                    {value: '@56.com'},
+                    {value: '@x.cn'},
+                    {value: '@chinaren.comsogou.com'},
+                    {value: '@citiz.com'},
+                ]
+                let results = []
+                let queryList = []
+                emailList.map(item => {
+                    queryList.push({value: queryString.split('@')[0] + item.value})
+                })
+                results = queryString ? queryList.filter(this.createFilter(queryString)) : queryList;
+                callback(results);
+            },
+            // 邮箱填写过滤
+            createFilter(queryString) {
+                return (item) => {
+                    return (item.value.toLowerCase().indexOf(queryString.toLowerCase()) === 0);
+                };
+            },
         },
         created() {
-            //this.$route.query
+            //第三方登录，用户点击登录后，跳转到登录页，登录页面对路由进行判断，然后进行登录获取token
             let authType = this.$route.query.authType
             if (authType === 'wx' || authType === 'gitee') {
                 this.form.authType = this.$route.query.authType
@@ -157,7 +305,7 @@
                 this.getCheckCode();
                 this.flag = true
             }
-        }
+        },
     }
 </script>
 <style scoped>
@@ -183,4 +331,31 @@
         margin: 0 auto 40px auto;
         color: #303133;
     }
+
+    .el-tabs >>> .el-tabs__item {
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .el-tabs >>> .el-tabs__nav-wrap::after {
+        background-color: white
+    }
+
+    #sign:hover {
+        font-weight: bold;
+        color: #1A73E8;
+        border-bottom: white;
+    }
+
+    #emailcode:hover {
+        font-weight: bold;
+        color: #409EFF;
+        border-bottom: white;
+    }
+
+    #sign {
+        font-weight: bold;
+        color: #1A73E8;
+    }
+
 </style>

@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.http.client.OkHttp3ClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
 
-@EnableFeignClients
+@EnableFeignClients("com.wusuowei.oauthserver.ucenter.feignclient")
 @MapperScan("com.wusuowei.oauthserver.ucenter.mapper")
 @SpringBootApplication
 public class OauthServerApplication {
