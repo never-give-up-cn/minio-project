@@ -4,7 +4,7 @@ import ElementUI from "element-ui";
 import Cookies from 'js-cookie'
 
 const request = axios.create({
-    baseURL: `http://localhost:8160`,
+    baseURL: `http://localhost:7000`,
     timeout: 30000,
     withCredentials:true    //设置跨域携带cookie
 })

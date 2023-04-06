@@ -56,12 +56,13 @@
         },
         created() {
             getUser().then(res => {
-                if (res.code!==401) {
-                    this.user.username = JSON.parse(res.data).username
-                    localStorage.setItem("user", res.data)
-                }
+                console.log(res)
+                // if (res.code!==401) {
+                //     this.user.username = JSON.parse(res.data).username
+                //     localStorage.setItem("user", res.data)
+                // }
             }).catch(res=>{
-                console.log(res.response.data)
+                console.log(res)
                 this.$message.error(res.response.data.msg)
                 this.$router.replace("/login")
             })

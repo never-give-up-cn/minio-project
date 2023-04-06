@@ -69,12 +69,15 @@
                                           placeholder="请输入6位验证码"
                                           v-model="form.checkcode"
                                           style="width: 220px"></el-input>
-                                <el-button style="float: right" :disabled="disabled" @click="getEmailCode">{{ valiBtn }}</el-button>
+                                <el-button style="float: right" :disabled="disabled" @click="getEmailCode">{{
+                                        valiBtn
+                                    }}
+                                </el-button>
                             </el-form-item>
-<!--                            <el-link id="emailcode" ref="emailLink"-->
-<!--                                     style="flex: 1;margin-left: 10px;width: 70px;height: 40px"-->
-<!--                                     type="primary">获取邮箱验证码-->
-<!--                            </el-link>-->
+                            <!--                            <el-link id="emailcode" ref="emailLink"-->
+                            <!--                                     style="flex: 1;margin-left: 10px;width: 70px;height: 40px"-->
+                            <!--                                     type="primary">获取邮箱验证码-->
+                            <!--                            </el-link>-->
                         </div>
                         <el-form-item style="text-align: center">
                             <el-button style="width: 100%" type="primary" v-on:click="onSubmit('loginForm')">登录
@@ -98,7 +101,7 @@
     </div>
 </template>
 <script>
-    import {getToken, getCheckCodeSubmit,getEmailCodeSubmit} from "@/api/login";
+    import {getToken, getCheckCodeSubmit, getEmailCodeSubmit} from "@/api/login";
     import Cookies from 'js-cookie'
     import {encrypt, decrypt} from "@/util/jsencrypt";
 
@@ -145,7 +148,7 @@
                 flag: true,//登录成功后台跳转到登录页就不显示登录组件
                 showLoginType: 1,//切换登录方式
                 activeName: 'first',
-                getcheckcodeflag: true, //防止频繁申请验证码
+               // getcheckcodeflag: true, //防止频繁申请验证码
             }
         },
         methods: {
@@ -203,7 +206,7 @@
                     } else {
                         // console.log('已通过')
                         console.log(this.form.email)
-                        getEmailCodeSubmit(this.form.email).then(res=>{
+                        getEmailCodeSubmit(this.form.email).then(res => {
                             console.log(res)
                         })
                         this.tackBtn();   //验证码倒数60秒
@@ -212,25 +215,25 @@
             },
             //获取图片验证码
             getCheckCode() {
-                if (this.getcheckcodeflag) {
-                    getCheckCodeSubmit().then(res => {
-                        //console.log(res)
-                        if (res && res.aliasing) {
-                            this.checkcode_img = res.aliasing
-                            this.getcheckcodeflag = false
-                            setTimeout(() => {
-                                this.getcheckcodeflag = true
-                            }, 10000)
-                        }
-                        if (res && res.key) {
-                            this.form.checkcodekey = res.key
-                        } else {
-                            this.$message.error('加载验证码出错')
-                        }
-                    })
-                } else {
-                    this.$message.warning("请求太频繁")
-                }
+                // if (this.getcheckcodeflag) {
+                getCheckCodeSubmit().then(res => {
+                    //console.log(res)
+                    if (res && res.aliasing) {
+                        this.checkcode_img = res.aliasing
+                        this.getcheckcodeflag = false
+                        setTimeout(() => {
+                            this.getcheckcodeflag = true
+                        }, 10000)
+                    }
+                    if (res && res.key) {
+                        this.form.checkcodekey = res.key
+                    } else {
+                        this.$message.error('加载验证码出错')
+                    }
+                })
+                //   } else {
+                //        this.$message.warning("请求太频繁")
+                //    }
 
             },
             //验证码倒数60秒

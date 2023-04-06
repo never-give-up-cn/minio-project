@@ -12,6 +12,7 @@
         <module>oauth-client</module>
         <module>oauth-server</module>
         <module>oauth-checkcode</module>
+        <module>oauth-gateway</module>
     </modules>
     <properties>
         <maven.compiler.source>8</maven.compiler.source>

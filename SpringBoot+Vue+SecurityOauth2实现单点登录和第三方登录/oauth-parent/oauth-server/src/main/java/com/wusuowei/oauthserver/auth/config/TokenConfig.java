@@ -1,4 +1,4 @@
-package com.wusuowei.oauthserver.auth.common;
+package com.wusuowei.oauthserver.auth.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,7 +14,7 @@ import org.springframework.security.oauth2.provider.token.store.JwtTokenStore;
  * @version 1.0.0
  */
 @Configuration
-public class JwtTokenStoreConfig {
+public class TokenConfig {
     @Bean
     public TokenStore jwtTokenStore(){
         return new JwtTokenStore(jwtAccessTokenConverter());
