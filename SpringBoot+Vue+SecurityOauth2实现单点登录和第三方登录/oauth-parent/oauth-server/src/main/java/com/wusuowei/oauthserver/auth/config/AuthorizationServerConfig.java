@@ -43,7 +43,7 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
 //    @Autowired
 //    private JwtTokenEnhancer jwtTokenEnhancer;
 
-    //默认除了密码模式都实现了，这里配置密码模式
+
     @Override
     public void configure(AuthorizationServerEndpointsConfigurer endpoints) throws Exception {
 
@@ -54,6 +54,7 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
 //        delegates.add(jwtAccessTokenConverter);
 //        chain.setTokenEnhancers(delegates);
 
+        //默认除了密码模式都实现了，这里配置密码模式
         endpoints.authenticationManager(authenticationManager)
                 .userDetailsService(userService)
                 //accessToken转成JWTtoken
@@ -76,7 +77,7 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
                 .withClient("client")// appid
                 .secret(passwordEncoder.encode("112233"))// appsecret
                 //.redirectUris("http://www.baidu.com") // 回调地址
-                .redirectUris("http://localhost:8081/login") //回调地址 重定向去你请求前被拦截的地址
+                .redirectUris("http://localhost:8080/login") //回调地址 重定向去你请求前被拦截的地址
                 .scopes("all")// 作用域
                 //.accessTokenValiditySeconds(60)//设置accessToken失效时间为60秒
                 // .refreshTokenValiditySeconds(6000)//刷新令牌的失效时间
