@@ -1,5 +1,7 @@
 package com.wusuowei.oauthclient.config;
 
+import com.wusuowei.oauthclient.exception.MyAuthenticationDeniedHandler;
+import com.wusuowei.oauthclient.exception.MyAuthenticationEntryPoint;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
@@ -23,13 +25,21 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
     @Autowired
     private TokenStore tokenStore;
 
+    @Autowired
+    MyAuthenticationDeniedHandler myAuthenticationDeniedHandler;
+
+    @Autowired
+    MyAuthenticationEntryPoint myAuthenticationEntryPoint;
     /**当前资源服务器的一些配置, 如资源服务器ID **/
     @Override
     public void configure(ResourceServerSecurityConfigurer resources) {
         // 配置当前资源服务器的ID, 会在认证服务器验证(客户端表的resources配置了就可以访问这个服务)
         resources.resourceId(RESOURCE_ID)
                 // 实现令牌服务, ResourceServerTokenServices实例
-                .tokenStore(tokenStore);
+                .tokenStore(tokenStore)
+                .authenticationEntryPoint(myAuthenticationEntryPoint)
+                .accessDeniedHandler(myAuthenticationDeniedHandler)
+        ;
     }
 
     @Override

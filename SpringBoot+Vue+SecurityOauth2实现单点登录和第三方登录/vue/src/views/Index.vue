@@ -62,8 +62,10 @@
                 //     localStorage.setItem("user", res.data)
                 // }
             }).catch(res=>{
+                // console.log(res)
+                // this.$message.error(res.response.data.msg)
                 console.log(res)
-                this.$message.error(res.response.data.msg)
+                this.$message.error("没有权限")
                 this.$router.replace("/login")
             })
             //this.user.username = localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")).username : ''
