@@ -18,11 +18,11 @@ justauth:
     WECHAT_OPEN:
       client-id: wxed9954c01bb89b47
       client-secret: a7482517235173ddb4083788de60b90e
-      redirect-uri: http://localhost:8160/oauth/wechat_open/callback
+      redirect-uri: http://localhost:8160/auth/oauth/wechat_open/callback
     GITEE:
       client-id: b8260932d91d89076f59ed2dfd477ec00c242da0f02e3179f06f02942b9cb2f8
       client-secret: e612d6f97e528e49b520d74bf0af26ac32811f76850d5fa79b64c29d0e9f11f2
-      redirect-uri: http://localhost:8160/oauth/gitee/callback #就你本地自己提供出去的登录跳转的API，注意是公网可访问的
+      redirect-uri: http://localhost:8160/auth/oauth/gitee/callback #就你本地自己提供出去的登录跳转的API，注意是公网可访问的
 feign:
   client:
     config:
