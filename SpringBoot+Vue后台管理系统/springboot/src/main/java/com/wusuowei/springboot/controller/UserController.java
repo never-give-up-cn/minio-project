@@ -1,9 +1,10 @@
 package com.wusuowei.springboot.controller;
 
+import cn.hutool.crypto.SecureUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.wusuowei.springboot.model.dto.UserDTO;
+import com.wusuowei.springboot.model.dto.UserPasswordDTO;
 import com.wusuowei.springboot.model.po.User;
 import com.wusuowei.springboot.service.UserService;
 import com.wusuowei.springboot.utils.R;
@@ -148,23 +149,36 @@ public class UserController {
                                         @RequestParam(required = false) String email,
                                         @RequestParam(required = false) String address) {
 
-        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
-        if (!"".equals(username)) {
-            queryWrapper.like("username", username);
-        }
-        if (!"".equals(email)) {
-            queryWrapper.like("email", email);
-        }
-        if (!"".equals(address)) {
-            queryWrapper.like("address", address);
-        }
-        queryWrapper.orderByAsc("id");
+//        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+//        if (!"".equals(username)) {
+//            queryWrapper.like("username", username);
+//        }
+//        if (!"".equals(email)) {
+//            queryWrapper.like("email", email);
+//        }
+//        if (!"".equals(address)) {
+//            queryWrapper.like("address", address);
+//        }
+//        queryWrapper.orderByAsc("id");
+//
+//        Page<User> page = userService.page(new Page<User>(pageNum, pageSize),queryWrapper);
+//        long total = page.getTotal();
+//        Map<String, Object> res = new HashMap<>();
+//        res.put("data", page.getRecords());
+//        res.put("total", total);
+        Page<User> page = userService.findPage(new Page<>(pageNum, pageSize), username, email, address);
+        return R.ok().setData(page);
+    }
 
-        Page<User> page = userService.page(new Page<User>(pageNum, pageSize),queryWrapper);
-        long total = page.getTotal();
-        Map<String, Object> res = new HashMap<>();
-        res.put("data", page.getRecords());
-        res.put("total", total);
-        return R.ok(res);
+    @PostMapping("/password")
+    public R password(@RequestBody UserPasswordDTO userPasswordDTO){
+        userPasswordDTO.setPassword(SecureUtil.md5(userPasswordDTO.getPassword()));
+        userPasswordDTO.setNewPassword(SecureUtil.md5(userPasswordDTO.getNewPassword()));
+        try {
+            userService.updatePassword(userPasswordDTO);
+        } catch (Exception e) {
+            return R.error("原密码错误");
+        }
+        return R.ok();
     }
 }

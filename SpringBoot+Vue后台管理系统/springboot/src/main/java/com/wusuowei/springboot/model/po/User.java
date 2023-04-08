@@ -8,6 +8,7 @@ import lombok.Data;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * <p>
@@ -64,9 +65,9 @@ public class User implements Serializable {
     @TableField("role")
     private String role;
 
-//    @TableField(exist = false)
-//    private List<Course> courses;
-//
-//    @TableField(exist = false)
-//    private List<Course> stuCourses;
+    @TableField(exist = false)
+    private List<Course> courses;
+
+    @TableField(exist = false)
+    private List<Course> stuCourses;
 }
