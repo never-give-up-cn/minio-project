@@ -14,7 +14,6 @@
         <result column="role" property="role"/>
         <collection property="courses" javaType="java.util.ArrayList"
                     ofType="com.wusuowei.springboot.model.po.Course" column="id" select="findCourseByUser">
-
             <result column="name" property="name"/>
             <result column="score" property="score"/>
         </collection>
@@ -27,7 +26,8 @@
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, username, password, email, phonenumber, create_time, nickname, address
+        id
+        , username, password, email, phonenumber, create_time, nickname, address
     </sql>
 
     <update id="updatePassword" parameterType="com.wusuowei.springboot.model.dto.UserPasswordDTO">
@@ -38,7 +38,12 @@
     </update>
 
     <select id="findPage" resultMap="pageUser">
-        select * from sys_user
+        SELECT
+        sys_user.*, sys_role.name role
+        FROM
+        sys_user
+        LEFT JOIN sys_user_role  ON sys_user_role.user_id = sys_user.id
+        LEFT JOIN sys_role  ON sys_role.id = sys_user_role.role_id
         <where>
             <if test="username != null and username != ''">
                 and sys_user.username like concat('%', #{username} ,'%')
@@ -55,8 +60,8 @@
     <select id="findCourseByUser" resultType="com.wusuowei.springboot.model.po.Course">
         SELECT *
         FROM course
-        left join student_course
-        on course.id = student_course.course_id
+                 left join student_course
+                           on course.id = student_course.course_id
         where student_course.student_id = #{id}
     </select>
 </mapper>

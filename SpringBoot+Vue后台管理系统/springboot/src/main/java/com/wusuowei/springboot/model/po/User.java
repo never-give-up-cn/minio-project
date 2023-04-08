@@ -62,12 +62,14 @@ public class User implements Serializable {
     private String avatarUrl;
 
     @ApiModelProperty("角色")
-    @TableField("role")
+    @TableField(exist = false)
     private String role;
 
+    @ApiModelProperty("选的课程")
     @TableField(exist = false)
     private List<Course> courses;
 
+    @ApiModelProperty("教的课程")
     @TableField(exist = false)
     private List<Course> stuCourses;
 }

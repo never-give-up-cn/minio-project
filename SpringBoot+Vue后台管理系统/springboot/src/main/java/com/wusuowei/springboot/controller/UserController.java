@@ -6,6 +6,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.wusuowei.springboot.model.dto.UserDTO;
 import com.wusuowei.springboot.model.dto.UserPasswordDTO;
 import com.wusuowei.springboot.model.po.User;
+import com.wusuowei.springboot.model.po.UserRole;
+import com.wusuowei.springboot.service.UserRoleService;
 import com.wusuowei.springboot.service.UserService;
 import com.wusuowei.springboot.utils.R;
 import io.swagger.annotations.Api;
@@ -33,6 +35,9 @@ public class UserController {
     @Autowired
     private UserService userService;
 
+
+    @Autowired
+    private UserRoleService userRoleService;
 
     // 用户登录
     @PostMapping("/login")
@@ -95,6 +100,10 @@ public class UserController {
     public R save(@RequestBody User user) {
         // 新增或者更新
         userService.saveOrUpdate(user);
+        UserRole userRole = new UserRole();
+        userRole.setUserId(user.getId());
+        userRole.setRoleId(Long.valueOf(user.getRole()));
+        userRoleService.save(userRole);
         return R.ok();
     }
 

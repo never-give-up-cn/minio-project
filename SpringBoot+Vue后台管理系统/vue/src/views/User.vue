@@ -40,11 +40,7 @@
             <el-table-column prop="id" label="ID" width="80"></el-table-column>
             <el-table-column prop="username" label="用户名" width="60"></el-table-column>
             <el-table-column prop="role" label="角色" width="140">
-                <template slot-scope="scope">
-                    <el-tag type="primary" v-if="scope.row.role === 'ROLE_ADMIN'">管理员</el-tag>
-                    <el-tag type="warning" v-if="scope.row.role === 'ROLE_TEACHER'">老师</el-tag>
-                    <el-tag type="success" v-if="scope.row.role === 'ROLE_STUDENT'">学生</el-tag>
-                </template>
+
             </el-table-column>
             <el-table-column prop="nickname" label="昵称" width="120"></el-table-column>
             <el-table-column prop="email" width="160" label="邮箱"></el-table-column>
@@ -52,8 +48,8 @@
             <el-table-column prop="address" label="地址"></el-table-column>
             <el-table-column label="操作" width="400" align="center">
                 <template slot-scope="scope">
-                    <el-button type="primary" @click="lookCourse(scope.row.courses)" v-if="scope.row.role === 'ROLE_TEACHER'">查看教授课程 <i class="el-icon-document"></i></el-button>
-                    <el-button type="warning" @click="lookStuCourse(scope.row.stuCourses)" v-if="scope.row.role === 'ROLE_STUDENT'">查看已选课程 <i class="el-icon-document"></i></el-button>
+                    <el-button type="primary" @click="lookCourse(scope.row.courses)" v-if="scope.row.role === '老师'">查看教授课程 <i class="el-icon-document"></i></el-button>
+                    <el-button type="warning" @click="lookStuCourse(scope.row.stuCourses)" v-if="scope.row.role === '学生'">查看已选课程 <i class="el-icon-document"></i></el-button>
                     <el-button type="success" @click="handleEdit(scope.row)">编辑 <i class="el-icon-edit"></i></el-button>
                     <el-popconfirm
                             class="ml-5"
@@ -87,7 +83,7 @@
                 </el-form-item>
                 <el-form-item label="角色">
                     <el-select v-model="form.role" placeholder="请选择角色">
-                        <el-option v-for="item in roles" :key="item.name" :label="item.name" :value="item.flag"></el-option>
+                        <el-option v-for="item in roles" :key="item.id" :label="item.name" :value="item.id"></el-option>
                     </el-select>
                 </el-form-item>
                 <el-form-item label="昵称">
