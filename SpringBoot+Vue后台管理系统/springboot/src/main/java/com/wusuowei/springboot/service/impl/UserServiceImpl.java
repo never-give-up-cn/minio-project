@@ -78,11 +78,18 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Override
     public User register(UserDTO userDTO) {
+        userDTO.setPassword(SecureUtil.md5(userDTO.getPassword()));
         User one = getUserInfo(userDTO);
         if (one == null) {
             one = new User();
             BeanUtil.copyProperties(userDTO, one, true);
             save(one);  // 把 copy完之后的用户对象存储到数据库
+            //设置默认角色
+            UserRole userRole = new UserRole();
+            userRole.setRoleId(2L);
+            userRole.setUserId(one.getId());
+            userRoleService.save(userRole);
+
         } else {
             throw new ServiceException(Constants.CODE_600, "用户已存在");
         }

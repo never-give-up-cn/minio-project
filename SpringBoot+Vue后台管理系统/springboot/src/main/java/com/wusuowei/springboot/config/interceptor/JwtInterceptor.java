@@ -37,11 +37,11 @@ public class JwtInterceptor implements HandlerInterceptor {
             token = request.getParameter("token");
         }
         boolean isMapToMethod = handler instanceof HandlerMethod;
-        boolean isStaticFile = matcher.match("/files/**", request.getRequestURI());
+        //boolean isStaticFile = matcher.match("/files/**", request.getRequestURI());
         // 如果不是映射到方法直接通过
-        if (!isMapToMethod && !isStaticFile) {
+        if (!isMapToMethod) {
             return true;
-        } else if (isMapToMethod && !isStaticFile) {
+        } else{
             HandlerMethod h = (HandlerMethod) handler;
             AuthAccess authAccess = h.getMethodAnnotation(AuthAccess.class);
             if (authAccess != null) {
