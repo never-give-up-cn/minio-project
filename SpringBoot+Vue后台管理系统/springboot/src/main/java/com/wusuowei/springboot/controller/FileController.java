@@ -5,6 +5,7 @@ import cn.hutool.core.io.FileUtil;
 import cn.hutool.crypto.SecureUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.wusuowei.springboot.constant.Constants;
 import com.wusuowei.springboot.mapper.FileMapper;
 import com.wusuowei.springboot.model.po.Files;
 import com.wusuowei.springboot.utils.DateUtil;
@@ -12,6 +13,7 @@ import com.wusuowei.springboot.utils.R;
 import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -37,6 +39,9 @@ public class FileController {
 
     @Autowired
     private FileMapper fileMapper;
+
+    @Autowired
+    private RedisTemplate redisTemplate;
 
     private String fileUploadPath = "\\SpringBoot+Vue后台管理系统\\springboot\\src\\main\\resources\\static\\file\\";
 
@@ -78,7 +83,7 @@ public class FileController {
             saveFile.setMd5(md5);
             fileMapper.insert(saveFile);
         }
-
+        flushRedis(Constants.FILES_KEY);
 
    //     FileUtils.copyInputStreamToFile(file.getInputStream(),imageFile);
 
@@ -160,12 +165,14 @@ public class FileController {
      */
     @PostMapping("/update")
     public R update(@RequestBody Files files) {
+        flushRedis(Constants.FILES_KEY);
         return R.ok().setData(fileMapper.updateById(files));
     }
 
     @DeleteMapping("/{id}")
     public R delete(@PathVariable Integer id) {
         fileMapper.deleteById(id);
+        flushRedis(Constants.FILES_KEY);
         return R.ok();
     }
 
@@ -173,7 +180,17 @@ public class FileController {
     public R deleteBatch(@RequestBody List<Integer> ids) {
         // select * from sys_file where id in (id,id,id...)
         fileMapper.deleteBatchIds(ids);
+        flushRedis(Constants.FILES_KEY);
         return R.ok();
     }
 
+    // 设置缓存
+    private void setCache(String key, String value) {
+        redisTemplate.opsForValue().set(key, value);
+    }
+
+    // 删除缓存
+    private void flushRedis(String key) {
+        redisTemplate.delete(key);
+    }
 }

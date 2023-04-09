@@ -4,14 +4,23 @@ package com.wusuowei.springboot.controller;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.date.Quarter;
+import cn.hutool.core.lang.TypeReference;
+import cn.hutool.core.util.StrUtil;
+import cn.hutool.json.JSONUtil;
+import com.wusuowei.springboot.config.AuthAccess;
+import com.wusuowei.springboot.constant.Constants;
+import com.wusuowei.springboot.mapper.FileMapper;
+import com.wusuowei.springboot.model.po.Files;
 import com.wusuowei.springboot.model.po.User;
 import com.wusuowei.springboot.service.UserService;
 import com.wusuowei.springboot.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.annotation.Resource;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
@@ -25,6 +34,12 @@ public class EchartsController {
 
     @Autowired
     private UserService userService;
+
+    @Resource
+    private FileMapper fileMapper;
+
+    @Autowired
+    private RedisTemplate redisTemplate;
 
     @GetMapping("/example")
     public R get() {
@@ -59,4 +74,24 @@ public class EchartsController {
         return R.ok().setData(CollUtil.newArrayList(q1, q2, q3, q4));
     }
 
+
+    @AuthAccess
+    @GetMapping("/file/front/all")
+//    @Cacheable(value = "files" ,key = "'frontAll'")
+    public R frontAll() {
+        // 1. 从缓存获取数据
+        String jsonStr = (String) redisTemplate.opsForValue().get(Constants.FILES_KEY);
+        List<Files> files;
+        if (StrUtil.isBlank(jsonStr)) {  // 2. 取出来的json是空的
+            files = fileMapper.selectList(null);  // 3. 从数据库取出数据
+            // 4. 再去缓存到redis
+            redisTemplate.opsForValue().set(Constants.FILES_KEY, JSONUtil.toJsonStr(files));
+        } else {
+            // 减轻数据库的压力
+            // 5. 如果有, 从redis缓存中获取数据
+            files = JSONUtil.toBean(jsonStr, new TypeReference<List<Files>>() {
+            }, true);
+        }
+        return R.ok().setData(files);
+    }
 }

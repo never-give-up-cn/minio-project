@@ -24,7 +24,7 @@ export default {
   data() {
     return {
       form: {},
-      user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {},
+      user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {},
       rules: {
         password: [
           { required: true, message: '请输入原密码', trigger: 'blur' },

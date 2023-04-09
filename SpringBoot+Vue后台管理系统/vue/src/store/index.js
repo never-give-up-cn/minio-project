@@ -6,6 +6,7 @@ Vue.use(Vuex)
 
 export default new Vuex.Store({
   state: {
+    uploadHeaders:localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")):'',
     avatarUrl:localStorage.getItem("userInfo")===null ? "" : JSON.parse(localStorage.getItem("userInfo"||"[]")).avatarUrl
   },
   getters: {

@@ -13,8 +13,9 @@ const request = axios.create({
 request.interceptors.request.use(config => {
     config.headers['Content-Type'] = 'application/json;charset=utf-8';
     let user = localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : null
+    let token = localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : null
     if (user) {
-        config.headers['token'] = user.token;  // 设置请求头
+        config.headers['token'] = token;  // 设置请求头
     }
 
     return config

@@ -23,4 +23,7 @@ public interface UserService extends IService<User> {
     void updatePassword(UserPasswordDTO userPasswordDTO);
 
     Page<User> findPage(Page<User> page, String username, String email, String address);
+
+
+    User getByName(String username);
 }

@@ -15,9 +15,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -48,6 +50,7 @@ public class UserController {
         map.put("token",userDTO.getToken());
         map.put("user",userDTO);
         map.put("menus",userDTO.getMenus());
+        map.put("roles",userDTO.getRole());
         return R.ok().setData(map);
     }
 
@@ -68,7 +71,7 @@ public class UserController {
      */
     @GetMapping("/username/{username}")
     public R getByUsername(@PathVariable String username) {
-        User one = userService.getOne(new LambdaQueryWrapper<User>().eq(User::getUsername, username));
+        User one = userService.getByName(username);
         return R.ok().setData(one);
     }
 
@@ -102,8 +105,11 @@ public class UserController {
         userService.saveOrUpdate(user);
         UserRole userRole = new UserRole();
         userRole.setUserId(user.getId());
-        userRole.setRoleId(Long.valueOf(user.getRole()));
-        userRoleService.save(userRole);
+        List<Long> collect = Arrays.stream(user.getRole().split(",")).map(Long::valueOf).collect(Collectors.toList());
+        for (Long rid : collect) {
+            userRole.setRoleId(rid);
+            userRoleService.save(userRole);
+        }
         return R.ok();
     }
 

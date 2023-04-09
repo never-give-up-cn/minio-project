@@ -21,6 +21,53 @@ const routes = [
         component: () => import('../views/Register.vue')
     },
     {
+        path: '/front',
+        name: 'Front',
+        component: () => import('../views/front/Front'),
+        children: [
+            {
+                path: 'home',
+                name: 'FrontHome',
+                component: () => import('../views/front/Home.vue')
+            },
+            {
+                path: 'item1',
+                name: 'Item1',
+                component: () => import('../views/front/Item1.vue')
+            },
+            {
+                path: 'person',
+                name: 'FrontPerson',
+                component: () => import('../views/front/Person')
+            },
+            {
+                path: 'password',
+                name: 'FrontPassword',
+                component: () => import('../views/front/Password')
+            },
+            {
+                path: 'video',
+                name: 'Video',
+                component: () => import('../views/front/Video')
+            },
+            {
+                path: 'videoDetail',
+                name: 'VideoDetail',
+                component: () => import('../views/front/VideoDetail')
+            },
+            {
+                path: 'article',
+                name: 'FrontArticle',
+                component: () => import('../views/front/Article')
+            },
+            {
+                path: 'articleDetail',
+                name: 'ArticleDetail',
+                component: () => import('../views/front/ArticleDetail')
+            },
+        ]
+    },
+    {
         path: '/404',
         name: '404',
         component: () => import('../views/404.vue')
@@ -88,8 +135,6 @@ router.beforeEach( (to, from, next) => {
     //localStorage.setItem("currentPathName", to.name)  // 设置当前的路由名称
     //store.commit("setPath")
     // 未找到路由的情况
-    console.log(to.path)
-    console.log(router.matcher)
     if (!to.matched.length) {
         const storeMenus = localStorage.getItem("menus")
         if (storeMenus) {
