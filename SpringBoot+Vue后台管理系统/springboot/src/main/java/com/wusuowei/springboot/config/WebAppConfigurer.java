@@ -2,6 +2,7 @@ package com.wusuowei.springboot.config;
 
 
 import com.wusuowei.springboot.config.interceptor.JwtInterceptor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
@@ -19,15 +20,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class WebAppConfigurer implements WebMvcConfigurer {
 
-//    @Override
-//    public void addCorsMappings(CorsRegistry registry) {
-//        registry.addMapping("/**")
-//                .allowedOrigins("*")
-//                .allowCredentials(true)
-//                .allowedMethods("GET", "HEAD", "POST", "PUT", "DELETE","OPTIONS")
-//                .maxAge(3600);
-//    }
-
+    @Value("${file.upload.path}")
+    private String fileUploadPath;
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
@@ -42,14 +36,14 @@ public class WebAppConfigurer implements WebMvcConfigurer {
     //静态资源映射
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/files/**").addResourceLocations("file:E:\\Java\\springboot-vue\\SpringBoot+Vue后台管理系统\\springboot\\src\\main\\resources\\static\\file\\");
+        registry.addResourceHandler("/files/**").addResourceLocations("file:" + fileUploadPath);
     }
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(jwtInterceptor())
                 .addPathPatterns("/**")  // 拦截所有请求，通过判断token是否合法来决定是否需要登录
-                .excludePathPatterns("/user/login", "/user/register","/user/check", "/**/export", "/**/import","/files/**","/doc.html","/swagger-resources/**");
+                .excludePathPatterns("/user/login", "/user/register","/user/check", "/**/export", "/**/import","/doc.html","/swagger-resources/**");
     }
 
     @Bean

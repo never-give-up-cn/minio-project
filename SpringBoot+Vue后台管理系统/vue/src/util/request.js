@@ -34,8 +34,8 @@ request.interceptors.response.use(
         }
         // 兼容服务端返回的字符串数据
         if (typeof res === 'string') {
-            console.log("asfas")
             res = res ? JSON.parse(res) : res
+            console.log(res)
         }
         // 当权限验证不通过的时候给出提示
         if (res.code === 401) {

@@ -18,13 +18,13 @@
             </div>
             <el-dropdown-menu slot="dropdown" style="width: 100px; text-align: center">
                 <el-dropdown-item style="font-size: 14px; padding: 5px 0">
-                    <span style="text-decoration: none" @click="toPerson">个人信息</span>
+                    <span style="display:inline-block;width:100%;text-decoration: none;" @click="toPerson">个人信息</span>
                 </el-dropdown-item>
                 <el-dropdown-item style="font-size: 14px; padding: 5px 0">
-                    <span style="text-decoration: none" @click="toEditPassword">修改密码</span>
+                    <span style="display:inline-block;width:100%;text-decoration: none" @click="toEditPassword">修改密码</span>
                 </el-dropdown-item>
                 <el-dropdown-item style="font-size: 14px; padding: 5px 0">
-                    <span style="display: inline-block;width: 100%;" @click="logout">退出</span>
+                    <span style="display:inline-block;width:100%;display: inline-block;width: 100%;" @click="logout">退出</span>
                 </el-dropdown-item>
             </el-dropdown-menu>
         </el-dropdown>

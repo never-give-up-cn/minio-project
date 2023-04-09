@@ -12,7 +12,6 @@ import com.wusuowei.springboot.mapper.UserMapper;
 import com.wusuowei.springboot.model.dto.UserDTO;
 import com.wusuowei.springboot.model.dto.UserPasswordDTO;
 import com.wusuowei.springboot.model.po.Menu;
-import com.wusuowei.springboot.model.po.Role;
 import com.wusuowei.springboot.model.po.User;
 import com.wusuowei.springboot.model.po.UserRole;
 import com.wusuowei.springboot.service.MenuService;
@@ -23,7 +22,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -67,15 +65,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     }
 
 
-    public String getRoles(Long uid) {
-        List<Long> collect = userRoleService.list(new LambdaQueryWrapper<UserRole>().eq(UserRole::getUserId, uid))
-                .stream()
-                .map(UserRole::getRoleId).collect(Collectors.toList());
 
-        String roles = roleService.list(new LambdaQueryWrapper<Role>().in(Role::getId, collect))
-                .stream().map(item -> item.getId().toString()).collect(Collectors.joining(","));
-        return roles;
-    }
 
 
     @Override
@@ -126,5 +116,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
         return one;
     }
-
+    private String getRoles(Long uid) {
+        Long id = userRoleService.getOne(new LambdaQueryWrapper<UserRole>().eq(UserRole::getUserId, uid)).getRoleId();
+        return id.toString();
+    }
 }

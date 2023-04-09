@@ -32,7 +32,7 @@
             <el-table-column prop="size" label="文件大小(kb)"></el-table-column>
             <el-table-column label="预览">
                 <template slot-scope="scope">
-                    <el-button type="primary" @click="download(scope.row.url)">预览</el-button>
+                    <el-button type="primary" @click="lookonline(scope.row.url)">预览</el-button>
                 </template>
             </el-table-column>
             <el-table-column label="下载">
@@ -178,6 +178,19 @@
                     a.click(); //触发下载
                     URL.revokeObjectURL(a.href); //释放URL对象
                 })
+            },
+            lookonline(url){
+                //先请求一次，判断token是否有效，有效再允许预览
+                // const filename = url.substring(url.lastIndexOf('/') + 1)
+                // this.request.get("http://localhost:9090/files/" + filename).then(res=>{
+                //     console.log(res)
+                //     var preurl = url
+                //     console.log(preurl)
+                //     window.open('http://127.0.0.1:8012/onlinePreview?url='+encodeURIComponent(Base64.encode(preurl)));
+                // })
+                var preurl = url + "?token=" + JSON.parse(localStorage.getItem("token"))
+                console.log(preurl)
+                window.open('http://127.0.0.1:8012/onlinePreview?url='+encodeURIComponent(Base64.encode(preurl)));
 
             }
         }

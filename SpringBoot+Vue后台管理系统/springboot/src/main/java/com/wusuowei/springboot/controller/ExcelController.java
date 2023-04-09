@@ -41,6 +41,7 @@ public class ExcelController {
      */
     @GetMapping("/export")
     public void export(HttpServletResponse response) throws Exception {
+
         // 从数据库查询出所有的数据
         List<User> list = userService.list();
         // 通过工具类创建writer 写出到磁盘路径
@@ -48,17 +49,19 @@ public class ExcelController {
         // 在内存操作，写出到浏览器
         ExcelWriter writer = ExcelUtil.getWriter(true);
         //自定义标题别名
+       // writer.addHeaderAlias("id","id");
+
         writer.addHeaderAlias("username", "用户名");
         writer.addHeaderAlias("password", "密码");
         writer.addHeaderAlias("nickname", "昵称");
         writer.addHeaderAlias("email", "邮箱");
-        writer.addHeaderAlias("phone", "电话");
+        writer.addHeaderAlias("phonenumber", "电话");
         writer.addHeaderAlias("address", "地址");
         writer.addHeaderAlias("createTime", "创建时间");
         writer.addHeaderAlias("avatarUrl", "头像");
 
         // 一次性写出list内的对象到excel，使用默认样式，强制输出标题
-        writer.write(list, true);
+        writer.write(list,true);
 
         // 设置浏览器响应的格式
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8");

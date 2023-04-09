@@ -57,8 +57,8 @@
                                 this.$message.success("登录成功")
                                 this.$store.commit("awaitSetRoutes")
                                // this.$router.replace("/home")
-                                let roles = res.data.roles
-                                if (roles.includes('2')) {
+                                let role = res.data.user.role
+                                if (role.includes('2')) {
                                     this.$router.push("/front/home")
                                 } else {
                                     this.$router.push("/")

@@ -13,6 +13,7 @@ import com.wusuowei.springboot.utils.R;
 import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -43,14 +44,15 @@ public class FileController {
     @Autowired
     private RedisTemplate redisTemplate;
 
-    private String fileUploadPath = "\\SpringBoot+Vue后台管理系统\\springboot\\src\\main\\resources\\static\\file\\";
+    @Value("${file.upload.path}")
+    private String fileUploadPath;
 
     @PostMapping("/upload")
     public R uploadImage(@RequestParam MultipartFile file) throws Exception {
 
-        String parent = System.getProperty("user.dir");//项目根工程路径
-        String parentPath = parent + fileUploadPath;
-        File pFile = new File(parentPath);
+
+
+        File pFile = new File(fileUploadPath);
         if(!pFile.exists()){
             pFile.mkdirs();
         }
@@ -68,12 +70,11 @@ public class FileController {
             String suffix = filename.substring(filename.lastIndexOf("."));
 
             String fileUUID = DateUtil.getCurrentDateStr() +suffix;
-            File imageFile = new File(parentPath+fileUUID);
+            File imageFile = new File(fileUploadPath+fileUUID);
             // 上传文件到磁盘
             file.transferTo(imageFile);
             // 数据库若不存在重复文件，则不删除刚才上传的文件
             url = "http://localhost:9090/files/" + fileUUID;
-
             // 存储数据库
             Files saveFile = new Files();
             saveFile.setName(filename);
@@ -84,8 +85,6 @@ public class FileController {
             fileMapper.insert(saveFile);
         }
         flushRedis(Constants.FILES_KEY);
-
-   //     FileUtils.copyInputStreamToFile(file.getInputStream(),imageFile);
 
         return R.ok().setData(url);
 
@@ -102,9 +101,9 @@ public class FileController {
     @GetMapping("/{fileUUID}")
     public void download(@PathVariable String fileUUID, HttpServletResponse response) throws IOException {
         // 根据文件的唯一标识码获取文件
-        String parent = System.getProperty("user.dir");//项目根工程路径
-        String parentPath = parent + fileUploadPath;
-        File uploadFile = new File(parentPath + fileUUID);
+        //String parent = System.getProperty("user.dir");//项目根工程路径
+       // String parentPath = parent + fileUploadPath;
+        File uploadFile = new File(fileUploadPath + fileUUID);
         // 设置输出流的格式
         ServletOutputStream os = response.getOutputStream();
         response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileUUID, "UTF-8"));

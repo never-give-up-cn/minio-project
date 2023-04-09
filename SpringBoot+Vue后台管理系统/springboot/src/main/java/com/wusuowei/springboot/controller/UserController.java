@@ -15,11 +15,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -47,10 +45,9 @@ public class UserController {
         // 新增或者更新
         UserDTO userDTO = userService.login(user);
         HashMap<String, Object> map = new HashMap<>();
-        map.put("token",userDTO.getToken());
-        map.put("user",userDTO);
-        map.put("menus",userDTO.getMenus());
-        map.put("roles",userDTO.getRole());
+        map.put("token", userDTO.getToken());
+        map.put("user", userDTO);
+        map.put("menus", userDTO.getMenus());
         return R.ok().setData(map);
     }
 
@@ -86,7 +83,7 @@ public class UserController {
     @GetMapping("/check")
     public R countByUsername(@RequestParam String username) {
         long count = userService.count(new LambdaQueryWrapper<User>().eq(User::getUsername, username));
-        if(count!=0){
+        if (count != 0) {
             return R.error("用户名已存在");
         }
         return R.ok();
@@ -104,12 +101,14 @@ public class UserController {
         // 新增或者更新
         userService.saveOrUpdate(user);
         UserRole userRole = new UserRole();
+
         userRole.setUserId(user.getId());
-        List<Long> collect = Arrays.stream(user.getRole().split(",")).map(Long::valueOf).collect(Collectors.toList());
-        for (Long rid : collect) {
-            userRole.setRoleId(rid);
-            userRoleService.save(userRole);
-        }
+        userRole.setRoleId(Long.valueOf(user.getRole()));
+        //把原来的关系删了
+        userRoleService.remove(new LambdaQueryWrapper<UserRole>().eq(UserRole::getUserId,userRole.getUserId()));
+        //在进行添加
+        userRoleService.save(userRole);
+
         return R.ok();
     }
 
@@ -141,7 +140,7 @@ public class UserController {
      * @date 2023/03/24 21:10
      */
     @PostMapping("/del/batch")
-    public R deleteBatch(@RequestBody List<Integer> ids){
+    public R deleteBatch(@RequestBody List<Integer> ids) {
         userService.removeBatchByIds(ids);
         return R.ok();
     }
@@ -186,7 +185,7 @@ public class UserController {
     }
 
     @PostMapping("/password")
-    public R password(@RequestBody UserPasswordDTO userPasswordDTO){
+    public R password(@RequestBody UserPasswordDTO userPasswordDTO) {
         userPasswordDTO.setPassword(SecureUtil.md5(userPasswordDTO.getPassword()));
         userPasswordDTO.setNewPassword(SecureUtil.md5(userPasswordDTO.getNewPassword()));
         try {

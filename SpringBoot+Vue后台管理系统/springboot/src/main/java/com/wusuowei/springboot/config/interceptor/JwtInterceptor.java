@@ -11,7 +11,9 @@ import com.wusuowei.springboot.constant.Constants;
 import com.wusuowei.springboot.exception.ServiceException;
 import com.wusuowei.springboot.model.po.User;
 import com.wusuowei.springboot.service.UserService;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.AntPathMatcher;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 
@@ -23,13 +25,23 @@ public class JwtInterceptor implements HandlerInterceptor {
     @Autowired
     private UserService userService;
 
+    private AntPathMatcher matcher = new AntPathMatcher();
+
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
-        String token = request.getHeader("token");
-        // 如果不是映射到方法直接通过
-        if(!(handler instanceof HandlerMethod)){
+        if(request.getMethod().equals("OPTIONS")){
             return true;
-        } else {
+        }
+        String token = request.getHeader("token");
+        if (StringUtils.isBlank(token)) {
+            token = request.getParameter("token");
+        }
+        boolean isMapToMethod = handler instanceof HandlerMethod;
+        boolean isStaticFile = matcher.match("/files/**", request.getRequestURI());
+        // 如果不是映射到方法直接通过
+        if (!isMapToMethod && !isStaticFile) {
+            return true;
+        } else if (isMapToMethod && !isStaticFile) {
             HandlerMethod h = (HandlerMethod) handler;
             AuthAccess authAccess = h.getMethodAnnotation(AuthAccess.class);
             if (authAccess != null) {

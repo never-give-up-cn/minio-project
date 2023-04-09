@@ -28,6 +28,7 @@ public class User implements Serializable {
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
+
     @ApiModelProperty(value = "用户名")
     @TableField("username")
     private String username;

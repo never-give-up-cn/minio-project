@@ -61,7 +61,7 @@ public class RoleController {
                       @RequestParam Integer pageSize) {
         QueryWrapper<Role> queryWrapper = new QueryWrapper<>();
         queryWrapper.like("name", name);
-        queryWrapper.orderByDesc("id");
+        queryWrapper.orderByAsc("id");
         return R.ok().setData(roleService.page(new Page<>(pageNum, pageSize), queryWrapper));
     }
 
