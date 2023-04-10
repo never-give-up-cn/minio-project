@@ -8,6 +8,7 @@
     <artifactId>security_oauth_parent</artifactId>
     <packaging>pom</packaging>
     <version>1.0-SNAPSHOT</version>
+
     <modules>
         <module>security_oauth_server</module>
         <module>security_oauth_resouce</module>
