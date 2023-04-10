@@ -6,11 +6,12 @@ import org.springframework.security.config.annotation.web.reactive.EnableWebFlux
 import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.web.server.SecurityWebFilterChain;
 
+
 /**
- * @description 安全配置类
- * @author Mr.M
- * @date 2022/9/27 12:07
- * @version 1.0
+ * @description 安全配置
+ * @author LGY
+ * @date 2023/04/10 21:45
+ * @version 1.0.0
  */
 @EnableWebFluxSecurity
 @Configuration

@@ -25,11 +25,12 @@ import java.util.List;
 import java.util.Properties;
 import java.util.Set;
 
+
 /**
- * @author Mr.M
- * @version 1.0
- * @description 网关认证过虑器
- * @date 2022/9/27 12:10
+ * @description 网关身份验证筛选器
+ * @author LGY
+ * @date 2023/04/10 21:44
+ * @version 1.0.0
  */
 @Component
 @Slf4j
