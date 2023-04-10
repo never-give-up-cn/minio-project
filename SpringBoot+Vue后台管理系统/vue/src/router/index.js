@@ -142,9 +142,12 @@ router.beforeEach( (to, from, next) => {
     // 未找到路由的情况
     if (!to.matched.length) {
         const storeMenus = localStorage.getItem("menus")
-        if (storeMenus) {
+        const token = localStorage.getItem("token")
+        if (storeMenus&&token) {
+            next("/front")
+        } else if(storeMenus&&!token){
             next("/404")
-        } else {
+        }else{
             // 跳回登录页面
             next("/login")
         }

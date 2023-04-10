@@ -40,7 +40,7 @@
         name: "Person",
         data() {
             return {
-                uploadHeaders: {"token": this.$store.state.uploadHeaders},
+                uploadHeaders: {token: this.$store.state.uploadHeaders},
                 form: {},
                 user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {}
             }

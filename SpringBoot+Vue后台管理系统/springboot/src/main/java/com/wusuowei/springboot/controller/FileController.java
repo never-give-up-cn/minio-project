@@ -174,7 +174,10 @@ public class FileController {
         flushRedis(Constants.FILES_KEY);
         return R.ok();
     }
-
+    @GetMapping("/detail/{id}")
+    public R getById(@PathVariable Integer id) {
+        return R.ok().setData(fileMapper.selectById(id));
+    }
     @PostMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
         // select * from sys_file where id in (id,id,id...)
