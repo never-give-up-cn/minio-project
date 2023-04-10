@@ -10,14 +10,11 @@ export default new Vuex.Store({
     }
   },
   getters: {
-    GET_USER(state){
-      return state.user.username
-    }
   },
   mutations: {
-    setUser (state, user) {
+    login (state, user) {
       state.user = user
-      //sessionStorage.setItem('user', JSON.stringify(user))
+      window.localStorage.setItem('user', JSON.stringify(user))
     }
   },
   actions: {

@@ -59,8 +59,7 @@
                             .then(res => {
                                 if(res.code===200){
                                     console.log(res);
-                                    sessionStorage.setItem("user",JSON.stringify(res.data))
-                                    this.$store.commit("setUser",res.data)
+                                    this.$store.commit("login",res.data)
                                    // sessionStorage.setItem("token",res.data.token)
                                     //使用vue-router 路由到指定页面，该方式称之为编程式导航
                                     this.$router.replace("/index")

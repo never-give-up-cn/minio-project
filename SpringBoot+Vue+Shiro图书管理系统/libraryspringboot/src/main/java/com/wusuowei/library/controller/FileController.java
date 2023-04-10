@@ -29,7 +29,7 @@ import java.net.URLEncoder;
 @Api(value = "文件管理接口", tags = "文件管理接口")
 public class FileController {
 
-    private String fileUploadPath = "\\SpringBoot+Vue+Shiro图书管理系统\\libraryspringboot\\src\\resources\\static\\file\\";
+    private String fileUploadPath = "\\SpringBoot+Vue+Shiro图书管理系统\\libraryspringboot\\src\\main\\resources\\static\\file\\";
 
     @PostMapping("/upload")
     public R uploadImage(@RequestParam MultipartFile file) throws Exception {

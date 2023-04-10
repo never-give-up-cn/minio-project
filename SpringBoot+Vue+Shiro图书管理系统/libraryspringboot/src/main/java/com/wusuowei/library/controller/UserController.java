@@ -1,7 +1,6 @@
 package com.wusuowei.library.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.wusuowei.library.constant.Constants;
 import com.wusuowei.library.model.po.User;
 import com.wusuowei.library.service.UserService;
 import com.wusuowei.library.utils.R;
@@ -9,6 +8,9 @@ import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.HtmlUtils;
+
+import javax.servlet.http.HttpSession;
 
 /**
  * <p>
@@ -27,12 +29,24 @@ public class UserController {
 
     // 用户登录
     @PostMapping("/login")
-    public R login(@RequestBody User user) {
-        boolean flag = userService.login(user);
-        if(!flag){
-            return R.error(Constants.CODE_USER,"登录失败");
+    public R login(@RequestBody User requestUser, HttpSession session) {
+//        boolean flag = userService.login(user);
+//        if(!flag){
+//            return R.error(Constants.CODE_USER,"登录失败");
+//        }
+//        return R.ok().setData(user);
+        String username = requestUser.getUsername();
+        username = HtmlUtils.htmlEscape(username);
+
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<User>().eq(User::getUsername, username);
+        wrapper.eq(User::getPassword,requestUser.getPassword());
+        User user = userService.getOne(wrapper);
+        if (null == user) {
+            return  R.error(400,"登录失败");
+        } else {
+            session.setAttribute("user", user);
+            return  R.ok("登录成功").setData(user);
         }
-        return R.ok().setData(user);
     }
 
 

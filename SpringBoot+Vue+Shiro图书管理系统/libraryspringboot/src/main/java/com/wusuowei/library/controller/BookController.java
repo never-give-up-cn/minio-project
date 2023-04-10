@@ -55,4 +55,12 @@ public class BookController {
             return list();
         }
     }
+
+    @GetMapping("/search")
+    public R findPage(@RequestParam String keywords){
+        LambdaQueryWrapper<Book> wrapper = new LambdaQueryWrapper<>();
+        wrapper.like(Book::getTitle,keywords).or().like(Book::getAuthor,keywords);
+        List<Book> list = bookService.list(wrapper);
+        return R.ok().setData(list);
+    }
 }

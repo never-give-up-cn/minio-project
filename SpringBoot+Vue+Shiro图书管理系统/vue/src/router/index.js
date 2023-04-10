@@ -9,7 +9,7 @@ const router =  new Router({
   mode:"history",
   routes: [
     {
-      path: '/home',
+      path: '/',
       name: 'Home',
       component: ()=>import('@/components/Home'),
       // home页面并不需要被访问
