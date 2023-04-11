@@ -8,9 +8,12 @@ spring:
     name: springboot
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/springboot-vue?serverTimezone=UTC&userUnicode=true&useSSL=false
+    url: jdbc:mysql://localhost:3306/springboot-vue?serverTimezone=Asia/Shanghai&userUnicode=true&useSSL=false
     username: root
     password: mysql
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
   redis:
     host: 127.0.0.1
     port: 6379

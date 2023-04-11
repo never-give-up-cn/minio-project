@@ -61,22 +61,6 @@ export default {
       this.content = content
       this.viewDialogVis = true
     },
-    // 绑定@imgAdd event
-    imgAdd(pos, $file) {
-      let $vm = this.$refs.md
-      // 第一步.将图片上传到服务器.
-      const formData = new FormData();
-      formData.append('file', $file);
-      axios({
-        url: 'http://localhost:9090/file/upload',
-        method: 'post',
-        data: formData,
-        headers: {'Content-Type': 'multipart/form-data'},
-      }).then((res) => {
-        // 第二步.将返回的url替换到文本原位置![...](./0) -> ![...](url)
-        $vm.$img2Url(pos, res.data);
-      })
-    },
     load() {
       this.request.get("/article/page", {
         params: {
@@ -85,7 +69,6 @@ export default {
           name: this.name,
         }
       }).then(res => {
-
         this.tableData = res.data.records
         this.total = res.data.total
 

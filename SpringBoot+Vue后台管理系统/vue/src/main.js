@@ -9,6 +9,12 @@ import request from "@/util/request";
 import * as echarts from 'echarts'
 import 'default-passive-events'
 
+// main.js全局注册
+import mavonEditor from 'mavon-editor'
+import 'mavon-editor/dist/css/index.css'
+// use
+Vue.use(mavonEditor)
+
 Vue.config.productionTip = false
 Vue.prototype.request = request
 Vue.use(ElementUI,{size:"small"});

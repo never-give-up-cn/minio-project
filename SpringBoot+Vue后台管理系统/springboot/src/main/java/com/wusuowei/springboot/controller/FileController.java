@@ -50,8 +50,6 @@ public class FileController {
     @PostMapping("/upload")
     public R uploadImage(@RequestParam MultipartFile file) throws Exception {
 
-
-
         File pFile = new File(fileUploadPath);
         if(!pFile.exists()){
             pFile.mkdirs();

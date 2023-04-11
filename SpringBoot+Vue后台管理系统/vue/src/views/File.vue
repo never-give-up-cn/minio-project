@@ -180,16 +180,7 @@
                 })
             },
             lookonline(url){
-                //先请求一次，判断token是否有效，有效再允许预览，但是这样头像就看不到了，前台图片也是如此
-                // const filename = url.substring(url.lastIndexOf('/') + 1)
-                // this.request.get("http://localhost:9090/files/" + filename).then(res=>{
-                //     console.log(res)
-                //     var preurl = url
-                //     console.log(preurl)
-                //     window.open('http://127.0.0.1:8012/onlinePreview?url='+encodeURIComponent(Base64.encode(preurl)));
-                // })
                 window.open('http://127.0.0.1:8012/onlinePreview?url='+encodeURIComponent(Base64.encode(url)));
-
             }
         }
     }
