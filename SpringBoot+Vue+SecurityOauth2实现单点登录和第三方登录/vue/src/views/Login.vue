@@ -35,10 +35,10 @@
                             </el-button>
                         </el-form-item>
                         <span>
-                <a href="http://localhost:8160/auth/oauth/login/wechat_open"><img src="../assets/img/weixin.png" width="40"
-                                                                             height="40"/></a>
-                <a style="margin-left: 10px" href="javascript:void(0);"><img src="../assets/img/QQ.png" width="40"
-                                                                             height="40"/></a>
+                <a href="http://localhost:8160/auth/oauth/login/wechat_open">
+                    <img src="../assets/img/weixin.png" width="40" height="40"/></a>
+                <a style="margin-left: 10px" href="javascript:void(0);">
+                    <img src="../assets/img/QQ.png" width="40" height="40"/></a>
                 <a style="margin-left: 10px" href="http://localhost:8160/auth/oauth/login/gitee"><img
                         src="../assets/img/gitee.png" width="40" height="40"/></a>
                 <el-link id="sign" style="position: relative;left: 150px;bottom:10px" type="primary"
@@ -70,8 +70,7 @@
                                           v-model="form.checkcode"
                                           style="width: 220px"></el-input>
                                 <el-button style="float: right" :disabled="disabled" @click="getEmailCode">{{
-                                        valiBtn
-                                    }}
+                                    valiBtn }}
                                 </el-button>
                             </el-form-item>
                             <!--                            <el-link id="emailcode" ref="emailLink"-->
@@ -84,8 +83,9 @@
                             </el-button>
                         </el-form-item>
                         <span>
-                <a href="http://localhost:8160/auth/oauth/login/wechat_open"><img src="../assets/img/weixin.png" width="40"
-                                                                             height="40"/></a>
+                <a href="http://localhost:8160/auth/oauth/login/wechat_open"><img src="../assets/img/weixin.png"
+                                                                                  width="40"
+                                                                                  height="40"/></a>
                 <a style="margin-left: 10px" href="javascript:void(0);"><img src="../assets/img/QQ.png" width="40"
                                                                              height="40"/></a>
                 <a style="margin-left: 10px" href="http://localhost:8160/auth/oauth/login/gitee"><img
@@ -120,6 +120,7 @@
                 }
             };
             return {
+                //请求后端的表单数据
                 usernamejson: {
                     username: '',
                     grant_type: 'password',
@@ -148,7 +149,7 @@
                 flag: true,//登录成功后台跳转到登录页就不显示登录组件
                 showLoginType: 1,//切换登录方式
                 activeName: 'first',
-               // getcheckcodeflag: true, //防止频繁申请验证码
+                // getcheckcodeflag: true, //防止频繁申请验证码
             }
         },
         methods: {
@@ -178,14 +179,15 @@
                         // 勾选了需要记住密码设置在 cookie 中设置记住用户名和密码
                         this.$message.success('登录成功')
                         if (this.checked) {
-                            Cookies.set("username", this.form.username, {expires: 30});//设置30天
-                            Cookies.set("password", encrypt(this.form.password), {expires: 30});
-                            Cookies.set("token", res.access_token, {expires: 30});//设置30天
+                            Cookies.set("username", this.form.username, {expires: 30})//设置30天
+                            Cookies.set("password", encrypt(this.form.password), {expires: 30})
+                            localStorage.setItem("token",res.access_token)
+                           // Cookies.set("token", res.access_token, {expires: 30});//设置30天
                         } else {
                             // 否则移除
-                            Cookies.remove("username");
-                            Cookies.remove("password");
-                            Cookies.set("token", res.access_token, {expires: 1});//设置30天
+                            Cookies.remove("username")
+                            Cookies.remove("password")
+                            //Cookies.set("token", res.access_token, {expires: 1});//设置30天
                         }
                         this.$router.replace("/index")
                     }
@@ -299,7 +301,7 @@
         created() {
             //第三方登录，用户点击登录后，跳转到登录页，登录页面对路由进行判断，然后进行登录获取token
             let authType = this.$route.query.authType
-            if (authType === 'wx' || authType === 'gitee') {
+            if (authType === 'wx' || authType === 'gitee' || authType === 'wechat_open') {
                 this.form.authType = this.$route.query.authType
                 this.form.unionId = this.$route.query.unionId
                 this.login()

@@ -21,6 +21,12 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * @description 第三方授权登录
+ * @author LGY
+ * @date 2023/04/11 18:57
+ * @version 1.0.0
+ */
 @Controller
 @RequestMapping("/oauth")
 public class RestAuthController {

@@ -42,33 +42,30 @@
         },
         methods: {
             getUserInfo() {
-                const user = JSON.parse(localStorage.getItem("user"))
-                this.user.nickname = user.nickName
-                console.log(user)
+                getUser().then(res => {
+                    console.log(res)
+                    this.user.nickname = res.data.nickname
+                    this.user.address = res.data.address
+                    this.user.text = res.data.text
+                    this.user.qq = res.data.qq
+                    this.user.url = res.data.url
+                }).catch(res=>{
+                    console.log(res)
+                    this.$message.error("没有权限")
+                    this.$router.replace("/login")
+                })
+
             },
             logout() {
                 localStorage.clear()
-                Cookies.remove("username");
-                Cookies.remove("password");
-                Cookies.remove("token");
+                Cookies.remove("username")
+                Cookies.remove("password")
+                localStorage.clear()
                 this.$router.replace("/login")
             },
         },
         created() {
-            getUser().then(res => {
-                console.log(res)
-                // if (res.code!==401) {
-                //     this.user.username = JSON.parse(res.data).username
-                //     localStorage.setItem("user", res.data)
-                // }
-            }).catch(res=>{
-                // console.log(res)
-                // this.$message.error(res.response.data.msg)
-                console.log(res)
-                this.$message.error("没有权限")
-                this.$router.replace("/login")
-            })
-            //this.user.username = localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")).username : ''
+            this.user.username = Cookies.get("username")
         },
     }
 </script>

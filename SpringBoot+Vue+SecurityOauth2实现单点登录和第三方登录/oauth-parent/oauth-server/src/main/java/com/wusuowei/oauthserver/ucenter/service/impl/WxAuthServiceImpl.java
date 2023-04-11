@@ -10,12 +10,17 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-@Service("wx_authservice")
+/**
+ * @description 微信认证
+ * @author LGY
+ * @date 2023/04/11 18:58
+ * @version 1.0.0
+ */
+@Service("wechat_open_authservice")
 public class WxAuthServiceImpl implements AuthService {
 
     @Autowired
     UserMapper userMapper;
-
 
     //微信认证方法
     @Override

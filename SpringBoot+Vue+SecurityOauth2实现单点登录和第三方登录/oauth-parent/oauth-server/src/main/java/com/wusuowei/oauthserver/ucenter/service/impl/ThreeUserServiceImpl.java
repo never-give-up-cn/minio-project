@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 
 
 /**
- * @description 身份认证接口
+ * @description 第三方授权登录时，将用户信息保存到数据库中
  * @author LGY
  * @date 2023/03/31 17:20
  * @version 1.0.0

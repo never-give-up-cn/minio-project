@@ -7,7 +7,7 @@ import java.util.UUID;
 
 
 /**
- * @description uuid生成器
+ * @description uuid生成器，生成key
  * @author LGY
  * @date 2023/04/04 14:28
  * @version 1.0.0

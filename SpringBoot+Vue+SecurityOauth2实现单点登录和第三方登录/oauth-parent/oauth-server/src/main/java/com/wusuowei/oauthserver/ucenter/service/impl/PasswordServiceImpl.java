@@ -15,6 +15,12 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
+/**
+ * @description 用户名密码认证
+ * @author LGY
+ * @date 2023/04/11 18:58
+ * @version 1.0.0
+ */
 @Service("password_authservice")
 public class PasswordServiceImpl implements AuthService {
 

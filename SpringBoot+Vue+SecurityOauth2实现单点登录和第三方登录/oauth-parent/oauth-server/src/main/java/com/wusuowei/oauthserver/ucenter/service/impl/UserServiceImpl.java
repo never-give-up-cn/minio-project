@@ -27,12 +27,12 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+
 /**
- * <p>
- * 用户表 服务实现类
- * </p>
- *
- * @author lgy
+ * @description 认证中心入口
+ * @author LGY
+ * @date 2023/04/11 18:59
+ * @version 1.0.0
  */
 @Slf4j
 @Service

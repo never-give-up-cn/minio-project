@@ -3,7 +3,7 @@
         <el-form ref="loginForm" class="login-box" :model="form" status-icon :rules="rules" label width=" 80px" style="background-color: #fff;border-radius: 10px;position: relative;top:100px">
             <h3 class="login-title">欢迎注册</h3>
             <el-form-item  prop="username">
-                <el-input prefix-icon="el-icon-user"  type="text" placeholder=" 请输入用户名" v-model="form.username"/>
+                <el-input prefix-icon="el-icon-user"  type="text" placeholder=" 推荐使用电话号码和邮箱" v-model="form.username"/>
             </el-form-item>
             <el-form-item prop="password">
                 <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码" v-model=" form.password"/>
@@ -34,7 +34,7 @@
         data() {
             var checkUsername = (rule, value, callback) => {
                 if (value) {
-                    this.request.get("/user/check?" + "username=" + value).then(res => {
+                    this.request.get("/auth/user/check?" + "username=" + value).then(res => {
                         if(res.code!==200){
                             return callback(new Error(res.msg));
                         }else {
@@ -58,11 +58,11 @@
                     password: '',
                     checkPass: '',
                 },
-// 表单验证， 需要在el-form-item- 元素中增加prop属性
+                // 表单验证， 需要在el-form-item- 元素中增加prop属性
                 rules: {
                     username: [
                         {required: true, message: '用户名不可为空', trigger: 'blur'},
-                        {min: 3, max: 10, message: '长度在 3 到 5 个字符', trigger: 'blur'},
+                        {min: 3, max: 20, message: '长度在 3 到 20 个字符', trigger: 'blur'},
                         {validator: checkUsername, trigger: 'blur'}
                     ],
                     password: [
@@ -86,7 +86,7 @@
                 //为表单绑定验证功能
                 this.$refs [formName].validate((valid) => {
                     if (valid) {
-                        this.request.post('/user/register', {
+                        this.request.post('/auth/user/register', {
                             username: this.form.username,
                             password: this.form.password
                         })

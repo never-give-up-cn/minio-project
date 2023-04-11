@@ -30,12 +30,14 @@ public class PicCheckCodeServiceImpl extends AbstractCheckCodeService implements
     @Autowired
     private DefaultKaptcha kaptcha;
 
+    //生成随机数
     @Resource(name="NumberLetterCheckCodeGenerator")
     @Override
     public void setCheckCodeGenerator(CheckCodeGenerator checkCodeGenerator) {
         this.checkCodeGenerator = checkCodeGenerator;
     }
 
+    //生成key
     @Resource(name="UUIDKeyGenerator")
     @Override
     public void setKeyGenerator(KeyGenerator keyGenerator) {
@@ -43,6 +45,7 @@ public class PicCheckCodeServiceImpl extends AbstractCheckCodeService implements
     }
 
 
+    //用redis进行存储
     @Resource(name="RedisCheckCodeService")
     @Override
     public void setCheckCodeStore(CheckCodeStore checkCodeStore) {

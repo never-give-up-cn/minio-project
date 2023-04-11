@@ -6,7 +6,7 @@ import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
-import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.server.reactive.ServerHttpResponse;
@@ -34,7 +34,8 @@ import java.util.Set;
  */
 @Component
 @Slf4j
-public class GatewayAuthFilter implements GlobalFilter, Ordered {
+@Order(0)
+public class GatewayAuthFilter implements GlobalFilter {
 
 
     //白名单
@@ -48,10 +49,10 @@ public class GatewayAuthFilter implements GlobalFilter, Ordered {
             Properties properties = new Properties();
             properties.load(resourceAsStream);
             Set<String> strings = properties.stringPropertyNames();
-            whitelist= new ArrayList<>(strings);
+            whitelist = new ArrayList<>(strings);
 
         } catch (Exception e) {
-            log.error("加载/security-whitelist.properties出错:{}",e.getMessage());
+            log.error("加载/security-whitelist.properties出错:{}", e.getMessage());
             e.printStackTrace();
         }
 
@@ -76,7 +77,7 @@ public class GatewayAuthFilter implements GlobalFilter, Ordered {
         //检查token是否存在
         String token = getToken(exchange);
         if (StringUtils.isBlank(token)) {
-            return buildReturnMono("没有认证",exchange);
+            return buildReturnMono("没有认证", exchange);
         }
         //判断是否是有效的token
         OAuth2AccessToken oAuth2AccessToken;
@@ -85,12 +86,12 @@ public class GatewayAuthFilter implements GlobalFilter, Ordered {
 
             boolean expired = oAuth2AccessToken.isExpired();
             if (expired) {
-                return buildReturnMono("认证令牌已过期",exchange);
+                return buildReturnMono("认证令牌已过期", exchange);
             }
             return chain.filter(exchange);
         } catch (InvalidTokenException e) {
             log.info("认证令牌无效: {}", token);
-            return buildReturnMono("认证令牌无效",exchange);
+            return buildReturnMono("认证令牌无效", exchange);
         }
 
     }
@@ -111,8 +112,6 @@ public class GatewayAuthFilter implements GlobalFilter, Ordered {
     }
 
 
-
-
     private Mono<Void> buildReturnMono(String error, ServerWebExchange exchange) {
         ServerHttpResponse response = exchange.getResponse();
         String jsonString = JSON.toJSONString(new RestErrorResponse(error));
@@ -123,9 +122,4 @@ public class GatewayAuthFilter implements GlobalFilter, Ordered {
         return response.writeWith(Mono.just(buffer));
     }
 
-
-    @Override
-    public int getOrder() {
-        return 0;
-    }
 }

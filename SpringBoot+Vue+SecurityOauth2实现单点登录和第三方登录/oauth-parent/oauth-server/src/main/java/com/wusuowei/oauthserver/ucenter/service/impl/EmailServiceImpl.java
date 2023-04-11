@@ -15,6 +15,12 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
+/**
+ * @description 邮件认证
+ * @author LGY
+ * @date 2023/04/11 18:57
+ * @version 1.0.0
+ */
 @Service("email_authservice")
 public class EmailServiceImpl implements AuthService {
 
@@ -46,19 +52,10 @@ public class EmailServiceImpl implements AuthService {
         //邮箱
         String email = authParamsVo.getEmail();
         //从数据库查询用户信息
-        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getEmail, email));
+        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getEmail, email).or().eq(User::getUsername,email));
         if (user == null) {
-            user = new User();
-            user.setEmail(email);
-            user.setUsername(email);
-            user.setNickName(email);
-            user.setLoginDate(LocalDateTime.now());
-            userMapper.insert(user);
-            UserExt xcUserExt = new UserExt();
-            BeanUtils.copyProperties(user,xcUserExt);
-            return xcUserExt;
+            throw new RuntimeException("用户不存在");
         }
-        //比对密码
         user.setLoginDate(LocalDateTime.now());
         userMapper.updateById(user);
         UserExt xcUserExt = new UserExt();
