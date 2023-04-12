@@ -8,4 +8,6 @@ public interface Constants {
     int CODE_500 = 500; // 系统错误
     int CODE_USER = 600; // 用户业务异常
 
+
+    String captcha_KEY = "captcha";
 }
