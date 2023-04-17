@@ -1,4 +1,4 @@
-package com.wusuowei.shiro_jwt.model.po;
+package com.wusuowei.shiro_jwt_vue.model.po;
 
 import com.baomidou.mybatisplus.annotation.*;
 import io.swagger.annotations.ApiModel;

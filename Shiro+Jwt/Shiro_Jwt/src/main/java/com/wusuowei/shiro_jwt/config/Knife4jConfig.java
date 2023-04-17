@@ -1,4 +1,4 @@
-package com.wusuowei.shiro_jwt.config;
+package com.wusuowei.shiro_jwt_vue.config;
 
 import com.github.xiaoymin.knife4j.spring.annotations.EnableKnife4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -30,7 +30,7 @@ public class Knife4jConfig {
                 .useDefaultResponseMessages(false)
                 .apiInfo(apiInfo())
                 .select()
-                .apis(RequestHandlerSelectors.basePackage("com.wusuowei.shiro_jwt"))
+                .apis(RequestHandlerSelectors.basePackage("com.wusuowei.shiro_jwt_vue"))
                 .paths(PathSelectors.any())
                 .build();
     }

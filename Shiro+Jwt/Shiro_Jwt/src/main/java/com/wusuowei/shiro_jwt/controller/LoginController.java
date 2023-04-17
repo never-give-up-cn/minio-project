@@ -1,10 +1,10 @@
-package com.wusuowei.shiro_jwt.controller;
+package com.wusuowei.shiro_jwt_vue.controller;
 
 
-import com.wusuowei.shiro_jwt.model.po.User;
-import com.wusuowei.shiro_jwt.service.UserService;
-import com.wusuowei.shiro_jwt.utils.JWTUtil;
-import com.wusuowei.shiro_jwt.utils.Result;
+import com.wusuowei.shiro_jwt_vue.model.po.User;
+import com.wusuowei.shiro_jwt_vue.service.UserService;
+import com.wusuowei.shiro_jwt_vue.utils.JWTUtil;
+import com.wusuowei.shiro_jwt_vue.utils.Result;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
 import org.springframework.util.DigestUtils;

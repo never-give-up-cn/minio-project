@@ -1,7 +1,7 @@
-package com.wusuowei.shiro_jwt.config;
+package com.wusuowei.shiro_jwt_vue.config;
 
-import com.wusuowei.shiro_jwt.filter.JWTFilter;
-import com.wusuowei.shiro_jwt.shiro.MyRealm;
+import com.wusuowei.shiro_jwt_vue.filter.JWTFilter;
+import com.wusuowei.shiro_jwt_vue.shiro.MyRealm;
 import org.apache.shiro.mgt.DefaultSessionStorageEvaluator;
 import org.apache.shiro.mgt.DefaultSubjectDAO;
 import org.apache.shiro.spring.LifecycleBeanPostProcessor;

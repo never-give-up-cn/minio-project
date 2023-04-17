@@ -1,4 +1,4 @@
-package com.wusuowei.shiro_jwt.utils;
+package com.wusuowei.shiro_jwt_vue.utils;
 
 import lombok.Data;
 

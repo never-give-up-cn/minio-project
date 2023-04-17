@@ -1,9 +1,9 @@
-package com.wusuowei.shiro_jwt;
+package com.wusuowei.shiro_jwt_vue;
 
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-@MapperScan("com.wusuowei.shiro_jwt.mapper")
+@MapperScan("com.wusuowei.shiro_jwt_vue.mapper")
 @SpringBootApplication
 public class ShiroJwtApplication {
 

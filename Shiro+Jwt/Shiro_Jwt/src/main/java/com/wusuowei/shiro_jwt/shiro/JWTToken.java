@@ -1,4 +1,4 @@
-package com.wusuowei.shiro_jwt.shiro;
+package com.wusuowei.shiro_jwt_vue.shiro;
 
 import org.apache.shiro.authc.AuthenticationToken;
 

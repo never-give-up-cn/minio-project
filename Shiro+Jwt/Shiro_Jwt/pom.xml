@@ -104,7 +104,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot.version}</version>
                 <configuration>
-                    <mainClass>com.wusuowei.shiro_jwt.ShiroJwtApplication</mainClass>
+                    <mainClass>com.wusuowei.shiro_jwt_vue.ShiroJwtApplication</mainClass>
                     <skip>true</skip>
                 </configuration>
                 <executions>

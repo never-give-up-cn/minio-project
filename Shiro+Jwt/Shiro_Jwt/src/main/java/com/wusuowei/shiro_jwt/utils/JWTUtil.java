@@ -1,4 +1,4 @@
-package com.wusuowei.shiro_jwt.utils;
+package com.wusuowei.shiro_jwt_vue.utils;
 
 
 import com.auth0.jwt.JWT;
@@ -6,7 +6,7 @@ import com.auth0.jwt.JWTVerifier;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTDecodeException;
 import com.auth0.jwt.interfaces.DecodedJWT;
-import com.wusuowei.shiro_jwt.model.po.User;
+import com.wusuowei.shiro_jwt_vue.model.po.User;
 
 import java.io.UnsupportedEncodingException;
 import java.util.Date;

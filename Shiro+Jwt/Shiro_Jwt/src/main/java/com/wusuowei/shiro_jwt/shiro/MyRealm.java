@@ -1,13 +1,13 @@
-package com.wusuowei.shiro_jwt.shiro;
+package com.wusuowei.shiro_jwt_vue.shiro;
 
 
-import com.wusuowei.shiro_jwt.model.po.Menu;
-import com.wusuowei.shiro_jwt.model.po.Role;
-import com.wusuowei.shiro_jwt.model.po.User;
-import com.wusuowei.shiro_jwt.service.MenuService;
-import com.wusuowei.shiro_jwt.service.RoleService;
-import com.wusuowei.shiro_jwt.service.UserService;
-import com.wusuowei.shiro_jwt.utils.JWTUtil;
+import com.wusuowei.shiro_jwt_vue.model.po.Menu;
+import com.wusuowei.shiro_jwt_vue.model.po.Role;
+import com.wusuowei.shiro_jwt_vue.model.po.User;
+import com.wusuowei.shiro_jwt_vue.service.MenuService;
+import com.wusuowei.shiro_jwt_vue.service.RoleService;
+import com.wusuowei.shiro_jwt_vue.service.UserService;
+import com.wusuowei.shiro_jwt_vue.utils.JWTUtil;
 import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.AuthenticationInfo;
 import org.apache.shiro.authc.AuthenticationToken;

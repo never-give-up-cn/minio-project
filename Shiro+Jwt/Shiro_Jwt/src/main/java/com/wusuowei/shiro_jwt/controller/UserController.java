@@ -1,8 +1,8 @@
-package com.wusuowei.shiro_jwt.controller;
+package com.wusuowei.shiro_jwt_vue.controller;
 
 
-import com.wusuowei.shiro_jwt.service.UserService;
-import com.wusuowei.shiro_jwt.utils.Result;
+import com.wusuowei.shiro_jwt_vue.service.UserService;
+import com.wusuowei.shiro_jwt_vue.utils.Result;
 import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;

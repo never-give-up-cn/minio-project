@@ -1,7 +1,7 @@
-package com.wusuowei.shiro_jwt.config;
+package com.wusuowei.shiro_jwt_vue.config;
 
 
-import com.wusuowei.shiro_jwt.utils.Result;
+import com.wusuowei.shiro_jwt_vue.utils.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.ShiroException;
 import org.apache.shiro.authz.UnauthenticatedException;

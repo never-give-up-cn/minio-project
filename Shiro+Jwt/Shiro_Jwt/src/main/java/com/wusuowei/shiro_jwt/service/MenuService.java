@@ -1,7 +1,7 @@
-package com.wusuowei.shiro_jwt.service;
+package com.wusuowei.shiro_jwt_vue.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.wusuowei.shiro_jwt.model.po.Menu;
+import com.wusuowei.shiro_jwt_vue.model.po.Menu;
 
 import java.util.List;
 import java.util.Set;

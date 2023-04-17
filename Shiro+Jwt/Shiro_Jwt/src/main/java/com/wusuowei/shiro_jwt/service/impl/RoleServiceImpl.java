@@ -1,11 +1,11 @@
-package com.wusuowei.shiro_jwt.service.impl;
+package com.wusuowei.shiro_jwt_vue.service.impl;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.wusuowei.shiro_jwt.mapper.RoleMapper;
-import com.wusuowei.shiro_jwt.model.po.Role;
-import com.wusuowei.shiro_jwt.service.RoleService;
+import com.wusuowei.shiro_jwt_vue.mapper.RoleMapper;
+import com.wusuowei.shiro_jwt_vue.model.po.Role;
+import com.wusuowei.shiro_jwt_vue.service.RoleService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
