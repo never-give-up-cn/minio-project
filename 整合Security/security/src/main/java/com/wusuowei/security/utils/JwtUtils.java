@@ -9,12 +9,12 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.util.Date;
 
+
 /**
- * jwt加密和解密的工具类
- * @author java1234_小锋
- * @site www.java1234.com
- * @company Java知识分享网
- * @create 2019-08-13 上午 10:06
+ * @description jwt加密和解密的工具类
+ * @author LGY
+ * @date 2023/04/12 18:35
+ * @version 1.0.0
  */
 public class JwtUtils {
 
