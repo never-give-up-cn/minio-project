@@ -30,7 +30,7 @@ public class Knife4jConfig {
                 .useDefaultResponseMessages(false)
                 .apiInfo(apiInfo())
                 .select()
-                .apis(RequestHandlerSelectors.basePackage("com.example.demo"))
+                .apis(RequestHandlerSelectors.basePackage("com.wusuowei.shiro_jwt"))
                 .paths(PathSelectors.any())
                 .build();
     }
