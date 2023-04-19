@@ -15,19 +15,23 @@
         <result column="avatar_url" property="avatarUrl" />
     </resultMap>
 
+
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
         id, username, password, nickname, email, phonenumber, address, create_time, avatar_url
     </sql>
 
+    <update id="updatePassword" parameterType="com.wusuowei.shiro_jwt.model.vo.UserPasswordVo">
+        UPDATE sys_user
+        set password = #{newPassword}
+        where id = #{id}
+          and password = #{password}
+    </update>
 
-
-    <select id="getUser1" resultType="com.wusuowei.shiro_jwt.model.po.User">
-        select * from sys_user where id = #{id}
-    </select>
 
     <select id="findPage" resultMap="BaseResultMap">
-        SELECT *
+        SELECT
+        *
         FROM
         sys_user
         <where>
@@ -42,4 +46,5 @@
             </if>
         </where>
     </select>
+
 </mapper>

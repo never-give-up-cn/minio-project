@@ -15,23 +15,48 @@
                         <img src="../assets/logo.png" style="width: 20px;position: relative;top: 5px" alt="">
                         <b style="color:white" v-show="logoText">后台管理系统</b>
                     </div>
-                    <el-menu-item index="user">
-                        <i class="el-icon-menu"></i>
-                        <span slot="title">用户管理</span>
-                    </el-menu-item>
+                    <el-submenu index="1">
+                        <template slot="title">
+                            <i class="el-icon-location"></i>
+                            <span>权限管理</span>
+                        </template>
+                        <el-menu-item index="user">
+                            <i class="el-icon-user-solid"></i>
+                            <span slot="title">用户管理</span>
+                        </el-menu-item>
+                        <el-menu-item index="role">
+                            <i class="el-icon-user-solid"></i>
+                            <span slot="title">角色管理</span>
+                        </el-menu-item>
+                        <el-menu-item index="menu">
+                            <i class="el-icon-user-solid"></i>
+                            <span slot="title">菜单管理</span>
+                        </el-menu-item>
+                    </el-submenu>
                 </el-menu>
             </el-aside>
 
             <el-container>
                 <el-header style="font-size: 12px;border-bottom: 1px solid #ccc;line-height: 60px;display: flex">
-                    <div style="flex: 1; font-size: 20px">
+                    <div style="flex: 9; font-size: 20px">
                         <span :class="collapseBtnClass" style="cursor: pointer" @click="collapse"></span>
                     </div>
-                    <el-dropdown @command="handleCommand" style="width: 70px;cursor: pointer">
-                        <span>无所谓</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
+                    <el-dropdown @command="handleCommand" style="width: 100px;cursor: pointer;flex:1">
+                        <div style="display: inline-block">
+                            <img :src="user.avatarUrl" alt=""
+                                 style="width: 30px; border-radius: 50%; position: relative; top: 10px; right: 5px">
+                            <span>{{ user.nickname }}</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
+                        </div>
                         <el-dropdown-menu slot="dropdown">
-                            <el-dropdown-item>个人信息</el-dropdown-item>
-                            <el-dropdown-item command="signOut">退出</el-dropdown-item>
+                            <el-dropdown-item command="toPerson">
+                                <span style="display:inline-block;width:100%;text-decoration: none;">个人信息</span>
+                            </el-dropdown-item>
+                            <el-dropdown-item command="toEditPassword">
+                                <span style="display:inline-block;width:100%;text-decoration: none">修改密码</span>
+                            </el-dropdown-item>
+                            <el-dropdown-item command="signOut">
+                                <span style="display:inline-block;width:100%;text-decoration: none">退出</span>
+                            </el-dropdown-item>
                         </el-dropdown-menu>
                     </el-dropdown>
 
@@ -55,6 +80,7 @@
         name: 'HomeView',
         data() {
             return {
+                user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {},
                 menuList: [],
                 collapseBtnClass: 'el-icon-s-fold',
                 isCollapse: false,//是否隐藏导航栏
@@ -80,8 +106,18 @@
                     localStorage.clear()
                     console.log('登出后的路由', this.$router.getRoutes())
                     this.$router.push('/login')
+                }else if(command ==="toPerson"){
+                    this.$router.replace('/person')
+                }else if(command === "toEditPassword"){
+                    this.$router.replace('/password')
                 }
-            }
+            },
+            toPerson(){
+                this.$router.replace('/person')
+            },
+            toEditPassword(){
+                this.$router.replace('/password')
+            },
         },
         created() {
         }

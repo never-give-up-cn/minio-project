@@ -10,6 +10,7 @@ import lombok.Data;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * <p>
@@ -55,5 +56,7 @@ public class User implements Serializable {
     @TableField("avatar_url")
     private String avatarUrl;
 
+    @TableField(exist = false)
+    private List<Role> role;
 
 }

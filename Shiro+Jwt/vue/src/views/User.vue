@@ -28,17 +28,21 @@
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column prop="id" label="ID" width="80"></el-table-column>
             <el-table-column prop="username" label="用户名" width="60"></el-table-column>
-            <el-table-column prop="role" label="角色" width="140">
-
+            <el-table-column prop="role"
+                    label="角色"
+                    width="280">
+                <template slot-scope="scope">
+                        <div slot="reference" class="name-wrapper" >
+                            <el-tag style="margin-left: 5px" v-for="item in scope.row.role" size="medium">{{ item.name }}</el-tag>
+                        </div>
+                </template>
             </el-table-column>
             <el-table-column prop="nickname" label="昵称" width="120"></el-table-column>
             <el-table-column prop="email" width="160" label="邮箱"></el-table-column>
             <el-table-column prop="phonenumber" width="120" label="电话"></el-table-column>
             <el-table-column prop="address" label="地址"></el-table-column>
-            <el-table-column label="操作" width="400" align="center">
+            <el-table-column label="操作" width="280" align="center">
                 <template slot-scope="scope">
-                    <el-button type="primary" @click="lookCourse(scope.row.courses)" v-if="scope.row.role === '老师'">查看教授课程 <i class="el-icon-document"></i></el-button>
-                    <el-button type="warning" @click="lookStuCourse(scope.row.stuCourses)" v-if="scope.row.role === '学生'">查看已选课程 <i class="el-icon-document"></i></el-button>
                     <el-button type="success" @click="handleEdit(scope.row)">编辑 <i class="el-icon-edit"></i></el-button>
                     <el-popconfirm
                             class="ml-5"
@@ -70,10 +74,19 @@
                 <el-form-item label="用户名">
                     <el-input v-model="form.username" autocomplete="off"></el-input>
                 </el-form-item>
+
                 <el-form-item label="角色">
-                    <el-select v-model="form.role" placeholder="请选择角色">
-                        <el-option v-for="item in roles" :key="item.id" :label="item.name" :value="item.id"></el-option>
+                    <el-select v-model="form.role" multiple placeholder="请选择角色">
+                        <el-option
+                                v-for="item in roles"
+                                :key="item.value"
+                                :label="item.name"
+                                :value="item.id">
+                        </el-option>
                     </el-select>
+<!--                    <el-select v-model="form.role"  placeholder="请选择角色">-->
+<!--                        <el-option v-for="item in roles" :key="item.id" :label="item.name" :value="item.id"></el-option>-->
+<!--                    </el-select>-->
                 </el-form-item>
                 <el-form-item label="昵称">
                     <el-input v-model="form.nickname" autocomplete="off"></el-input>
@@ -156,6 +169,7 @@
             },
             //编辑对话框初始化
             handleEdit(row) {
+                row.role = row.role.map(k=>k.id)
                 this.form = row
                 this.dialogFormVisible = true
             },
@@ -214,10 +228,9 @@
                         this.tableData = res.data.records
                     }
                 })
-
-                // this.request.get("/role").then(res=>{
-                //     this.roles = res.data
-                // })
+                this.request.get("/role").then(res=>{
+                    this.roles = res.data
+                })
             },
             handleSizeChange(pageSize) {
                 console.log(pageSize)

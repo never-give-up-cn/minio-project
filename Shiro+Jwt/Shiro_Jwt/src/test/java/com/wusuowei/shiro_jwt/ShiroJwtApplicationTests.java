@@ -86,11 +86,6 @@ class ShiroJwtApplicationTests {
     @Autowired
     UserMapper userMapper;
 
-    @Test
-    void getUser1(){
-        User user1 = userMapper.getUser1(1);
-        System.out.println(user1);
-    }
     public static void main(String[] args) {
 
         String s1 = new String("张三");
@@ -98,6 +93,11 @@ class ShiroJwtApplicationTests {
         System.out.println(s1);
     }
 
+    @Test
+    public void testUserRole(){
+        Page<User> page = userMapper.findPage(new Page<>(1, 20), null, null, null);
+        System.out.println(page.getRecords().get(0));
+    }
     private static void change(String s2) {
         s2 = "李四";
     }

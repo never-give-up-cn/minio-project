@@ -20,6 +20,26 @@ const routes = [
         name: 'User',
         component: () => import('@/views/User.vue'),
       },
+      {
+        path: '/role',
+        name: 'Role',
+        component: () => import('@/views/Role.vue'),
+      },
+      {
+        path: '/menu',
+        name: 'Menu',
+        component: () => import('@/views/Menu.vue'),
+      },
+      {
+        path: '/person',
+        name: 'Person',
+        component: () => import('@/views/Person.vue'),
+      },
+      {
+        path: '/password',
+        name: 'Password',
+        component: () => import('@/views/Password.vue'),
+      },
     ]
   },
   {

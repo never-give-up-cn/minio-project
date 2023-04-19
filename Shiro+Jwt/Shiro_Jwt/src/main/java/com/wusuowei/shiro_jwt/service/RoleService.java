@@ -17,4 +17,8 @@ import java.util.List;
 public interface RoleService extends IService<Role> {
 
     List<Role> getRoles(String uid);
+
+    void setRoleMenu(Integer roleId, List<Integer> menuIds);
+
+    List<Integer> getRoleMenu(Integer roleId);
 }

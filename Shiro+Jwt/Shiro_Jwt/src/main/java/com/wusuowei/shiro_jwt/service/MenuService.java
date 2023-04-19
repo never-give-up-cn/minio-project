@@ -18,4 +18,8 @@ import java.util.Set;
 public interface MenuService extends IService<Menu> {
 
     List<Menu> getPermission(Set<Integer> rids);
+
+    List<Menu> getUserMenus(Long id);
+
+    Object findMenus(String name);
 }

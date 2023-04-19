@@ -15,22 +15,17 @@ import java.time.LocalDateTime;
  */
 @Data
 @TableName("sys_role_menu")
-
 public class RoleMenu implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
 
-    @TableId(value = "id", type = IdType.AUTO)
-    private Integer id;
-
-
     @TableField("role_id")
-    private String roleId;
+    private Integer roleId;
 
 
     @TableField("menu_id")
-    private String menuId;
+    private Integer menuId;
 
 
     @TableField("create_by")

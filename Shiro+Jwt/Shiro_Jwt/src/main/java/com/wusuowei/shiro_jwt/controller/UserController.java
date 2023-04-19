@@ -1,9 +1,14 @@
 package com.wusuowei.shiro_jwt.controller;
 
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.wusuowei.shiro_jwt.model.po.Role;
 import com.wusuowei.shiro_jwt.model.po.User;
 import com.wusuowei.shiro_jwt.model.po.UserRole;
+import com.wusuowei.shiro_jwt.model.vo.UserPasswordVo;
+import com.wusuowei.shiro_jwt.service.RoleService;
+import com.wusuowei.shiro_jwt.service.UserRoleService;
 import com.wusuowei.shiro_jwt.service.UserService;
 import com.wusuowei.shiro_jwt.utils.R;
 import com.wusuowei.shiro_jwt.utils.RedisUtil;
@@ -12,11 +17,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
 import org.apache.shiro.authz.annotation.RequiresRoles;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.DigestUtils;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -32,6 +38,12 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private UserRoleService userRoleService;
+
+    @Autowired
+    private RoleService roleService;
 
 //    private RedisUtil redisUtil;
 //    @PostConstruct
@@ -72,11 +84,15 @@ public class UserController {
         UserRole userRole = new UserRole();
 
         userRole.setUserId(String.valueOf(user.getId()));
-       // userRole.setRoleId(Long.valueOf(user.getRole()));
+
         //把原来的关系删了
-       // userRoleService.remove(new LambdaQueryWrapper<UserRole>().eq(UserRole::getUserId,userRole.getUserId()));
+        userRoleService.remove(new LambdaQueryWrapper<UserRole>().eq(UserRole::getUserId,userRole.getUserId()));
         //在进行添加
-       // userRoleService.save(userRole);
+        for (Role role : user.getRole()) {
+            userRole.setRoleId(String.valueOf(role.getId()));
+            userRoleService.save(userRole);
+        }
+
 
         return R.ok();
     }
@@ -93,6 +109,21 @@ public class UserController {
     public R findAll() {
         List<User> all = userService.list();
         return R.ok().setData(all);
+    }
+
+    /**
+     * @description 根据用户名返回用户
+     * @param username 用户名
+     * @return {@link R }
+     * @author LGY
+     * @date 2023/03/24 21:09
+     */
+    @GetMapping("/username/{username}")
+    public R getByUsername(@PathVariable String username) {
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(User::getUsername,username);
+        User one = userService.getOne(wrapper);
+        return R.ok().setData(one);
     }
 
     @DeleteMapping("/{id}")
@@ -131,12 +162,35 @@ public class UserController {
                                         @RequestParam Integer pageSize,
                                         @RequestParam(required = false) String username,
                                         @RequestParam(required = false) String email,
-                                        @RequestParam(required = false) String address,
-                                        HttpServletResponse response) {
-        String refreshToken = response.getHeader("refreshToken");
+                                        @RequestParam(required = false) String address) {
+
         Page<User> page = userService.findPage(new Page<>(pageNum, pageSize), username, email, address);
+        List<User> records = page.getRecords();
+        List<User> collect = records.stream().map(item -> {
+            item.setRole(roleService.getRoles(String.valueOf(item.getId())));
+            return item;
+        }).collect(Collectors.toList());
+        page.setRecords(collect);
         return R.ok().setData(page);
     }
 
+//    private List<Role> getRolesId(String uid) {
+//        List<UserRole> list = userRoleService.list();
+//        List<String> collect = list.stream().filter(item -> item.getUserId().equals(uid)).map(UserRole::getRoleId).collect(Collectors.toList());
+//        roleService.getRoles(uid)
+//        return collect;
+//    }
+
+    @PostMapping("/password")
+    public R password(@RequestBody UserPasswordVo userPasswordVo) {
+        userPasswordVo.setPassword(DigestUtils.md5DigestAsHex(userPasswordVo.getPassword().getBytes()));
+        userPasswordVo.setNewPassword(DigestUtils.md5DigestAsHex(userPasswordVo.getNewPassword().getBytes()));
+        try {
+            userService.updatePassword(userPasswordVo);
+        } catch (Exception e) {
+            return R.error("原密码错误");
+        }
+        return R.ok();
+    }
 
 }

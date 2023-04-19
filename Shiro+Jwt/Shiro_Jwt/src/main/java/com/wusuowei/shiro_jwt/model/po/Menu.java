@@ -5,6 +5,7 @@ import lombok.Data;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * <p>
@@ -19,29 +20,32 @@ public class Menu implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
+
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    @TableField("name")
     private String name;
 
-    @TableField("path")
     private String path;
 
-    @TableField("perm")
-    private String perm;
+    private String icon;
 
-    @TableField("create_by")
-    private String createBy;
+    private String description;
 
     @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
-    @TableField("update_by")
-    private String updateBy;
 
     @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 
+
+    @TableField(exist = false)
+    private List<Menu> children;
+
+    private Integer pid;
+
+    private String pagePath;
+    private String sortNum;
 
 }

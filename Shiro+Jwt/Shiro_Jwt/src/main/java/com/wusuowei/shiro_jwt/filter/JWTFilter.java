@@ -34,12 +34,14 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
                 executeLogin(request, response);
                 return true;
             } catch (Exception e) {
+                System.out.println("出错");
+                //return false;
                 //token 错误
-                //responseError(response, e.getMessage()); //这里就不进行跳转了，直接全局异常捕获
+                responseError(response, e.getMessage()); //这里就不进行跳转了，直接全局异常捕获
             }
         }
         //如果请求头不存在 Token，则可能是执行登陆操作或者是游客状态访问，无需检查 token，直接返回 true
-        return true;
+        return false;
     }
 
     /**
@@ -87,7 +89,7 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
      * @author LGY
      * @date 2023/04/18 19:44
      */
-    private String getNewJwtToken(HttpServletRequest request, HttpServletResponse response, String token) throws IOException {
+    private String getNewJwtToken(HttpServletRequest request, HttpServletResponse response, String token) throws Exception {
         RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
         String uid = null;
         try {

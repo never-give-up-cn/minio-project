@@ -1,10 +1,11 @@
 package com.wusuowei.shiro_jwt.shiro;
 
 
-import com.wusuowei.shiro_jwt.model.po.Menu;
+import com.wusuowei.shiro_jwt.model.po.Permission;
 import com.wusuowei.shiro_jwt.model.po.Role;
 import com.wusuowei.shiro_jwt.model.po.User;
 import com.wusuowei.shiro_jwt.service.MenuService;
+import com.wusuowei.shiro_jwt.service.PermissionService;
 import com.wusuowei.shiro_jwt.service.RoleService;
 import com.wusuowei.shiro_jwt.service.UserService;
 import com.wusuowei.shiro_jwt.utils.JWTUtil;
@@ -40,6 +41,9 @@ public class MyRealm extends AuthorizingRealm {
     @Autowired
     private MenuService menuService;
 
+    @Autowired
+    private PermissionService permissionService;
+
 
     @Autowired
     private RedisUtil redisUtil;
@@ -61,10 +65,10 @@ public class MyRealm extends AuthorizingRealm {
         String uid = String.valueOf(user.getId());
         SimpleAuthorizationInfo info = new SimpleAuthorizationInfo();
         List<Role> redisRoles = (List<Role>) redisUtil.hget("userPower:" + uid, "roles");
-        List<Menu> redisMenus = (List<Menu>) redisUtil.hget("userPower:" + uid, "menus");
-        if (redisRoles != null && redisMenus != null) {
+        List<Permission> redisPermissions = (List<Permission>) redisUtil.hget("userPower:" + uid, "menus");
+        if (redisRoles != null && redisPermissions != null) {
             info.addRoles(redisRoles.stream().map(Role::getRoleKey).collect(Collectors.toSet()));
-            info.addStringPermissions(redisMenus.stream().map(Menu::getPerm).collect(Collectors.toSet()));
+            info.addStringPermissions(redisPermissions.stream().map(Permission::getPerm).collect(Collectors.toSet()));
             return info;
         }
         //查询数据库来获取用户的角色
@@ -73,10 +77,10 @@ public class MyRealm extends AuthorizingRealm {
 
         //查询数据库来获取用户的权限
         Set<Integer> rids = roles.stream().map(Role::getId).collect(Collectors.toSet());
-        List<Menu> menus = menuService.getPermission(rids);
-        info.addStringPermissions(menus.stream().map(Menu::getPerm).collect(Collectors.toSet()));
+        List<Permission> permissions =permissionService.getPermissionByUid(uid);
+        info.addStringPermissions(permissions.stream().map(Permission::getPerm).collect(Collectors.toSet()));
         redisUtil.hset("userPower:" + uid, "roles", roles, REFRESHEXPIRE);
-        redisUtil.hset("userPower:" + uid, "menus", menus, REFRESHEXPIRE);
+        redisUtil.hset("userPower:" + uid, "permissions", permissions, REFRESHEXPIRE);
         return info;
     }
 
