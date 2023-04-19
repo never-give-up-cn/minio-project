@@ -1,7 +1,7 @@
-package com.wusuowei.shiro_jwt_vue.config;
+package com.wusuowei.shiro_jwt.config;
 
-import com.wusuowei.shiro_jwt_vue.filter.JWTFilter;
-import com.wusuowei.shiro_jwt_vue.shiro.MyRealm;
+import com.wusuowei.shiro_jwt.filter.JWTFilter;
+import com.wusuowei.shiro_jwt.shiro.MyRealm;
 import org.apache.shiro.mgt.DefaultSessionStorageEvaluator;
 import org.apache.shiro.mgt.DefaultSubjectDAO;
 import org.apache.shiro.spring.LifecycleBeanPostProcessor;
@@ -14,22 +14,30 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import javax.servlet.Filter;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.Map;
 
 @Configuration
 public class ShiroConfig {
 
+
+
     @Bean(name = "securityManager")
-    public DefaultWebSecurityManager securityManager(MyRealm myRealm){
-        DefaultWebSecurityManager securityManager=new DefaultWebSecurityManager();
+    public DefaultWebSecurityManager securityManager(MyRealm myRealm) {
+        //开启缓存
+//        myRealm.setAuthenticationCachingEnabled(true);//开启认证缓存
+//        myRealm.setAuthorizationCachingEnabled(true);//开启授权缓存
+//        //缓存名称很有必要设置，因为若是只使用k,v的形式设置redis缓存，认证和授权默认的k都是用户名，所以我们
+//        //需要使用k，map的形式存储，k就可以是这个设置的缓存名称，缓存管理器中传入的k就是这个值。
+//        myRealm.setAuthenticationCacheName("authenticationCache");//设置缓存名称--认证
+//        myRealm.setAuthorizationCacheName("authorizationCache");//设置缓存名称--授权
+//        myRealm.setCacheManager(new MyRedisCacheManager());
+        DefaultWebSecurityManager securityManager = new DefaultWebSecurityManager();
         // 设置自定义 realm.
         securityManager.setRealm(myRealm);
 
         //关闭session
-        DefaultSubjectDAO subjectDAO=new DefaultSubjectDAO();
-        DefaultSessionStorageEvaluator sessionStorageEvaluator=new DefaultSessionStorageEvaluator();
+        DefaultSubjectDAO subjectDAO = new DefaultSubjectDAO();
+        DefaultSessionStorageEvaluator sessionStorageEvaluator = new DefaultSessionStorageEvaluator();
         sessionStorageEvaluator.setSessionStorageEnabled(false);
         subjectDAO.setSessionStorageEvaluator(sessionStorageEvaluator);
         securityManager.setSubjectDAO(subjectDAO);
@@ -40,22 +48,30 @@ public class ShiroConfig {
      * 先走 filter ，然后 filter 如果检测到请求头存在 token，则用 token 去 login，走 Realm 去验证
      */
     @Bean
-    public ShiroFilterFactoryBean factory(@Qualifier("securityManager")DefaultWebSecurityManager securityManager){
-        ShiroFilterFactoryBean factoryBean=new ShiroFilterFactoryBean();
+    public ShiroFilterFactoryBean factory(@Qualifier("securityManager") DefaultWebSecurityManager securityManager) {
+        ShiroFilterFactoryBean factoryBean = new ShiroFilterFactoryBean();
         factoryBean.setSecurityManager(securityManager);
+
         // 添加自己的过滤器并且取名为jwt
-        Map<String, Filter> filterMap=new LinkedHashMap<>();
+        LinkedHashMap<String, Filter> filterMap = new LinkedHashMap<>();
         //设置我们自定义的JWT过滤器
-        filterMap.put("jwt",new JWTFilter());
+        filterMap.put("jwt", new JWTFilter());
         factoryBean.setFilters(filterMap);
 
         // 设置无权限时跳转的 url;
         factoryBean.setUnauthorizedUrl("/unauthorized/无权限");
-        Map<String,String>filterRuleMap=new HashMap<>();
-        // 所有请求通过我们自己的JWT Filter
-        filterRuleMap.put("/**","jwt");
+
+        LinkedHashMap<String, String> filterRuleMap = new LinkedHashMap<>();
         // 访问 /unauthorized/** 不通过JWTFilter
-        filterRuleMap.put("/unauthorized/**","anon");
+        filterRuleMap.put("/unauthorized/**", "anon");
+        filterRuleMap.put("/login", "anon");
+        filterRuleMap.put("/register", "anon");
+        filterRuleMap.put("/check", "anon");
+        filterRuleMap.put("/test2", "anon");
+      //  filterRuleMap.put("/logout", "anon");
+        // 所有请求通过我们自己的JWT Filter
+        filterRuleMap.put("/**", "jwt");
+
         factoryBean.setFilterChainDefinitionMap(filterRuleMap);
         return factoryBean;
     }
@@ -64,17 +80,17 @@ public class ShiroConfig {
      * 添加注解支持，如果不加的话很有可能注解失效
      */
     @Bean
-    public DefaultAdvisorAutoProxyCreator defaultAdvisorAutoProxyCreator(){
+    public DefaultAdvisorAutoProxyCreator defaultAdvisorAutoProxyCreator() {
 
-        DefaultAdvisorAutoProxyCreator defaultAdvisorAutoProxyCreator=new DefaultAdvisorAutoProxyCreator();
+        DefaultAdvisorAutoProxyCreator defaultAdvisorAutoProxyCreator = new DefaultAdvisorAutoProxyCreator();
         defaultAdvisorAutoProxyCreator.setProxyTargetClass(true);
         return defaultAdvisorAutoProxyCreator;
     }
 
     @Bean
-    public AuthorizationAttributeSourceAdvisor authorizationAttributeSourceAdvisor(@Qualifier("securityManager") DefaultWebSecurityManager securityManager){
+    public AuthorizationAttributeSourceAdvisor authorizationAttributeSourceAdvisor(@Qualifier("securityManager") DefaultWebSecurityManager securityManager) {
 
-        AuthorizationAttributeSourceAdvisor advisor=new AuthorizationAttributeSourceAdvisor();
+        AuthorizationAttributeSourceAdvisor advisor = new AuthorizationAttributeSourceAdvisor();
         advisor.setSecurityManager(securityManager);
         return advisor;
     }
@@ -84,5 +100,11 @@ public class ShiroConfig {
         return new LifecycleBeanPostProcessor();
     }
 
+    //注入Shiro的缓存对象
+//    @Bean
+//    public RedisCache getRedisCache() {
+//        RedisCache redisCache = new RedisCache();
+//        return redisCache;
+//    }
 
 }

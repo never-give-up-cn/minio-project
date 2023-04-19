@@ -1,11 +1,11 @@
-package com.wusuowei.shiro_jwt_vue.service.impl;
+package com.wusuowei.shiro_jwt.service.impl;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.wusuowei.shiro_jwt_vue.mapper.MenuMapper;
-import com.wusuowei.shiro_jwt_vue.model.po.Menu;
-import com.wusuowei.shiro_jwt_vue.service.MenuService;
+import com.wusuowei.shiro_jwt.mapper.MenuMapper;
+import com.wusuowei.shiro_jwt.model.po.Menu;
+import com.wusuowei.shiro_jwt.service.MenuService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

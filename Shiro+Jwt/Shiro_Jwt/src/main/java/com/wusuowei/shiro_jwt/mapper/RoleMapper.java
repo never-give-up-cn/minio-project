@@ -1,8 +1,8 @@
-package com.wusuowei.shiro_jwt_vue.mapper;
+package com.wusuowei.shiro_jwt.mapper;
 
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.wusuowei.shiro_jwt_vue.model.po.Role;
+import com.wusuowei.shiro_jwt.model.po.Role;
 
 /**
  * <p>

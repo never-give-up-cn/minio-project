@@ -1,13 +1,104 @@
-package com.wusuowei.shiro_jwt_vue;
+package com.wusuowei.shiro_jwt;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.wusuowei.shiro_jwt.mapper.UserMapper;
+import com.wusuowei.shiro_jwt.model.po.Menu;
+import com.wusuowei.shiro_jwt.model.po.Role;
+import com.wusuowei.shiro_jwt.model.po.User;
+import com.wusuowei.shiro_jwt.service.MenuService;
+import com.wusuowei.shiro_jwt.service.RoleService;
+import com.wusuowei.shiro_jwt.service.UserService;
+import com.wusuowei.shiro_jwt.utils.JWTUtil;
+import com.wusuowei.shiro_jwt.utils.RedisUtil;
+import com.wusuowei.shiro_jwt.utils.SpringContextUtils;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.redis.core.RedisTemplate;
+
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @SpringBootTest
 class ShiroJwtApplicationTests {
 
+    @Autowired
+    private RedisTemplate redisTemplate;
+
+   // private RedisUtil redisUtil = (RedisUtil) SpringContextUtils.getBean(RedisUtil.class);
+
+    //private JWTUtil jwtUtil = (JWTUtil) SpringContextUtils.getBean(JWTUtil.class);
     @Test
     void contextLoads() {
+        //redisTemplate.opsForValue().set("李光耀","lala啦啦啦");
+       // System.out.println(new Date());
+
+        RedisUtil bean = SpringContextUtils.getBean(RedisUtil.class);
+        System.out.println(bean);
+        System.out.println(bean.get("1"));
+        //System.out.println(redisUtil);
+        //System.out.println(jwtUtil);
     }
 
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private RoleService roleService;
+
+    @Autowired
+    private MenuService menuService;
+
+
+    @Autowired
+    private RedisUtil redisUtil;
+
+    @Test
+    void testRedis(){
+        redisUtil.set("1",userService.getById("1"));
+    }
+
+    @Test
+    void getRedisUser(){
+        String userId = JWTUtil.getUserId("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIxIiwiZXhwIjoxNjgxODI3MzM3LCJpYXQiOjE2ODE4MjczMjJ9.h_ZRKGEd3-HJr4IGn1MKyxfemuoWMxwQgRK2U0dUf60");
+        User user = (User) redisUtil.get(userId);
+        System.out.println(user);
+    }
+
+    @Test
+    void setRoles(){
+        List<Role> roles = roleService.getRoles("1");
+        //查询数据库来获取用户的权限
+        Set<Integer> rids = roles.stream().map(Role::getId).collect(Collectors.toSet());
+        List<Menu> menus = menuService.getPermission(rids);
+        redisUtil.hset("userpower:1","roles",roles);
+        redisUtil.hset("userpower:1","menus",menus);
+    }
+
+    @Test
+    void getUserList(){
+        Page<User> page = userService.findPage(new Page<User>(1, 5), "", "", "");
+        List<User> records = page.getRecords();
+        System.out.println(records);
+    }
+
+    @Autowired
+    UserMapper userMapper;
+
+    @Test
+    void getUser1(){
+        User user1 = userMapper.getUser1(1);
+        System.out.println(user1);
+    }
+    public static void main(String[] args) {
+
+        String s1 = new String("张三");
+        change(s1);
+        System.out.println(s1);
+    }
+
+    private static void change(String s2) {
+        s2 = "李四";
+    }
 }
