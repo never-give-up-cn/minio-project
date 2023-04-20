@@ -5,7 +5,7 @@
 <!--      <el-input style="width: 200px" placeholder="请输入邮箱" suffix-icon="el-icon-message" class="ml-5" v-model="email"></el-input>-->
 <!--      <el-input style="width: 200px" placeholder="请输入地址" suffix-icon="el-icon-position" class="ml-5" v-model="address"></el-input>-->
       <el-button class="ml-5" type="primary" @click="load">搜索</el-button>
-      <el-button type="warning" @click="reset">重置</el-button>
+      <el-button type="info" @click="reset">重置</el-button>
     </div>
 
     <div style="margin: 10px 0">
@@ -78,6 +78,9 @@
             </el-option>
           </el-select>
         </el-form-item>
+          <el-form-item label="权限">
+              <el-input placeholder="例如：user:add" v-model="form.permission" autocomplete="off"></el-input>
+          </el-form-item>
         <el-form-item label="顺序">
           <el-input v-model="form.sortNum" autocomplete="off"></el-input>
         </el-form-item>

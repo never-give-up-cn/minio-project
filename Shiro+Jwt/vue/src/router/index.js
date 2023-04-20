@@ -8,13 +8,13 @@ const routes = [
     path: '/',
     redirect:'/home',
     name: 'home',
-    component: () => import('@/views/HomeView.vue'),
-  },
-  {
-    path: '/home',
-    name: 'home',
-    component: () => import('@/views/HomeView.vue'),
+    component: () => import('@/views/Manage.vue'),
     children:[
+      {
+        path: '/home',
+        name: 'Home',
+        component: () => import('@/views/Home.vue'),
+      },
       {
         path: '/user',
         name: 'User',

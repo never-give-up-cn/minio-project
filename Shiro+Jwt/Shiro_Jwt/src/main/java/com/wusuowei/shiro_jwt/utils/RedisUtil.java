@@ -138,6 +138,19 @@ public class RedisUtil {
     }
     // ================================Map=================================
     /**
+     * 获取list缓存的长度
+     * @param key 键
+     * @return
+     */
+    public long hGetMapSize(String key) {
+        try {
+            return redisTemplate.opsForHash().size(key);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return 0;
+        }
+    }
+    /**
      * HashGet
      * @param key 键 不能为null
      * @param item 项 不能为null

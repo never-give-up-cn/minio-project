@@ -75,7 +75,7 @@ public class JWTUtil {
                 .withExpiresAt(date)//过期时间
                 .withIssuedAt(new Date(now))//签发时间
                 .sign(Algorithm.HMAC256(SECRET));//签名
-        redisUtil.set("refresh:"+String.valueOf(user.getId()),Long.valueOf((long) Math.floor(now/1000)), REFRESHEXPIRE);
+        redisUtil.hset("refresh",String.valueOf(user.getId()),Long.valueOf((long) Math.floor(now/1000)), REFRESHEXPIRE);
         return token;
     }
 

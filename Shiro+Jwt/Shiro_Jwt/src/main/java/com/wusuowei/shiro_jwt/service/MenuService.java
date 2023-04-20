@@ -22,4 +22,6 @@ public interface MenuService extends IService<Menu> {
     List<Menu> getUserMenus(Long id);
 
     Object findMenus(String name);
+
+    List<Menu> getPermissionByUid(String uid);
 }

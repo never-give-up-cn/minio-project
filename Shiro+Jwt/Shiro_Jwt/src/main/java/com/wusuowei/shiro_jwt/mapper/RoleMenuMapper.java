@@ -21,6 +21,6 @@ public interface RoleMenuMapper extends BaseMapper<RoleMenu> {
     @Delete("delete from sys_role_menu where role_id = #{roleId}")
     int deleteByRoleId(@Param("roleId") Integer roleId);
 
-    @Select("select menu_id from sys_role_menu where role_id = #{roleId}")
+    @Select("SELECT * FROM sys_menu WHERE id IN (select menu_id from sys_role_menu where role_id = #{roleId}) AND pid IS NOT NULL AND LENGTH(pid) > 0")
     List<Integer> selectByRoleId(@Param("roleId")Integer roleId);
 }

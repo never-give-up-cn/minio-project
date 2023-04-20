@@ -59,4 +59,7 @@ public class User implements Serializable {
     @TableField(exist = false)
     private List<Role> role;
 
+    @TableField(exist = false)
+    private List<Integer> roleid;
+
 }

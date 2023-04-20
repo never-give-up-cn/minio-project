@@ -15,9 +15,13 @@
                         <img src="../assets/logo.png" style="width: 20px;position: relative;top: 5px" alt="">
                         <b style="color:white" v-show="logoText">后台管理系统</b>
                     </div>
+                    <el-menu-item index="home">
+                        <i class="el-icon-s-home"></i>
+                        <span slot="title">主页</span>
+                    </el-menu-item>
                     <el-submenu index="1">
                         <template slot="title">
-                            <i class="el-icon-location"></i>
+                            <i class="el-icon-s-custom"></i>
                             <span>权限管理</span>
                         </template>
                         <el-menu-item index="user">
@@ -25,11 +29,11 @@
                             <span slot="title">用户管理</span>
                         </el-menu-item>
                         <el-menu-item index="role">
-                            <i class="el-icon-user-solid"></i>
+                            <i class="el-icon-coordinate"></i>
                             <span slot="title">角色管理</span>
                         </el-menu-item>
                         <el-menu-item index="menu">
-                            <i class="el-icon-user-solid"></i>
+                            <i class="el-icon-menu"></i>
                             <span slot="title">菜单管理</span>
                         </el-menu-item>
                     </el-submenu>
@@ -41,13 +45,13 @@
                     <div style="flex: 9; font-size: 20px">
                         <span :class="collapseBtnClass" style="cursor: pointer" @click="collapse"></span>
                     </div>
-                    <el-dropdown @command="handleCommand" style="width: 100px;cursor: pointer;flex:1">
+                    <el-dropdown  @command="handleCommand" style="width: 100px;cursor: pointer;flex:1">
                         <div style="display: inline-block">
                             <img :src="user.avatarUrl" alt=""
                                  style="width: 30px; border-radius: 50%; position: relative; top: 10px; right: 5px">
-                            <span>{{ user.nickname }}</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
+                            <span >{{ user.nickname }}</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
                         </div>
-                        <el-dropdown-menu slot="dropdown">
+                        <el-dropdown-menu  slot="dropdown">
                             <el-dropdown-item command="toPerson">
                                 <span style="display:inline-block;width:100%;text-decoration: none;">个人信息</span>
                             </el-dropdown-item>
@@ -77,7 +81,7 @@
     import {resetRouter} from "@/router";
 
     export default {
-        name: 'HomeView',
+        name: 'Manage',
         data() {
             return {
                 user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {},
@@ -104,7 +108,6 @@
             handleCommand (command) {
                 if(command ==="signOut"){
                     localStorage.clear()
-                    console.log('登出后的路由', this.$router.getRoutes())
                     this.$router.push('/login')
                 }else if(command ==="toPerson"){
                     this.$router.replace('/person')
@@ -119,8 +122,13 @@
                 this.$router.replace('/password')
             },
         },
-        created() {
-        }
+        //监控data中的数据变化
+        watch: {
+            '$store.state.avatarUrl'(newVal,oldVal){
+                console.log("更新图片成功")
+                this.user.avatarUrl = newVal
+            },
+        },
     }
 </script>
 <style scoped>

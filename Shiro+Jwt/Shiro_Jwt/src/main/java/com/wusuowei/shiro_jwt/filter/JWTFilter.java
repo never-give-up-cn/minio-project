@@ -34,14 +34,12 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
                 executeLogin(request, response);
                 return true;
             } catch (Exception e) {
-                System.out.println("出错");
-                //return false;
-                //token 错误
+                log.info("认证出错");
                 responseError(response, e.getMessage()); //这里就不进行跳转了，直接全局异常捕获
             }
         }
         //如果请求头不存在 Token，则可能是执行登陆操作或者是游客状态访问，无需检查 token，直接返回 true
-        return false;
+        return true;
     }
 
     /**
@@ -101,7 +99,7 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
             throw new AuthenticationException("token认证失效，token错误或者过期，请重新登陆");
         }
 
-        String refreshToken = String.valueOf(redisUtil.get("refresh:" + uid));
+        String refreshToken = String.valueOf(redisUtil.hget("refresh",uid));
         String accessToken = JWTUtil.getAccessToken(token);
 
         if (StringUtils.isBlank(refreshToken) || !accessToken.equals(refreshToken)) {

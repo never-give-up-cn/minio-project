@@ -21,6 +21,8 @@
 </template>
 
 <script>
+    import load from '@/utils/loading.js';
+
     export default {
         name: "Login",
         data() {
@@ -45,8 +47,10 @@
             login() {
                 this.$refs['userForm'].validate((valid) => {
                     if (valid) {  // 表单校验合法
+                        //发送请求
+                        this.$Loading("登录中...")
                         this.request.post("/login", this.user).then(res => {
-                            console.log(res.code)
+                            this.$Loading.close()
                             if (res.code !== 200) {
                                 this.$message.error("用户名或密码错误")
                             } else {

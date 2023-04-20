@@ -61,10 +61,6 @@
                 this.request.post("/user", this.form).then(res => {
                     if (res.code === 200) {
                         this.$message.success("保存成功")
-
-                        // 触发父级更新User的方法
-                        // this.$emit("refreshUser")
-
                         // 更新浏览器存储的用户信息
                         this.getUser().then(res => {
                             localStorage.setItem("user", JSON.stringify(res))

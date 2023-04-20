@@ -74,19 +74,15 @@
                 <el-form-item label="用户名">
                     <el-input v-model="form.username" autocomplete="off"></el-input>
                 </el-form-item>
-
                 <el-form-item label="角色">
-                    <el-select v-model="form.role" multiple placeholder="请选择角色">
+                    <el-select v-model="roleid" multiple placeholder="请选择角色">
                         <el-option
                                 v-for="item in roles"
-                                :key="item.value"
+                                :key="item.id"
                                 :label="item.name"
                                 :value="item.id">
                         </el-option>
                     </el-select>
-<!--                    <el-select v-model="form.role"  placeholder="请选择角色">-->
-<!--                        <el-option v-for="item in roles" :key="item.id" :label="item.name" :value="item.id"></el-option>-->
-<!--                    </el-select>-->
                 </el-form-item>
                 <el-form-item label="昵称">
                     <el-input v-model="form.nickname" autocomplete="off"></el-input>
@@ -132,6 +128,7 @@
         props: {},
         data() {
             return {
+                roleid:[],
                 dialogFormVisible: false,//新增的对话框
                 multipleSelection: [],//批量删除传递id
                 form: {},//新增的表单
@@ -169,15 +166,16 @@
             },
             //编辑对话框初始化
             handleEdit(row) {
-                row.role = row.role.map(k=>k.id)
                 this.form = row
+                this.roleid = row.role.map(k=>k.id)
                 this.dialogFormVisible = true
             },
             //新增
             save() {
                 console.log(this.form)
+                this.form.roleid = this.roleid
+                //this.form.role = undefined
                 this.request.post("/user", this.form).then(res => {
-                    console.log("@", res)
                     if (res) {
                         this.$message.success("保存成功")
                         this.dialogFormVisible = false

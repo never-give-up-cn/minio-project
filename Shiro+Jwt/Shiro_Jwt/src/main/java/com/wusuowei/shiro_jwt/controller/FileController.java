@@ -2,7 +2,7 @@ package com.wusuowei.shiro_jwt.controller;
 
 
 import cn.hutool.crypto.SecureUtil;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.wusuowei.shiro_jwt.mapper.FilesMapper;
 import com.wusuowei.shiro_jwt.model.po.Files;
 import com.wusuowei.shiro_jwt.utils.DateUtil;
@@ -41,10 +41,7 @@ public class FileController {
     @PostMapping("/upload")
     public R uploadImage(@RequestParam MultipartFile file) throws Exception {
 
-        File pFile = new File(fileUploadPath);
-        if(!pFile.exists()){
-            pFile.mkdirs();
-        }
+
         String url;
         // 获取文件的md5
         String md5 = SecureUtil.md5(file.getInputStream());
@@ -58,12 +55,19 @@ public class FileController {
             long size = file.getSize();
             String suffix = filename.substring(filename.lastIndexOf("."));
 
-            String fileUUID = DateUtil.getCurrentDateStr() +suffix;
-            File imageFile = new File(fileUploadPath+fileUUID);
+            String fileUUID =  DateUtil.getCurrentDateStr() +suffix;
+            String pFilePath = fileUploadPath +DateUtil.getCurrentDatePath();
+            String uriFile =  DateUtil.getCurrentDatePath()+fileUUID;
+            File pFile = new File(pFilePath);
+            if(!pFile.exists()){
+                pFile.mkdirs();
+            }
+            String nowPath = pFilePath + fileUUID;
+            File imageFile = new File(nowPath);
             // 上传文件到磁盘
             file.transferTo(imageFile);
             // 数据库若不存在重复文件，则不删除刚才上传的文件
-            url = "http://localhost:9090/files/" + fileUUID;
+            url = "http://localhost:9090/files/" + uriFile;
             // 存储数据库
             Files saveFile = new Files();
             saveFile.setName(filename);
@@ -87,8 +91,8 @@ public class FileController {
      */
     private Files getFileByMd5(String md5) {
         // 查询文件的md5是否存在
-        QueryWrapper<Files> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("md5", md5);
+        LambdaQueryWrapper<Files> queryWrapper = new LambdaQueryWrapper<Files>();
+        queryWrapper.eq(Files::getMd5, md5);
         List<Files> filesList = fileMapper.selectList(queryWrapper);
         return filesList.size() == 0 ? null : filesList.get(0);
     }

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -52,7 +53,8 @@ public class MenuController {
 
     @GetMapping("/ids")
     public R findAllIds() {
-        return R.ok().setData(menuService.list().stream().map(Menu::getId));
+
+        return R.ok().setData(menuService.list().stream().map(Menu::getId).collect(Collectors.toList()));
     }
 
     @GetMapping

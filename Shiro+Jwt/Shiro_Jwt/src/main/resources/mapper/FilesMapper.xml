@@ -10,7 +10,7 @@
         <result column="size" property="size" />
         <result column="url" property="url" />
         <result column="md5" property="md5" />
-        <result column="is_delete" property="delete" />
+        <result column="is_delete" property="isDelete" />
         <result column="enable" property="enable" />
     </resultMap>
 

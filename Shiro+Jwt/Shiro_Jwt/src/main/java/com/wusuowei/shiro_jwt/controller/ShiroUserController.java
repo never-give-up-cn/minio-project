@@ -54,10 +54,10 @@ public class ShiroUserController {
     @PostMapping("/logout")
     public R logout() throws UnsupportedEncodingException {
         User user = (User) SecurityUtils.getSubject().getPrincipal();
-        redisUtil.del("refresh:"+user.getId());
-        redisUtil.del("userInfo:"+user.getId());
-        redisUtil.hdel("userPower:"+user.getId(),"menus");
-        redisUtil.hdel("userPower:"+user.getId(),"roles");
+        redisUtil.hdel("refresh",user.getId());
+        redisUtil.hdel("userInfo",user.getId());
+        redisUtil.hdel("userPower","permission:"+user.getId());
+        redisUtil.hdel("userPower","roles:"+user.getId());
 
         System.out.println(user);
         return R.ok();
@@ -82,6 +82,6 @@ public class ShiroUserController {
 
     @RequestMapping(path = "/unauthorized/{message}")
     public R unauthorized(@PathVariable String message) throws UnsupportedEncodingException {
-        return R.error(message);
+        return R.error(401,message);
     }
 }

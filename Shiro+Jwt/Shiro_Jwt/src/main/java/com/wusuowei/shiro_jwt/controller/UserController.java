@@ -3,7 +3,6 @@ package com.wusuowei.shiro_jwt.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.wusuowei.shiro_jwt.model.po.Role;
 import com.wusuowei.shiro_jwt.model.po.User;
 import com.wusuowei.shiro_jwt.model.po.UserRole;
 import com.wusuowei.shiro_jwt.model.vo.UserPasswordVo;
@@ -17,6 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
 import org.apache.shiro.authz.annotation.RequiresRoles;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.DigestUtils;
 import org.springframework.web.bind.annotation.*;
 
@@ -45,12 +45,6 @@ public class UserController {
     @Autowired
     private RoleService roleService;
 
-//    private RedisUtil redisUtil;
-//    @PostConstruct
-//    public void init(){
-//
-//    }
-
 
     @RequiresAuthentication
     @GetMapping("/test")
@@ -77,6 +71,7 @@ public class UserController {
      * @author LGY
      * @date 2023/03/24 21:10
      */
+    @Transactional
     @PostMapping
     public R save(@RequestBody User user) {
         // 新增或者更新
@@ -85,63 +80,17 @@ public class UserController {
 
         userRole.setUserId(String.valueOf(user.getId()));
 
-        //把原来的关系删了
-        userRoleService.remove(new LambdaQueryWrapper<UserRole>().eq(UserRole::getUserId,userRole.getUserId()));
-        //在进行添加
-        for (Role role : user.getRole()) {
-            userRole.setRoleId(String.valueOf(role.getId()));
-            userRoleService.save(userRole);
+        if(user.getRoleid()!=null){
+            //把原来的关系删了
+            userRoleService.remove(new LambdaQueryWrapper<UserRole>().eq(UserRole::getUserId,userRole.getUserId()));
+            //在进行添加
+            for (Integer roleid : user.getRoleid()) {
+                userRole.setRoleId(String.valueOf(roleid));
+                userRoleService.save(userRole);
+            }
         }
 
 
-        return R.ok();
-    }
-
-
-    /**
-     * @description 查询所有用户
-     *
-     * @return {@link R }
-     * @author LGY
-     * @date 2023/03/24 21:10
-     */
-    @GetMapping
-    public R findAll() {
-        List<User> all = userService.list();
-        return R.ok().setData(all);
-    }
-
-    /**
-     * @description 根据用户名返回用户
-     * @param username 用户名
-     * @return {@link R }
-     * @author LGY
-     * @date 2023/03/24 21:09
-     */
-    @GetMapping("/username/{username}")
-    public R getByUsername(@PathVariable String username) {
-        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(User::getUsername,username);
-        User one = userService.getOne(wrapper);
-        return R.ok().setData(one);
-    }
-
-    @DeleteMapping("/{id}")
-    public R delete(@PathVariable Integer id) {
-        userService.removeById(id);
-        return R.ok();
-    }
-
-    /**
-     * @description 批量删除
-     * @param ids
-     * @return {@link R }
-     * @author LGY
-     * @date 2023/03/24 21:10
-     */
-    @PostMapping("/del/batch")
-    public R deleteBatch(@RequestBody List<Integer> ids) {
-        userService.removeBatchByIds(ids);
         return R.ok();
     }
 
@@ -174,12 +123,21 @@ public class UserController {
         return R.ok().setData(page);
     }
 
-//    private List<Role> getRolesId(String uid) {
-//        List<UserRole> list = userRoleService.list();
-//        List<String> collect = list.stream().filter(item -> item.getUserId().equals(uid)).map(UserRole::getRoleId).collect(Collectors.toList());
-//        roleService.getRoles(uid)
-//        return collect;
-//    }
+
+    /**
+     * @description 根据用户名返回用户
+     * @param username 用户名
+     * @return {@link R }
+     * @author LGY
+     * @date 2023/03/24 21:09
+     */
+    @GetMapping("/username/{username}")
+    public R getByUsername(@PathVariable String username) {
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(User::getUsername,username);
+        User one = userService.getOne(wrapper);
+        return R.ok().setData(one);
+    }
 
     @PostMapping("/password")
     public R password(@RequestBody UserPasswordVo userPasswordVo) {
@@ -192,5 +150,25 @@ public class UserController {
         }
         return R.ok();
     }
+
+    @DeleteMapping("/{id}")
+    public R delete(@PathVariable Integer id) {
+        userService.removeById(id);
+        return R.ok();
+    }
+
+    /**
+     * @description 批量删除
+     * @param ids
+     * @return {@link R }
+     * @author LGY
+     * @date 2023/03/24 21:10
+     */
+    @PostMapping("/del/batch")
+    public R deleteBatch(@RequestBody List<Integer> ids) {
+        userService.removeBatchByIds(ids);
+        return R.ok();
+    }
+
 
 }

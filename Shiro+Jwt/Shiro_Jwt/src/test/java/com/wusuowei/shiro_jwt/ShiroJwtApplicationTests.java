@@ -54,6 +54,8 @@ class ShiroJwtApplicationTests {
     @Autowired
     private RedisUtil redisUtil;
 
+
+
     @Test
     void testRedis(){
         redisUtil.set("1",userService.getById("1"));
@@ -72,8 +74,8 @@ class ShiroJwtApplicationTests {
         //查询数据库来获取用户的权限
         Set<Integer> rids = roles.stream().map(Role::getId).collect(Collectors.toSet());
         List<Menu> menus = menuService.getPermission(rids);
-        redisUtil.hset("userpower:1","roles",roles);
-        redisUtil.hset("userpower:1","menus",menus);
+        redisUtil.hset("userpower","roles:1",roles);
+        redisUtil.hset("userpower","permission:1",menus);
     }
 
     @Test
@@ -91,6 +93,12 @@ class ShiroJwtApplicationTests {
         String s1 = new String("张三");
         change(s1);
         System.out.println(s1);
+    }
+
+    @Test
+    public void testRedisSet(){
+        Long refreshtest = redisTemplate.opsForHash().size("refreshtest");
+        System.err.println(refreshtest);
     }
 
     @Test

@@ -20,7 +20,7 @@ public class RoleMenu implements Serializable {
     private static final long serialVersionUID = 1L;
 
 
-    @TableField("role_id")
+    @TableId("role_id")
     private Integer roleId;
 
 
@@ -28,15 +28,8 @@ public class RoleMenu implements Serializable {
     private Integer menuId;
 
 
-    @TableField("create_by")
-    private String createBy;
-
     @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
-
-
-    @TableField("update_by")
-    private String updateBy;
 
 
     @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)

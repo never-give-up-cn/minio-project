@@ -1,15 +1,15 @@
 package com.wusuowei.shiro_jwt.shiro;
 
 
-import com.wusuowei.shiro_jwt.model.po.Permission;
+import com.wusuowei.shiro_jwt.model.po.Menu;
 import com.wusuowei.shiro_jwt.model.po.Role;
 import com.wusuowei.shiro_jwt.model.po.User;
 import com.wusuowei.shiro_jwt.service.MenuService;
-import com.wusuowei.shiro_jwt.service.PermissionService;
 import com.wusuowei.shiro_jwt.service.RoleService;
 import com.wusuowei.shiro_jwt.service.UserService;
 import com.wusuowei.shiro_jwt.utils.JWTUtil;
 import com.wusuowei.shiro_jwt.utils.RedisUtil;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.AuthenticationInfo;
 import org.apache.shiro.authc.AuthenticationToken;
@@ -41,9 +41,6 @@ public class MyRealm extends AuthorizingRealm {
     @Autowired
     private MenuService menuService;
 
-    @Autowired
-    private PermissionService permissionService;
-
 
     @Autowired
     private RedisUtil redisUtil;
@@ -64,11 +61,11 @@ public class MyRealm extends AuthorizingRealm {
         User user = (User) principals.getPrimaryPrincipal();
         String uid = String.valueOf(user.getId());
         SimpleAuthorizationInfo info = new SimpleAuthorizationInfo();
-        List<Role> redisRoles = (List<Role>) redisUtil.hget("userPower:" + uid, "roles");
-        List<Permission> redisPermissions = (List<Permission>) redisUtil.hget("userPower:" + uid, "menus");
+        List<Role> redisRoles = (List<Role>) redisUtil.hget("userPower", "roles:"+uid);
+        List<Menu> redisPermissions = (List<Menu>) redisUtil.hget("userPower", "permission:"+uid);
         if (redisRoles != null && redisPermissions != null) {
             info.addRoles(redisRoles.stream().map(Role::getRoleKey).collect(Collectors.toSet()));
-            info.addStringPermissions(redisPermissions.stream().map(Permission::getPerm).collect(Collectors.toSet()));
+            info.addStringPermissions(redisPermissions.stream().filter(item -> StringUtils.isNotBlank(item.getPermission())).map(Menu::getPermission).collect(Collectors.toSet()));
             return info;
         }
         //查询数据库来获取用户的角色
@@ -76,11 +73,11 @@ public class MyRealm extends AuthorizingRealm {
         info.addRoles(roles.stream().map(Role::getRoleKey).collect(Collectors.toSet()));
 
         //查询数据库来获取用户的权限
-        Set<Integer> rids = roles.stream().map(Role::getId).collect(Collectors.toSet());
-        List<Permission> permissions =permissionService.getPermissionByUid(uid);
-        info.addStringPermissions(permissions.stream().map(Permission::getPerm).collect(Collectors.toSet()));
-        redisUtil.hset("userPower:" + uid, "roles", roles, REFRESHEXPIRE);
-        redisUtil.hset("userPower:" + uid, "permissions", permissions, REFRESHEXPIRE);
+        List<Menu> permissions = menuService.getPermissionByUid(uid);
+        Set<String> collect = permissions.stream().filter(item -> StringUtils.isNotBlank(item.getPermission())).map(Menu::getPermission).collect(Collectors.toSet());
+        info.addStringPermissions(collect);
+        redisUtil.hset("userPower", "roles:" + uid, roles, REFRESHEXPIRE);
+        redisUtil.hset("userPower", "permissions:" + uid, collect, REFRESHEXPIRE);
         return info;
     }
 
@@ -101,7 +98,7 @@ public class MyRealm extends AuthorizingRealm {
         if (user == null) {
             throw new AuthenticationException("该用户不存在");
         }
-        redisUtil.set("userInfo:" + uid, user,REFRESHEXPIRE);
+        redisUtil.set("userInfo:" + uid, user, REFRESHEXPIRE);
         return new SimpleAuthenticationInfo(user, jwt, "MyRealm");
     }
 }

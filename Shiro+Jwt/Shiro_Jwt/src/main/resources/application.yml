@@ -40,6 +40,10 @@ mybatis-plus:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 jwt:
-  expire: 10
+  expire: 300
   secret: jwt+shiro
-  refresh-expire: 60
+  refresh-expire: 600
+
+file:
+  upload:
+    path: E:\Java\springboot-vue\image\shiro_jwt_file\

@@ -1,9 +1,6 @@
 package com.wusuowei.shiro_jwt.model.po;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -44,8 +41,9 @@ public class Files implements Serializable {
     @TableField("md5")
     private String md5;
 
+    @TableLogic(value = "0",delval = "1")
     @TableField("is_delete")
-    private Boolean delete;
+    private Boolean isDelete;
 
     @TableField("enable")
     private Boolean enable;

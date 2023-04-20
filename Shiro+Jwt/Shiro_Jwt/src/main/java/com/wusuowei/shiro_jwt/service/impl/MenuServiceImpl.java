@@ -56,6 +56,11 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         return parentNodes;
     }
 
+    @Override
+    public List<Menu> getPermissionByUid(String uid) {
+        return menuMapper.getPermissionByUid(uid);
+    }
+
     /**
      * @description 获取用户菜单
      * @param id

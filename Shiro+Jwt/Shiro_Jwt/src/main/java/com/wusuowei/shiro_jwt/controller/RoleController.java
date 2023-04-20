@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.wusuowei.shiro_jwt.model.po.Role;
 import com.wusuowei.shiro_jwt.service.RoleService;
 import com.wusuowei.shiro_jwt.utils.R;
+import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -55,6 +56,7 @@ public class RoleController {
         return R.ok().setData(roleService.getById(id));
     }
 
+    @RequiresPermissions("role")
     @GetMapping("/page")
     public R findPage(@RequestParam String name,
                       @RequestParam Integer pageNum,

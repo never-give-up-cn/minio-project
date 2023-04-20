@@ -41,9 +41,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
         LambdaQueryWrapper<UserRole> wrapper2 = new LambdaQueryWrapper<>();
         User user = userMapper.selectOne(wrapper.eq(User::getUsername, username).eq(User::getPassword, md5Password));
-        List<String> rids = userRoleMapper.selectList(wrapper2.eq(UserRole::getUserId, user.getId())).stream()
-                .map(UserRole::getRoleId).collect(Collectors.toList());
-        user.setRole(roleService.getRoles(String.valueOf(user.getId())));
+        if(user!=null){
+            List<String> rids = userRoleMapper.selectList(wrapper2.eq(UserRole::getUserId, user.getId())).stream()
+                    .map(UserRole::getRoleId).collect(Collectors.toList());
+            user.setRole(roleService.getRoles(String.valueOf(user.getId())));
+        }
         return user;
     }
 
