@@ -108,8 +108,10 @@ router.beforeEach((to, from, next) => {
     } else {
         //用户已登录
         if (token) {
+            console.log("2")
             next()
         } else {
+            console.log("3")
             next(`/login`)
         }
     }

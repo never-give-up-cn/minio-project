@@ -60,7 +60,7 @@ public class ShiroUserController {
 
     @RequiresAuthentication
     @PostMapping("/logout")
-    public R logout() throws UnsupportedEncodingException {
+    public R logout() {
         User user = (User) SecurityUtils.getSubject().getPrincipal();
         redisUtil.hdel("refresh",user.getId());
         redisUtil.hdel("userInfo",user.getId());

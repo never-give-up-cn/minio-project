@@ -59,8 +59,7 @@
         methods: {
             handleCommand (command) {
                 if(command ==="signOut"){
-                    localStorage.clear()
-                    this.$router.push('/login')
+                    this.$store.commit("logout")
                 }else if(command ==="toPerson"){
                     this.$router.replace('/person')
                 }else if(command === "toEditPassword"){

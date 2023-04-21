@@ -18,8 +18,15 @@ export default new Vuex.Store({
       this.state.avatarUrl = user.avatarUrl
     },
     logout() {
-      //清空缓存
-      localStorage.clear()
+      request.post("/logout").then(res=>{
+        if(res.code===200){
+          this.$message.success("退出成功")
+          //清空缓存
+          localStorage.clear()
+        }
+      }).catch(err=>{
+        console.log("出错")
+      })
       router.replace("/login")
     },
   },
