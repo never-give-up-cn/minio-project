@@ -63,13 +63,13 @@
     <el-dialog title="菜单信息" :visible.sync="dialogFormVisible" width="30%" >
       <el-form label-width="80px" size="small">
         <el-form-item label="名称">
-          <el-input v-model="form.name" autocomplete="off"></el-input>
+          <el-input v-model="form.name" autocomplete="off" placeholder="测试"></el-input>
         </el-form-item>
         <el-form-item label="路径">
-          <el-input v-model="form.path" autocomplete="off"></el-input>
+          <el-input v-model="form.path" autocomplete="off" placeholder="/test"></el-input>
         </el-form-item>
         <el-form-item label="页面路径">
-          <el-input v-model="form.pagePath" autocomplete="off"></el-input>
+          <el-input v-model="form.pagePath" autocomplete="off" placeholder="Test"></el-input>
         </el-form-item>
         <el-form-item label="图标">
           <el-select clearable v-model="form.icon" placeholder="请选择" style="width: 100%">
@@ -82,7 +82,7 @@
               <el-input placeholder="例如：user:add" v-model="form.permission" autocomplete="off"></el-input>
           </el-form-item>
         <el-form-item label="顺序">
-          <el-input v-model="form.sortNum" autocomplete="off"></el-input>
+          <el-input v-model="form.sortNum" autocomplete="off" placeholder="100"></el-input>
         </el-form-item>
         <el-form-item label="描述">
           <el-input v-model="form.description" autocomplete="off"></el-input>
