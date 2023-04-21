@@ -10,6 +10,7 @@ import com.wusuowei.shiro_jwt_vue.service.RoleService;
 import com.wusuowei.shiro_jwt_vue.service.UserService;
 import com.wusuowei.shiro_jwt_vue.utils.R;
 import com.wusuowei.shiro_jwt_vue.utils.RedisUtil;
+import org.apache.shiro.authz.annotation.RequiresAuthentication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -38,6 +39,7 @@ public class EchartsController {
     @Autowired
     private RedisUtil redisUtil;
 
+    @RequiresAuthentication
     @GetMapping("/members")
     public R members() {
         List<User> list = userService.list();
@@ -72,6 +74,7 @@ public class EchartsController {
         return R.ok().setData(CollUtil.newArrayList(q1, q2, q3, q4));
     }
 
+    @RequiresAuthentication
     @GetMapping("/allTotal")
     public R allTotal() {
         long utotal = userService.count();

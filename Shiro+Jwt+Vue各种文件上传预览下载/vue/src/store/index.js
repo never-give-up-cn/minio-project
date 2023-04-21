@@ -1,11 +1,13 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
 import router  from "@/router";
-Vue.use(Vuex)
 import request from "@/utils/request";
+import ElementUI from "element-ui";
+Vue.use(Vuex)
 
 export default new Vuex.Store({
   state: {
+    hasRoutes:false,
     uploadHeaders: localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : '',
     avatarUrl: localStorage.getItem("user") === null ? "" : JSON.parse(localStorage.getItem("user" || "[]")).avatarUrl
   },
@@ -21,14 +23,18 @@ export default new Vuex.Store({
     logout() {
       request.post("/logout").then(res=>{
         if(res.code===200){
-          this.$message.success("退出成功")
+          ElementUI.Message({
+            message: "退出成功",
+            type: 'info'
+          });
           //清空缓存
           localStorage.clear()
         }
-      }).catch(err=>{
-        console.log("出错")
       })
       router.replace("/login")
+    },
+    SET_ROUTES_STATE:(state,hasRoutes)=>{
+      state.hasRoutes=hasRoutes
     },
   },
   actions: {

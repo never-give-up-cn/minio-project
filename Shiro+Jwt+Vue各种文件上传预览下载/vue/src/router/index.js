@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-
+import store from "@/store"
 Vue.use(VueRouter)
 
 // 解决ElementUI导航栏中的vue-router在3.0版本以上重复点菜单报错问题
@@ -99,19 +99,23 @@ export const setRoutes = () => {
 }
 
 // 刷新重置我就再set一次路由
-setRoutes()
+//setRoutes()
 
 router.beforeEach((to, from, next) => {
+    let hasRoutes = store.state.hasRoutes;
     const token = localStorage.getItem("token")
     if (inWhiteList(to.path)) {
         next()
     } else {
         //用户已登录
         if (token) {
-            console.log("2")
+            if (!hasRoutes) { //页面刷新的情况，vuex中的数据刷新会丢失
+                setRoutes()
+                store.commit("SET_ROUTES_STATE", true);
+                next(to.path)
+            }
             next()
         } else {
-            console.log("3")
             next(`/login`)
         }
     }

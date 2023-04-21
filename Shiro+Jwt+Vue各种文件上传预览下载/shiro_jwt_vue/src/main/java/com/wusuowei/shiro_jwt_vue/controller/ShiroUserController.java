@@ -62,8 +62,8 @@ public class ShiroUserController {
     @PostMapping("/logout")
     public R logout() {
         User user = (User) SecurityUtils.getSubject().getPrincipal();
-        redisUtil.hdel("refresh",user.getId());
-        redisUtil.hdel("userInfo",user.getId());
+        redisUtil.hdel("refresh",user.getId().toString());
+        redisUtil.hdel("userInfo",user.getId().toString());
         redisUtil.hdel("userPower","permission:"+user.getId());
         redisUtil.hdel("userPower","roles:"+user.getId());
 

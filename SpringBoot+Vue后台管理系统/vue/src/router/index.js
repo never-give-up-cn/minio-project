@@ -141,6 +141,7 @@ router.beforeEach( (to, from, next) => {
     //localStorage.setItem("currentPathName", to.name)  // 设置当前的路由名称
     //store.commit("setPath")
     // 未找到路由的情况
+    console.log(to.path)
     if (!to.matched.length) {
         const storeMenus = localStorage.getItem("menus")
         const token = localStorage.getItem("token")
