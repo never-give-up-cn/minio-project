@@ -28,4 +28,4 @@ mybatis-plus:
 
 file:
   upload:
-    path: E:\Java\springboot-vue\image\file\
+    path: E:\Java\springboot-vue\image\springboot_vue_file\
