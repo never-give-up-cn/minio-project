@@ -1,8 +1,9 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
 import router  from "@/router";
-Vue.use(Vuex)
 
+Vue.use(Vuex)
+import request from "@/utils/request";
 export default new Vuex.Store({
   state: {
     uploadHeaders: localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : '',
