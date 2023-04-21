@@ -98,7 +98,7 @@ public class MyRealm extends AuthorizingRealm {
         if (user == null) {
             throw new AuthenticationException("该用户不存在");
         }
-        redisUtil.set("userInfo:" + uid, user, REFRESHEXPIRE);
+        redisUtil.hset("userInfo",uid, user, REFRESHEXPIRE);
         return new SimpleAuthenticationInfo(user, jwt, "MyRealm");
     }
 }

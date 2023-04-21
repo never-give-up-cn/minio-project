@@ -2,18 +2,6 @@ import axios from 'axios'
 import router from "@/router";
 import ElementUI from "element-ui";
 
-import {Loading} from 'element-ui'
-let loading;
-function startLoading() {    //使用Element loading-start 方法
-    loading = Loading.service({
-        lock: true,
-        text: '拼命加载中...',
-        background:'rgba(255,255,255,0)',
-    })
-}
-function endLoading() {    //使用Element loading-close 方法
-    loading.close()
-}
 const request = axios.create({
     baseURL: `http://localhost:9090`,
     timeout: 30000,
@@ -29,9 +17,6 @@ request.interceptors.request.use(config => {
     if (user) {
         config.headers['Authorization'] = token;  // 设置请求头
     }
-
-    startLoading();
-
     return config
 }, error => {
     return Promise.reject(error)
@@ -41,7 +26,6 @@ request.interceptors.request.use(config => {
 // 可以在接口响应后统一处理结果
 request.interceptors.response.use(
     response => {
-        endLoading();
         let res = response.data;
         // 如果是返回的文件
         if (response.headers === 'blob') {

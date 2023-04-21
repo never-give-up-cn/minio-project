@@ -128,9 +128,6 @@
                 ids: []
             }
         },
-        created() {
-            this.load()
-        },
         methods: {
             load() {
                 this.request.get("/role/page", {
@@ -162,12 +159,12 @@
             },
             saveRoleMenu() {
                 this.request.post("/role/roleMenu/" + this.roleId, this.$refs.tree.getCheckedKeys()).then(res => {
+                    let localRoleId = JSON.parse(localStorage.getItem("user")).role.map(k => k.id);
                     if (res.code === 200) {
                         this.$message.success("绑定成功")
                         this.menuDialogVis = false
-
                         // 操作管理员角色后需要重新登录
-                        if (this.roleFlag === 'ROLE_ADMIN') {
+                        if (localRoleId.indexOf(this.roleId) >= 0) {
                             this.$store.commit("logout")
                         }
 
@@ -239,18 +236,27 @@
 
                 this.request.get("/role/roleMenu/" + this.roleId).then(res => {
                     this.checks = res.data
-                    this.ids.forEach(id => {
-                        if (!this.checks.includes(id)) {
-                            // 可能会报错：Uncaught (in promise) TypeError: Cannot read properties of undefined (reading 'setChecked')
-                            this.$nextTick(() => {
-                                this.$refs.tree.setChecked(id, false)
+                    this.$nextTick(() => {
+                        setTimeout(() => {
+                            this.ids.forEach(id => {
+                                // 可能会报错：Uncaught (in promise) TypeError: Cannot read properties of undefined (reading 'setChecked')
+                                //把选中父节点后默认全选的子节点取消选中
+                                if(this.checks.indexOf(id)<0)
+                                this.$refs.tree.setChecked(id,false)
                             })
-                        }
+                            //设置延时，因为只有弹框渲染出来，才能通过this.$refs.tree取到组件
+                        }, 3)
+
                     })
-                    this.menuDialogVis = true
                 })
+
+                this.menuDialogVis = true
             },
-        }
+        },
+        created() {
+            this.load()
+        },
+
     }
 </script>
 

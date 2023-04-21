@@ -31,16 +31,10 @@ public class UserRole implements Serializable {
     @TableField("role_id")
     private String roleId;
 
-    @TableField("create_by")
-    private String createBy;
-
     @JsonSerialize(using = LocalDateTimeSerializer.class)
     @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
-
-    @TableField("update_by")
-    private String updateBy;
 
     @JsonSerialize(using = LocalDateTimeSerializer.class)
     @JsonDeserialize(using = LocalDateTimeDeserializer.class)

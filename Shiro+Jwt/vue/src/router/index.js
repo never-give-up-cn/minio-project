@@ -17,27 +17,27 @@ const routes = [
       },
       {
         path: '/user',
-        name: 'User',
+        name: '用户管理',
         component: () => import('@/views/User.vue'),
       },
       {
         path: '/role',
-        name: 'Role',
+        name: '角色管理',
         component: () => import('@/views/Role.vue'),
       },
       {
         path: '/menu',
-        name: 'Menu',
+        name: '菜单管理',
         component: () => import('@/views/Menu.vue'),
       },
       {
         path: '/person',
-        name: 'Person',
+        name: '个人信息',
         component: () => import('@/views/Person.vue'),
       },
       {
         path: '/password',
-        name: 'Password',
+        name: '修改密码',
         component: () => import('@/views/Password.vue'),
       },
     ]

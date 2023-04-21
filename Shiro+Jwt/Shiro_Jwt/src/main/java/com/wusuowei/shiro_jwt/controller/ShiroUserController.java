@@ -1,8 +1,10 @@
 package com.wusuowei.shiro_jwt.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.wusuowei.shiro_jwt.model.po.Menu;
 import com.wusuowei.shiro_jwt.model.po.User;
 import com.wusuowei.shiro_jwt.model.vo.UserVo;
+import com.wusuowei.shiro_jwt.service.MenuService;
 import com.wusuowei.shiro_jwt.service.UserService;
 import com.wusuowei.shiro_jwt.utils.JWTUtil;
 import com.wusuowei.shiro_jwt.utils.R;
@@ -15,12 +17,16 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
+import java.util.List;
 
 @RestController
 public class ShiroUserController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private MenuService menuService;
 
     @Autowired
     private RedisUtil redisUtil;
@@ -33,10 +39,11 @@ public class ShiroUserController {
             return R.error("用户名或密码错误");
         }
         String token = JWTUtil.createToken(dbUser);
-
+        List<Menu> menus = menuService.getPermissionByUid(String.valueOf(dbUser.getId()));
         HashMap<String, Object> map = new HashMap<>();
         map.put("token",token);
         map.put("user",dbUser);
+        map.put("menus",menus);
         return R.ok().setData(map);
     }
 
