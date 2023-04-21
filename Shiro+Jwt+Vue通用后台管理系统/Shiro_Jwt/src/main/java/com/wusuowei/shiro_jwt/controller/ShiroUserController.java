@@ -1,10 +1,13 @@
 package com.wusuowei.shiro_jwt.controller;
 
+
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.wusuowei.shiro_jwt.model.po.Menu;
 import com.wusuowei.shiro_jwt.model.po.User;
+import com.wusuowei.shiro_jwt.model.po.UserRole;
 import com.wusuowei.shiro_jwt.model.vo.UserVo;
 import com.wusuowei.shiro_jwt.service.MenuService;
+import com.wusuowei.shiro_jwt.service.UserRoleService;
 import com.wusuowei.shiro_jwt.service.UserService;
 import com.wusuowei.shiro_jwt.utils.JWTUtil;
 import com.wusuowei.shiro_jwt.utils.R;
@@ -27,6 +30,9 @@ public class ShiroUserController {
 
     @Autowired
     private MenuService menuService;
+
+    @Autowired
+    private UserRoleService userRoleService;
 
     @Autowired
     private RedisUtil redisUtil;
@@ -54,13 +60,19 @@ public class ShiroUserController {
         user.setUsername(userVo.getUsername());
         user.setPassword(md5Password);
         userService.save(user);
+
+        //设置默认角色
+        UserRole userRole = new UserRole();
+        userRole.setUserId(user.getId().toString());
+        userRole.setRoleId("2");
+        userRoleService.save(userRole);
+
         return R.ok();
     }
 
-
     @RequiresAuthentication
     @PostMapping("/logout")
-    public R logout(){
+    public R logout() {
         User user = (User) SecurityUtils.getSubject().getPrincipal();
         redisUtil.hdel("refresh",user.getId().toString());
         redisUtil.hdel("userInfo",user.getId().toString());

@@ -7,7 +7,7 @@
                     :show-file-list="false"
                     :on-success="handleAvatarSuccess"
                     :headers="uploadHeaders"
-
+                    :before-upload="beforeUpload"
             >
                 <img v-if="form.avatarUrl" :src="form.avatarUrl" class="avatar">
                 <i v-else class="el-icon-plus avatar-uploader-icon"></i>
@@ -74,7 +74,10 @@
             handleAvatarSuccess(res) {
                 this.form.avatarUrl = res.data
                 console.log(res.data)
-            }
+            },
+            beforeUpload(){
+                this.uploadHeaders ={"token": localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : {}}
+            },
         }
     }
 </script>

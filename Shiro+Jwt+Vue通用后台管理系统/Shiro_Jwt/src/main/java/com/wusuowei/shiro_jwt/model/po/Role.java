@@ -38,6 +38,9 @@ public class Role implements Serializable {
     @TableField("description")
     private String description;
 
+    @TableLogic(value = "0",delval = "1")
+    @TableField("is_delete")
+    private Boolean isDelete;
 
     @JsonSerialize(using = LocalDateTimeSerializer.class)
     @JsonDeserialize(using = LocalDateTimeDeserializer.class)

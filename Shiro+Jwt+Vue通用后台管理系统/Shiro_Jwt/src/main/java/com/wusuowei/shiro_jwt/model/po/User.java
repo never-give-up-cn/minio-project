@@ -44,17 +44,25 @@ public class User implements Serializable {
     @TableField("phonenumber")
     private String phonenumber;
 
-
     @TableField("address")
     private String address;
+
+    @TableField("avatar_url")
+    private String avatarUrl;
+
+    @TableLogic(value = "0",delval = "1")
+    @TableField("is_delete")
+    private Boolean isDelete;
 
     @JsonSerialize(using = LocalDateTimeSerializer.class)
     @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
-    @TableField("avatar_url")
-    private String avatarUrl;
+    @JsonSerialize(using = LocalDateTimeSerializer.class)
+    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
+    @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
+    private LocalDateTime updateTime;
 
     @TableField(exist = false)
     private List<Role> role;

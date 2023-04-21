@@ -187,7 +187,11 @@
                         this.$message.success("删除成功")
                         this.load()
                     } else {
-                        this.$message.error("删除失败")
+                        if(res.msg!==''){
+                            this.$message.error(res.msg)
+                        }else{
+                            this.$message.error("删除失败")
+                        }
                     }
                 })
             },
@@ -202,7 +206,11 @@
                         this.$message.success("批量删除成功")
                         this.load()
                     } else {
-                        this.$message.error("批量删除失败")
+                        if(res.msg!==''){
+                            this.$message.error(res.msg)
+                        }else{
+                            this.$message.error("删除失败")
+                        }
                     }
                 })
             },
@@ -229,7 +237,6 @@
                 // 请求菜单数据
                 this.request.get("/menu").then(res => {
                     this.menuData = res.data
-
                     // 把后台返回的菜单数据处理成 id数组
                     this.expends = this.menuData.map(v => v.id)
                 })

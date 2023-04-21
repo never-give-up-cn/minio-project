@@ -10,9 +10,9 @@ import com.wusuowei.shiro_jwt.utils.R;
 import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
 import org.apache.shiro.authz.annotation.RequiresRoles;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -27,10 +27,10 @@ import java.util.stream.Collectors;
 @RequestMapping("/menu")
 public class MenuController {
 
-    @Resource
+    @Autowired
     private MenuService menuService;
 
-    @Resource
+    @Autowired
     private DictMapper dictMapper;
 
     // 新增或者更新

@@ -1,17 +1,20 @@
 package com.wusuowei.shiro_jwt.controller;
 
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.wusuowei.shiro_jwt.model.po.Role;
+import com.wusuowei.shiro_jwt.model.po.UserRole;
 import com.wusuowei.shiro_jwt.service.RoleService;
+import com.wusuowei.shiro_jwt.service.UserRoleService;
 import com.wusuowei.shiro_jwt.utils.R;
 import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
 import org.apache.shiro.authz.annotation.RequiresRoles;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -19,14 +22,17 @@ import java.util.List;
  * 前端控制器
  * </p>
  *
- * @author LGY
+ * @author lgy
  */
 @RestController
 @RequestMapping("/role")
 public class RoleController {
 
-    @Resource
+    @Autowired
     private RoleService roleService;
+
+    @Autowired
+    private UserRoleService userRoleService;
 
     // 新增或者更新
     @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
@@ -45,6 +51,10 @@ public class RoleController {
     @RequiresRoles("admin")
     @DeleteMapping("/{id}")
     public R delete(@PathVariable Integer id) {
+        long count = userRoleService.count(new LambdaQueryWrapper<UserRole>().eq(UserRole::getRoleId, id));
+        if(count>0){
+            return R.error("无法删除，该角色还有绑定的用户");
+        }
         roleService.removeById(id);
         return R.ok();
     }
@@ -52,6 +62,10 @@ public class RoleController {
     @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
     @PostMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
+        long count = userRoleService.count(new LambdaQueryWrapper<UserRole>().in(UserRole::getRoleId, ids));
+        if(count>0){
+            return R.error("无法删除，该角色还有绑定的用户");
+        }
         roleService.removeByIds(ids);
         return R.ok();
     }

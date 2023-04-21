@@ -41,5 +41,4 @@ public class UserRole implements Serializable {
     @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 
-
 }
