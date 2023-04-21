@@ -38,6 +38,10 @@ public class Menu implements Serializable {
 
     private String permission;
 
+    @TableLogic(value = "0",delval = "1")
+    @TableField("is_delete")
+    private Boolean isDelete;
+
     @JsonSerialize(using = LocalDateTimeSerializer.class)
     @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @TableField(value = "create_time", fill = FieldFill.INSERT)

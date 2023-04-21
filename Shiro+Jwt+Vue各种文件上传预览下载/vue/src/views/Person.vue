@@ -7,7 +7,7 @@
                     :show-file-list="false"
                     :on-success="handleAvatarSuccess"
                     :headers="uploadHeaders"
-
+                    :before-upload="beforeUpload"
             >
                 <img v-if="form.avatarUrl" :src="form.avatarUrl" class="avatar">
                 <i v-else class="el-icon-plus avatar-uploader-icon"></i>
@@ -53,7 +53,9 @@
             })
         },
         methods: {
-
+            test(file) {
+               console.log(file)
+            },
             async getUser() {
                 return (await this.request.get("/user/username/" + this.user.username)).data
             },
@@ -71,9 +73,12 @@
                     }
                 })
             },
+            beforeUpload(){
+                this.uploadHeaders ={"token": localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : {}}
+            },
             handleAvatarSuccess(res) {
                 this.form.avatarUrl = res.data
-                console.log(res.data)
+                console.log("@",res)
             }
         }
     }

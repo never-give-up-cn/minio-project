@@ -15,7 +15,7 @@ request.interceptors.request.use(config => {
     let user = localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : ""
     let token = localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : ""
     if (user) {
-        config.headers['Authorization'] = token;  // 设置请求头
+        config.headers['token'] = token;  // 设置请求头
     }
     return config
 }, error => {

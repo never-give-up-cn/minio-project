@@ -50,7 +50,7 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
     protected boolean isLoginAttempt(ServletRequest request, ServletResponse response) {
         System.out.println("是认证请求isLoginAttempt");
         HttpServletRequest req = (HttpServletRequest) request;
-        String token = req.getHeader("Authorization");
+        String token = req.getHeader("token");
         return token != null;
     }
 
@@ -64,7 +64,7 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
         System.out.println("executeLogin");
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse res = (HttpServletResponse) response;
-        String token = req.getHeader("Authorization");
+        String token = req.getHeader("token");
         JWTToken jwt = null;
 
         String newJwtToken = getNewJwtToken(req, res, token);

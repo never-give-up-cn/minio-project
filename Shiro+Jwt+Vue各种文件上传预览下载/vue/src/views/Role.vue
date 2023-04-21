@@ -187,7 +187,11 @@
                         this.$message.success("删除成功")
                         this.load()
                     } else {
-                        this.$message.error("删除失败")
+                        if(res.msg!==''){
+                            this.$message.error(res.msg)
+                        }else{
+                            this.$message.error("删除失败")
+                        }
                     }
                 })
             },

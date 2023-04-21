@@ -10,6 +10,7 @@ import com.wusuowei.shiro_jwt_vue.model.po.Files;
 import com.wusuowei.shiro_jwt_vue.utils.DateUtil;
 import com.wusuowei.shiro_jwt_vue.utils.R;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.shiro.authz.annotation.RequiresAuthentication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -44,6 +45,7 @@ public class FileController {
     @Value("${file.upload.path}")
     private String fileUploadPath;
 
+    @RequiresAuthentication
     @PostMapping("/upload")
     public R uploadImage(@RequestParam MultipartFile file) throws Exception {
 

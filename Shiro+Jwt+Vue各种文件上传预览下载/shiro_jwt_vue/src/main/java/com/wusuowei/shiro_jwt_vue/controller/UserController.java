@@ -133,6 +133,7 @@ public class UserController {
     @DeleteMapping("/{id}")
     public R delete(@PathVariable Integer id) {
         userService.removeById(id);
+        userRoleService.remove(new LambdaQueryWrapper<UserRole>().eq(UserRole::getUserId,id));
         return R.ok();
     }
 
@@ -147,6 +148,7 @@ public class UserController {
     @PostMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
         userService.removeBatchByIds(ids);
+        userRoleService.remove(new LambdaQueryWrapper<UserRole>().in(UserRole::getUserId,ids));
         return R.ok();
     }
 

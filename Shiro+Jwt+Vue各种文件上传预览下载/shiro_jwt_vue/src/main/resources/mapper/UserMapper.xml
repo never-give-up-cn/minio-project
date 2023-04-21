@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.wusuowei.shiro_jwt_vue.mapper.UserMapper">
-
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.wusuowei.shiro_jwt_vue.model.po.User">
-        <id column="id" property="id" />
-        <result column="username" property="username" />
-        <result column="password" property="password" />
-        <result column="nickname" property="nickname" />
-        <result column="email" property="email" />
-        <result column="phonenumber" property="phonenumber" />
-        <result column="address" property="address" />
-        <result column="create_time" property="createTime" />
-        <result column="avatar_url" property="avatarUrl" />
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="nickname" property="nickname"/>
+        <result column="email" property="email"/>
+        <result column="phonenumber" property="phonenumber"/>
+        <result column="address" property="address"/>
+        <result column="create_time" property="createTime"/>
+        <result column="avatar_url" property="avatarUrl"/>
     </resultMap>
 
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, username, password, nickname, email, phonenumber, address, create_time, avatar_url
+        id
+        , username, password, nickname, email, phonenumber, address, create_time, avatar_url
     </sql>
 
     <update id="updatePassword" parameterType="com.wusuowei.shiro_jwt_vue.model.vo.UserPasswordVo">
@@ -34,17 +34,17 @@
         *
         FROM
         sys_user
-        <where>
-            <if test="username != null and username != ''">
-                and username like concat('%', #{username} ,'%')
-            </if>
-            <if test="email != null and email != ''">
-                and email like concat('%', #{email} ,'%')
-            </if>
-            <if test="address != null and address != ''">
-                and address like concat('%', #{address} ,'%')
-            </if>
-        </where>
+        WHERE 1=1
+        AND is_delete != 1
+        <if test="username != null and username != ''">
+            and username like concat('%', #{username} ,'%')
+        </if>
+        <if test="email != null and email != ''">
+            and email like concat('%', #{email} ,'%')
+        </if>
+        <if test="address != null and address != ''">
+            and address like concat('%', #{address} ,'%')
+        </if>
     </select>
 
 </mapper>

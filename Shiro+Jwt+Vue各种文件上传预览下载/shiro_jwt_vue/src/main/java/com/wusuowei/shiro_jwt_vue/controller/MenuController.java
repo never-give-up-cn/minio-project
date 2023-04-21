@@ -6,13 +6,14 @@ import com.wusuowei.shiro_jwt_vue.mapper.DictMapper;
 import com.wusuowei.shiro_jwt_vue.model.po.Dict;
 import com.wusuowei.shiro_jwt_vue.model.po.Menu;
 import com.wusuowei.shiro_jwt_vue.service.MenuService;
+import com.wusuowei.shiro_jwt_vue.service.UserService;
 import com.wusuowei.shiro_jwt_vue.utils.R;
 import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
 import org.apache.shiro.authz.annotation.RequiresRoles;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -26,11 +27,14 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/menu")
 public class MenuController {
-    @Resource
+    @Autowired
     private MenuService menuService;
 
-    @Resource
+    @Autowired
     private DictMapper dictMapper;
+
+    @Autowired
+    private UserService userService;
 
     // 新增或者更新
     @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
@@ -43,6 +47,7 @@ public class MenuController {
     @RequiresRoles("admin")
     @DeleteMapping("/{id}")
     public R delete(@PathVariable Integer id) {
+
         menuService.removeById(id);
         return R.ok();
     }
