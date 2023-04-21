@@ -3,6 +3,7 @@ package com.wusuowei.lgy.controller;
 import com.wusuowei.lgy.utils.R;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -22,9 +23,12 @@ import java.util.List;
 @RestController
 public class FileController {
 
+    @Value("${file.upload.path}")
+    private String fileUploadPath;
+
     @PostMapping("/file")
     public R uploadFile(@RequestParam("files")  MultipartFile[] multipartFiles) throws IOException {
-        String parentFile = System.getProperty("user.dir") + "/image/";//服务器保存图片的路径
+        String parentFile = fileUploadPath;//服务器保存图片的路径
         //如果父文件夹不存在，就创建
         File parent = new File(parentFile);
         if (!parent.getParentFile().exists()) {
@@ -48,7 +52,7 @@ public class FileController {
 
     @GetMapping("/filelist")
     public List<String> getURL() {
-        String parentFile = System.getProperty("user.dir") + "/image";//服务器保存图片的路径
+        String parentFile = fileUploadPath;//服务器保存图片的路径
         ArrayList<String> urls = new ArrayList<>();
         File file = new File(parentFile);
         File[] list = file.listFiles();
