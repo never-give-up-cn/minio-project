@@ -19,7 +19,7 @@ public interface MenuService extends IService<Menu> {
 
     List<Menu> getPermission(Set<Integer> rids);
 
-    List<Menu> getUserMenus(Long id);
+    List<Menu> getUserMenus(Integer id);
 
     Object findMenus(String name);
 

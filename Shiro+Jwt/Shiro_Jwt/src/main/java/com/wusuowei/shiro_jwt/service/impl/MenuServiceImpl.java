@@ -69,7 +69,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
      * @date 2023/04/01 10:43
      */
     @Override
-    public List<Menu> getUserMenus(Long id) {
+    public List<Menu> getUserMenus(Integer id) {
         List<Menu> userMenus = menuMapper.getUserMenus(id);
         List<Menu> collect = userMenus.stream().filter(item -> {
             return item.getPid() == null;

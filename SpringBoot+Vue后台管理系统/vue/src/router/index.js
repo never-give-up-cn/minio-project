@@ -92,6 +92,7 @@ export const resetRouter = () => {
         routes
     })
 }
+
 export const  setRoutes = () => {
     const storeMenus = localStorage.getItem("menus")
     if (storeMenus) {

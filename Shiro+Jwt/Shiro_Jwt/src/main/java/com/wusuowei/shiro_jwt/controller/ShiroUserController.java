@@ -39,7 +39,7 @@ public class ShiroUserController {
             return R.error("用户名或密码错误");
         }
         String token = JWTUtil.createToken(dbUser);
-        List<Menu> menus = menuService.getPermissionByUid(String.valueOf(dbUser.getId()));
+        List<Menu> menus = menuService.getUserMenus(dbUser.getId());
         HashMap<String, Object> map = new HashMap<>();
         map.put("token",token);
         map.put("user",dbUser);

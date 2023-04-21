@@ -1,39 +1,41 @@
 <template>
-    <el-menu style="height: 100%;overflow-x: hidden;"
+    <el-menu :default-openeds="opens"
+             style="height: 100%;"
              background-color="rgb(48,65,86)"
              text-color="#fff"
+             router
              :collapse-transition="false"
              :collapse="isCollapse"
-             router
              :unique-opened="true"
     >
         <div style="height: 60px;line-height: 60px;text-align: center;">
             <img src="../assets/logo.png" style="width: 20px;position: relative;top: 5px" alt="">
             <b style="color:white" v-show="logoTextShow">后台管理系统</b>
         </div>
-        <el-menu-item index="home">
-            <i class="el-icon-s-home"></i>
-            <span slot="title">主页</span>
-        </el-menu-item>
-        <el-submenu index="1">
-            <template slot="title">
-                <i class="el-icon-s-custom"></i>
-                <span>权限管理</span>
-            </template>
-            <el-menu-item index="user">
-                <i class="el-icon-user-solid"></i>
-                <span slot="title">用户管理</span>
-            </el-menu-item>
-            <el-menu-item index="role">
-                <i class="el-icon-coordinate"></i>
-                <span slot="title">角色管理</span>
-            </el-menu-item>
-            <el-menu-item index="menu">
-                <i class="el-icon-menu"></i>
-                <span slot="title">菜单管理</span>
-            </el-menu-item>
-        </el-submenu>
+        <div v-for="item in menus" :key="item.id">
+            <div v-if="item.path">
+                <el-menu-item :index="item.path">
+                    <i :class="item.icon"></i>
+                    <span slot="title">{{ item.name }}</span>
+                </el-menu-item>
+            </div>
+            <div v-else>
+                <el-submenu :index="item.id + ''">
+                    <template slot="title">
+                        <i :class="item.icon"></i>
+                        <span slot="title">{{ item.name }}</span>
+                    </template>
+                    <div  v-for="subItem in item.children" :key="subItem.id">
+                        <el-menu-item :index="subItem.path">
+                            <i :class="subItem.icon"></i>
+                            <span slot="title">{{ subItem.name }}</span>
+                        </el-menu-item>
+                    </div>
+                </el-submenu>
+            </div>
+        </div>
     </el-menu>
+
 </template>
 
 <script>
