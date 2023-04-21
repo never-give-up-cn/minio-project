@@ -9,11 +9,12 @@
         <result column="name" property="name" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
+        <result column="is_delete" property="isDelete" />
     </resultMap>
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, key, name, create_time, update_time
+        id, key, name, create_time, update_time,is_delete
     </sql>
 
 </mapper>
