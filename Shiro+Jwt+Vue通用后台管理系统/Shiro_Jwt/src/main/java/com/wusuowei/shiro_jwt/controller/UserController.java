@@ -13,6 +13,7 @@ import com.wusuowei.shiro_jwt.utils.R;
 import com.wusuowei.shiro_jwt.utils.RedisUtil;
 import com.wusuowei.shiro_jwt.utils.SpringContextUtils;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
 import org.apache.shiro.authz.annotation.RequiresRoles;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,12 +53,19 @@ public class UserController {
         return R.ok("test");
     }
 
-    @RequiresRoles("admin")
+   // @RequiresRoles("admin")
     @GetMapping("/admin")
     public R admin(){
         return R.ok("admin");
     }
 
+
+    /**
+     * @description 测试(不需要登录、权限就能访问)
+     * @return {@link String }
+     * @author LGY
+     * @date 2023/04/21 15:48
+     */
     @GetMapping("/test2")
     public String test2(){
         RedisUtil redisUtil  = (RedisUtil) SpringContextUtils.getBean(RedisUtil.class);
@@ -71,6 +79,7 @@ public class UserController {
      * @author LGY
      * @date 2023/03/24 21:10
      */
+    @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
     @Transactional
     @PostMapping
     public R save(@RequestBody User user) {
@@ -89,8 +98,6 @@ public class UserController {
                 userRoleService.save(userRole);
             }
         }
-
-
         return R.ok();
     }
 
@@ -105,7 +112,7 @@ public class UserController {
      * @author LGY
      * @date 2023/03/24 21:11
      */
-    @RequiresRoles("admin")
+    @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)//满足一个角色就能访问
     @GetMapping("/page")
     public Map<String, Object> findPage(@RequestParam Integer pageNum,
                                         @RequestParam Integer pageSize,
@@ -123,34 +130,7 @@ public class UserController {
         return R.ok().setData(page);
     }
 
-
-    /**
-     * @description 根据用户名返回用户
-     * @param username 用户名
-     * @return {@link R }
-     * @author LGY
-     * @date 2023/03/24 21:09
-     */
-    @GetMapping("/username/{username}")
-    public R getByUsername(@PathVariable String username) {
-        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(User::getUsername,username);
-        User one = userService.getOne(wrapper);
-        return R.ok().setData(one);
-    }
-
-    @PostMapping("/password")
-    public R password(@RequestBody UserPasswordVo userPasswordVo) {
-        userPasswordVo.setPassword(DigestUtils.md5DigestAsHex(userPasswordVo.getPassword().getBytes()));
-        userPasswordVo.setNewPassword(DigestUtils.md5DigestAsHex(userPasswordVo.getNewPassword().getBytes()));
-        try {
-            userService.updatePassword(userPasswordVo);
-        } catch (Exception e) {
-            return R.error("原密码错误");
-        }
-        return R.ok();
-    }
-
+    @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
     @DeleteMapping("/{id}")
     public R delete(@PathVariable Integer id) {
         userService.removeById(id);
@@ -164,11 +144,40 @@ public class UserController {
      * @author LGY
      * @date 2023/03/24 21:10
      */
+    @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)//满足一个角色就能访问
     @PostMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
         userService.removeBatchByIds(ids);
         return R.ok();
     }
 
+    /**
+     * @description 根据用户名返回用户
+     * @param username 用户名
+     * @return {@link R }
+     * @author LGY
+     * @date 2023/03/24 21:09
+     */
+    @RequiresAuthentication
+    @GetMapping("/username/{username}")
+    public R getByUsername(@PathVariable String username) {
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(User::getUsername,username);
+        User one = userService.getOne(wrapper);
+        return R.ok().setData(one);
+    }
+
+    @RequiresAuthentication
+    @PostMapping("/password")
+    public R password(@RequestBody UserPasswordVo userPasswordVo) {
+        userPasswordVo.setPassword(DigestUtils.md5DigestAsHex(userPasswordVo.getPassword().getBytes()));
+        userPasswordVo.setNewPassword(DigestUtils.md5DigestAsHex(userPasswordVo.getNewPassword().getBytes()));
+        try {
+            userService.updatePassword(userPasswordVo);
+        } catch (Exception e) {
+            return R.error("原密码错误");
+        }
+        return R.ok();
+    }
 
 }

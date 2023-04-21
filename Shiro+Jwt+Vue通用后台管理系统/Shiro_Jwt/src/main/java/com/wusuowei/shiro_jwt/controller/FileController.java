@@ -8,6 +8,7 @@ import com.wusuowei.shiro_jwt.model.po.Files;
 import com.wusuowei.shiro_jwt.utils.DateUtil;
 import com.wusuowei.shiro_jwt.utils.R;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.shiro.authz.annotation.RequiresAuthentication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -38,10 +39,9 @@ public class FileController {
     @Value("${file.upload.path}")
     private String fileUploadPath;
 
+    @RequiresAuthentication
     @PostMapping("/upload")
     public R uploadImage(@RequestParam MultipartFile file) throws Exception {
-
-
         String url;
         // 获取文件的md5
         String md5 = SecureUtil.md5(file.getInputStream());
@@ -77,9 +77,7 @@ public class FileController {
             saveFile.setMd5(md5);
             fileMapper.insert(saveFile);
         }
-
         return R.ok().setData(url);
-
     }
 
     /**

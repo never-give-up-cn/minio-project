@@ -68,7 +68,7 @@ public class ShiroConfig {
         filterRuleMap.put("/register", "anon");
         filterRuleMap.put("/check", "anon");
         filterRuleMap.put("/files/**", "anon");
-        //filterRuleMap.put("/test2", "anon");
+        filterRuleMap.put("/test2", "anon");
       //  filterRuleMap.put("/logout", "anon");
         // 所有请求通过我们自己的JWT Filter
         filterRuleMap.put("/**", "jwt");
