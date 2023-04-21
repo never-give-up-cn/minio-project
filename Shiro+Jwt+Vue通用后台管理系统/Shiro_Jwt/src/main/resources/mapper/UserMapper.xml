@@ -12,13 +12,15 @@
         <result column="phonenumber" property="phonenumber" />
         <result column="address" property="address" />
         <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
         <result column="avatar_url" property="avatarUrl" />
+        <result column="is_delete" property="isDelete" />
     </resultMap>
 
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, username, password, nickname, email, phonenumber, address, create_time, avatar_url
+        id, username, password, nickname, email, phonenumber, address, create_time,update_time avatar_url,is_delete
     </sql>
 
     <update id="updatePassword" parameterType="com.wusuowei.shiro_jwt.model.vo.UserPasswordVo">
