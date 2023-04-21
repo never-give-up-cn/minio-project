@@ -1,5 +1,6 @@
 package com.wusuowei.shiro_jwt_vue.service;
 
+
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.wusuowei.shiro_jwt_vue.model.po.Menu;
 
@@ -17,4 +18,10 @@ import java.util.Set;
 public interface MenuService extends IService<Menu> {
 
     List<Menu> getPermission(Set<Integer> rids);
+
+    List<Menu> getUserMenus(Integer id);
+
+    Object findMenus(String name);
+
+    List<Menu> getPermissionByUid(String uid);
 }

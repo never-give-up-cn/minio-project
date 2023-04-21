@@ -1,8 +1,7 @@
 package com.wusuowei.shiro_jwt_vue.mapper;
 
-import com.wusuowei.shiro_jwt_vue.model.po.Files;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.springframework.stereotype.Repository;
+import com.wusuowei.shiro_jwt_vue.model.po.Files;
 
 /**
  * <p>

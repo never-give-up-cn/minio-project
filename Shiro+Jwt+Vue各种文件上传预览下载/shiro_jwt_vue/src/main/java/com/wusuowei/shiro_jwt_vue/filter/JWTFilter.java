@@ -1,7 +1,14 @@
 package com.wusuowei.shiro_jwt_vue.filter;
 
 
+import com.wusuowei.shiro_jwt_vue.model.po.User;
 import com.wusuowei.shiro_jwt_vue.shiro.JWTToken;
+import com.wusuowei.shiro_jwt_vue.utils.JWTUtil;
+import com.wusuowei.shiro_jwt_vue.utils.RedisUtil;
+import com.wusuowei.shiro_jwt_vue.utils.SpringContextUtils;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.web.filter.authc.BasicHttpAuthenticationFilter;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -13,20 +20,22 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.net.URLEncoder;
 
+@Slf4j
 public class JWTFilter extends BasicHttpAuthenticationFilter {
+
 
     //是否允许访问，如果带有 token，则对 token 进行检查，否则直接通过
     @Override
     protected boolean isAccessAllowed(ServletRequest request, ServletResponse response, Object mappedValue) {
         //判断请求的请求头是否带上 "Token"
-        if (isLoginAttempt(request, response)){
+        if (isLoginAttempt(request, response)) {
             //如果存在，则进入 executeLogin 方法执行登入，检查 token 是否正确
             try {
                 executeLogin(request, response);
                 return true;
-            }catch (Exception e){
-                //token 错误
-                responseError(response,e.getMessage());
+            } catch (Exception e) {
+                log.info("认证出错");
+                responseError(response, e.getMessage()); //这里就不进行跳转了，直接全局异常捕获
             }
         }
         //如果请求头不存在 Token，则可能是执行登陆操作或者是游客状态访问，无需检查 token，直接返回 true
@@ -34,15 +43,15 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
     }
 
     /**
-     * 判断用户是否想要登入。
+     * 判断用户的请求是否为认证。
      * 检测 header 里面是否包含 Token 字段
      */
     @Override
     protected boolean isLoginAttempt(ServletRequest request, ServletResponse response) {
-        System.out.println("isLoginAttempt");
-        HttpServletRequest req= (HttpServletRequest) request;
-        String token=req.getHeader("token");
-        return token!=null;
+        System.out.println("是认证请求isLoginAttempt");
+        HttpServletRequest req = (HttpServletRequest) request;
+        String token = req.getHeader("Authorization");
+        return token != null;
     }
 
     /*
@@ -53,22 +62,72 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
     @Override
     protected boolean executeLogin(ServletRequest request, ServletResponse response) throws Exception {
         System.out.println("executeLogin");
-        HttpServletRequest req= (HttpServletRequest) request;
-        String token=req.getHeader("token");
-        JWTToken jwt=new JWTToken(token);
+        HttpServletRequest req = (HttpServletRequest) request;
+        HttpServletResponse res = (HttpServletResponse) response;
+        String token = req.getHeader("Authorization");
+        JWTToken jwt = null;
+
+        String newJwtToken = getNewJwtToken(req, res, token);
+        if (newJwtToken != null) {
+            token = newJwtToken;
+        }
+
+        jwt = new JWTToken(token);
         //交给自定义的realm对象去登录，如果错误他会抛出异常并被捕获
         getSubject(request, response).login(jwt);
         return true;
     }
 
+    /**
+     * @description token续期
+     * @param request 要求
+     * @param response 回答
+     * @param token 令牌
+     * @return {@link String }
+     * @author LGY
+     * @date 2023/04/18 19:44
+     */
+    private String getNewJwtToken(HttpServletRequest request, HttpServletResponse response, String token) throws Exception {
+        RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
+        String uid = null;
+        try {
+            uid = JWTUtil.getUserId(token);
+        } catch (Exception e) {
+            throw new AuthenticationException("token非法，不是规范的token，可能被篡改了");
+        }
+        if (!JWTUtil.verify(token) || uid == null) {
+            throw new AuthenticationException("token认证失效，token错误或者过期，请重新登陆");
+        }
+
+        String refreshToken = String.valueOf(redisUtil.hget("refresh",uid));
+        String accessToken = JWTUtil.getAccessToken(token);
+
+        if (StringUtils.isBlank(refreshToken) || !accessToken.equals(refreshToken)) {
+            throw new AuthenticationException("token过期，请重新登陆");
+        }
+
+        //token续期
+        if (JWTUtil.isJwtExpired(token) && accessToken.equals(refreshToken)) {
+            //生成新token
+            User user = new User();
+            user.setId(Integer.valueOf(uid));
+            token = JWTUtil.createToken(user);
+            log.info("token续期成功:" + token);
+            response.addHeader("refreshtoken", token);
+            response.setHeader("Access-Control-Expose-Headers", "refreshtoken");
+            return token;
+        }
+        return null;
+    }
+
     @Override
     protected boolean preHandle(ServletRequest request, ServletResponse response) throws Exception {
         System.out.println("preHandle");
-        HttpServletRequest req= (HttpServletRequest) request;
-        HttpServletResponse res= (HttpServletResponse) response;
-        res.setHeader("Access-control-Allow-Origin",req.getHeader("Origin"));
-        res.setHeader("Access-control-Allow-Methods","GET,POST,OPTIONS,PUT,DELETE");
-        res.setHeader("Access-control-Allow-Headers",req.getHeader("Access-Control-Request-Headers"));
+        HttpServletRequest req = (HttpServletRequest) request;
+        HttpServletResponse res = (HttpServletResponse) response;
+        res.setHeader("Access-control-Allow-Origin", req.getHeader("Origin"));
+        res.setHeader("Access-control-Allow-Methods", "GET,POST,OPTIONS,PUT,DELETE");
+        res.setHeader("Access-control-Allow-Headers", req.getHeader("Access-Control-Request-Headers"));
         // 跨域时会首先发送一个option请求，这里我们给option请求直接返回正常状态
         if (req.getMethod().equals(RequestMethod.OPTIONS.name())) {
             res.setStatus(HttpStatus.OK.value());

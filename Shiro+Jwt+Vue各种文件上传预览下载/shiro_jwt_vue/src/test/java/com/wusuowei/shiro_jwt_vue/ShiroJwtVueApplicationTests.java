@@ -1,13 +1,14 @@
 package com.wusuowei.shiro_jwt_vue;
 
-import org.junit.jupiter.api.Test;
+import com.wusuowei.shiro_jwt_vue.mapper.DictMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 class ShiroJwtVueApplicationTests {
 
-    @Test
-    void contextLoads() {
-    }
+    @Autowired
+    private DictMapper dictMapper;
+
 
 }

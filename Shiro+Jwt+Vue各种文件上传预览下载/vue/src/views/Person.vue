@@ -43,7 +43,7 @@
             return {
                 uploadHeaders: {"token": this.$store.state.uploadHeaders},
                 form: {},
-                user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {}
+                user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {}
             }
         },
         created() {
@@ -61,13 +61,9 @@
                 this.request.post("/user", this.form).then(res => {
                     if (res.code === 200) {
                         this.$message.success("保存成功")
-
-                        // 触发父级更新User的方法
-                        // this.$emit("refreshUser")
-
                         // 更新浏览器存储的用户信息
                         this.getUser().then(res => {
-                            localStorage.setItem("userInfo", JSON.stringify(res))
+                            localStorage.setItem("user", JSON.stringify(res))
                             this.$store.commit("changeAvatarUrl")
                         })
                     } else {
@@ -76,12 +72,6 @@
                 })
             },
             handleAvatarSuccess(res) {
-                // console.log(res.data)
-                // let user = JSON.parse(localStorage.getItem("userInfo"))
-                // this.form.avatarUrl = res.data
-                // user.avatarUrl = res.data
-                // localStorage.setItem("userInfo",JSON.stringify(user))
-                // this.save()
                 this.form.avatarUrl = res.data
                 console.log(res.data)
             }

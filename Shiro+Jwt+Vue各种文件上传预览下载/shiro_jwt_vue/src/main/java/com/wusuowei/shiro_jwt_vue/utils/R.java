@@ -39,7 +39,9 @@ public class R extends HashMap<String, Object> {
     public static R error(String msg) {
         return error(500, msg);
     }
-
+    public static R error(RespEnum respEnum) {
+        return error(respEnum.getCode(), respEnum.getMessage());
+    }
     public static R error(int code, String msg) {
         R r = new R();
         r.put("code", code);
@@ -52,7 +54,12 @@ public class R extends HashMap<String, Object> {
         r.put("msg", msg);
         return r;
     }
-
+    public static R ok(int code, String msg) {
+        R r = new R();
+        r.put("code", code);
+        r.put("msg", msg);
+        return r;
+    }
     public static R ok(Map<String, Object> map) {
         R r = new R();
         r.putAll(map);

@@ -1,12 +1,15 @@
 package com.wusuowei.shiro_jwt_vue.model.po;
 
 import com.baomidou.mybatisplus.annotation.*;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
+import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import lombok.Data;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * <p>
@@ -17,42 +20,42 @@ import java.time.LocalDateTime;
  */
 @Data
 @TableName("sys_menu")
-@ApiModel(value="Menu", description="菜单")
 public class Menu implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @ApiModelProperty(value = "id")
+
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
-    @ApiModelProperty(value = "名称")
-    @TableField("name")
     private String name;
 
-    @ApiModelProperty(value = "路径")
-    @TableField("path")
     private String path;
 
-    @ApiModelProperty(value = "权限")
-    @TableField("perm")
-    private String perm;
+    private String icon;
 
-    @ApiModelProperty(value = "创建人")
-    @TableField("create_by")
-    private String createBy;
+    private String description;
 
-    @ApiModelProperty(value = "创建时间")
+    private String permission;
+
+    @JsonSerialize(using = LocalDateTimeSerializer.class)
+    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
-    @ApiModelProperty(value = "更新人")
-    @TableField("update_by")
-    private String updateBy;
 
-    @ApiModelProperty(value = "更新时间")
+    @JsonSerialize(using = LocalDateTimeSerializer.class)
+    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 
+
+    @TableField(exist = false)
+    private List<Menu> children;
+
+    private Integer pid;
+
+    private String pagePath;
+    private String sortNum;
 
 }

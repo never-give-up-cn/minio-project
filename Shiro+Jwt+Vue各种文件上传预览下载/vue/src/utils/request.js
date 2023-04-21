@@ -4,7 +4,7 @@ import ElementUI from "element-ui";
 
 const request = axios.create({
     baseURL: `http://localhost:9090`,
-    timeout: 30000
+    timeout: 30000,
 })
 
 // request 拦截器
@@ -15,10 +15,8 @@ request.interceptors.request.use(config => {
     let user = localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : ""
     let token = localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : ""
     if (user) {
-        console.log(1)
-        config.headers['token'] = token;  // 设置请求头
+        config.headers['Authorization'] = token;  // 设置请求头
     }
-
     return config
 }, error => {
     return Promise.reject(error)
@@ -38,8 +36,16 @@ request.interceptors.response.use(
             res = res ? JSON.parse(res) : res
             console.log(res)
         }
-        // 当权限验证不通过的时候给出提示
-        if (res.code === 401) {
+        let refreshtoken = response.headers.refreshtoken
+        if(refreshtoken){
+            console.log(refreshtoken)
+        }
+        if(refreshtoken!==undefined&&refreshtoken!==""){
+            localStorage.setItem("token",JSON.stringify(refreshtoken))
+            console.log("token续期成功")
+        }
+
+        if (res.code === 401||res.code===403) {
             ElementUI.Message({
                 message: res.msg,
                 type: 'error'
@@ -49,7 +55,16 @@ request.interceptors.response.use(
         return res;
     },
     error => {
+        console.log(error)
+        let res = JSON.parse(error.request.response)
         console.log('err' + error) // for debug
+        ElementUI.Message({
+            message: res.msg,
+            type: 'error'
+        });
+        if(res.code===401){
+            router.replace("/login")
+        }
         return Promise.reject(error)
     }
 )

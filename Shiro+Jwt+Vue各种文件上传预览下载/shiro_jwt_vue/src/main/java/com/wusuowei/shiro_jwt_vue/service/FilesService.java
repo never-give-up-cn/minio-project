@@ -1,7 +1,7 @@
 package com.wusuowei.shiro_jwt_vue.service;
 
-import com.wusuowei.shiro_jwt_vue.model.po.Files;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.wusuowei.shiro_jwt_vue.model.po.Files;
 
 /**
  * <p>
@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * </p>
  *
  * @author LGY
- * @since 2023-04-17
+ * @since 2023-04-19
  */
 public interface FilesService extends IService<Files> {
 
