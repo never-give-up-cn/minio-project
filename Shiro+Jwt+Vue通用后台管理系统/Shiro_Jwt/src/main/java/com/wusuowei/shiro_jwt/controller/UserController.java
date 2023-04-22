@@ -10,8 +10,6 @@ import com.wusuowei.shiro_jwt.service.RoleService;
 import com.wusuowei.shiro_jwt.service.UserRoleService;
 import com.wusuowei.shiro_jwt.service.UserService;
 import com.wusuowei.shiro_jwt.utils.R;
-import com.wusuowei.shiro_jwt.utils.RedisUtil;
-import com.wusuowei.shiro_jwt.utils.SpringContextUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
@@ -45,32 +43,6 @@ public class UserController {
     @Autowired
     private RoleService roleService;
 
-
-    @RequiresAuthentication
-    @GetMapping("/test")
-    public R test(){
-        return R.ok("test");
-    }
-
-    // @RequiresRoles("admin")
-    @GetMapping("/admin")
-    public R admin(){
-        return R.ok("admin");
-    }
-
-
-    /**
-     * @description 测试(不需要登录、权限就能访问)
-     * @return {@link String }
-     * @author LGY
-     * @date 2023/04/21 15:48
-     */
-    @GetMapping("/test2")
-    public String test2(){
-        RedisUtil redisUtil  = (RedisUtil) SpringContextUtils.getBean(RedisUtil.class);
-        System.out.println(redisUtil.get("1"));
-        return "test";
-    }
     /**
      * @description 新增和修改
      * @param user 使用者

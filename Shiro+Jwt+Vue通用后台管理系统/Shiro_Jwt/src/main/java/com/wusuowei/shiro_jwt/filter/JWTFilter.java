@@ -34,7 +34,7 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
                 executeLogin(request, response);
                 return true;
             } catch (Exception e) {
-                log.info("认证出错");
+                log.error("认证出错");
                 responseError(response, e.getMessage()); //这里就不进行跳转了，直接全局异常捕获
             }
         }

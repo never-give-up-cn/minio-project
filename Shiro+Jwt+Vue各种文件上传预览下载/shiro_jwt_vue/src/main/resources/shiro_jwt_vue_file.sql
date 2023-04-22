@@ -11,7 +11,7 @@
  Target Server Version : 80028
  File Encoding         : 65001
 
- Date: 22/04/2023 00:52:29
+ Date: 22/04/2023 17:21:58
 */
 
 SET NAMES utf8mb4;
@@ -33,31 +33,18 @@ CREATE TABLE `files`  (
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 68 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 97 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of files
 -- ----------------------------
-INSERT INTO `files` VALUES (69, 'lgy.jpg', 'jpg', 35, 'http://localhost:9090/files/20230421052553000000051.jpg', 'eb81db8974a4924ba39ccc049c078516', 1, 1, '2023-04-21 17:25:53', '2023-04-21 17:26:05');
-INSERT INTO `files` VALUES (70, 'share_ee75f3c80f365477f4825173824fbde4.mp4', 'mp4', 21346, 'http://localhost:9090/files/20230421061005000000174.mp4', 'd2549e49792fd8a318ac53a6cad19f5e', 1, 1, '2023-04-21 18:10:05', '2023-04-21 18:11:37');
-INSERT INTO `files` VALUES (71, 'lgy.png', 'png', 197, 'http://localhost:9090/files/20230421083141000000448.png', '466ebb0a2ea027b04ab2f60f2dcbf1f6', 1, 1, '2023-04-21 20:31:41', NULL);
-INSERT INTO `files` VALUES (72, 'share_ee75f3c80f365477f4825173824fbde4.mp4', 'mp4', 21346, 'http://localhost:9090/files/20230421095858000000507.mp4', 'd2549e49792fd8a318ac53a6cad19f5e', 1, 1, '2023-04-21 21:58:59', '2023-04-22 00:37:48');
-INSERT INTO `files` VALUES (73, 'lgy.png', 'png', 197, 'http://localhost:9090/files/20230422123830000000890.png', '466ebb0a2ea027b04ab2f60f2dcbf1f6', 1, 1, '2023-04-22 00:38:31', NULL);
-INSERT INTO `files` VALUES (74, 'lgy.jpg', 'jpg', 35, 'http://localhost:9090/files/20230422123830000000890.jpg', 'eb81db8974a4924ba39ccc049c078516', 1, 1, '2023-04-22 00:38:31', NULL);
-INSERT INTO `files` VALUES (75, 'lgy.png', 'png', 197, 'http://localhost:9090/files/20230422124020000000767.png', '466ebb0a2ea027b04ab2f60f2dcbf1f6', 1, 1, '2023-04-22 00:40:21', NULL);
-INSERT INTO `files` VALUES (76, 'lgy.jpg', 'jpg', 35, 'http://localhost:9090/files/20230422124102000000696.jpg', 'eb81db8974a4924ba39ccc049c078516', 1, 1, '2023-04-22 00:41:03', NULL);
-INSERT INTO `files` VALUES (77, 'lgy.png', 'png', 197, 'http://localhost:9090/files/20230422124102000000700.png', '466ebb0a2ea027b04ab2f60f2dcbf1f6', 1, 1, '2023-04-22 00:41:03', NULL);
-INSERT INTO `files` VALUES (78, 'lgy.jpg', 'jpg', 35, 'http://localhost:9090/files/20230422124159000000478.jpg', 'eb81db8974a4924ba39ccc049c078516', 1, 1, '2023-04-22 00:41:59', NULL);
-INSERT INTO `files` VALUES (79, 'lgy.png', 'png', 197, 'http://localhost:9090/files/20230422124327000000625.png', '466ebb0a2ea027b04ab2f60f2dcbf1f6', 1, 1, '2023-04-22 00:43:28', NULL);
-INSERT INTO `files` VALUES (80, 'lgy.jpg', 'jpg', 35, 'http://localhost:9090/files/20230422124428000000468.jpg', 'eb81db8974a4924ba39ccc049c078516', 1, 1, '2023-04-22 00:44:28', NULL);
-INSERT INTO `files` VALUES (81, 'lgy.png', 'png', 197, 'http://localhost:9090/files/20230422124428000000471.png', '466ebb0a2ea027b04ab2f60f2dcbf1f6', 1, 1, '2023-04-22 00:44:28', NULL);
-INSERT INTO `files` VALUES (82, 'lgy.jpg', 'jpg', 35, 'http://localhost:9090/files/20230422124507000000069.jpg', 'eb81db8974a4924ba39ccc049c078516', 1, 1, '2023-04-22 00:45:07', NULL);
-INSERT INTO `files` VALUES (83, 'lgy.jpg', 'jpg', 35, 'http://localhost:9090/files/20230422124526000000682.jpg', 'eb81db8974a4924ba39ccc049c078516', 1, 1, '2023-04-22 00:45:27', NULL);
-INSERT INTO `files` VALUES (84, 'lgy.jpg', 'jpg', 35, 'http://localhost:9090/files/20230422124558000000627.jpg', 'eb81db8974a4924ba39ccc049c078516', 1, 1, '2023-04-22 00:45:59', NULL);
-INSERT INTO `files` VALUES (85, 'lgy.png', 'png', 197, 'http://localhost:9090/files/20230422124658000000838.png', '466ebb0a2ea027b04ab2f60f2dcbf1f6', 1, 1, '2023-04-22 00:46:59', NULL);
-INSERT INTO `files` VALUES (86, 'lgy.jpg', 'jpg', 35, 'http://localhost:9090/files/20230422125023000000783.jpg', 'eb81db8974a4924ba39ccc049c078516', 1, 1, '2023-04-22 00:50:24', NULL);
-INSERT INTO `files` VALUES (87, 'lgy.jpg', 'jpg', 35, 'http://localhost:9090/files/20230422125107000000118.jpg', 'eb81db8974a4924ba39ccc049c078516', 1, 1, '2023-04-22 00:51:07', NULL);
-INSERT INTO `files` VALUES (88, 'lgy.png', 'png', 197, 'http://localhost:9090/files/20230422125107000000121.png', '466ebb0a2ea027b04ab2f60f2dcbf1f6', 1, 1, '2023-04-22 00:51:07', NULL);
+INSERT INTO `files` VALUES (123, '3.png', 'png', 41, 'http://localhost:9090/files/2023/04/22/20230422052036000000496.png', '045fa853a2f00b10ad1aecb05149dc39', 0, 1, '2023-04-22 17:20:37', NULL);
+INSERT INTO `files` VALUES (124, '4.png', 'png', 58, 'http://localhost:9090/files/2023/04/22/20230422052036000000497.png', 'a72208ba7cd798e55c697d8db1c4da13', 0, 1, '2023-04-22 17:20:37', NULL);
+INSERT INTO `files` VALUES (125, '5.png', 'png', 86, 'http://localhost:9090/files/2023/04/22/20230422052036000000498.png', '9c1003e2a0243c05af21978ce3053ec4', 0, 1, '2023-04-22 17:20:37', NULL);
+INSERT INTO `files` VALUES (126, 'lgy.jpg', 'jpg', 35, 'http://localhost:9090/files/2023/04/22/20230422052036000000497.jpg', 'eb81db8974a4924ba39ccc049c078516', 0, 1, '2023-04-22 17:20:37', NULL);
+INSERT INTO `files` VALUES (127, '1.png', 'png', 39, 'http://localhost:9090/files/2023/04/22/20230422052036000000496.png', '171c9cf9c2c3baba4c6cd98b927eb842', 0, 1, '2023-04-22 17:20:37', NULL);
+INSERT INTO `files` VALUES (128, '2.png', 'png', 64, 'http://localhost:9090/files/2023/04/22/20230422052036000000496.png', '08f54b345f4a6e0886c708d0b9e86476', 0, 1, '2023-04-22 17:20:37', NULL);
+INSERT INTO `files` VALUES (129, 'lgy.png', 'png', 197, 'http://localhost:9090/files/2023/04/22/20230422052036000000535.png', '466ebb0a2ea027b04ab2f60f2dcbf1f6', 0, 1, '2023-04-22 17:20:37', NULL);
 
 -- ----------------------------
 -- Table structure for sys_dict
@@ -100,7 +87,7 @@ CREATE TABLE `sys_menu`  (
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   `is_delete` tinyint(0) NULL DEFAULT 0 COMMENT '是否删除',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 47 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 49 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_menu
@@ -125,7 +112,7 @@ CREATE TABLE `sys_role`  (
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   `is_delete` tinyint(0) NULL DEFAULT 0 COMMENT '是否删除',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '角色表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '角色表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_role
@@ -181,21 +168,21 @@ CREATE TABLE `sys_user`  (
   `create_time` datetime(0) NULL DEFAULT CURRENT_TIMESTAMP(0) COMMENT '创建时间',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 36 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 38 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
 INSERT INTO `sys_user` VALUES (1, 'admin', '202cb962ac59075b964b07152d234b70', '无所谓^_^', '2673152463@qq.com', '2673152463', '浙江省', 'http://localhost:9090/files/20230421052553000000051.jpg', 0, '2022-01-22 21:10:27', '2023-04-22 00:11:30');
-INSERT INTO `sys_user` VALUES (16, 'jjj', '123', '小黑子', '2', '2', '2', NULL, 0, '2022-02-26 22:10:14', NULL);
+INSERT INTO `sys_user` VALUES (16, 'jjj', '202cb962ac59075b964b07152d234b70', '小黑子', '2', '2', '2', NULL, 0, '2022-02-26 22:10:14', NULL);
 INSERT INTO `sys_user` VALUES (17, '333', '202cb962ac59075b964b07152d234b70', '我是三三哦豁', '3', '2673152463', '3', 'http://localhost:9090/files/20230409082108000000936.jpg', 0, '2022-02-26 22:10:18', '2023-04-21 23:30:49');
-INSERT INTO `sys_user` VALUES (18, 'nzz', '202cb962ac59075b964b07152d234b70', '哪吒', '2', '2', '2', '', 1, '2022-03-29 16:59:44', '2023-04-21 23:16:50');
-INSERT INTO `sys_user` VALUES (25, 'sir', '202cb962ac59075b964b07152d234b70', '安琪拉', NULL, NULL, NULL, NULL, 1, '2022-06-08 17:00:47', '2023-04-21 23:16:50');
-INSERT INTO `sys_user` VALUES (26, 'err', '202cb962ac59075b964b07152d234b70', '妲己', '11', '1', '1', NULL, 1, '2022-07-08 17:20:01', '2023-04-21 23:10:29');
-INSERT INTO `sys_user` VALUES (28, 'ddd', '202cb962ac59075b964b07152d234b70', 'ddd', '', '', '', 'http://localhost:9090/file/7de0e50f915547539db12023cf997276.jpg', 1, '2022-11-09 10:41:07', '2023-04-21 23:10:29');
-INSERT INTO `sys_user` VALUES (29, 'ffff', '202cb962ac59075b964b07152d234b70', 'ffff', NULL, NULL, NULL, NULL, 1, '2022-12-10 11:53:31', '2023-04-21 23:10:29');
-INSERT INTO `sys_user` VALUES (36, 'aaa', '47bce5c74f589f4867dbd57e9ca9f808', NULL, NULL, NULL, NULL, 'http://localhost:9090/files/20230409082108000000936.jpg', 1, '2023-04-21 22:45:25', '2023-04-21 23:10:16');
-INSERT INTO `sys_user` VALUES (37, 'fff', '343d9040a671c45832ee5381860e2996', NULL, NULL, NULL, NULL, 'http://localhost:9090/files/20230409082108000000936.jpg', 1, '2023-04-21 23:02:56', '2023-04-21 23:17:24');
+INSERT INTO `sys_user` VALUES (18, 'nzz', '202cb962ac59075b964b07152d234b70', '哪吒', '2', '2', '2', '', 0, '2022-03-29 16:59:44', '2023-04-21 23:16:50');
+INSERT INTO `sys_user` VALUES (25, 'sir', '202cb962ac59075b964b07152d234b70', '安琪拉', NULL, NULL, NULL, NULL, 0, '2022-06-08 17:00:47', '2023-04-21 23:16:50');
+INSERT INTO `sys_user` VALUES (26, 'err', '202cb962ac59075b964b07152d234b70', '妲己', '11', '1', '1', NULL, 0, '2022-07-08 17:20:01', '2023-04-21 23:10:29');
+INSERT INTO `sys_user` VALUES (28, 'ddd', '202cb962ac59075b964b07152d234b70', 'ddd', '', '', '', 'http://localhost:9090/file/7de0e50f915547539db12023cf997276.jpg', 0, '2022-11-09 10:41:07', '2023-04-21 23:10:29');
+INSERT INTO `sys_user` VALUES (29, 'ffff', '202cb962ac59075b964b07152d234b70', 'ffff', NULL, NULL, NULL, NULL, 0, '2022-12-10 11:53:31', '2023-04-21 23:10:29');
+INSERT INTO `sys_user` VALUES (36, 'aaa', '47bce5c74f589f4867dbd57e9ca9f808', NULL, NULL, NULL, NULL, 'http://localhost:9090/files/20230409082108000000936.jpg', 0, '2023-04-21 22:45:25', '2023-04-21 23:10:16');
+INSERT INTO `sys_user` VALUES (37, 'fff', '343d9040a671c45832ee5381860e2996', NULL, NULL, NULL, NULL, 'http://localhost:9090/files/20230409082108000000936.jpg', 0, '2023-04-21 23:02:56', '2023-04-21 23:17:24');
 
 -- ----------------------------
 -- Table structure for sys_user_role
@@ -216,6 +203,13 @@ INSERT INTO `sys_user_role` VALUES ('1', '1', '2023-04-20 11:03:24', NULL);
 INSERT INTO `sys_user_role` VALUES ('16', '1', '2023-04-20 18:02:49', NULL);
 INSERT INTO `sys_user_role` VALUES ('16', '2', '2023-04-20 18:02:49', NULL);
 INSERT INTO `sys_user_role` VALUES ('17', '2', '2023-04-21 23:32:37', NULL);
+INSERT INTO `sys_user_role` VALUES ('18', '2', '2023-04-22 16:54:38', NULL);
+INSERT INTO `sys_user_role` VALUES ('25', '2', '2023-04-22 16:54:41', NULL);
+INSERT INTO `sys_user_role` VALUES ('26', '2', '2023-04-22 16:54:52', NULL);
+INSERT INTO `sys_user_role` VALUES ('28', '2', '2023-04-22 16:54:47', NULL);
+INSERT INTO `sys_user_role` VALUES ('29', '2', '2023-04-22 16:54:54', NULL);
 INSERT INTO `sys_user_role` VALUES ('35', '1', '2023-04-20 09:07:19', NULL);
+INSERT INTO `sys_user_role` VALUES ('36', '2', '2023-04-22 16:54:57', NULL);
+INSERT INTO `sys_user_role` VALUES ('37', '2', '2023-04-22 16:54:59', NULL);
 
 SET FOREIGN_KEY_CHECKS = 1;

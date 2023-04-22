@@ -100,6 +100,7 @@ public class ShiroUserController {
         return R.ok();
     }
 
+    //在JWTFilter中认证出错会跳转到这统一进行返回
     @RequestMapping(path = "/unauthorized/{message}")
     public R unauthorized(@PathVariable String message) throws UnsupportedEncodingException {
         return R.error(4001,message);
