@@ -115,7 +115,7 @@
             return {
                 uploadFilesList: [],
                 fileTableVisible: false,
-                uploadHeaders: this.$store.state.uploadHeaders,
+                uploadHeaders: localStorage.getItem("token")?JSON.parse(localStorage.getItem("token")):'',
                 tableData: [],
                 name: '',
                 multipleSelection: [],
@@ -161,7 +161,6 @@
                 this.$nextTick(()=>{
                     this.load()
                 })
-
             },
             showProgress(file, parms) {
                 const {progress, status} = parms
@@ -228,6 +227,10 @@
             },
             delBatch() {
                 let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
+                if(ids.length===0){
+                    this.$message.warning("请选择删除的文件")
+                    return
+                }
                 this.request.post("/file/del/batch", ids).then(res => {
                     if (res.code === 200) {
                         this.$message.success("批量删除成功")

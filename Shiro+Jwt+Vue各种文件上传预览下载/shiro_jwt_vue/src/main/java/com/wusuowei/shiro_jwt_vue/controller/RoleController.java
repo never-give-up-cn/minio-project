@@ -59,7 +59,7 @@ public class RoleController {
         return R.ok();
     }
 
-    @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
+    @RequiresRoles("admin")
     @PostMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
         long count = userRoleService.count(new LambdaQueryWrapper<UserRole>().in(UserRole::getRoleId, ids));
@@ -93,7 +93,7 @@ public class RoleController {
      * @param menuIds 菜单id数组
      * @return
      */
-    @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
+    @RequiresRoles("admin")
     @PostMapping("/roleMenu/{roleId}")
     public R roleMenu(@PathVariable Integer roleId, @RequestBody List<Integer> menuIds) {
         roleService.setRoleMenu(roleId, menuIds);

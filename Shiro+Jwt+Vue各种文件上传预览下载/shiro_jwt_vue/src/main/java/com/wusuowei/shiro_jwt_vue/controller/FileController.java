@@ -1,8 +1,8 @@
 package com.wusuowei.shiro_jwt_vue.controller;
 
 
-import cn.hutool.core.io.FileUtil;
 import cn.hutool.crypto.SecureUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.wusuowei.shiro_jwt_vue.mapper.FilesMapper;
@@ -13,15 +13,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletResponse;
 import java.io.File;
-import java.io.IOException;
-import java.net.URLEncoder;
 import java.util.List;
 
 /**
@@ -39,8 +34,6 @@ public class FileController {
     @Autowired
     private FilesMapper fileMapper;
 
-    @Autowired
-    private RedisTemplate redisTemplate;
 
     @Value("${file.upload.path}")
     private String fileUploadPath;
@@ -48,11 +41,6 @@ public class FileController {
     @RequiresAuthentication
     @PostMapping("/upload")
     public R uploadImage(@RequestParam MultipartFile file) throws Exception {
-
-        File pFile = new File(fileUploadPath);
-        if(!pFile.exists()){
-            pFile.mkdirs();
-        }
         String url;
         // 获取文件的md5
         String md5 = SecureUtil.md5(file.getInputStream());
@@ -61,15 +49,24 @@ public class FileController {
         if(dbFiles != null){
             url = dbFiles.getUrl();
         }else{
+
             String filename = file.getOriginalFilename();
             long size = file.getSize();
             String suffix = filename.substring(filename.lastIndexOf("."));
-            String fileUUID = DateUtil.getCurrentDateStr() +suffix;
-            File imageFile = new File(fileUploadPath+fileUUID);
+
+            String fileUUID =  DateUtil.getCurrentDateStr() +suffix;
+            String pFilePath = fileUploadPath +DateUtil.getCurrentDatePath();
+            String uriFile =  DateUtil.getCurrentDatePath()+fileUUID;
+            File pFile = new File(pFilePath);
+            if(!pFile.exists()){
+                pFile.mkdirs();
+            }
+            String nowPath = pFilePath + fileUUID;
+            File imageFile = new File(nowPath);
             // 上传文件到磁盘
             file.transferTo(imageFile);
             // 数据库若不存在重复文件，则不删除刚才上传的文件
-            url = "http://localhost:9090/files/" + fileUUID;
+            url = "http://localhost:9090/files/" + uriFile;
             // 存储数据库
             Files saveFile = new Files();
             saveFile.setName(filename);
@@ -80,32 +77,6 @@ public class FileController {
             fileMapper.insert(saveFile);
         }
         return R.ok().setData(url);
-
-    }
-
-    /**
-     * @description 下载
-     * @param fileUUID 新文件
-     * @param response 回答
-     *
-     * @author LGY
-     * @date 2023/03/27 13:20
-     */
-    @GetMapping("/{fileUUID}")
-    public void download(@PathVariable String fileUUID, HttpServletResponse response) throws IOException {
-        // 根据文件的唯一标识码获取文件
-        //String parent = System.getProperty("user.dir");//项目根工程路径
-        // String parentPath = parent + fileUploadPath;
-        File uploadFile = new File(fileUploadPath + fileUUID);
-        // 设置输出流的格式
-        ServletOutputStream os = response.getOutputStream();
-        response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileUUID, "UTF-8"));
-        response.setContentType("application/octet-stream");
-
-        // 读取文件的字节流
-        os.write(FileUtil.readBytes(uploadFile));
-        os.flush();
-        os.close();
     }
 
     /**
@@ -117,8 +88,8 @@ public class FileController {
      */
     private Files getFileByMd5(String md5) {
         // 查询文件的md5是否存在
-        QueryWrapper<Files> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("md5", md5);
+        LambdaQueryWrapper<Files> queryWrapper = new LambdaQueryWrapper<Files>();
+        queryWrapper.eq(Files::getMd5, md5);
         List<Files> filesList = fileMapper.selectList(queryWrapper);
         return filesList.size() == 0 ? null : filesList.get(0);
     }

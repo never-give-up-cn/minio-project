@@ -27,7 +27,7 @@ public class JWTUtil {
     //token的密钥
     private static String SECRET;
     //refresh-expire续期过期时间
-    private static Long REFRESHEXPIRE;
+    private static Long REFRESHTOKENEXPIRE;
 
     @Value("${jwt.expire}")
     public void setExpire(Long expire){
@@ -39,9 +39,9 @@ public class JWTUtil {
         JWTUtil.SECRET = secret;
     }
 
-    @Value("${jwt.refresh-expire}")
+    @Value("${jwt.refreshtoken-expire}")
     public void setRefreshExpire(Long refreshExpire){
-        JWTUtil.REFRESHEXPIRE = refreshExpire;
+        JWTUtil.REFRESHTOKENEXPIRE = refreshExpire;
     }
     @Autowired
     private RedisTemplate redisTemplate;
@@ -75,7 +75,7 @@ public class JWTUtil {
                 .withExpiresAt(date)//过期时间
                 .withIssuedAt(new Date(now))//签发时间
                 .sign(Algorithm.HMAC256(SECRET));//签名
-        redisUtil.hset("refresh",String.valueOf(user.getId()),Long.valueOf((long) Math.floor(now/1000)), REFRESHEXPIRE);
+        redisUtil.hset("refreshToken",String.valueOf(user.getId()),Long.valueOf((long) Math.floor(now/1000)), REFRESHTOKENEXPIRE);
         return token;
     }
 

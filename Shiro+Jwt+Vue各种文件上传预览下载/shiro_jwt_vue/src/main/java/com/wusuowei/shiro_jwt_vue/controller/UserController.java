@@ -10,8 +10,6 @@ import com.wusuowei.shiro_jwt_vue.service.RoleService;
 import com.wusuowei.shiro_jwt_vue.service.UserRoleService;
 import com.wusuowei.shiro_jwt_vue.service.UserService;
 import com.wusuowei.shiro_jwt_vue.utils.R;
-import com.wusuowei.shiro_jwt_vue.utils.RedisUtil;
-import com.wusuowei.shiro_jwt_vue.utils.SpringContextUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
@@ -45,32 +43,6 @@ public class UserController {
     @Autowired
     private RoleService roleService;
 
-
-    @RequiresAuthentication
-    @GetMapping("/test")
-    public R test(){
-        return R.ok("test");
-    }
-
-    // @RequiresRoles("admin")
-    @GetMapping("/admin")
-    public R admin(){
-        return R.ok("admin");
-    }
-
-
-    /**
-     * @description 测试(不需要登录、权限就能访问)
-     * @return {@link String }
-     * @author LGY
-     * @date 2023/04/21 15:48
-     */
-    @GetMapping("/test2")
-    public String test2(){
-        RedisUtil redisUtil  = (RedisUtil) SpringContextUtils.getBean(RedisUtil.class);
-        System.out.println(redisUtil.get("1"));
-        return "test";
-    }
     /**
      * @description 新增和修改
      * @param user 使用者
@@ -83,6 +55,8 @@ public class UserController {
     @PostMapping
     public R save(@RequestBody User user) {
         // 新增或者更新
+        //设置默认密码
+        user.setPassword(DigestUtils.md5DigestAsHex("123".getBytes()));
         userService.saveOrUpdate(user);
         UserRole userRole = new UserRole();
 
@@ -129,7 +103,7 @@ public class UserController {
         return R.ok().setData(page);
     }
 
-    @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
+    @RequiresRoles("admin")
     @DeleteMapping("/{id}")
     public R delete(@PathVariable Integer id) {
         userService.removeById(id);
@@ -144,7 +118,7 @@ public class UserController {
      * @author LGY
      * @date 2023/03/24 21:10
      */
-    @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)//满足一个角色就能访问
+    @RequiresRoles("admin")
     @PostMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
         userService.removeBatchByIds(ids);
