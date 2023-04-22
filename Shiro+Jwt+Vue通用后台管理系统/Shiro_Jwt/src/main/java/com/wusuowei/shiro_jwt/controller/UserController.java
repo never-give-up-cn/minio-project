@@ -129,7 +129,7 @@ public class UserController {
         return R.ok().setData(page);
     }
 
-    @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
+    @RequiresRoles("admin")
     @DeleteMapping("/{id}")
     public R delete(@PathVariable Integer id) {
         userService.removeById(id);
@@ -144,7 +144,7 @@ public class UserController {
      * @author LGY
      * @date 2023/03/24 21:10
      */
-    @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)//满足一个角色就能访问
+    @RequiresRoles("admin")
     @PostMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
         userService.removeBatchByIds(ids);

@@ -63,11 +63,16 @@ class ShiroJwtApplicationTests {
 
     @Test
     void getRedisUser(){
-        String userId = JWTUtil.getUserId("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIxIiwiZXhwIjoxNjgxODI3MzM3LCJpYXQiOjE2ODE4MjczMjJ9.h_ZRKGEd3-HJr4IGn1MKyxfemuoWMxwQgRK2U0dUf60");
+        String userId = JWTUtil.getUserId("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIxIiwiZXhwIjoxNjgyMTUwOTc0LCJpYXQiOjE2ODIxNTA5NzN9.7LA9OjkByAXSIze_agl-5iuS3LGDLRLSH5c3zghVmh8");
         User user = (User) redisUtil.get(userId);
         System.out.println(user);
     }
 
+    @Test
+    void testJWT(){
+        boolean verify = JWTUtil.verify("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIxIiwiZXhwIjoxNjgyMTUwOTc0LCJpYXQiOjE2ODIxNTA5NzN9.7LA9OjkByAXSIze_agl-5iuS3LGDLRLSH5c3zghVmh8");
+        System.out.println(verify);
+    }
     @Test
     void setRoles(){
         List<Role> roles = roleService.getRoles("1");

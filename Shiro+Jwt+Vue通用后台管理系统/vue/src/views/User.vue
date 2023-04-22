@@ -200,6 +200,10 @@
             //批量删除
             delBatch() {
                 let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
+                if(ids.length===0){
+                    this.$message.warning("请选择删除的用户")
+                    return
+                }
                 this.request.post("/user/del/batch", ids).then(res => {
                     if (res) {
                         this.$message.success("批量删除成功")

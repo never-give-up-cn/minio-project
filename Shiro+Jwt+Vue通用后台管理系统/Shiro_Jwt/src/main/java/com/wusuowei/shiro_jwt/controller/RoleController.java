@@ -59,7 +59,7 @@ public class RoleController {
         return R.ok();
     }
 
-    @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
+    @RequiresRoles("admin")
     @PostMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
         long count = userRoleService.count(new LambdaQueryWrapper<UserRole>().in(UserRole::getRoleId, ids));

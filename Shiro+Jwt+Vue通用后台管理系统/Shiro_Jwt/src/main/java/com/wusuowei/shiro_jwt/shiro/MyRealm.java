@@ -21,7 +21,6 @@ import org.apache.shiro.subject.PrincipalCollection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -29,9 +28,9 @@ import java.util.stream.Collectors;
 @Component
 public class MyRealm extends AuthorizingRealm {
 
-    @Value("${jwt.refresh-expire}")
-    //refresh-expire续期过期时间
-    private Long REFRESHEXPIRE;
+    @Value("${jwt.refreshtoken-expire}")
+    //refreshtoken-expire续期过期时间
+    private Long REFRESHTOKENEXPIRE;
     @Autowired
     private UserService userService;
 
@@ -76,8 +75,8 @@ public class MyRealm extends AuthorizingRealm {
         List<Menu> permissions = menuService.getPermissionByUid(uid);
         Set<String> collect = permissions.stream().filter(item -> StringUtils.isNotBlank(item.getPermission())).map(Menu::getPermission).collect(Collectors.toSet());
         info.addStringPermissions(collect);
-        redisUtil.hset("userPower", "roles:" + uid, roles, REFRESHEXPIRE);
-        redisUtil.hset("userPower", "permissions:" + uid, collect, REFRESHEXPIRE);
+        redisUtil.hset("userPower", "roles:" + uid, roles, REFRESHTOKENEXPIRE);
+        redisUtil.hset("userPower", "permissions:" + uid, collect, REFRESHTOKENEXPIRE);
         return info;
     }
 
@@ -98,7 +97,7 @@ public class MyRealm extends AuthorizingRealm {
         if (user == null) {
             throw new AuthenticationException("该用户不存在");
         }
-        redisUtil.hset("userInfo",uid, user, REFRESHEXPIRE);
+        redisUtil.hset("userInfo",uid, user, REFRESHTOKENEXPIRE);
         return new SimpleAuthenticationInfo(user, jwt, "MyRealm");
     }
 }

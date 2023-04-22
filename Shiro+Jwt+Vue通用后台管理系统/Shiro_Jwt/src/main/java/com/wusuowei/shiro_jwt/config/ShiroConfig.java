@@ -12,25 +12,14 @@ import org.springframework.aop.framework.autoproxy.DefaultAdvisorAutoProxyCreato
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import javax.servlet.Filter;
 import java.util.LinkedHashMap;
 
 @Configuration
 public class ShiroConfig {
 
-
-
     @Bean(name = "securityManager")
     public DefaultWebSecurityManager securityManager(MyRealm myRealm) {
-        //开启缓存
-//        myRealm.setAuthenticationCachingEnabled(true);//开启认证缓存
-//        myRealm.setAuthorizationCachingEnabled(true);//开启授权缓存
-//        //缓存名称很有必要设置，因为若是只使用k,v的形式设置redis缓存，认证和授权默认的k都是用户名，所以我们
-//        //需要使用k，map的形式存储，k就可以是这个设置的缓存名称，缓存管理器中传入的k就是这个值。
-//        myRealm.setAuthenticationCacheName("authenticationCache");//设置缓存名称--认证
-//        myRealm.setAuthorizationCacheName("authorizationCache");//设置缓存名称--授权
-//        myRealm.setCacheManager(new MyRedisCacheManager());
         DefaultWebSecurityManager securityManager = new DefaultWebSecurityManager();
         // 设置自定义 realm.
         securityManager.setRealm(myRealm);
@@ -101,11 +90,5 @@ public class ShiroConfig {
         return new LifecycleBeanPostProcessor();
     }
 
-    //注入Shiro的缓存对象
-//    @Bean
-//    public RedisCache getRedisCache() {
-//        RedisCache redisCache = new RedisCache();
-//        return redisCache;
-//    }
 
 }

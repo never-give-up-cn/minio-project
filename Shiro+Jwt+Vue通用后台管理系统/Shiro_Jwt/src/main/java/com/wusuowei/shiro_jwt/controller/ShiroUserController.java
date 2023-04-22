@@ -74,7 +74,7 @@ public class ShiroUserController {
     @PostMapping("/logout")
     public R logout() {
         User user = (User) SecurityUtils.getSubject().getPrincipal();
-        redisUtil.hdel("refresh",user.getId().toString());
+        redisUtil.hdel("refreshToken",user.getId().toString());
         redisUtil.hdel("userInfo",user.getId().toString());
         redisUtil.hdel("userPower","permission:"+user.getId());
         redisUtil.hdel("userPower","roles:"+user.getId());
@@ -102,6 +102,6 @@ public class ShiroUserController {
 
     @RequestMapping(path = "/unauthorized/{message}")
     public R unauthorized(@PathVariable String message) throws UnsupportedEncodingException {
-        return R.error(401,message);
+        return R.error(4001,message);
     }
 }

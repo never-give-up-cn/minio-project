@@ -50,6 +50,14 @@ request.interceptors.response.use(
                 message: res.msg,
                 type: 'error'
             });
+        }
+
+        if (res.code === 4001) {
+            ElementUI.Message({
+                message: res.msg,
+                type: 'error'
+            });
+            localStorage.clear()
             router.replace("/login")
         }
         return res;
@@ -62,9 +70,9 @@ request.interceptors.response.use(
             message: res.msg,
             type: 'error'
         });
-        if(res.code===401){
-            router.replace("/login")
-        }
+        // if(res.code===401){
+        //     router.replace("/login")
+        // }
         return Promise.reject(error)
     }
 )

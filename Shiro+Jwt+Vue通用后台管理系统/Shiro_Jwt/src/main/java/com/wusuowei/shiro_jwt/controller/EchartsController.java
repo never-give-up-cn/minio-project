@@ -79,7 +79,7 @@ public class EchartsController {
         long utotal = userService.count();
         long rtotal = roleService.count();
         long mtotal = menuService.count();
-        long ototal = redisUtil.hGetMapSize("refresh");
+        long ototal = redisUtil.hGetMapSize("refreshToken");
         HashMap<String, Long> map = new HashMap<>();
         map.put("utotal",utotal);
         map.put("rtotal",rtotal);

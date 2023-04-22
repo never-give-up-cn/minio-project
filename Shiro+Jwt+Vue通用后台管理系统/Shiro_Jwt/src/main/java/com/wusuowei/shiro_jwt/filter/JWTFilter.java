@@ -96,10 +96,10 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
             throw new AuthenticationException("token非法，不是规范的token，可能被篡改了");
         }
         if (!JWTUtil.verify(token) || uid == null) {
-            throw new AuthenticationException("token认证失效，token错误或者过期，请重新登陆");
+            throw new AuthenticationException("token认证失效，请重新登陆");
         }
 
-        String refreshToken = String.valueOf(redisUtil.hget("refresh",uid));
+        String refreshToken = String.valueOf(redisUtil.hget("refreshToken",uid));
         String accessToken = JWTUtil.getAccessToken(token);
 
         if (StringUtils.isBlank(refreshToken) || !accessToken.equals(refreshToken)) {
@@ -113,8 +113,8 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
             user.setId(Integer.valueOf(uid));
             token = JWTUtil.createToken(user);
             log.info("token续期成功:" + token);
-            response.addHeader("refreshtoken", token);
-            response.setHeader("Access-Control-Expose-Headers", "refreshtoken");
+            response.addHeader("refreshToken", token);
+            response.setHeader("Access-Control-Expose-Headers", "refreshToken");
             return token;
         }
         return null;
@@ -133,21 +133,6 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
             res.setStatus(HttpStatus.OK.value());
             return false;
         }
-//        String token = req.getHeader("Authorization");
-//        if (StringUtils.isNotBlank(token)) {
-//            try {
-//                getNewJwtToken(req, res, token);
-//            } catch (Exception e) {
-//                response.setContentType("application/json");
-//                response.setCharacterEncoding("UTF-8");
-//                PrintWriter out = response.getWriter();
-//                out = response.getWriter();
-//                out.write(JSON.toJSONString(R.ok(403, e.getMessage())));
-//                out.flush();
-//                out.close();
-//                return false;
-//            }
-//        }
         return super.preHandle(request, response);
     }
 
