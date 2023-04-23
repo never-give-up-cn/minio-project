@@ -1,11 +1,14 @@
 package com.wusuowei.shiro_jwt.controller;
 
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.wusuowei.shiro_jwt.mapper.DictMapper;
 import com.wusuowei.shiro_jwt.model.po.Dict;
 import com.wusuowei.shiro_jwt.model.po.Menu;
+import com.wusuowei.shiro_jwt.model.po.RoleMenu;
 import com.wusuowei.shiro_jwt.service.MenuService;
+import com.wusuowei.shiro_jwt.service.RoleMenuService;
 import com.wusuowei.shiro_jwt.utils.R;
 import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
@@ -31,6 +34,9 @@ public class MenuController {
     private MenuService menuService;
 
     @Autowired
+    private RoleMenuService roleMenuService;
+
+    @Autowired
     private DictMapper dictMapper;
 
     // 新增或者更新
@@ -45,6 +51,7 @@ public class MenuController {
     @DeleteMapping("/{id}")
     public R delete(@PathVariable Integer id) {
         menuService.removeById(id);
+        roleMenuService.remove(new LambdaQueryWrapper<RoleMenu>().eq(RoleMenu::getMenuId,id));
         return R.ok();
     }
 
@@ -52,6 +59,7 @@ public class MenuController {
     @PostMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
         menuService.removeByIds(ids);
+        roleMenuService.remove(new LambdaQueryWrapper<RoleMenu>().in(RoleMenu::getMenuId,ids));
         return R.ok();
     }
 

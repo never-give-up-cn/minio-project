@@ -84,7 +84,7 @@
                     <el-input placeholder="例如：user:add" v-model="form.permission" autocomplete="off"></el-input>
                 </el-form-item>
                 <el-form-item label="顺序">
-                    <el-input v-model="form.sortNum" autocomplete="off" placeholder="100"></el-input>
+                    <el-input-number v-model="form.sortNum" :min="1" :max="999" label="描述文字"></el-input-number>
                 </el-form-item>
                 <el-form-item label="描述">
                     <el-input v-model="form.description" autocomplete="off"></el-input>
@@ -109,7 +109,9 @@
                 pageNum: 1,
                 pageSize: 10,
                 name: "",
-                form: {},
+                form: {
+                    sortNum:100,
+                },
                 dialogFormVisible: false,
                 multipleSelection: [],
                 options: []
@@ -146,7 +148,9 @@
             },
             handleAdd(pid) {
                 this.dialogFormVisible = true
-                this.form = {}
+                this.form = {
+                    sortNum:100
+                }
                 if (pid) {
                     this.form.pid = pid
                 }

@@ -53,7 +53,6 @@
             })
         },
         methods: {
-
             async getUser() {
                 return (await this.request.get("/user/username/" + this.user.username)).data
             },
