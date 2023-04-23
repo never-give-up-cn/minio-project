@@ -2,10 +2,11 @@ server:
   port: 8000
   servlet:
     context-path: /product
-
+#TODO
  #oauth2的认证 appid appsecret
-#sso-server-url: http://localhost:9000
-#security:
+sso-server-url: http://localhost:9000
+security:
+
 #  oauth2:
 #    client:
 #      client-id: wj-pc
@@ -14,7 +15,8 @@ server:
 #      #user-authorization-uri: ${sso-server-url}/oauth/authorize
 #      #根据授权码去请求令牌的地址
 #      #access-token-uri: ${sso-server-url}/oauth/token
-#    resource:
-#      jwt:
-#        # 从认证服务器中获取JWT的密钥地址，验证token时使用，系统启动时会初始化，不会每次验证都请求
-#        key-uri: ${sso-server-url}/auth/oauth/token_key
+#TODO
+    resource:
+      jwt:
+        # 从认证服务器中获取JWT的密钥地址，验证token时使用，系统启动时会初始化，不会每次验证都请求
+        key-uri: ${sso-server-url}/auth/oauth/token_key
