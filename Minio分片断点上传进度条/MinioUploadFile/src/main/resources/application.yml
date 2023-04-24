@@ -1,0 +1,12 @@
+server:
+  port: 9090
+spring:
+  redis:
+    host: localhost
+    port: 6379
+
+minio:
+  endpoint: http://localhost:9000
+  accesskey: minioadmin
+  secretkey: minioadmin
+
