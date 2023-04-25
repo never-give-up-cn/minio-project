@@ -2,7 +2,7 @@ package com.wusuowei.miniouploadfile.service;
 
 
 import com.wusuowei.miniouploadfile.model.FileUploadInfo;
-import com.wusuowei.miniouploadfile.utils.ResponseResult;
+import com.wusuowei.miniouploadfile.utils.R;
 import org.springframework.web.multipart.MultipartFile;
 
 public interface UploadService {
@@ -12,7 +12,7 @@ public interface UploadService {
      * @param fileUploadInfo
      * @return Map<String, Object>
      */
-    ResponseResult<Object> initMultiPartUpload(FileUploadInfo fileUploadInfo);
+    R initMultiPartUpload(FileUploadInfo fileUploadInfo);
 
     /**
      * 完成分片上传
@@ -27,7 +27,7 @@ public interface UploadService {
      * @param sha256 String
      * @return Mono<Map<String, Object>>
      */
-    ResponseResult<Object> getByFileSha256(String sha256);
+    R getByFileSha256(String sha256);
 
     /**
      *  获取文件地址

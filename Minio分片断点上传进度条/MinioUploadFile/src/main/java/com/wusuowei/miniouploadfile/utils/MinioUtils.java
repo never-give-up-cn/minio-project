@@ -70,7 +70,7 @@ public class MinioUtils {
      * @param bucketName 桶名称
      * @return /
      */
-    public ResponseResult<Object> getUploadObjectUrl(String objectName, String bucketName) {
+    public R getUploadObjectUrl(String objectName, String bucketName) {
         try {
             log.info("tip message: 通过 <{}-{}> 开始单文件上传<minio>", objectName, bucketName);
             Map<String, Object> resMap = new HashMap<>();
@@ -86,11 +86,11 @@ public class MinioUtils {
             partList.add(url);
             resMap.put("uploadId", "SingleFileUpload");
             resMap.put("urlList", partList);
-            return ResponseResult.success(resMap);
+            return R.ok().setData(resMap);
         } catch (Exception e) {
             log.error("error message: 单个文件上传失败、原因:", e);
             // 返回 文件上传失败
-            return ResponseResult.error(UPLOAD_FILE_FAILED);
+            return R.error(UPLOAD_FILE_FAILED);
         }
     }
 
@@ -104,7 +104,7 @@ public class MinioUtils {
      * @param bucketName     桶名称
      * @return Mono<Map < String, Object>>
      */
-    public ResponseResult<Object> initMultiPartUpload(FileUploadInfo fileUploadInfo, String objectName, int partCount, String contentType, String bucketName) {
+    public R initMultiPartUpload(FileUploadInfo fileUploadInfo, String objectName, int partCount, String contentType, String bucketName) {
         log.info("tip message: 通过 <{}-{}-{}-{}> 开始初始化<分片上传>数据", objectName, partCount, contentType, bucketName);
         Map<String, Object> resMap = new HashMap<>();
         try {
@@ -148,11 +148,11 @@ public class MinioUtils {
             }
             log.info("tip message: 文件初始化<分片上传>、成功");
             resMap.put("urlList", partList);
-            return ResponseResult.success(resMap);
+            return R.ok().setData(resMap);
         } catch (Exception e) {
             log.error("error message: 初始化分片上传失败、原因:", e);
             // 返回 文件上传失败
-            return ResponseResult.error(UPLOAD_FILE_FAILED);
+            return R.error(UPLOAD_FILE_FAILED);
         }
     }
 
@@ -177,10 +177,11 @@ public class MinioUtils {
                 partNumber++;
             }
             // 合并分片
-            customMinioClient.mergeMultipartUpload(bucketName, null, objectName, uploadId, parts, null, null);
+            customMinioClient.mergeMultipartUpload(bucketName, null,objectName, uploadId, parts, null, null);
 
         } catch (Exception e) {
             log.error("error message: 合并失败、原因:", e);
+            //TODO删除redis的数据
             return false;
         }
         return true;
@@ -194,7 +195,7 @@ public class MinioUtils {
      * @param bucketName 桶名称
      * @return Mono<Map < String, Object>>
      */
-    public ResponseResult<Object> getByFileSha256(String objectName, String uploadId, String bucketName) {
+    public R getByFileSha256(String objectName, String uploadId, String bucketName) {
         log.info("通过 <{}-{}-{}> 查询<minio>上传分片数据", objectName, uploadId, bucketName);
         //Map<String, Object> resMap = new HashMap<>();
         try {
@@ -204,10 +205,10 @@ public class MinioUtils {
 //            resMap.put(SystemEnumEntity.ApiRes.CODE.getValue(), SystemErrorCode.DATA_UPDATE_SUCCESS.getCode());
 //            resMap.put(SystemEnumEntity.ApiRes.MESSAGE.getValue(), SystemErrorCode.DATA_UPDATE_SUCCESS.getMsg());
 //            resMap.put(SystemEnumEntity.ApiRes.COUNT.getValue(), collect);
-            return ResponseResult.uploading(collect);
+            return R.ok(RespEnum.UPLOADING).setData(collect);
         } catch (Exception e) {
             log.error("error message: 查询上传后的分片信息失败、原因:", e);
-            return ResponseResult.error(DATA_NOT_EXISTS);
+            return R.error(DATA_NOT_EXISTS);
         }
     }
 

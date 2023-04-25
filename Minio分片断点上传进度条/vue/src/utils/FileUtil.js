@@ -86,7 +86,7 @@ export function fileSuffixTypeUtil(fileName){
         return result;
     }
     // 匹配 视频
-    var videolist = ["mp4", "m2v", "mkv"];
+    var videolist = ["mp4", "m2v", "mkv","ogg", "flv", "avi", "wmv", "rmvb"];
     result = videolist.some(function (item) {
         return item == suffix;
     });

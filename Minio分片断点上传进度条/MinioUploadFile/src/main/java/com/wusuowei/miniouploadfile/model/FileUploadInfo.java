@@ -39,6 +39,13 @@ public class FileUploadInfo {
     //已上传的分片索引+1
     private List<Integer> chunkUploadedList;
 
+    //TODO
+    //是否完成
+    private Boolean completed = false;
+
+    //完成上传的url
+    private String url="";
+
     public FileUploadInfo() {
     }
 

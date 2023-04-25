@@ -4,10 +4,7 @@ package com.wusuowei.miniouploadfile.service.impl;
 import com.alibaba.fastjson.JSONObject;
 import com.wusuowei.miniouploadfile.model.FileUploadInfo;
 import com.wusuowei.miniouploadfile.service.UploadService;
-import com.wusuowei.miniouploadfile.utils.MinioUtils;
-import com.wusuowei.miniouploadfile.utils.RedisRepo;
-import com.wusuowei.miniouploadfile.utils.ResponseResult;
-import com.wusuowei.miniouploadfile.utils.ResultCode;
+import com.wusuowei.miniouploadfile.utils.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -34,19 +31,23 @@ public class UploadServiceImpl implements UploadService {
      * @return Mono<Map < String, Object>>
      */
     @Override
-    public ResponseResult<Object> getByFileSha256(String sha256) {
+    public R getByFileSha256(String sha256) {
         log.info("tip message: 通过 <{}> 查询数据是否存在", sha256);
         // 获取文件名称和id
         String value = redisRepo.get(sha256);
         FileUploadInfo fileUploadInfo = null;
         if (value != null) {
             fileUploadInfo = JSONObject.parseObject(value, FileUploadInfo.class);
+            if(fileUploadInfo.getCompleted()){
+                return R.ok(RespEnum.UPLOADSUCCESSFUL).setData(fileUploadInfo);
+            }
         }
         if (fileUploadInfo == null) {
             // 返回数据不存在
             log.error("error message: 文件数据不存在");
-            return ResponseResult.error(ResultCode.FOUND);
+            return R.error(ResultCode.FOUND);
         }
+        //TODO查询数据库是否上传成功
         // 获取桶名称
         String bucketName = fileService.getBucketName(fileUploadInfo.getFileType());
 
@@ -61,7 +62,7 @@ public class UploadServiceImpl implements UploadService {
      * @return Mono<Map < String, Object>>
      */
     @Override
-    public ResponseResult<Object> initMultiPartUpload(FileUploadInfo fileUploadInfo) {
+    public R initMultiPartUpload(FileUploadInfo fileUploadInfo) {
         String value = redisRepo.get(fileUploadInfo.getFileMd5());
         if (value != null) {
             fileUploadInfo = JSONObject.parseObject(value, FileUploadInfo.class);
@@ -78,7 +79,7 @@ public class UploadServiceImpl implements UploadService {
         // 分片上传
         else {
             log.info("tip message: 当前分片数量 <{}> 进行分片上传", fileUploadInfo.getPartCount());
-            return fileService.initMultiPartUpload(fileUploadInfo, fileUploadInfo.getFileName(), fileUploadInfo.getPartCount(), fileUploadInfo.getContentType(), bucketName);
+            return fileService.initMultiPartUpload(fileUploadInfo,fileUploadInfo.getFileName(), fileUploadInfo.getPartCount(), fileUploadInfo.getContentType(), bucketName);
         }
     }
 

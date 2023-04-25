@@ -127,12 +127,13 @@
                 //截取封面图片
                 //this.ScreenshotVideo(currentFile.raw);
 
+
                 // 1. 计算文件MD5
                 this.getFileMd5(currentFile.raw, async (md5, totalChunks) => {
                     console.log("md5值", md5)
                     // 2. 检查是否已上传
                     const checkResult = await self.checkFileUploadedByMd5(md5)
-
+                    console.log("检查是否已上传:",checkResult)
                     // 确认上传状态
                     console.log("checkResult:", checkResult)
                    // debugger
@@ -173,16 +174,16 @@
                         fileMd5: md5,
                         contentType: 'application/octet-stream',
                         fileType: type,
-                        uploadId:localStorage.getItem("file_upload_id"),
+                        //uploadId:localStorage.getItem("file_upload_id"),
                         chunkUploadedList: currentFile.chunkUploadedList//已上传的分片索引+1
                     }
                     // 4. 获取上传url
                     let uploadIdInfoResult = await self.getFileUploadUrls(param)
-                   // debugger
+                    debugger
 
                     let uploadIdInfo = uploadIdInfoResult.data
                     console.log("获取上传url--->", uploadIdInfo)
-                    self.saveFileUploadId(uploadIdInfo.uploadId)
+                    //self.saveFileUploadId(uploadIdInfo.uploadId)
 
                     let uploadUrls = uploadIdInfo.urlList
 
@@ -243,7 +244,6 @@
                     console.log("tempFileChunks[0]:", tempFileChunks[0])
                     // 5. 上传
                     await self.uploadChunkBase(tempFileChunks)
-
                     // let imgParam = {
                     // 	fileName: screenImg.name,
                     // 	fileSize: screenImg.size,
@@ -353,15 +353,72 @@
              * @param {*} fileList
              */
             handleFileChange(file, fileList) {
-
-                //if (!this.beforeUploadVideo(file)) return
-
+                console.log("文件改变")
+                this.initFileProperties(file)
                 this.uploadFileList = fileList
+                console.log("fileList",fileList)
+                //判断选中的文件是否与文件列表中的文件相同
 
-                this.uploadFileList.forEach((item) => {
-                    // 初始化自定义属性
-                    this.initFileProperties(item)
+                this.getFileMd5(file.raw,async (md5, totalChunks)=>{
+                    let findex = fileList.findIndex(item=>{
+                        return item.fileMd5 === md5
+                    })
+                    console.log("findex:",findex)
+                    if(findex!==-1){
+                        this.$message.warning("文件重复")
+                        this.uploadFileList.pop()
+                        return
+                    }
+                    this.request.get("/upload/getUploadingFile/"+md5).then(res=>{
+                        if(res.code===200){
+                            let uploadingFiles = res.data
+                            console.log("uploadingFiles",uploadingFiles)
+                            let uploadChunkFileIndex = uploadingFiles?.chunkUploadedList
+                            let uploadChunkFile = []
+                            if(uploadChunkFileIndex!==undefined){
+                                uploadChunkFileIndex.forEach((item,index)=>{
+                                    uploadChunkFile.splice(item,1,{
+                                        chunkNumber: item,
+                                        //chunk: chunkItem,
+                                        progress: 100,
+                                        progressStatus:'success',
+                                        status: '上传成功'
+                                    })
+                                })
+                            }
+                            if(uploadingFiles?.partCount!==undefined){
+                                for (let i = 1; i <= uploadingFiles.partCount; i++) {
+                                    if(uploadChunkFile[i]===undefined){
+                                        uploadChunkFile.splice(i,1,{
+                                            chunkNumber: i,
+                                            //chunk: chunkItem,
+                                            progress: 0,
+                                            status: '-'
+                                        })
+                                    }
+                                }
+                            }
+                            console.log(uploadChunkFile)
+                            console.log(uploadingFiles)
+                            if(uploadingFiles!==undefined){
+                                this.uploadFileList.splice(fileList.length-1,1,{
+                                    name:  uploadingFiles.fileName,
+                                    size: uploadingFiles.fileSize,
+                                    raw:file.raw,
+                                    uploadProgress: parseInt(((uploadingFiles.chunkUploadedList.length / uploadingFiles.partCount)*100).toFixed(2)),
+                                    status: '正在上传',
+                                    chunkList:uploadChunkFile,
+                                    checkUploadList:uploadingFiles.chunkUploadedList
+                                })
+                            }
+                        }else{
+                            file.fileMd5 = md5
+                            this.uploadFileList.splice(fileList.length-1,1,file)
+                        }
+                    })
                 })
+
+
             },
             //初始化文件属性
             initFileProperties(file) {
@@ -500,7 +557,7 @@
                                     // }
                                     successCount++
                                     // 继续上传下一个分片
-                                 //   debugger
+                                    debugger
                                     handler()
                                 } else {
                                     console.log('上传失败：' + response.status + '，' + response.statusText)
@@ -610,13 +667,11 @@
                 const uploadedSize = chunkList.map((item) => item.chunk.file.size * item.progress).reduce((acc, cur) => acc + cur)
                 // 计算方式：已上传大小 / 文件总大小
                 let progress = parseInt((uploadedSize / currentFile.size).toFixed(2))
-                debugger
+               // debugger
                 currentFile.uploadProgress = progress
-                this.$set(this.uploadFileList, currentFile)
+                this.$set(this.uploadFileList,currentFileIndex, currentFile)
             },
         },
-
-
         filters: {
             transformByte(size) {
                 if (!size) {
