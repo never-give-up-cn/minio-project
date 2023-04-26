@@ -10,6 +10,7 @@
                 :on-remove="handleRemove"
                 :on-change="handleChange"
                 :on-exceed="handleExceed"
+                :before-upload="beforeAvatarUpload"
                 :file-list="images"
                 list-type="picture"
                 :auto-upload="false">
@@ -57,6 +58,17 @@
                     this.$message.error("文件上传失败", error.msg)
                 })
             },
+            beforeAvatarUpload(file) {
+                const isJPG = file.type === 'image/jpeg';
+                const isLt2M = file.size / 1024 / 1024 < 2;
+                if (!isJPG) {
+                    this.$message.error('上传头像图片只能是 JPG 格式!');
+                }
+                if (!isLt2M) {
+                    this.$message.error('上传头像图片大小不能超过 2MB!');
+                }
+                return isJPG && isLt2M;
+            },
             //移除文件列表时的钩子
             handleRemove(file, fileList) {
                 this.images = fileList
@@ -68,8 +80,30 @@
             },
             //添加到上传列表时的钩子
             handleChange(file, fileList) {
+                let flag = true
+                let type = file.name.substr(file.name.indexOf('.')+1)
+                const isJPG = type === 'jpg'|| type==='png' || type==='gif';
+                const isLt2M = file.size / 1024 / 1024 < 2;
+                if (!isJPG) {
+                    flag = false
+                    this.$message.error('上传头像图片只能是 JPG 格式!');
+                }
+                if (!isLt2M) {
+                    flag = false
+                    this.$message.error('上传头像图片大小不能超过 2MB!');
+                }
+                //文件不符合时移除
                 this.images = fileList
+                if(flag===false){
+                    let rindex = this.images.findIndex(item=>{
+                        return item.uid === file.uid
+                    })
+                    this.images.splice(rindex,1)
+                }
+
                 console.log("添加到上传列表时的钩子", file)
+                return isJPG && isLt2M;
+
             },
             //文件超出个数限制时的钩子
             handleExceed() {
