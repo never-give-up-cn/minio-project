@@ -1,57 +1,66 @@
 package com.wusuowei.miniouploadfile.service.impl;
 
 
-import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.wusuowei.miniouploadfile.model.FileUploadInfo;
+import com.wusuowei.miniouploadfile.model.Files;
 import com.wusuowei.miniouploadfile.service.UploadService;
-import com.wusuowei.miniouploadfile.utils.*;
+import com.wusuowei.miniouploadfile.utils.MinioUtils;
+import com.wusuowei.miniouploadfile.utils.R;
+import com.wusuowei.miniouploadfile.utils.RedisUtil;
+import com.wusuowei.miniouploadfile.utils.RespEnum;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 
 @Slf4j
 @Service
 public class UploadServiceImpl implements UploadService {
 
+    @Resource
+    private FilesServiceImpl filesService;
 
     @Resource
-    private MinioUtils fileService;
+    private MinioUtils minioUtils;
 
     @Resource
-    private RedisRepo redisRepo;
-
+    private RedisUtil redisUtil;
 
     /**
-     * 通过 sha256 获取已上传的数据（断点续传）
+     * 通过 md5 获取已上传的数据（断点续传）
      *
-     * @param sha256 String
+     * @param md5 String
      * @return Mono<Map < String, Object>>
      */
     @Override
-    public R getByFileSha256(String sha256) {
-        log.info("tip message: 通过 <{}> 查询数据是否存在", sha256);
-        // 获取文件名称和id
-        String value = redisRepo.get(sha256);
-        FileUploadInfo fileUploadInfo = null;
-        if (value != null) {
-            fileUploadInfo = JSONObject.parseObject(value, FileUploadInfo.class);
-            if(fileUploadInfo.getCompleted()){
-                return R.ok(RespEnum.UPLOADSUCCESSFUL).setData(fileUploadInfo);
-            }
+    public R getByFileMD5(String md5) {
+        log.info("tip message: 通过 <{}> 查询mysql是否存在", md5);
+        // 查询数据库是否上传成功
+        Files one = filesService.getOne(new LambdaQueryWrapper<Files>().eq(Files::getFileMd5, md5));
+        if (one != null) {
+            FileUploadInfo mysqlsFileUploadInfo = new FileUploadInfo();
+            BeanUtils.copyProperties(one, mysqlsFileUploadInfo);
+            return R.ok(RespEnum.UPLOADSUCCESSFUL).setData(mysqlsFileUploadInfo);
         }
-        if (fileUploadInfo == null) {
-            // 返回数据不存在
-            log.error("error message: 文件数据不存在");
-            return R.error(ResultCode.FOUND);
-        }
-        //TODO查询数据库是否上传成功
-        // 获取桶名称
-        String bucketName = fileService.getBucketName(fileUploadInfo.getFileType());
 
-        return fileService.getByFileSha256(fileUploadInfo.getFileName(), fileUploadInfo.getUploadId(), bucketName);
+        log.info("tip message: 通过 <{}> 查询redis是否存在", md5);
+        // 从redis获取文件名称和id
+        FileUploadInfo fileUploadInfo = (FileUploadInfo) redisUtil.get(md5);
+        if (fileUploadInfo != null) {
+            // 正在上传，查询上传后的分片数据
+            List<Integer> chunkList = minioUtils.getChunkByFileMD5(fileUploadInfo.getFileName(), fileUploadInfo.getUploadId(), fileUploadInfo.getFileType());
+            fileUploadInfo.setChunkUploadedList(chunkList);
+            return R.ok(RespEnum.UPLOADING).setData(fileUploadInfo);
+
+        }
+
+
+        return R.ok(RespEnum.NOT_UPLOADED);
     }
 
 
@@ -63,23 +72,24 @@ public class UploadServiceImpl implements UploadService {
      */
     @Override
     public R initMultiPartUpload(FileUploadInfo fileUploadInfo) {
-        String value = redisRepo.get(fileUploadInfo.getFileMd5());
-        if (value != null) {
-            fileUploadInfo = JSONObject.parseObject(value, FileUploadInfo.class);
+
+        FileUploadInfo redisFileUploadInfo = (FileUploadInfo) redisUtil.get(fileUploadInfo.getFileMd5());
+        if (redisFileUploadInfo != null) {
+            fileUploadInfo = redisFileUploadInfo;
         }
         log.info("tip message: 通过 <{}> 开始初始化<分片上传>任务", fileUploadInfo);
         // 获取桶
-        String bucketName = fileService.getBucketName(fileUploadInfo.getFileType());
+        String bucketName = minioUtils.getBucketName(fileUploadInfo.getFileType());
 
         // 单文件上传可拆分，这里只做演示，可直接上传完成
-        if (fileUploadInfo.getPartCount() == 1) {
-            log.info("tip message: 当前分片数量 <{}> 进行单文件上传", fileUploadInfo.getPartCount());
-            return fileService.getUploadObjectUrl(fileUploadInfo.getFileName(), bucketName);
+        if (fileUploadInfo.getChunkNum() == 1) {
+            log.info("tip message: 当前分片数量 <{}> 进行单文件上传", fileUploadInfo.getChunkNum());
+            return minioUtils.getUploadObjectUrl(fileUploadInfo.getFileName(), bucketName);
         }
         // 分片上传
         else {
-            log.info("tip message: 当前分片数量 <{}> 进行分片上传", fileUploadInfo.getPartCount());
-            return fileService.initMultiPartUpload(fileUploadInfo,fileUploadInfo.getFileName(), fileUploadInfo.getPartCount(), fileUploadInfo.getContentType(), bucketName);
+            log.info("tip message: 当前分片数量 <{}> 进行分片上传", fileUploadInfo.getChunkNum());
+            return minioUtils.initMultiPartUpload(fileUploadInfo, fileUploadInfo.getFileName(), fileUploadInfo.getChunkNum(), fileUploadInfo.getContentType(), bucketName);
         }
     }
 
@@ -91,28 +101,23 @@ public class UploadServiceImpl implements UploadService {
      */
     @Override
     public boolean mergeMultipartUpload(FileUploadInfo fileUploadInfo) {
-        String value = redisRepo.get(fileUploadInfo.getFileMd5());
-        if (value != null) {
-            fileUploadInfo = JSONObject.parseObject(value, FileUploadInfo.class);
-        }
+        fileUploadInfo = (FileUploadInfo) redisUtil.get(fileUploadInfo.getFileMd5());
         log.info("tip message: 通过 <{}> 开始合并<分片上传>任务", fileUploadInfo);
         // 获取桶名称
-        String bucketName = fileService.getBucketName(fileUploadInfo.getFileType());
+        String bucketName = minioUtils.getBucketName(fileUploadInfo.getFileType());
 
-        return fileService.mergeMultipartUpload(fileUploadInfo.getFileName(), fileUploadInfo.getUploadId(), bucketName);
+        return minioUtils.mergeMultipartUpload(fileUploadInfo.getFileName(), fileUploadInfo.getUploadId(), bucketName);
     }
-
-
 
 
     @Override
     public String getFliePath(String bucketName, String fileName) {
-        return fileService.getFliePath(bucketName, fileName);
+        return minioUtils.getFliePath(bucketName, fileName);
     }
 
     @Override
     public String upload(MultipartFile file, String bucketName) {
-        fileService.upload(file, bucketName);
+        minioUtils.upload(file, bucketName);
         return getFliePath(bucketName, file.getName());
     }
 }

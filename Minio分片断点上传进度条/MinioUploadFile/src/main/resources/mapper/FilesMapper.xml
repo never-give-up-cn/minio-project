@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wusuowei.miniouploadfile.mapper.FilesMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.wusuowei.miniouploadfile.model.Files">
+        <id column="id" property="id" />
+        <result column="upload_id" property="uploadId" />
+        <result column="file_md5" property="fileMd5" />
+        <result column="url" property="url" />
+        <result column="file_name" property="fileName" />
+        <result column="bucket_name" property="bucketName" />
+        <result column="file_type" property="fileType" />
+        <result column="file_size" property="fileSize" />
+        <result column="chunk_size" property="chunkSize" />
+        <result column="chunk_num" property="chunkNum" />
+        <result column="is_delete" property="isDelete" />
+        <result column="enable" property="enable" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, upload_id, file_md5, url, file_name, bucket_name, file_type, file_size, chunk_size, chunk_num, is_delete, enable, create_time, update_time
+    </sql>
+
+</mapper>

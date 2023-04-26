@@ -3,7 +3,6 @@ package com.wusuowei.miniouploadfile.utils;
 
 import cn.hutool.core.text.CharSequenceUtil;
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSONObject;
 import com.google.common.collect.HashMultimap;
 import com.wusuowei.miniouploadfile.config.CustomMinioClient;
 import com.wusuowei.miniouploadfile.model.FileUploadInfo;
@@ -27,7 +26,6 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-import static com.wusuowei.miniouploadfile.utils.ResultCode.DATA_NOT_EXISTS;
 import static com.wusuowei.miniouploadfile.utils.ResultCode.UPLOAD_FILE_FAILED;
 
 
@@ -43,7 +41,7 @@ public class MinioUtils {
     private String secretkey;
 
     @Resource
-    private RedisRepo redisRepo;
+    private RedisUtil redisUtil;
 
     private CustomMinioClient customMinioClient;
     //初始化配置文件
@@ -99,13 +97,13 @@ public class MinioUtils {
      *
      * @param fileUploadInfo
      * @param objectName     文件全路径名称
-     * @param partCount      分片数量
+     * @param chunkNum      分片数量
      * @param contentType    类型，如果类型使用默认流会导致无法预览
      * @param bucketName     桶名称
      * @return Mono<Map < String, Object>>
      */
-    public R initMultiPartUpload(FileUploadInfo fileUploadInfo, String objectName, int partCount, String contentType, String bucketName) {
-        log.info("tip message: 通过 <{}-{}-{}-{}> 开始初始化<分片上传>数据", objectName, partCount, contentType, bucketName);
+    public R initMultiPartUpload(FileUploadInfo fileUploadInfo, String objectName, int chunkNum, String contentType, String bucketName) {
+        log.info("tip message: 通过 <{}-{}-{}-{}> 开始初始化<分片上传>数据", objectName, chunkNum, contentType, bucketName);
         Map<String, Object> resMap = new HashMap<>();
         try {
             if (CharSequenceUtil.isBlank(contentType)) {
@@ -126,15 +124,15 @@ public class MinioUtils {
             resMap.put("uploadId", uploadId);
 
             fileUploadInfo.setUploadId(uploadId);
+            fileUploadInfo.setChunkNum(chunkNum);
 
-            //redis保存文件信息
-            redisRepo.saveTimeout(fileUploadInfo.getFileMd5(), JSONObject.toJSONString(fileUploadInfo), 30, TimeUnit.MINUTES);
+            redisUtil.set(fileUploadInfo.getFileMd5(),fileUploadInfo,1800);
 
             List<String> partList = new ArrayList<>();
 
             Map<String, String> reqParams = new HashMap<>();
             reqParams.put("uploadId", uploadId);
-            for (int i = 1; i <= partCount; i++) {
+            for (int i = 1; i <= chunkNum; i++) {
                 reqParams.put("partNumber", String.valueOf(i));
                 String uploadUrl = customMinioClient.getPresignedObjectUrl(
                         GetPresignedObjectUrlArgs.builder()
@@ -195,20 +193,15 @@ public class MinioUtils {
      * @param bucketName 桶名称
      * @return Mono<Map < String, Object>>
      */
-    public R getByFileSha256(String objectName, String uploadId, String bucketName) {
+    public List<Integer> getChunkByFileMD5(String objectName, String uploadId, String bucketName) {
         log.info("通过 <{}-{}-{}> 查询<minio>上传分片数据", objectName, uploadId, bucketName);
-        //Map<String, Object> resMap = new HashMap<>();
         try {
             // 查询上传后的分片数据
             ListPartsResponse partResult = customMinioClient.listMultipart(bucketName, null, objectName, 1000, 0, uploadId, null, null);
-            List<Integer> collect = partResult.result().partList().stream().map(Part::partNumber).collect(Collectors.toList());
-//            resMap.put(SystemEnumEntity.ApiRes.CODE.getValue(), SystemErrorCode.DATA_UPDATE_SUCCESS.getCode());
-//            resMap.put(SystemEnumEntity.ApiRes.MESSAGE.getValue(), SystemErrorCode.DATA_UPDATE_SUCCESS.getMsg());
-//            resMap.put(SystemEnumEntity.ApiRes.COUNT.getValue(), collect);
-            return R.ok(RespEnum.UPLOADING).setData(collect);
+            return partResult.result().partList().stream().map(Part::partNumber).collect(Collectors.toList());
         } catch (Exception e) {
             log.error("error message: 查询上传后的分片信息失败、原因:", e);
-            return R.error(DATA_NOT_EXISTS);
+            return null;
         }
     }
 

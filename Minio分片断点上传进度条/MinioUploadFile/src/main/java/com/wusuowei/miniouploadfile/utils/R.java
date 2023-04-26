@@ -38,6 +38,9 @@ public class R extends HashMap<String, Object> {
     public static R error(String msg) {
         return error(500, msg);
     }
+    public static R error(RespEnum respEnum) {
+        return error(respEnum.getCode(), respEnum.getMessage());
+    }
     public static R error(ResultCode resultCode) {
         return error(resultCode.getCode(), resultCode.getZhMessage());
     }

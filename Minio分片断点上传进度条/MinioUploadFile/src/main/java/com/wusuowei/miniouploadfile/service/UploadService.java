@@ -23,11 +23,11 @@ public interface UploadService {
     boolean mergeMultipartUpload(FileUploadInfo fileUploadInfo);
 
     /**
-     *  通过 sha256 获取已上传的数据
-     * @param sha256 String
+     *  通过 md5 获取已上传的数据
+     * @param md5 String
      * @return Mono<Map<String, Object>>
      */
-    R getByFileSha256(String sha256);
+    R getByFileMD5(String md5);
 
     /**
      *  获取文件地址

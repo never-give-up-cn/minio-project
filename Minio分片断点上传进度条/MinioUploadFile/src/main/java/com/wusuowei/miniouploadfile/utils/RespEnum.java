@@ -5,6 +5,7 @@ public enum RespEnum {
 
     UPLOADSUCCESSFUL(1, "上传成功"),
     UPLOADING(2, "上传中"),
+    NOT_UPLOADED(3, "未上传"),
 
     ;
 
