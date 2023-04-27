@@ -1,7 +1,5 @@
 import request from '@/utils/request'
 
-
-
 //上传信息
 export function uploadScreenshot(data){
     return request({

@@ -1,8 +1,7 @@
-package com.wusuowei.miniouploadfile.model;
+package com.wusuowei.miniouploadfile.model.po;
 
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
-
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -41,10 +40,10 @@ public class Files implements Serializable {
     private String fileType;
 
     @TableField("file_size")
-    private Long fileSize;
+    private Double fileSize;
 
     @TableField("chunk_size")
-    private Long chunkSize;
+    private Double chunkSize;
 
     @TableField("chunk_num")
     private Integer chunkNum;

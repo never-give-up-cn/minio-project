@@ -1,10 +1,9 @@
 package com.wusuowei.miniouploadfile.service;
 
 
-import com.wusuowei.miniouploadfile.model.FileUploadInfo;
+import com.wusuowei.miniouploadfile.model.vo.FileUploadInfo;
 import com.wusuowei.miniouploadfile.utils.R;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.util.Map;
 
 public interface UploadService {

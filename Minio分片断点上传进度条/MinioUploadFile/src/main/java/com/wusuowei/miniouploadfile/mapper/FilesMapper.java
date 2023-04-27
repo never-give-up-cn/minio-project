@@ -1,7 +1,7 @@
 package com.wusuowei.miniouploadfile.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.wusuowei.miniouploadfile.model.Files;
+import com.wusuowei.miniouploadfile.model.po.Files;
 
 /**
  * <p>

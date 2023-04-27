@@ -1,8 +1,7 @@
 package com.wusuowei.miniouploadfile.controller;
 
 
-import com.wusuowei.miniouploadfile.model.FileUploadInfo;
-import com.wusuowei.miniouploadfile.service.FilesService;
+import com.wusuowei.miniouploadfile.model.vo.FileUploadInfo;
 import com.wusuowei.miniouploadfile.service.UploadService;
 import com.wusuowei.miniouploadfile.utils.MinioUtils;
 import com.wusuowei.miniouploadfile.utils.R;
@@ -12,9 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
 import javax.annotation.Resource;
-
 
 /**
  * minio上传流程
@@ -40,9 +37,6 @@ public class FileMinioController {
 
     @Resource
     private MinioUtils minioUtils;
-
-    @Resource
-    private FilesService filesService;
 
     /**
      * @description 获取上传文件
@@ -110,8 +104,6 @@ public class FileMinioController {
         }
         return R.error();
     }
-
-
 
     @PostMapping("/multipart/uploadScreenshot")
     public R uploaduploadScreenshot(@RequestPart("photos") MultipartFile[] photos,

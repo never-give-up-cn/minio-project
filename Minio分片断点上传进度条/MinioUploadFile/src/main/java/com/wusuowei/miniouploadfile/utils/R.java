@@ -1,7 +1,6 @@
 package com.wusuowei.miniouploadfile.utils;
 
 import com.alibaba.fastjson.JSON;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -40,9 +39,6 @@ public class R extends HashMap<String, Object> {
     }
     public static R error(RespEnum respEnum) {
         return error(respEnum.getCode(), respEnum.getMessage());
-    }
-    public static R error(ResultCode resultCode) {
-        return error(resultCode.getCode(), resultCode.getZhMessage());
     }
     public static R error(int code, String msg) {
         R r = new R();

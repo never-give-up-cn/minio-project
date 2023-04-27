@@ -2,8 +2,9 @@ package com.wusuowei.miniouploadfile.service.impl;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.wusuowei.miniouploadfile.model.FileUploadInfo;
-import com.wusuowei.miniouploadfile.model.Files;
+import com.wusuowei.miniouploadfile.mapper.FilesMapper;
+import com.wusuowei.miniouploadfile.model.vo.FileUploadInfo;
+import com.wusuowei.miniouploadfile.model.po.Files;
 import com.wusuowei.miniouploadfile.service.UploadService;
 import com.wusuowei.miniouploadfile.utils.MinioUtils;
 import com.wusuowei.miniouploadfile.utils.R;
@@ -11,26 +12,28 @@ import com.wusuowei.miniouploadfile.utils.RedisUtil;
 import com.wusuowei.miniouploadfile.utils.RespEnum;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
 import javax.annotation.Resource;
 import java.util.List;
 import java.util.Map;
-
 
 @Slf4j
 @Service
 public class UploadServiceImpl implements UploadService {
 
     @Resource
-    private FilesServiceImpl filesService;
+    private FilesMapper filesMapper;
 
     @Resource
     private MinioUtils minioUtils;
 
     @Resource
     private RedisUtil redisUtil;
+
+    @Value("${minio.breakpoint-time}")
+    private Integer breakpointTime;
 
     /**
      * 通过 md5 获取已上传的数据（断点续传）
@@ -54,7 +57,7 @@ public class UploadServiceImpl implements UploadService {
 
         log.info("tip message: 通过 <{}> 查询mysql是否存在", md5);
         // 查询数据库是否上传成功
-        Files one = filesService.getOne(new LambdaQueryWrapper<Files>().eq(Files::getFileMd5, md5));
+        Files one = filesMapper.selectOne(new LambdaQueryWrapper<Files>().eq(Files::getFileMd5, md5));
         if (one != null) {
             FileUploadInfo mysqlsFileUploadInfo = new FileUploadInfo();
             BeanUtils.copyProperties(one, mysqlsFileUploadInfo);
@@ -94,12 +97,10 @@ public class UploadServiceImpl implements UploadService {
             Map<String, Object> map = minioUtils.initMultiPartUpload(fileUploadInfo, fileUploadInfo.getFileName(), fileUploadInfo.getChunkNum(), fileUploadInfo.getContentType(), bucketName);
             String uploadId = (String) map.get("uploadId");
             fileUploadInfo.setUploadId(uploadId);
-            redisUtil.set(fileUploadInfo.getFileMd5(),fileUploadInfo,1800);
+            redisUtil.set(fileUploadInfo.getFileMd5(),fileUploadInfo,breakpointTime*60*60*24);
             return map;
         }
     }
-
-
 
 
     /**
@@ -144,9 +145,8 @@ public class UploadServiceImpl implements UploadService {
         Files files = new Files();
         BeanUtils.copyProperties(fileUploadInfo, files);
         files.setBucketName(fileUploadInfo.getFileType());
-        files.setChunkSize(fileUploadInfo.getChunkSize() / 1024 / 1024);
         files.setUrl(url);
-        filesService.save(files);
+        filesMapper.insert(files);
         return files;
     }
 }

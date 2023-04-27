@@ -5,7 +5,7 @@ import cn.hutool.core.text.CharSequenceUtil;
 import cn.hutool.core.util.StrUtil;
 import com.google.common.collect.HashMultimap;
 import com.wusuowei.miniouploadfile.config.CustomMinioClient;
-import com.wusuowei.miniouploadfile.model.FileUploadInfo;
+import com.wusuowei.miniouploadfile.model.vo.FileUploadInfo;
 import io.minio.*;
 import io.minio.errors.*;
 import io.minio.http.Method;
@@ -15,9 +15,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
-
 import javax.annotation.PostConstruct;
-import javax.annotation.Resource;
 import java.io.IOException;
 import java.io.InputStream;
 import java.security.InvalidKeyException;
@@ -38,13 +36,10 @@ public class MinioUtils {
     @Value(value = "${minio.secretkey}")
     private String secretkey;
 
-    @Resource
-    private RedisUtil redisUtil;
+    @Value(value = "${minio.expiry}")
+    private Integer expiry;
 
     private CustomMinioClient customMinioClient;
-    //初始化配置文件
-    private Properties SysLocalPropObject = new Properties();
-
 
     /**
      * 用spring的自动注入会注入失败
@@ -76,7 +71,7 @@ public class MinioUtils {
                             .method(Method.PUT)
                             .bucket(bucketName)
                             .object(objectName)
-                            .expiry(1, TimeUnit.DAYS)
+                            .expiry(expiry, TimeUnit.DAYS)
                             .build());
             log.info("tip message: 单个文件上传、成功");
             partList.add(url);

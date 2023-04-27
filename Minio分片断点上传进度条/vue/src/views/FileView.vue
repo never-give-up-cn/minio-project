@@ -44,7 +44,8 @@
                                 <el-tag v-else-if="item.status === '校验MD5'" size="medium" type="warning">校验MD5</el-tag>
                                 <el-tag v-else-if="item.status === '正在上传'" size="medium">正在上传</el-tag>
                                 <el-tag v-else-if="item.status === '上传成功'" size="medium" type="success">上传完成</el-tag>
-                                <el-tag v-else size="medium" type="danger">上传错误</el-tag>
+                                <el-tag v-else size="medium">正在上传</el-tag>
+<!--                                <el-tag v-else size="medium" type="danger">上传错误</el-tag>-->
                             </div>
                         </div>
                     </template>
@@ -175,8 +176,8 @@
 
                     let param = {
                         fileName: fileName,
-                        fileSize: currentFile.size,
-                        chunkSize: chunkSize,
+                        fileSize: currentFile.size/1024/1024,
+                        chunkSize: chunkSize/1024/1024,
                         chunkNum: totalChunks,
                         fileMd5: md5,
                         contentType: 'application/octet-stream',
@@ -260,8 +261,8 @@
                             fileMd5: md5,
                             fileType: type,
                             chunkNum:uploadIdInfo.urlList.length,
-                            chunkSize:chunkSize,
-                            fileSize:currentFile.size
+                            chunkSize:chunkSize/1024/1024,
+                            fileSize:currentFile.size/1024/1024
                         })
 
                         //合并文件状态

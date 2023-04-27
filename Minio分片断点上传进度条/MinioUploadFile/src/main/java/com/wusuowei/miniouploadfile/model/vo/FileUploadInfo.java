@@ -1,9 +1,8 @@
-package com.wusuowei.miniouploadfile.model;
+package com.wusuowei.miniouploadfile.model.vo;
 
 
 import lombok.Data;
 import lombok.experimental.Accessors;
-
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.util.List;
@@ -16,7 +15,7 @@ public class FileUploadInfo {
     private String fileName;
 
     @NotNull(message = "文件大小不能为空")
-    private Long fileSize;
+    private Double fileSize;
 
     @NotBlank(message = "Content-Type不能为空")
     private String contentType;
@@ -27,7 +26,7 @@ public class FileUploadInfo {
     @NotBlank(message = "uploadId 不能为空")
     private String uploadId;
 
-    private Long chunkSize;
+    private Double chunkSize;
 
     // 桶名称
     //private String bucketName;
@@ -40,7 +39,6 @@ public class FileUploadInfo {
 
     //已上传的分片索引+1
     private List<Integer> chunkUploadedList;
-
 
 }
 
