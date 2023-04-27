@@ -5,18 +5,24 @@
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.wusuowei.shiro_jwt_vue.model.po.Files">
         <id column="id" property="id" />
-        <result column="name" property="name" />
-        <result column="type" property="type" />
-        <result column="size" property="size" />
+        <result column="upload_id" property="uploadId" />
+        <result column="file_md5" property="fileMd5" />
         <result column="url" property="url" />
-        <result column="md5" property="md5" />
+        <result column="file_name" property="fileName" />
+        <result column="bucket_name" property="bucketName" />
+        <result column="file_type" property="fileType" />
+        <result column="file_size" property="fileSize" />
+        <result column="chunk_size" property="chunkSize" />
+        <result column="chunk_num" property="chunkNum" />
         <result column="is_delete" property="isDelete" />
         <result column="enable" property="enable" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
     </resultMap>
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, name, type, size, url, md5, is_delete, enable
+        id, upload_id, file_md5, url, file_name, bucket_name, file_type, file_size, chunk_size, chunk_num, is_delete, enable, create_time, update_time
     </sql>
 
 </mapper>

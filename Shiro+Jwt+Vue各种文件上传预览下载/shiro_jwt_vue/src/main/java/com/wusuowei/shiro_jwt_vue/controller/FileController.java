@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.wusuowei.shiro_jwt_vue.mapper.FilesMapper;
 import com.wusuowei.shiro_jwt_vue.model.po.Files;
 import com.wusuowei.shiro_jwt_vue.utils.DateUtil;
+import com.wusuowei.shiro_jwt_vue.utils.MinioUtils;
 import com.wusuowei.shiro_jwt_vue.utils.R;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
@@ -33,6 +34,9 @@ public class FileController {
 
     @Autowired
     private FilesMapper fileMapper;
+
+    @Autowired
+    private MinioUtils minioUtils;
 
 
     @Value("${file.upload.path}")
@@ -69,15 +73,16 @@ public class FileController {
             url = "http://localhost:9090/files/" + uriFile;
             // 存储数据库
             Files saveFile = new Files();
-            saveFile.setName(filename);
-            saveFile.setType(suffix.replace(".",""));
-            saveFile.setSize(size/1024);
+            saveFile.setFileName(filename);
+            saveFile.setFileType(suffix.replace(".",""));
+            saveFile.setFileSize(size/1024/1024/1.0);
             saveFile.setUrl(url);
-            saveFile.setMd5(md5);
+            saveFile.setFileMd5(md5);
             fileMapper.insert(saveFile);
         }
         return R.ok().setData(url);
     }
+
 
     /**
      * @description 通过md5获取文件
@@ -89,7 +94,7 @@ public class FileController {
     private Files getFileByMd5(String md5) {
         // 查询文件的md5是否存在
         LambdaQueryWrapper<Files> queryWrapper = new LambdaQueryWrapper<Files>();
-        queryWrapper.eq(Files::getMd5, md5);
+        queryWrapper.eq(Files::getFileMd5, md5);
         List<Files> filesList = fileMapper.selectList(queryWrapper);
         return filesList.size() == 0 ? null : filesList.get(0);
     }

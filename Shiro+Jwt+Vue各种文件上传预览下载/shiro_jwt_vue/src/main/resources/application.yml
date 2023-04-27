@@ -51,3 +51,10 @@ jwt:
 file:
   upload:
     path: E:\Java\springboot-vue\image\shiro_jwt_vue_file\
+
+minio:
+  endpoint: http://localhost:9000
+  accesskey: minioadmin
+  secretkey: minioadmin
+  expiry: 1  #分片对象过期时间 单位（天）
+  breakpoint-time: 1 #断点续传有效时间，在redis存储任务的时间 单位（天）

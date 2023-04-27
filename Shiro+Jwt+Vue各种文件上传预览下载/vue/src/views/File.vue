@@ -25,9 +25,9 @@
                   @selection-change="handleSelectionChange">
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column prop="id" label="ID" width="80"></el-table-column>
-            <el-table-column prop="name" label="文件名称"></el-table-column>
-            <el-table-column prop="type" label="文件类型"></el-table-column>
-            <el-table-column prop="size" label="文件大小(kb)"></el-table-column>
+            <el-table-column prop="fileName" label="文件名称"></el-table-column>
+            <el-table-column prop="fileType" label="文件类型"></el-table-column>
+            <el-table-column prop="fileSize" label="文件大小(mb)"></el-table-column>
             <el-table-column label="预览">
                 <template slot-scope="scope">
                     <el-button type="primary" @click="lookonline(scope.row.url)">预览</el-button>
@@ -35,7 +35,7 @@
             </el-table-column>
             <el-table-column label="下载">
                 <template slot-scope="scope">
-                    <el-button type="primary" @click="download(scope.row.url)">下载</el-button>
+                    <el-button type="primary" @click="download(scope.row.url,scope.row.fileType)">下载</el-button>
                 </template>
             </el-table-column>
             <el-table-column label="启用">
@@ -72,50 +72,22 @@
                     :total="total">
             </el-pagination>
         </div>
-
-        <el-dialog title="批量上传" :visible.sync="fileTableVisible">
-            <el-upload action=""
-                       :show-file-list="false" :multiple="true"
-                       :auto-upload="false"
-                       :on-change="handleFileChange"
-                       :on-success="handleFileUploadSuccess" style="display: inline-block">
-                <el-button type="primary" class="ml-5">选择文件 <i class="el-icon-top"></i></el-button>
-            </el-upload>
-            <el-button type="primary" plain @click="startUpload" style="margin-left: 10px">开始上传</el-button>
-            <el-table :data="uploadFilesList" style="width: 100%">
-                <el-table-column prop="name" :show-overflow-tooltip="true" label="名称">
-                    <template slot-scope="scope">
-                        <i style="color:#409EFF" class=" el-icon-s-order"/>{{ scope.row.name }}
-                    </template>
-                </el-table-column>
-                <el-table-column prop="name" label="是否成功" width="300">
-                    <template slot-scope="scope">
-                        <template v-if="scope.row.status==='success'">上传成功！</template>
-                        <template v-else-if="scope.row.status==='error'">上传失败!</template>
-                        <el-progress v-else :percentage="scope.row.progress"/>
-                    </template>
-                </el-table-column>
-                <el-table-column width="120" prop="size" label="大小"/>
-                <el-table-column prop="name" width="180" :show-overflow-tooltip="true" label="功能">
-                    <template slot-scope="scope">
-                        <el-button type="primary" size="mini" @click="deleteFile(scope.row)">移除</el-button>
-                    </template>
-                </el-table-column>
-            </el-table>
-        </el-dialog>
+        <FileUpload :fileTableVisible="fileTableVisible" @uploadFileList="uploadFileList" @changeFileDialogVisible="changeFileDialogVisible"></FileUpload>
     </div>
 </template>
 
 <script>
+    import FileUpload from "@/components/FileUpload";
     import axios from 'axios'
+    import streamSaver from "streamsaver"
 
     export default {
         name: "File",
+        components:{FileUpload},
         data() {
             return {
-                uploadFilesList: [],
                 fileTableVisible: false,
-                uploadHeaders: localStorage.getItem("token")?JSON.parse(localStorage.getItem("token")):'',
+                uploadHeaders: localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : '',
                 tableData: [],
                 name: '',
                 multipleSelection: [],
@@ -131,47 +103,13 @@
         methods: {
             showUploadDialog() {
                 //如果有文件没有上传成功就保留这个文件，这样下次打开弹框还有记录
-                this.uploadFilesList = this.uploadFilesList.filter(item => item.status !== "success")
                 this.fileTableVisible = true
             },
-            handleFileChange(file) {
-                const fileList = {}
-                for (const key in file) {
-                    fileList[key] = file[key]
-                }
-                // status:uploading、success、error 文件上传状态
-                // progress 文件上传进度
-                this.uploadFilesList.push({...fileList, progress: 0, status: 'uploading'})
+            changeFileDialogVisible(value){
+                this.fileTableVisible = value
             },
-            deleteFile(file) {
-                let deleteIndex = this.uploadFilesList.findIndex(item => item.name === file.name)
-                this.uploadFilesList.splice(deleteIndex, 1)
-                this.$message.info("移除成功")
-            },
-            startUpload() {
-                this.uploadFilesList.filter(item => item.progress !== 100).forEach(item => {
-                    this.httpRequest(item, parms => {
-                        this.showProgress(item, parms)
-                    })
-                })
-                if (this.uploadFilesList.filter(item => item.status !== "success")) {
-                    this.$message.success("全部上传成功")
-                    this.load()
-                }
-                this.$nextTick(()=>{
-                    this.load()
-                })
-            },
-            showProgress(file, parms) {
-                const {progress, status} = parms
-                const arr = [...this.uploadFilesList].map(items => {
-                    if (items.uid === file.uid) {
-                        items.progress = progress
-                        items.status = status
-                    }
-                    return items
-                })
-                this.uploadFilesList = [...arr]
+            uploadFileList(){
+                this.load()
             },
             async httpRequest(file, callback) {
                 let progress = 0
@@ -227,7 +165,7 @@
             },
             delBatch() {
                 let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
-                if(ids.length===0){
+                if (ids.length === 0) {
                     this.$message.warning("请选择删除的文件")
                     return
                 }
@@ -254,29 +192,44 @@
                 this.pageNum = pageNum
                 this.load()
             },
-            handleFileUploadSuccess(res) {
-                console.log(res)
-                this.load()
-            },
+
+            // 下载文件
             download(url) {
                 const filename = url.substring(url.lastIndexOf('/') + 1)
-                // window.open(url)
-                this.request({
-                    method: 'get',
-                    url: "/file/" + filename,
-                    responseType: 'blob'
-                }).then(res => {
-                    const blob = new Blob([res]); //excel,pdf等
-                    const href = URL.createObjectURL(blob); //创建新的URL表示指定的blob对象
-                    const a = document.createElement("a"); //创建a标签
-                    a.style.display = "none";
-                    a.href = href; // 指定下载链接
-                    a.download = filename; //指定下载文件名
-                    a.click(); //触发下载
-                    URL.revokeObjectURL(a.href); //释放URL对象
-                })
+                // 创建一个可写流
+                var fileStream = streamSaver.createWriteStream(filename);
+                // 下载文件
+                fetch(url).then((response) => {
+                    // 获取响应流
+                    var reader = response.body.getReader();
+                    // 创建可读流
+                    var stream = new ReadableStream({
+                        start: function(controller) {
+                            // 读取响应流
+                            return pump();
+                            function pump() {
+                                return reader.read().then((result) => {
+                                    // 如果已经读取完毕，则关闭流
+                                    if (result.done) {
+                                        controller.close();
+                                        return;
+                                    }
+                                    // 发送数据块
+                                    controller.enqueue(result.value);
+                                    // 更新下载进度
+                                   // this.progress = Math.round((fileStream.bytesWritten / response.headers.get('Content-Length')) * 100);
+                                    // 继续读取
+                                    return pump();
+                                });
+                            }
+                        }
+                    });
+                    // 将可读流写入可写流
+                    stream.pipeTo(fileStream);
+                });
             },
             lookonline(url) {
+                console.log(url)
                 window.open('http://127.0.0.1:8012/onlinePreview?url=' + encodeURIComponent(Base64.encode(url)));
             }
         }

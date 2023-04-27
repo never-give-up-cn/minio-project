@@ -1,10 +1,6 @@
 package com.wusuowei.shiro_jwt_vue.model.po;
 
 import com.baomidou.mybatisplus.annotation.*;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
-import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -23,43 +19,47 @@ public class Files implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
+    @TableField("upload_id")
+    private String uploadId;
 
-    @TableField("name")
-    private String name;
-
-
-    @TableField("type")
-    private String type;
-
-
-    @TableField("size")
-    private Long size;
-
+    @TableField("file_md5")
+    private String fileMd5;
 
     @TableField("url")
     private String url;
 
-    @TableField("md5")
-    private String md5;
+    @TableField("file_name")
+    private String fileName;
 
-    @TableLogic(value = "0",delval = "1")
+    @TableField("bucket_name")
+    private String bucketName;
+
+    @TableField("file_type")
+    private String fileType;
+
+    @TableField("file_size")
+    private Double fileSize;
+
+    @TableField("chunk_size")
+    private Double chunkSize;
+
+    @TableField("chunk_num")
+    private Integer chunkNum;
+
     @TableField("is_delete")
     private Boolean isDelete;
 
     @TableField("enable")
     private Boolean enable;
 
-    @JsonSerialize(using = LocalDateTimeSerializer.class)
-    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
-    @JsonSerialize(using = LocalDateTimeSerializer.class)
-    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
+
+
 }
