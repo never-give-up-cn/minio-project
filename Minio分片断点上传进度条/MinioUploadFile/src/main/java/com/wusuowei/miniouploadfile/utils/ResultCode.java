@@ -71,9 +71,7 @@ public enum ResultCode {
     BANDWIDTH_LIMIT_EXCEEDED(509, "Bandwidth Limit Exceeded", "服务器达到带宽限制"),
     NOT_EXTENDED(510, "Not Extended", "获取资源所需的策略没有被满足"),
     NETWORK_AUTHENTICATION_REQUIRED(511, "Network Authentication Required", "需要进行网络授权"),
-    ACCESS_PARAMETER_INVALID(1001,"Invalid access parameter","访问参数无效"),
-    UPLOAD_FILE_FAILED(1002,"File upload failure","文件上传失败"),
-    DATA_NOT_EXISTS(1003,"Data does not exist","数据不存在"),
+
 
     ;
 

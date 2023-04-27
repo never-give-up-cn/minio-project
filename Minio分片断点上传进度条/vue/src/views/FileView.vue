@@ -65,7 +65,6 @@
                             </el-table-column>
                         </el-table>
                     </div>
-
                 </el-collapse-item>
             </el-collapse>
         </div>
@@ -101,7 +100,7 @@
         data() {
             return {
                 // 上传并发数
-                simultaneousUploads: 1,
+                simultaneousUploads: 3,
                 uploadIdInfo: null,
                 uploadFileList: [],
             }
@@ -154,7 +153,8 @@
                         // 获取已上传分片列表
                         console.log("上传中：", checkResult)
                         currentFile.status = FileStatus.uploading
-                        let chunkUploadedList = checkResult.data
+                        let chunkUploadedList = checkResult.data.chunkUploadedList
+                        console.log("chunkUploadedList",chunkUploadedList)
                         currentFile.chunkUploadedList = chunkUploadedList
                         console.log("成功上传的分片信息", chunkUploadedList)
                     } else {   // 未上传
@@ -184,9 +184,10 @@
                         //uploadId:localStorage.getItem("file_upload_id"),
                         chunkUploadedList: currentFile.chunkUploadedList//已上传的分片索引+1
                     }
+                   // debugger
                     // 4. 获取上传url
                     let uploadIdInfoResult = await self.getFileUploadUrls(param)
-                   // debugger
+                    //debugger
 
                     let uploadIdInfo = uploadIdInfoResult.data
                     console.log("获取上传url-->", uploadIdInfo)
@@ -201,7 +202,6 @@
                             return
                         }
                     }
-
                     fileChunks.map((chunkItem, index) => {
                         if(currentFile.chunkUploadedList.indexOf(index+1)!==-1){
                             currentFile.chunkList.push({
@@ -246,6 +246,11 @@
                         console.log("单文件上传");
                         //更新状态
                         currentFile.status = FileStatus.success
+                        //文件下标偏移
+                        currentFileIndex++;
+                        //递归上传下一个文件
+                        this.handler()
+                        return
                     } else {
                         // 6. 合并文件
                         console.log("合并文件-->",currentFile)
@@ -261,7 +266,6 @@
 
                         //合并文件状态
                         if (!mergeResult.data) {
-                            console.log("1111")
                             currentFile.status = FileStatus.error
                             self.$message.error(mergeResult.error)
                         } else {
@@ -274,10 +278,8 @@
                             this.handler()
                         }
                     }
-
                 })
             },
-
 
             /**
              * 保存文件信息到数据库
@@ -484,7 +486,7 @@
                                     console.log('分片：' + chunkItem.chunkNumber + ' 上传成功')
                                     successCount++
                                     // 继续上传下一个分片
-                                    //debugger
+                                  //  debugger
                                     handler()
                                 } else {
                                     console.log('上传失败：' + response.status + '，' + response.statusText)
@@ -504,6 +506,7 @@
                     }
                     // 并发
                     for (let i = 0; i < this.simultaneousUploads; i++) {
+                        console.log("i===",i)
                         handler()
                     }
                 })

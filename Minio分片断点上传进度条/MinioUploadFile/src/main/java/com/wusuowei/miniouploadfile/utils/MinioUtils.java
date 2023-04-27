@@ -26,8 +26,6 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-import static com.wusuowei.miniouploadfile.utils.ResultCode.UPLOAD_FILE_FAILED;
-
 
 @Slf4j
 @Component
@@ -68,10 +66,10 @@ public class MinioUtils {
      * @param bucketName 桶名称
      * @return /
      */
-    public R getUploadObjectUrl(String objectName, String bucketName) {
+    public Map<String, Object> getUploadObjectUrl(String objectName, String bucketName) {
         try {
             log.info("tip message: 通过 <{}-{}> 开始单文件上传<minio>", objectName, bucketName);
-            Map<String, Object> resMap = new HashMap<>();
+            Map<String, Object> resMap = new HashMap();
             List<String> partList = new ArrayList<>();
             String url = customMinioClient.getPresignedObjectUrl(
                     GetPresignedObjectUrlArgs.builder()
@@ -84,11 +82,11 @@ public class MinioUtils {
             partList.add(url);
             resMap.put("uploadId", "SingleFileUpload");
             resMap.put("urlList", partList);
-            return R.ok().setData(resMap);
+            return resMap;
         } catch (Exception e) {
             log.error("error message: 单个文件上传失败、原因:", e);
             // 返回 文件上传失败
-            return R.error(UPLOAD_FILE_FAILED);
+            return null;
         }
     }
 
@@ -102,7 +100,7 @@ public class MinioUtils {
      * @param bucketName     桶名称
      * @return Mono<Map < String, Object>>
      */
-    public R initMultiPartUpload(FileUploadInfo fileUploadInfo, String objectName, int chunkNum, String contentType, String bucketName) {
+    public Map<String, Object> initMultiPartUpload(FileUploadInfo fileUploadInfo, String objectName, int chunkNum, String contentType, String bucketName) {
         log.info("tip message: 通过 <{}-{}-{}-{}> 开始初始化<分片上传>数据", objectName, chunkNum, contentType, bucketName);
         Map<String, Object> resMap = new HashMap<>();
         try {
@@ -126,8 +124,6 @@ public class MinioUtils {
             fileUploadInfo.setUploadId(uploadId);
             fileUploadInfo.setChunkNum(chunkNum);
 
-            redisUtil.set(fileUploadInfo.getFileMd5(),fileUploadInfo,1800);
-
             List<String> partList = new ArrayList<>();
 
             Map<String, String> reqParams = new HashMap<>();
@@ -146,11 +142,11 @@ public class MinioUtils {
             }
             log.info("tip message: 文件初始化<分片上传>、成功");
             resMap.put("urlList", partList);
-            return R.ok().setData(resMap);
+            return resMap;
         } catch (Exception e) {
             log.error("error message: 初始化分片上传失败、原因:", e);
             // 返回 文件上传失败
-            return R.error(UPLOAD_FILE_FAILED);
+            return R.error(RespEnum.UPLOAD_FILE_FAILED);
         }
     }
 

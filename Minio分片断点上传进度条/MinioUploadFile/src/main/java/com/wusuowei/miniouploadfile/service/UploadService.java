@@ -5,6 +5,8 @@ import com.wusuowei.miniouploadfile.model.FileUploadInfo;
 import com.wusuowei.miniouploadfile.utils.R;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.Map;
+
 public interface UploadService {
     /**
      * 分片上传初始化
@@ -12,15 +14,15 @@ public interface UploadService {
      * @param fileUploadInfo
      * @return Map<String, Object>
      */
-    R initMultiPartUpload(FileUploadInfo fileUploadInfo);
+    Map<String, Object> initMultiPartUpload(FileUploadInfo fileUploadInfo);
 
     /**
      * 完成分片上传
      *
      * @param  fileUploadInfo
-     * @return boolean
+     * @return String
      */
-    boolean mergeMultipartUpload(FileUploadInfo fileUploadInfo);
+    String mergeMultipartUpload(FileUploadInfo fileUploadInfo);
 
     /**
      *  通过 md5 获取已上传的数据

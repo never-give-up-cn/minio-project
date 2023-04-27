@@ -2,22 +2,18 @@ package com.wusuowei.miniouploadfile.controller;
 
 
 import com.wusuowei.miniouploadfile.model.FileUploadInfo;
-import com.wusuowei.miniouploadfile.model.Files;
 import com.wusuowei.miniouploadfile.service.FilesService;
 import com.wusuowei.miniouploadfile.service.UploadService;
 import com.wusuowei.miniouploadfile.utils.MinioUtils;
 import com.wusuowei.miniouploadfile.utils.R;
 import com.wusuowei.miniouploadfile.utils.RedisUtil;
+import com.wusuowei.miniouploadfile.utils.RespEnum;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.tomcat.jni.FileInfo;
-import org.springframework.beans.BeanUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
-
-import static com.wusuowei.miniouploadfile.utils.ResultCode.ACCESS_PARAMETER_INVALID;
 
 
 /**
@@ -71,6 +67,7 @@ public class FileMinioController {
 
     /**
      * 校验文件是否存在
+     *
      * @param md5 String
      * @return ResponseResult<Object>
      */
@@ -79,7 +76,7 @@ public class FileMinioController {
         log.info("REST: 通过查询 <{}> 文件是否存在、是否进行断点续传", md5);
         if (StringUtils.isEmpty(md5)) {
             log.error("查询文件是否存在、入参无效");
-            return R.error(ACCESS_PARAMETER_INVALID);
+            return R.error(RespEnum.ACCESS_PARAMETER_INVALID);
         }
         return uploadService.getByFileMD5(md5);
     }
@@ -93,7 +90,7 @@ public class FileMinioController {
     @PostMapping("/multipart/init")
     public R initMultiPartUpload(@RequestBody FileUploadInfo fileUploadInfo) {
         log.info("REST: 通过 <{}> 初始化上传任务", fileUploadInfo);
-        return uploadService.initMultiPartUpload(fileUploadInfo);
+        return R.ok().setData(uploadService.initMultiPartUpload(fileUploadInfo));
     }
 
     /**
@@ -105,41 +102,15 @@ public class FileMinioController {
     @PostMapping("/multipart/merge")
     public R completeMultiPartUpload(@RequestBody FileUploadInfo fileUploadInfo) {
         log.info("REST: 通过 {} 合并上传任务", fileUploadInfo);
-        //Map<String, Object> resMap = new HashMap<>();
         //合并文件
-        boolean result = uploadService.mergeMultipartUpload(fileUploadInfo);
+        String url = uploadService.mergeMultipartUpload(fileUploadInfo);
         //获取上传文件地址
-        if (result) {
-            String filePath = uploadService.getFliePath(fileUploadInfo.getFileType().toLowerCase(), fileUploadInfo.getFileName());
-            redisUtil.del(fileUploadInfo.getFileMd5());
-            //存入数据库
-            Files files = new Files();
-            BeanUtils.copyProperties(fileUploadInfo, files);
-            files.setBucketName(fileUploadInfo.getFileType());
-            files.setChunkSize(fileUploadInfo.getChunkSize() / 1024 / 1024);
-            filesService.save(files);
-            return R.ok().setData(filePath);
+        if (StringUtils.isNotBlank(url)) {
+            return R.ok().setData(url);
         }
         return R.error();
     }
 
-
-    /**
-     * 保存文件信息到数据库
-     * @param fileInfo 文件信息
-     * @return
-     */
-    @PostMapping("/multipart/uploadFileInfo")
-    public R uploadFileInfo(@RequestBody FileInfo fileInfo) {
-        log.info("REST: 上传文件信息 <{}> ", fileInfo);
-        if (fileInfo == null) {
-            return R.error(ACCESS_PARAMETER_INVALID);
-        } else {
-            //FileInfo insert = videoFileInfoService.insert(fileInfo);
-            log.info("存入数据库");
-        }
-        return R.ok();
-    }
 
 
     @PostMapping("/multipart/uploadScreenshot")
