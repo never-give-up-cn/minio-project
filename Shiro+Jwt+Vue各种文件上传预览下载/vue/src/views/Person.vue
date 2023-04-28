@@ -3,11 +3,11 @@
         <el-form label-width="80px" size="small">
             <el-upload
                     class="avatar-uploader"
-                    action="http://localhost:9090/file/upload"
+                    action="http://localhost:9090/upload/headImage"
                     :show-file-list="false"
                     :on-success="handleAvatarSuccess"
                     :headers="uploadHeaders"
-                    :before-upload="beforeUpload"
+                    :before-upload="beforeAvatarUpload"
             >
                 <img v-if="form.avatarUrl" :src="form.avatarUrl" class="avatar">
                 <i v-else class="el-icon-plus avatar-uploader-icon"></i>
@@ -73,13 +73,23 @@
                     }
                 })
             },
-            beforeUpload(){
+            beforeAvatarUpload(file) {
+                const isJPG = file.type === 'image/jpeg' || file.type === 'image/png';
+                const isLt2M = file.size / 1024 / 1024 < 2;
+
+                if (!isJPG) {
+                    this.$message.error('上传头像图片只能是 JPG 或 PNG 格式!');
+                }
+                if (!isLt2M) {
+                    this.$message.error('上传头像图片大小不能超过 2MB!');
+                }
                 this.uploadHeaders ={"token": localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : {}}
+                return isJPG && isLt2M;
             },
             handleAvatarSuccess(res) {
                 this.form.avatarUrl = res.data
                 console.log("@",res)
-            }
+            },
         }
     }
 </script>

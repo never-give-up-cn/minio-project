@@ -202,8 +202,8 @@
 
                     let param = {
                         fileName: currentFile.name,
-                        fileSize: currentFile.size/1024/1024,
-                        chunkSize: chunkSize/1024/1024,
+                        fileSize: currentFile.size,
+                        chunkSize: chunkSize,
                         chunkNum: totalChunks,
                         fileMd5: md5,
                         contentType: 'application/octet-stream',
@@ -287,8 +287,8 @@
                             fileMd5: md5,
                             fileType: type,
                             chunkNum:uploadIdInfo.urlList.length,
-                            chunkSize:chunkSize/1024/1024,
-                            fileSize:currentFile.size/1024/1024
+                            chunkSize:chunkSize,
+                            fileSize:currentFile.size
                         })
 
                         //合并文件状态

@@ -323,7 +323,38 @@ public class MinioUtils {
         return url;
     }
 
-}
+    /**
+     * 上传一个文件
+     * @param file       文件
+     * @param bucketName 存储桶
+     * @return
+     */
+    public String uploadFile(MultipartFile file, String bucketName) throws Exception {
+        // 判断上传文件是否为空
+        if (null == file || 0 == file.getSize()) {
+            return null;
+        }
+        // 判断存储桶是否存在
+        createBucket(bucketName);
+        // 文件名
+        String originalFilename = file.getOriginalFilename();
+        // 新的文件名 = 存储桶名称_时间戳.后缀名
+        //String fileName = bucketName + "_" + System.currentTimeMillis() +                              									originalFilename.substring(originalFilename.lastIndexOf("."));
+        // 开始上传
+        InputStream inputStream = file.getInputStream();
+        PutObjectArgs args = PutObjectArgs.builder().bucket(bucketName).object(originalFilename)
+                .stream(inputStream, inputStream.available(), -1).build();
+        customMinioClient.putObject(args);
+        String filePath = this.getFliePath(bucketName, originalFilename);
+        return StringUtils.isNotBlank(filePath) ? filePath : null;
+    }
+
+    /**
+     * 删除文件
+     */
+    public void deleteObject(String bucket, String objectName) throws Exception {
+        customMinioClient.removeObject(RemoveObjectArgs.builder().bucket(bucket).object(objectName).build());
+    }
 //    /**
 //     * 写入配置文件
 //     */
@@ -338,7 +369,6 @@ public class MinioUtils {
 //        } catch (IOException e) {
 //        }
 //    }
-
 
 
 //    @Autowired
@@ -401,12 +431,10 @@ public class MinioUtils {
 //        minioClient.removeBucket(RemoveBucketArgs.builder().bucket(bucket).build());
 //    }
 //
-//    /**
-//     * 删除一个对象
-//     */
-//    public void deleteObject(String bucket, String objectName) throws Exception {
-//        minioClient.removeObject(RemoveObjectArgs.builder().bucket(bucket).object(objectName).build());
-//    }
+
+
+
+
 //
 //
 //    /**
@@ -425,32 +453,4 @@ public class MinioUtils {
 //        }
 //    }
 //
-//    /**
-//     * 上传一个文件
-//     * @param file       文件
-//     * @param bucketName 存储桶
-//     * @return
-//     */
-//    public JSONObject uploadFile(MultipartFile file, String bucketName) throws Exception {
-//        JSONObject res = new JSONObject();
-//        res.put("code", 0);
-//        // 判断上传文件是否为空
-//        if (null == file || 0 == file.getSize()) {
-//            res.put("msg", "上传文件不能为空");
-//            return res;
-//        }
-//        // 判断存储桶是否存在
-//        createBucket(bucketName);
-//        // 文件名
-//        String originalFilename = file.getOriginalFilename();
-//        // 新的文件名 = 存储桶名称_时间戳.后缀名
-//        String fileName = bucketName + "_" + System.currentTimeMillis() +                              									originalFilename.substring(originalFilename.lastIndexOf("."));
-//        // 开始上传
-//        InputStream inputStream = file.getInputStream();
-//        PutObjectArgs args = PutObjectArgs.builder().bucket(bucketName).object(fileName)
-//                .stream(inputStream,inputStream.available(),-1).build();
-//        minioClient.putObject(args);
-//        res.put("code", 1);
-//        res.put("msg", minioProp.getEndpoint() + "/" + bucketName + "/" + fileName);
-//        return res;
-//    }
+}

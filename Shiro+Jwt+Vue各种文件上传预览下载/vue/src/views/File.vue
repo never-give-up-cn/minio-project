@@ -19,15 +19,23 @@
             >
                 <el-button type="danger" slot="reference">批量删除 <i class="el-icon-remove-outline"></i></el-button>
             </el-popconfirm>
-
         </div>
-        <el-table :data="tableData" border stripe :header-cell-class-name="'headerBg'"
-                  @selection-change="handleSelectionChange">
+        <el-table :data="tableData" border stripe
+                  @selection-change="handleSelectionChange" :header-cell-style="{background:'#eee',color:'#000000'}">
+
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column prop="id" label="ID" width="80"></el-table-column>
-            <el-table-column prop="fileName" label="文件名称"></el-table-column>
-            <el-table-column prop="fileType" label="文件类型"></el-table-column>
-            <el-table-column prop="fileSize" label="文件大小(mb)"></el-table-column>
+            <el-table-column prop="fileName" width="250" label="文件名称"></el-table-column>
+            <el-table-column prop="fileType" label="文件类型">
+                <template slot-scope="scope">
+                    {{ scope.row.fileName | transformType }}
+                </template>
+            </el-table-column>
+            <el-table-column prop="fileSize" label="文件大小(mb)">
+                <template slot-scope="scope">
+                    {{ scope.row.fileSize | transformByte }}
+                </template>
+            </el-table-column>
             <el-table-column label="预览">
                 <template slot-scope="scope">
                     <el-button type="primary" @click="lookonline(scope.row.url)">预览</el-button>
@@ -38,7 +46,7 @@
                     <el-button type="primary" @click="download(scope.row.url,scope.row.fileType)">下载</el-button>
                 </template>
             </el-table-column>
-            <el-table-column label="启用">
+            <el-table-column width="80" label="启用">
                 <template slot-scope="scope">
                     <el-switch v-model="scope.row.enable" active-color="#13ce66" inactive-color="#ccc"
                                @change="changeEnable(scope.row)"></el-switch>
@@ -53,14 +61,13 @@
                             icon="el-icon-info"
                             icon-color="red"
                             title="您确定删除吗？"
-                            @confirm="del(scope.row.id)"
+                            @confirm="del(scope.row)"
                     >
                         <el-button type="danger" slot="reference">删除 <i class="el-icon-remove-outline"></i></el-button>
                     </el-popconfirm>
                 </template>
             </el-table-column>
         </el-table>
-
         <div style="padding: 10px 0">
             <el-pagination
                     @size-change="handleSizeChange"
@@ -72,7 +79,8 @@
                     :total="total">
             </el-pagination>
         </div>
-        <FileUpload :fileTableVisible="fileTableVisible" @uploadFileList="uploadFileList" @changeFileDialogVisible="changeFileDialogVisible"></FileUpload>
+        <FileUpload :fileTableVisible="fileTableVisible" @uploadFileList="uploadFileList"
+                    @changeFileDialogVisible="changeFileDialogVisible"></FileUpload>
     </div>
 </template>
 
@@ -83,7 +91,7 @@
 
     export default {
         name: "File",
-        components:{FileUpload},
+        components: {FileUpload},
         data() {
             return {
                 fileTableVisible: false,
@@ -94,7 +102,7 @@
                 pageNum: 1,
                 pageSize: 10,
                 total: 0,
-                headers: localStorage.getItem('token')
+                headers: localStorage.getItem('token'),
             }
         },
         created() {
@@ -105,10 +113,10 @@
                 //如果有文件没有上传成功就保留这个文件，这样下次打开弹框还有记录
                 this.fileTableVisible = true
             },
-            changeFileDialogVisible(value){
+            changeFileDialogVisible(value) {
                 this.fileTableVisible = value
             },
-            uploadFileList(){
+            uploadFileList() {
                 this.load()
             },
             async httpRequest(file, callback) {
@@ -140,7 +148,6 @@
                 }).then(res => {
                     this.tableData = res.data.records
                     this.total = res.data.total
-
                 })
             },
             changeEnable(row) {
@@ -150,8 +157,9 @@
                     }
                 })
             },
-            del(id) {
-                this.request.delete("/file/" + id).then(res => {
+            del(file) {
+                console.log(file)
+                this.request.post("/file/", file).then(res => {
                     if (res.code === 200) {
                         this.$message.success("删除成功")
                         this.load()
@@ -161,15 +169,16 @@
                 })
             },
             handleSelectionChange(val) {
+                console.log(val)
                 this.multipleSelection = val
             },
             delBatch() {
-                let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
-                if (ids.length === 0) {
+                // let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
+                if (this.multipleSelection.length === 0) {
                     this.$message.warning("请选择删除的文件")
                     return
                 }
-                this.request.post("/file/del/batch", ids).then(res => {
+                this.request.post("/file/del/batch", this.multipleSelection).then(res => {
                     if (res.code === 200) {
                         this.$message.success("批量删除成功")
                         this.load()
@@ -204,9 +213,10 @@
                     var reader = response.body.getReader();
                     // 创建可读流
                     var stream = new ReadableStream({
-                        start: function(controller) {
+                        start: function (controller) {
                             // 读取响应流
                             return pump();
+
                             function pump() {
                                 return reader.read().then((result) => {
                                     // 如果已经读取完毕，则关闭流
@@ -217,7 +227,7 @@
                                     // 发送数据块
                                     controller.enqueue(result.value);
                                     // 更新下载进度
-                                   // this.progress = Math.round((fileStream.bytesWritten / response.headers.get('Content-Length')) * 100);
+                                    // this.progress = Math.round((fileStream.bytesWritten / response.headers.get('Content-Length')) * 100);
                                     // 继续读取
                                     return pump();
                                 });
@@ -231,6 +241,34 @@
             lookonline(url) {
                 console.log(url)
                 window.open('http://127.0.0.1:8012/onlinePreview?url=' + encodeURIComponent(Base64.encode(url)));
+            }
+        },
+        filters: {
+            transformByte(size) {
+                if (!size) {
+                    return '0B'
+                }
+                const unitSize = 1024
+                if (size < unitSize) {
+                    return size + ' B'
+                }
+                // KB
+                if (size < Math.pow(unitSize, 2)) {
+                    return (size / unitSize).toFixed(2) + ' K';
+                }
+                // MB
+                if (size < Math.pow(unitSize, 3)) {
+                    return (size / Math.pow(unitSize, 2)).toFixed(2) + ' MB'
+                }
+                // GB
+                if (size < Math.pow(unitSize, 4)) {
+                    return (size / Math.pow(unitSize, 3)).toFixed(2) + ' GB';
+                }
+                // TB
+                return (size / Math.pow(unitSize, 4)).toFixed(2) + ' TB';
+            },
+            transformType(filename) {
+                return filename.substr(filename.lastIndexOf('.') + 1)
             }
         }
     }

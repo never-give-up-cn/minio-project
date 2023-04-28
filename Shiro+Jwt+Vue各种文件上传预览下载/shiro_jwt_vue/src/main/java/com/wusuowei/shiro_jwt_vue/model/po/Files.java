@@ -41,14 +41,15 @@ public class Files implements Serializable {
     private String fileType;
 
     @TableField("file_size")
-    private Double fileSize;
+    private Long fileSize;
 
     @TableField("chunk_size")
-    private Double chunkSize;
+    private Long chunkSize;
 
     @TableField("chunk_num")
     private Integer chunkNum;
 
+    @TableLogic(value = "0",delval = "1")
     @TableField("is_delete")
     private Boolean isDelete;
 

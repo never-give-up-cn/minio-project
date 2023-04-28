@@ -1,7 +1,6 @@
 package com.wusuowei.shiro_jwt_vue.utils;
 
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.TypeReference;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,7 +19,7 @@ public class R extends HashMap<String, Object> {
     }
 
     //利用fastjson进行反序列化
-    public <T> T getData(TypeReference<T> typeReference) {
+    public <T> T getData(Class<T> typeReference) {
         Object data = get("data");	//默认是map
         String jsonString = JSON.toJSONString(data);
         T t = JSON.parseObject(jsonString, typeReference);
@@ -48,7 +47,9 @@ public class R extends HashMap<String, Object> {
         r.put("msg", msg);
         return r;
     }
-
+    public static R ok(RespEnum respEnum) {
+        return ok(respEnum.getCode(), respEnum.getMessage());
+    }
     public static R ok(String msg) {
         R r = new R();
         r.put("msg", msg);
