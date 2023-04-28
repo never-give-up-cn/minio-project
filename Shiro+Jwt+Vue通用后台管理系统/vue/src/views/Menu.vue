@@ -2,8 +2,6 @@
     <div>
         <div style="margin: 10px 0">
             <el-input style="width: 200px" placeholder="请输入名称" suffix-icon="el-icon-search" v-model="name"></el-input>
-            <!--      <el-input style="width: 200px" placeholder="请输入邮箱" suffix-icon="el-icon-message" class="ml-5" v-model="email"></el-input>-->
-            <!--      <el-input style="width: 200px" placeholder="请输入地址" suffix-icon="el-icon-position" class="ml-5" v-model="address"></el-input>-->
             <el-button class="ml-5" type="primary" @click="load">搜索</el-button>
             <el-button type="info" @click="reset">重置</el-button>
         </div>
@@ -31,7 +29,6 @@
         <el-table :data="tableData" border stripe :header-cell-class-name="'headerBg'"
                   row-key="id" default-expand-all @selection-change="handleSelectionChange">
             <el-table-column type="selection" width="55"></el-table-column>
-            <el-table-column prop="id" label="ID" width="80"></el-table-column>
             <el-table-column prop="name" label="名称"></el-table-column>
             <el-table-column prop="path" label="路径"></el-table-column>
             <el-table-column prop="pagePath" label="页面路径"></el-table-column>
@@ -41,12 +38,14 @@
                 </template>
             </el-table-column>
             <el-table-column prop="description" label="描述"></el-table-column>
-            <el-table-column prop="sortNum" label="顺序"></el-table-column>
+            <el-table-column prop="sortNum" align="center" label="顺序"></el-table-column>
+            <el-table-column prop="createTime" width="200" align="center" label="创建时间"></el-table-column>
             <el-table-column label="操作" width="300" align="center">
                 <template slot-scope="scope">
-                    <el-button type="primary" @click="handleAdd(scope.row.id)" v-if="!scope.row.pid && !scope.row.path">
-                        新增子菜单 <i class="el-icon-plus"></i></el-button>
-                    <el-button type="success" @click="handleEdit(scope.row)">编辑 <i class="el-icon-edit"></i></el-button>
+<!--                    <el-button type="primary" @click="handleAdd(scope.row.id)" v-if="!scope.row.pid && !scope.row.path">-->
+<!--                        新增子菜单 <i class="el-icon-plus"></i></el-button>-->
+                    <el-button type="text" @click="handleAdd(scope.row.id)"><i class="el-icon-plus"></i>新增子菜单</el-button>
+                    <el-button type="text" @click="handleEdit(scope.row)"><i class="el-icon-edit"></i>编辑</el-button>
                     <el-popconfirm
                             class="ml-5"
                             confirm-button-text='确定'
@@ -56,7 +55,7 @@
                             title="您确定删除吗？"
                             @confirm="del(scope.row.id)"
                     >
-                        <el-button type="danger" slot="reference">删除 <i class="el-icon-remove-outline"></i></el-button>
+                        <el-button class="ml-5" type="text" slot="reference"><i class="el-icon-delete"></i>删除</el-button>
                     </el-popconfirm>
                 </template>
             </el-table-column>

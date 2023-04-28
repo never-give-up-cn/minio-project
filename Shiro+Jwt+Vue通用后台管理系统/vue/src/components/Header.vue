@@ -9,16 +9,17 @@
                 </el-breadcrumb-item>
             </el-breadcrumb>
         </div>
-        <el-dropdown  @command="handleCommand" class="right">
+        <el-dropdown @command="handleCommand" class="right">
             <div style="display: inline-block">
                 <img :src="user.avatarUrl" alt=""
-                     style="width: 30px; border-radius: 50%; position: relative; top: 10px; right: 5px" @click="toPerson">
-                <span >{{ user.nickname }}</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
+                     style="width: 30px; border-radius: 50%; position: relative; top: 10px; right: 5px;cursor: pointer"
+                     @click="toPerson">
+                <span style="cursor: pointer">{{ user.nickname }}<i class="el-icon-arrow-down" style="margin-left: 5px;"></i></span>
             </div>
             <el-dropdown-menu  slot="dropdown" style="width: 100px; text-align: center">
                 <el-dropdown-item command="toPerson" style="font-size: 14px; padding: 5px 0">
                     <span style="display:inline-block;width:100%;text-decoration: none;">个人信息</span>
-                </el-dropdown-item >
+                </el-dropdown-item>
                 <el-dropdown-item command="toEditPassword" style="font-size: 14px; padding: 5px 0">
                     <span style="display:inline-block;width:100%;text-decoration: none">修改密码</span>
                 </el-dropdown-item>
@@ -56,16 +57,16 @@
         },
         //方法集合
         methods: {
-            handleCommand (command) {
-                if(command ==="signOut"){
+            handleCommand(command) {
+                if (command === "signOut") {
                     this.$store.commit("logout")
-                }else if(command ==="toPerson"){
+                } else if (command === "toPerson") {
                     this.$router.replace('/person')
-                }else if(command === "toEditPassword"){
+                } else if (command === "toEditPassword") {
                     this.$router.replace('/password')
                 }
             },
-            toPerson(){
+            toPerson() {
                 this.$router.replace('/person')
             },
             collapse() {
@@ -74,7 +75,7 @@
         },
         //监控data中的数据变化
         watch: {
-            '$store.state.avatarUrl'(newVal,oldVal){
+            '$store.state.avatarUrl'(newVal, oldVal) {
                 console.log("更新图片成功")
                 this.user.avatarUrl = newVal
             },

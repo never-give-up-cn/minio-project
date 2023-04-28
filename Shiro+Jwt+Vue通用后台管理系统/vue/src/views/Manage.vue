@@ -28,7 +28,6 @@
         components:{Aside,Header},
         data() {
             return {
-                menuList: [],
                 collapseBtnClass: 'el-icon-s-fold',
                 isCollapse: false,//是否隐藏导航栏
                 sideWidth: 200,//隐藏后导航栏的宽度

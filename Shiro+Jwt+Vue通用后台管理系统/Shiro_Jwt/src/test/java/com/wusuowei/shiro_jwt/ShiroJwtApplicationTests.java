@@ -111,6 +111,12 @@ class ShiroJwtApplicationTests {
         Page<User> page = userMapper.findPage(new Page<>(1, 20), null, null, null);
         System.out.println(page.getRecords().get(0));
     }
+
+    @Test
+    public void getMenus(){
+        List<Menu> menus = (List<Menu>) menuService.findMenus("");
+        System.out.println(menus);
+    }
     private static void change(String s2) {
         s2 = "李四";
     }
