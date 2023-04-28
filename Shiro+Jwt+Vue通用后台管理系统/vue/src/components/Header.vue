@@ -1,8 +1,7 @@
 <template>
     <div style="line-height: 60px; display: flex">
-        <div style="flex: 9;">
+        <div class="left">
             <span :class="collapseBtnClass" style="cursor: pointer; font-size: 18px" @click="collapse"></span>
-
             <el-breadcrumb separator="/" style="display: inline-block; margin-left: 10px">
                 <el-breadcrumb-item :to="'/'">首页</el-breadcrumb-item>
                 <el-breadcrumb-item v-for="(item,index) in breadcrumb" :key="index" :to="{ path: item.path}">
@@ -10,7 +9,7 @@
                 </el-breadcrumb-item>
             </el-breadcrumb>
         </div>
-        <el-dropdown  @command="handleCommand" style="width: 100px;cursor: pointer;flex:1">
+        <el-dropdown  @command="handleCommand" class="right">
             <div style="display: inline-block">
                 <img :src="user.avatarUrl" alt=""
                      style="width: 30px; border-radius: 50%; position: relative; top: 10px; right: 5px" @click="toPerson">
@@ -83,5 +82,16 @@
     };
 </script>
 <style scoped>
+    .left {
+        flex-grow: 0;
+        flex-shrink: 0;
+        flex-basis: auto;
+    }
 
+    .right {
+        flex-grow: 0;
+        flex-shrink: 0;
+        flex-basis: auto;
+        margin-left: auto;
+    }
 </style>
