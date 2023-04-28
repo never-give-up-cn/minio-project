@@ -15,7 +15,7 @@ public class FileUploadInfo {
     private String fileName;
 
     @NotNull(message = "文件大小不能为空")
-    private Double fileSize;
+    private Long fileSize;
 
     @NotBlank(message = "Content-Type不能为空")
     private String contentType;
@@ -26,7 +26,7 @@ public class FileUploadInfo {
     @NotBlank(message = "uploadId 不能为空")
     private String uploadId;
 
-    private Double chunkSize;
+    private Long chunkSize;
 
     // 桶名称
     //private String bucketName;

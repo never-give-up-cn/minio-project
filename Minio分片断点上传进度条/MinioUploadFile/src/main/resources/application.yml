@@ -41,5 +41,3 @@ minio:
   secretkey: minioadmin
   expiry: 1  #分片对象过期时间 单位（天）
   breakpoint-time: 1 #断点续传有效时间，在redis存储任务的时间 单位（天）
-
-

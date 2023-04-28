@@ -168,16 +168,16 @@
                     let fileChunks = self.createFileChunk(currentFile.raw, chunkSize);
 
                     //重命名文件
-                    let fileName = this.getNewFileName(currentFile)
+                    //let fileName = this.getNewFileName(currentFile)
 
                     // 获取文件类型
                     //let type = currentFile.name.substring(currentFile.name.lastIndexOf(".") + 1)
                     let type = fileSuffixTypeUtil(currentFile.name)
 
                     let param = {
-                        fileName: fileName,
-                        fileSize: currentFile.size/1024/1024,
-                        chunkSize: chunkSize/1024/1024,
+                        fileName: currentFile.name,
+                        fileSize: currentFile.size,
+                        chunkSize: chunkSize,
                         chunkNum: totalChunks,
                         fileMd5: md5,
                         contentType: 'application/octet-stream',
@@ -257,12 +257,12 @@
                         console.log("合并文件-->",currentFile)
                         const mergeResult =await self.mergeFile({
                             uploadId: uploadIdInfo.uploadId,
-                            fileName: fileName,
+                            fileName: currentFile.name,
                             fileMd5: md5,
                             fileType: type,
                             chunkNum:uploadIdInfo.urlList.length,
-                            chunkSize:chunkSize/1024/1024,
-                            fileSize:currentFile.size/1024/1024
+                            chunkSize:chunkSize,
+                            fileSize:currentFile.size
                         })
 
                         //合并文件状态
@@ -507,7 +507,6 @@
                     }
                     // 并发
                     for (let i = 0; i < this.simultaneousUploads; i++) {
-                        console.log("i===",i)
                         handler()
                     }
                 })
