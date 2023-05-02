@@ -113,6 +113,7 @@ router.beforeEach((to, from, next) => {
                 setRoutes()
                 store.commit("SET_ROUTES_STATE", true);
                 next(to.path)
+                return
             }
             next()
         } else {

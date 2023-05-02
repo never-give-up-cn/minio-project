@@ -98,9 +98,6 @@ export const setRoutes = () => {
     }
 }
 
-// 刷新重置我就再set一次路由
-//setRoutes()
-
 router.beforeEach((to, from, next) => {
     let hasRoutes = store.state.hasRoutes;
     const token = localStorage.getItem("token")

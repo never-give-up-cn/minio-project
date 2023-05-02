@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
-import router  from "@/router";
+import router,{resetRouter}  from "@/router";
 import request from "@/utils/request";
 import ElementUI from "element-ui";
 Vue.use(Vuex)

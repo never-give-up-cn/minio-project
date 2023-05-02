@@ -12,8 +12,8 @@
         <el-dropdown  @command="handleCommand" class="right">
             <div style="display: inline-block">
                 <img :src="user.avatarUrl" alt="" @click="toPerson"
-                     style="width: 40px; border-radius: 50%; position: relative; top: 10px; right: 5px">
-                <span >{{ user.nickname }}</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
+                     style="width: 40px; border-radius: 50%; position: relative; top: 10px; right: 5px;cursor: pointer">
+                <span style="cursor: pointer">{{ user.nickname }}<i class="el-icon-arrow-down" style="margin-left: 5px;"></i></span>
             </div>
             <el-dropdown-menu  slot="dropdown" style="width: 100px; text-align: center">
                 <el-dropdown-item command="toPerson" style="font-size: 14px; padding: 5px 0">

@@ -28,6 +28,7 @@
         components:{Aside,Header},
         data() {
             return {
+                menus: localStorage.getItem("menus") ? JSON.parse(localStorage.getItem("menus")) : [],
                 collapseBtnClass: 'el-icon-s-fold',
                 isCollapse: false,//是否隐藏导航栏
                 sideWidth: 200,//隐藏后导航栏的宽度
@@ -52,22 +53,6 @@
     }
 </script>
 <style scoped>
-    /*子菜单悬停颜色*/
-    .el-menu-item:hover {
-        background-color: #001528 !important;
-    }
 
-    /*菜单父级悬停颜色*/
-    .el-submenu /deep/ .el-submenu__title:hover {
-        background-color: rgb(45, 61, 81) !important;
-    }
-
-    /*.el-menu-item.is-active {*/
-    /*    background-color: #001528 !important;*/
-    /*}*/
-    /*子菜单的背景色*/
-    .el-menu-item {
-        background-color: #1F2D3D !important;
-    }
 
 </style>

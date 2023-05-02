@@ -24,17 +24,21 @@
             </el-popconfirm>
         </div>
 
-        <el-table @selection-change="handleSelectionChange" :data="tableData" border stripe :header-cell-style="{background:'#eee',color:'#000000'}">
+        <el-table @selection-change="handleSelectionChange" :data="tableData" border stripe
+                  :header-cell-style="{background:'#eee',color:'#000000'}">
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column prop="id" label="ID" width="80"></el-table-column>
             <el-table-column prop="username" label="用户名" width="60"></el-table-column>
             <el-table-column prop="role"
-                    label="角色"
-                    width="280">
+                             label="角色"
+                             width="280">
                 <template slot-scope="scope">
-                        <div slot="reference" class="name-wrapper" >
-                            <el-tag style="margin-left: 5px" v-for="item in scope.row.role" size="medium">{{ item.name }}</el-tag>
-                        </div>
+                    <div slot="reference" class="name-wrapper">
+                        <el-tag style="margin-left: 5px" v-for="item in scope.row.role" size="medium">{{
+                                item.name
+                            }}
+                        </el-tag>
+                    </div>
                 </template>
             </el-table-column>
             <el-table-column prop="nickname" label="昵称" width="120"></el-table-column>
@@ -70,12 +74,12 @@
             </el-pagination>
         </div>
         <el-dialog title="用户信息" :visible.sync="dialogFormVisible" width="30%">
-            <el-form label-width="80px" size="small">
-                <el-form-item label="用户名">
+            <el-form ref="userForm" :model="form" :rules="rules" label-width="80px" size="small">
+                <el-form-item prop="username" label="用户名">
                     <el-input v-model="form.username" autocomplete="off"></el-input>
                 </el-form-item>
-                <el-form-item label="角色">
-                    <el-select v-model="roleid" multiple placeholder="请选择角色">
+                <el-form-item prop="roleid" label="角色">
+                    <el-select v-model="form.roleid" multiple placeholder="请选择角色">
                         <el-option
                                 v-for="item in roles"
                                 :key="item.id"
@@ -84,13 +88,13 @@
                         </el-option>
                     </el-select>
                 </el-form-item>
-                <el-form-item label="昵称">
+                <el-form-item prop="nickname" label="昵称">
                     <el-input v-model="form.nickname" autocomplete="off"></el-input>
                 </el-form-item>
-                <el-form-item label="邮箱">
+                <el-form-item prop="email" label="邮箱">
                     <el-input v-model="form.email" autocomplete="off"></el-input>
                 </el-form-item>
-                <el-form-item label="电话">
+                <el-form-item prop="phonenumber" label="电话">
                     <el-input v-model="form.phonenumber" autocomplete="off"></el-input>
                 </el-form-item>
                 <el-form-item label="地址">
@@ -103,20 +107,6 @@
             </div>
         </el-dialog>
 
-
-        <el-dialog title="课程信息" :visible.sync="vis" width="30%" >
-            <el-table :data="courses" border stripe>
-                <el-table-column prop="name" label="课程名称"></el-table-column>
-                <el-table-column prop="score" label="学分"></el-table-column>
-            </el-table>
-        </el-dialog>
-
-        <el-dialog title="课程信息" :visible.sync="stuVis" width="30%" >
-            <el-table :data="stuCourses" border stripe>
-                <el-table-column prop="name" label="课程名称"></el-table-column>
-                <el-table-column prop="score" label="学分"></el-table-column>
-            </el-table>
-        </el-dialog>
     </div>
 </template>
 
@@ -128,11 +118,11 @@
         props: {},
         data() {
             return {
-                roleid:[],
+                roleid: [],
                 dialogFormVisible: false,//新增的对话框
                 multipleSelection: [],//批量删除传递id
                 form: {},//新增的表单
-                roles:[],//角色
+                roles: [],//角色
                 tableData: [],//表格数据
                 total: 0,
                 pagequery: {  //分页查询条件
@@ -142,15 +132,40 @@
                     email: "",
                     address: "",
                 },
-                courses: [],
-                vis: false,
-                stuCourses: [],
-                stuVis: false
+                rules: {
+                    username: [
+                        {required: true, message: '请输入用户名', trigger: 'blur'},
+                        {min: 3, max: 10, message: '长度在 3 到 5 个字符', trigger: 'blur'}
+                    ],
+                    nickname: [
+                        {required: true, message: '请输入昵称', trigger: 'blur'},
+                        {min: 1, max: 20, message: '长度在 1 到 20 个字符', trigger: 'blur'}
+                    ],
+                    email: [
+                        { required: true, message: '邮箱不能为空', trigger: 'blur' },
+                        { type: 'email', message: '请输入正确的邮箱格式', trigger: ['blur', 'change'] }
+                    ],
+                    phonenumber: [
+                        { required: true, message: '电话不能为空', trigger: 'blur' },
+                        { validator: this.validatePhone, trigger: ['blur', 'change'] }
+                    ],
+                    roleid: [
+                        {required: true, message: '请选择角色', trigger: 'blur'},
+                    ],
+                }
             };
         },
         computed: {},
         watch: {},
         methods: {
+            validatePhone(rule, value, callback) {
+                const reg = /^1[3|4|5|7|8][0-9]{9}$/;
+                if (value && !reg.test(value)) {
+                    callback(new Error('请输入正确的手机号码'));
+                } else {
+                    callback();
+                }
+            },
             lookCourse(courses) {
                 this.courses = courses
                 this.vis = true
@@ -163,27 +178,32 @@
             handleAdd() {
                 this.dialogFormVisible = true
                 this.form = {}
+                this.roleid = []
             },
             //编辑对话框初始化
             handleEdit(row) {
                 this.form = row
-                this.roleid = row.role.map(k=>k.id)
+                this.roleid = row.role.map(k => k.id)
                 this.dialogFormVisible = true
             },
             //新增
             save() {
-                console.log(this.form)
-                this.form.roleid = this.roleid
-                //this.form.role = undefined
-                this.request.post("/user", this.form).then(res => {
-                    if (res) {
-                        this.$message.success("保存成功")
-                        this.dialogFormVisible = false
-                        this.load()
+                this.$refs['userForm'].validate((valid) => {
+                    if (valid) {
+                        this.request.post("/user", this.form).then(res => {
+                            if (res) {
+                                this.$message.success("保存成功")
+                                this.dialogFormVisible = false
+                                this.load()
+                            } else {
+                                this.$message.error("保存失败")
+                            }
+                        })
                     } else {
-                        this.$message.error("保存失败")
+                        this.$message.error("用户信息请填写完整")
+                        return false;
                     }
-                })
+                });
             },
             //单个删除
             del(id) {
@@ -200,7 +220,7 @@
             //批量删除
             delBatch() {
                 let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
-                if(ids.length===0){
+                if (ids.length === 0) {
                     this.$message.warning("请选择删除的用户")
                     return
                 }
@@ -225,12 +245,12 @@
             },
             load() {
                 this.request.get("/user/page?" + qs.stringify(this.pagequery)).then(res => {
-                    if(res.code===200){
+                    if (res.code === 200) {
                         this.total = res.data.total
                         this.tableData = res.data.records
                     }
                 })
-                this.request.get("/role").then(res=>{
+                this.request.get("/role").then(res => {
                     this.roles = res.data
                 })
             },
@@ -248,27 +268,10 @@
                 this.multipleSelection = val;
             }
         },
-        //生命周期 - 创建完成（可以访问当前this实例）
+
         created() {
             this.load()
         },
-        //生命周期 - 挂载完成（可以访问DOM元素）
-        mounted() {
-        },
-        beforeCreate() {
-        }, //生命周期 - 创建之前
-        beforeMount() {
-        }, //生命周期 - 挂载之前
-        beforeUpdate() {
-        }, //生命周期 - 更新之前
-        updated() {
-        }, //生命周期 - 更新之后
-        beforeDestroy() {
-        }, //生命周期 - 销毁之前
-        destroyed() {
-        }, //生命周期 - 销毁完成
-        activated() {
-        }, //如果页面有keep-alive缓存功能，这个函数会触发
     };
 </script>
 <style scoped>

@@ -48,10 +48,6 @@ jwt:
   secret: jwt+shiro
   refreshtoken-expire: 600 #秒
 
-file:
-  upload:
-    path: E:\Java\springboot-vue\image\shiro_jwt_vue_file\
-
 minio:
   endpoint: http://localhost:9000
   accesskey: minioadmin

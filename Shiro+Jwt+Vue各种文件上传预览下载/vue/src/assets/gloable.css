@@ -30,3 +30,8 @@ html,body{
 .el-form-item.is-success .el-input__validateIcon {
     color: #67c23a;
 }
+
+/*隐藏横向滚动条*/
+.el-aside{
+    overflow: hidden !important;
+}

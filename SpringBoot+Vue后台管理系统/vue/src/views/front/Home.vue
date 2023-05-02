@@ -38,7 +38,6 @@
             }
         },
         created() {
-            console.log("1")
             this.request.get("/echarts/file/front/all").then(res => {
                 console.log(res.data)
                 this.files = res.data.filter(v => v.type === 'png' || v.type === 'jpg' || v.type === 'webp')

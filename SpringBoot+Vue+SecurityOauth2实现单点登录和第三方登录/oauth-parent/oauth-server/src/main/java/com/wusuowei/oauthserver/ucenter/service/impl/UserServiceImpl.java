@@ -91,7 +91,7 @@ public class UserServiceImpl implements UserDetailsService {
         //为了安全在令牌中不放密码
         user.setPassword(null);
         //将user对象转json
-        String userString = com.alibaba.fastjson.JSON.toJSONString(user);
+        String userString = JSON.toJSONString(user);
         String[] authorities = permissions.toArray(new String[0]);
 
         //这里会将

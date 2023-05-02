@@ -551,7 +551,6 @@
                         let data = response
                         console.log("@@@", data)
                         if (!data) {
-                            console.log("222")
                             data.msg = FileStatus.error
                             resolve(data)
                         } else {

@@ -47,13 +47,15 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         // 查询所有数据
         List<Menu> list = list(queryWrapper);
         // 找出pid为null的一级菜单
-        List<Menu> parentNodes = list.stream().filter(menu -> menu.getPid() == null).collect(Collectors.toList());
-        // 找出一级菜单的子菜单
-        for (Menu menu : parentNodes) {
-            // 筛选所有数据中pid=父级id的数据就是二级菜单
-            menu.setChildren(list.stream().filter(m -> menu.getId().equals(m.getPid())).collect(Collectors.toList()));
-        }
-        return parentNodes;
+        List<Menu> collect = list.stream().filter(menu -> menu.getPid() == null)
+                .map(menu -> {
+                    menu.setChildren(getChildren(menu, list));
+                    return menu;
+                }).sorted((menu1, menu2) -> {
+                    return (menu1.getSortNum() == null ? 0 : menu1.getSortNum()) - (menu2.getSortNum() == null ? 0 : menu2.getSortNum());
+                })
+                .collect(Collectors.toList());
+        return collect;
     }
 
     @Override
@@ -74,22 +76,12 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         List<Menu> collect = userMenus.stream().filter(item -> {
             return item.getPid() == null;
         }).map(menu -> {
-            menu.setChildren(getChildren(userMenus, menu));
+            menu.setChildren(getChildren(menu, userMenus));
             return menu;
         }).collect(Collectors.toList());
         return collect;
     }
 
-    private List<Menu> getChildren(List<Menu> userMenus, Menu menu) {
-
-        List<Menu> collect = userMenus.stream().filter(item -> {
-            return item.getPid()!=null && item.getPid().equals(menu.getId());
-        }).map(children -> {
-            children.setChildren(getChildren(userMenus, children));
-            return children;
-        }).collect(Collectors.toList());
-        return collect;
-    }
 
     @Override
     public List<Menu> getPermission(Set<Integer> rids) {
@@ -97,5 +89,16 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         LambdaQueryWrapper<Menu> wrapper = new LambdaQueryWrapper<Menu>().inSql(Menu::getId, "SELECT menu_id FROM sys_role_menu WHERE role_id in (1,2)");
         List<Menu> list = this.list(wrapper);
         return list;
+    }
+
+    private List<Menu> getChildren(Menu menu, List<Menu> userMenus) {
+        List<Menu> collect = userMenus.stream()
+                .filter(item -> {
+                    return item.getPid() != null && item.getPid().equals(menu.getId());
+                }).map(children -> {
+                    children.setChildren(getChildren(children, userMenus));
+                    return children;
+                }).collect(Collectors.toList());
+        return collect;
     }
 }

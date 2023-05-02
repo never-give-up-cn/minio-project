@@ -38,6 +38,7 @@ public class Menu implements Serializable {
     @TableField("is_delete")
     private Boolean isDelete;
 
+
     @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 

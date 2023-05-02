@@ -188,7 +188,6 @@
                 })
             },
             handleReply(pid) {
-                console.log("1")
                 this.commentForm = {pid: pid}
                 this.dialogFormVisible = true
             }

@@ -77,7 +77,6 @@ public class ShiroUserController {
         redisUtil.hdel("userInfo",user.getId().toString());
         redisUtil.hdel("userPower","permission:"+user.getId());
         redisUtil.hdel("userPower","roles:"+user.getId());
-
         System.out.println(user);
         return R.ok();
 
