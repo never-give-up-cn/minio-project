@@ -1,6 +1,12 @@
 package com.wusuowei.gateway.config;
 
 import com.alibaba.fastjson.JSON;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.wusuowei.gateway.utils.JWTUtil;
+import com.wusuowei.gateway.utils.R;
+import com.wusuowei.gateway.utils.RedisUtil;
+import com.wusuowei.gateway.utils.SpringContextUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
@@ -8,6 +14,7 @@ import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.stereotype.Component;
 import org.springframework.util.AntPathMatcher;
@@ -71,32 +78,55 @@ public class GatewayAuthFilter implements GlobalFilter {
         if (StringUtils.isBlank(token)) {
             return buildReturnMono("没有认证", exchange);
         }
+
         //判断是否是有效的token
-//        OAuth2AccessToken oAuth2AccessToken;
-//        try {
-//            oAuth2AccessToken = tokenStore.readAccessToken(token);
-//
-//            boolean expired = oAuth2AccessToken.isExpired();
-//            if (expired) {
-//                return buildReturnMono("认证令牌已过期", exchange);
-//            }
-//            return chain.filter(exchange);
-//        } catch (InvalidTokenException e) {
-//            log.info("认证令牌无效: {}", token);
-//            return buildReturnMono("认证令牌无效", exchange);
-//        }
-        return null;
+        RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
+        String uid = null;
+        try {
+            uid = JWTUtil.getUserId(token);
+        } catch (Exception e) {
+            return responseError(exchange.getResponse(),"token非法，不是规范的token，可能被篡改了");
+        }
+        if (!JWTUtil.verify(token) || uid == null) {
+            return responseError(exchange.getResponse(),"token认证失效，token错误或者过期，请重新登陆");
+        }
+
+        String refreshToken = String.valueOf(redisUtil.hget("refreshToken",uid));
+        String accessToken = JWTUtil.getAccessToken(token);
+
+        if (StringUtils.isBlank(refreshToken) || !accessToken.equals(refreshToken)) {
+            return responseError(exchange.getResponse(),"token过期，请重新登陆");
+        }
+
+        return chain.filter(exchange);
+
+    }
+
+    /**
+     * 将非法请求跳转到 /unauthorized/**
+     * @return
+     */
+    private Mono<Void> responseError(ServerHttpResponse response, String message) {
+        // 设置响应头
+        response.getHeaders().setContentType(MediaType.APPLICATION_JSON);
+        // 设置响应数据
+        R responseData = R.error(4001,message);
+        byte[] bytes = new byte[0];
+        try {
+            bytes = new ObjectMapper().writeValueAsBytes(responseData);
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+        }
+        DataBuffer buffer = response.bufferFactory().wrap(bytes);
+        // 将响应对象写入响应输出流
+        return response.writeWith(Mono.just(buffer));
     }
 
     /**
      * 获取token
      */
     private String getToken(ServerWebExchange exchange) {
-        String tokenStr = exchange.getRequest().getHeaders().getFirst("Authorization");
-        if (StringUtils.isBlank(tokenStr)) {
-            return null;
-        }
-        String token = tokenStr.split(" ")[1];
+        String token = exchange.getRequest().getHeaders().getFirst("token");
         if (StringUtils.isBlank(token)) {
             return null;
         }

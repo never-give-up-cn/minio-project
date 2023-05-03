@@ -7,8 +7,6 @@ import com.wusuowei.system.utils.JWTUtil;
 import com.wusuowei.system.utils.RedisUtil;
 import com.wusuowei.system.utils.SpringContextUtils;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.web.filter.authc.BasicHttpAuthenticationFilter;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -90,21 +88,21 @@ public class JWTFilter extends BasicHttpAuthenticationFilter {
     private String getNewJwtToken(HttpServletRequest request, HttpServletResponse response, String token) throws Exception {
         RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
         String uid = null;
-        try {
+ //       try {
             uid = JWTUtil.getUserId(token);
-        } catch (Exception e) {
-            throw new AuthenticationException("token非法，不是规范的token，可能被篡改了");
-        }
-        if (!JWTUtil.verify(token) || uid == null) {
-            throw new AuthenticationException("token认证失效，token错误或者过期，请重新登陆");
-        }
+//        } catch (Exception e) {
+//            throw new AuthenticationException("token非法，不是规范的token，可能被篡改了");
+//        }
+//        if (!JWTUtil.verify(token) || uid == null) {
+//            throw new AuthenticationException("token认证失效，token错误或者过期，请重新登陆");
+//        }
 
         String refreshToken = String.valueOf(redisUtil.hget("refreshToken",uid));
         String accessToken = JWTUtil.getAccessToken(token);
 
-        if (StringUtils.isBlank(refreshToken) || !accessToken.equals(refreshToken)) {
-            throw new AuthenticationException("token过期，请重新登陆");
-        }
+//        if (StringUtils.isBlank(refreshToken) || !accessToken.equals(refreshToken)) {
+//            throw new AuthenticationException("token过期，请重新登陆");
+//        }
 
         //token续期
         if (JWTUtil.isJwtExpired(token) && accessToken.equals(refreshToken)) {
