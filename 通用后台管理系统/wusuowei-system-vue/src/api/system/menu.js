@@ -1,5 +1,5 @@
 import request from '@/utils/request'
-let BASE_URL = 'system'
+let BASE_URL = 'auth'
 
 // 新增或更新菜单
 export function saveMenu(data) {

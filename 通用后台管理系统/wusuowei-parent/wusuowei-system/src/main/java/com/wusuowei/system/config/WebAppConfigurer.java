@@ -20,15 +20,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class WebAppConfigurer implements WebMvcConfigurer {
 
-//    @Override
-//    public void addCorsMappings(CorsRegistry registry) {
-//        registry.addMapping("/**")
-//                .allowCredentials(true)
-//                //.allowedOriginPatterns("*")
-//                .allowedOrigins("http://localhost:8080")
-//                .allowedMethods("POST", "GET", "PUT", "OPTIONS", "DELETE")
-//                .allowedHeaders("*");
-//    }
     //实体类属性为空时不进行序列化返回给前端
     @Bean
     public HttpMessageConverters fastJsonHttpMessageConverters() {

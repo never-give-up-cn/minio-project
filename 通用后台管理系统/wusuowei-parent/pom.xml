@@ -11,6 +11,7 @@
         <module>wusuowei-auth</module>
         <module>wusuowei-checkcode</module>
         <module>wusuowei-gateway</module>
+        <module>wusuowei-common</module>
     </modules>
     <name>wusuowei-parent</name>
     <description>wusuowei-parent</description>

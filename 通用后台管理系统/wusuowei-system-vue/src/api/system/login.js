@@ -4,7 +4,7 @@ import qs from "qs";
 //登录
 export const login = (data)=>{
     return request({
-        url: "system/login",
+        url: "/auth/login",
         method: "post",
        data
     })
@@ -15,7 +15,7 @@ export const getToken = usernamejson => {
     localStorage.clear()
     return request({
         method: "post",
-        url: "system/auth/oauth/token?" + qs.stringify(usernamejson),
+        url: "/auth/oauth/token?" + qs.stringify(usernamejson),
     })
 }
 
@@ -31,7 +31,7 @@ export const getCheckCodeSubmit = () => {
     return request({
         method:"post",
         //url:"http://localhost:4000/checkcode/pic"
-        url:"system/checkcode/pic"
+        url:"/checkcode/pic"
     });
 }
 

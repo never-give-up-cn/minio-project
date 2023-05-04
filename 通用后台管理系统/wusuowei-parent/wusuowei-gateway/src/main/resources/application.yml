@@ -3,8 +3,8 @@ server:
 spring:
   cloud:
     gateway:
-      default-filters:
-        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+      #default-filters:
+      #  - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
       globalcors:
         cors-configurations:
           '[/**]':
@@ -32,3 +32,8 @@ spring:
           uri: lb://system
           predicates:
             - Path=/system/**
+
+jwt:
+  expire: 3000 #秒
+  secret: jwt+shiro
+  refreshtoken-expire: 5000 #秒

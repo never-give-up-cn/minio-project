@@ -13,10 +13,15 @@ const request = axios.create({
 request.interceptors.request.use(config => {
     config.headers['Content-Type'] = 'application/json;charset=utf-8';
     let user = localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : ""
-    let token = localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : ""
-    if (user) {
-        config.headers['token'] = token;  // 设置请求头
+    let token = localStorage.getItem("token")
+    let refresh_token = localStorage.getItem("refresh_token")
+    if (token) {
+        config.headers['Authorization'] ="bearer " + token;  // 设置请求头
+        config.headers['refresh_token'] = refresh_token;  // 设置请求头
     }
+    // if (user) {
+    //     config.headers['token'] = token;  // 设置请求头
+    // }
     return config
 }, error => {
     return Promise.reject(error)
@@ -37,11 +42,13 @@ request.interceptors.response.use(
             console.log(res)
         }
         let refreshtoken = response.headers.refreshtoken
-        if(refreshtoken){
-            console.log(refreshtoken)
-        }
+
         if(refreshtoken!==undefined&&refreshtoken!==""){
-            localStorage.setItem("token",JSON.stringify(refreshtoken))
+            console.log(response.headers.accesstoken)
+            localStorage.removeItem("token")
+            localStorage.removeItem("refresh_token")
+            localStorage.setItem("token",response.headers.accesstoken)
+            localStorage.setItem("refresh_token",response.headers.refreshtoken)
             console.log("token续期成功")
         }
 

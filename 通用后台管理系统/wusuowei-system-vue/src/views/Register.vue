@@ -34,7 +34,7 @@
         data() {
             var checkUsername = (rule, value, callback) => {
                 if (value) {
-                    this.request.get("/check?" + "username=" + value).then(res => {
+                    this.request.get("/auth/check?" + "username=" + value).then(res => {
                         console.log(res)
                         if(res.code!==200){
                             return callback(new Error(res.msg));
@@ -63,12 +63,12 @@
                 rules: {
                     username: [
                         {required: true, message: '用户名不可为空', trigger: 'blur'},
-                        {min: 3, max: 10, message: '长度在 3 到 5 个字符', trigger: 'blur'},
+                        {min: 3, max: 20, message: '长度在 3 到 20 个字符', trigger: 'blur'},
                         {validator: checkUsername, trigger: 'blur'}
                     ],
                     password: [
                         {required: true, message: '密码不可为空', trigger: 'blur'},
-                        {min: 1, max: 20, message: '长度在 1 到 20 个字符', trigger: 'blur'},
+                        {min: 6, max: 20, message: '长度在 6 到 20 个字符', trigger: 'blur'},
                     ],
                     checkPass: [
                         {validator: validatePass, trigger: 'blur'},
@@ -87,7 +87,7 @@
                 //为表单绑定验证功能
                 this.$refs [formName].validate((valid) => {
                     if (valid) {
-                        this.request.post('/register', {
+                        this.request.post('/auth/register', {
                             username: this.form.username,
                             password: this.form.password
                         })

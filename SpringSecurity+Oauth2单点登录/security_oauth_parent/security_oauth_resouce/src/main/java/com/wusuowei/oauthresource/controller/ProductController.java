@@ -13,13 +13,13 @@ import java.util.List;
 public class ProductController {
 
     @GetMapping("/list")
-    @PreAuthorize("hasAuthority('product1')")
+    @PreAuthorize("hasRole('admin')")
     public R list(Authentication authentication) {
         List<String> list = new ArrayList<>();
         list.add("huawei");
         list.add("vivo");
         list.add("oppo");
-        System.out.println(authentication);
+        System.out.println(authentication.getPrincipal());
         return R.ok().setData(list);
     }
 }

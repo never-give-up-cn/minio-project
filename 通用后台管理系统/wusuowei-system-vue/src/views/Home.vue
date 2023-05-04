@@ -72,7 +72,7 @@
             };
         },
         created() {
-            this.request.get("system/echarts/allTotal").then(res=>{
+            this.request.get("auth/echarts/allTotal").then(res=>{
                 let d = res.data
                 this.utotal = d.utotal
                 this.rtotal = d.rtotal
@@ -112,7 +112,7 @@
             var chartDom = document.getElementById('main');
             var myChart = echarts.init(chartDom);
 
-            this.request.get("system/echarts/members").then(res => {
+            this.request.get("auth/echarts/members").then(res => {
                 // 填空
                 // option.xAxis.data = res.data.x
                 option.series[0].data = res.data
@@ -161,7 +161,7 @@
             var pieDom = document.getElementById('pie');
             var pieChart = echarts.init(pieDom);
 
-            this.request.get("system/echarts/members").then(res => {
+            this.request.get("auth/echarts/members").then(res => {
 
                 pieOption.series[0].data = [
                     {name: "第一季度", value: res.data[0]},

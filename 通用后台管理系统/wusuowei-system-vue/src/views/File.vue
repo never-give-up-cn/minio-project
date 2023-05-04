@@ -99,7 +99,7 @@
                     name:''
                 },
                 fileTableVisible: false,
-                uploadHeaders: localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : '',
+                uploadHeaders: localStorage.getItem("token"),
                 tableData: [],
                 multipleSelection: [],
                 total: 0,

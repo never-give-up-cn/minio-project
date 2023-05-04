@@ -79,8 +79,8 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
                 //.redirectUris("http://www.baidu.com") // 回调地址
                 .redirectUris("http://localhost:8080/login") //回调地址 重定向去你请求前被拦截的地址
                 .scopes("all")// 作用域
-                //.accessTokenValiditySeconds(60)//设置accessToken失效时间为60秒
-                // .refreshTokenValiditySeconds(6000)//刷新令牌的失效时间
+                .accessTokenValiditySeconds(60)//设置accessToken失效时间为60秒
+                 .refreshTokenValiditySeconds(6000)//刷新令牌的失效时间
                 .autoApprove(true)//自动授权
                 // 资源的id
                 .resourceIds("ssodemo")

@@ -1,28 +1,34 @@
 package com.wusuowei.gateway.config;
 
-import com.alibaba.fastjson.JSON;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.wusuowei.gateway.utils.JWTUtil;
 import com.wusuowei.gateway.utils.R;
 import com.wusuowei.gateway.utils.RedisUtil;
+import com.wusuowei.gateway.utils.RespEnum;
 import com.wusuowei.gateway.utils.SpringContextUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.io.buffer.DataBuffer;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.support.BasicAuthenticationInterceptor;
+import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.http.server.reactive.ServerHttpResponse;
+import org.springframework.security.oauth2.common.OAuth2AccessToken;
+import org.springframework.security.oauth2.provider.token.TokenStore;
 import org.springframework.stereotype.Component;
 import org.springframework.util.AntPathMatcher;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
@@ -59,11 +65,17 @@ public class GatewayAuthFilter implements GlobalFilter {
             e.printStackTrace();
         }
 
-
     }
+
+    @Autowired
+    TokenStore tokenStore;
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+        ServerHttpRequest req = exchange.getRequest();
+        if (req.getMethod().equals(RequestMethod.OPTIONS.name())) {
+            return chain.filter(exchange);
+        }
         String requestUrl = exchange.getRequest().getPath().value();
         AntPathMatcher pathMatcher = new AntPathMatcher();
         //白名单放行
@@ -76,26 +88,52 @@ public class GatewayAuthFilter implements GlobalFilter {
         //检查token是否存在
         String token = getToken(exchange);
         if (StringUtils.isBlank(token)) {
-            return buildReturnMono("没有认证", exchange);
+            return responseError(exchange, RespEnum.UNAUTHENTICATEDERROR);
         }
-
+        //判断是否是有效的token
+        OAuth2AccessToken oAuth2AccessToken;
+        Integer uid = null;
+        boolean expired = false;
+        try {
+            oAuth2AccessToken = tokenStore.readAccessToken(token);
+            uid = (Integer) oAuth2AccessToken.getAdditionalInformation().get("uid");
+            expired = oAuth2AccessToken.isExpired();
+        } catch (Exception e) {
+            log.info("认证令牌无效: {}", token);
+            return responseError(exchange, RespEnum.TOKEN_ILLEGAL);
+        }
         //判断是否是有效的token
         RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
-        String uid = null;
-        try {
-            uid = JWTUtil.getUserId(token);
-        } catch (Exception e) {
-            return responseError(exchange.getResponse(),"token非法，不是规范的token，可能被篡改了");
-        }
-        if (!JWTUtil.verify(token) || uid == null) {
-            return responseError(exchange.getResponse(),"token认证失效，token错误或者过期，请重新登陆");
-        }
 
-        String refreshToken = String.valueOf(redisUtil.hget("refreshToken",uid));
-        String accessToken = JWTUtil.getAccessToken(token);
+//        String refreshToken = (String) redisUtil.hget("accessToken", uid.toString());
+//
+//        if (StringUtils.isBlank(refreshToken)) {
+//            return responseError(exchange, RespEnum.TOKEN_EXPIRATION);
+//        }
 
-        if (StringUtils.isBlank(refreshToken) || !accessToken.equals(refreshToken)) {
-            return responseError(exchange.getResponse(),"token过期，请重新登陆");
+        //token续期
+        if (expired) {
+            String refreshToken = (String) redisUtil.hget("accessToken", uid.toString());
+            if(StringUtils.isNotBlank(refreshToken) && token.equals(refreshToken)){
+                ServerHttpResponse response = exchange.getResponse();
+                OAuth2AccessToken newToken = null;
+                //生成新token
+                try {
+                    //token = JWTUtil.createToken(uid);
+                    newToken = getNewToken(exchange.getRequest().getHeaders().get("refresh_token").get(0));
+                    redisUtil.hset("accessToken", String.valueOf(uid),newToken.getValue(), 100);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                log.info("token续期成功:" + newToken.getValue());
+                response.getHeaders().add("refreshToken", String.valueOf(newToken.getRefreshToken()));
+                response.getHeaders().add("accessToken", newToken.getValue());
+                response.getHeaders().add("Access-Control-Expose-Headers", "refreshToken");
+                response.getHeaders().add("Access-Control-Expose-Headers", "accessToken");
+                return response.setComplete();
+            }else{
+                return responseError(exchange, RespEnum.TOKEN_EXPIRATION);
+            }
         }
 
         return chain.filter(exchange);
@@ -103,14 +141,15 @@ public class GatewayAuthFilter implements GlobalFilter {
     }
 
     /**
-     * 将非法请求跳转到 /unauthorized/**
+     * 将非法请求返回
      * @return
      */
-    private Mono<Void> responseError(ServerHttpResponse response, String message) {
+    private Mono<Void> responseError(ServerWebExchange exchange, RespEnum respEnum) {
+        ServerHttpResponse response = exchange.getResponse();
         // 设置响应头
         response.getHeaders().setContentType(MediaType.APPLICATION_JSON);
         // 设置响应数据
-        R responseData = R.error(4001,message);
+        R responseData = R.error(respEnum.getCode(), respEnum.getMessage());
         byte[] bytes = new byte[0];
         try {
             bytes = new ObjectMapper().writeValueAsBytes(responseData);
@@ -126,22 +165,24 @@ public class GatewayAuthFilter implements GlobalFilter {
      * 获取token
      */
     private String getToken(ServerWebExchange exchange) {
-        String token = exchange.getRequest().getHeaders().getFirst("token");
+        String tokenStr = exchange.getRequest().getHeaders().getFirst("Authorization");
+        if (StringUtils.isBlank(tokenStr)) {
+            return null;
+        }
+        String token = tokenStr.split(" ")[1];
         if (StringUtils.isBlank(token)) {
             return null;
         }
         return token;
     }
 
-
-    private Mono<Void> buildReturnMono(String error, ServerWebExchange exchange) {
-        ServerHttpResponse response = exchange.getResponse();
-        String jsonString = JSON.toJSONString(new RestErrorResponse(error));
-        byte[] bits = jsonString.getBytes(StandardCharsets.UTF_8);
-        DataBuffer buffer = response.bufferFactory().wrap(bits);
-        response.setStatusCode(HttpStatus.UNAUTHORIZED);
-        response.getHeaders().add("Content-Type", "application/json;charset=UTF-8");
-        return response.writeWith(Mono.just(buffer));
+    public OAuth2AccessToken getNewToken(String refreshToken) {
+        MultiValueMap<String, Object> paramsMap = new LinkedMultiValueMap<>();
+        paramsMap.set("grant_type", "refresh_token");
+        paramsMap.set("refresh_token", refreshToken);
+        RestTemplate restTemplate = new RestTemplate();
+        restTemplate.getInterceptors().add(new BasicAuthenticationInterceptor("client", "112233"));
+        OAuth2AccessToken token = restTemplate.postForObject("http://localhost:8160/auth/oauth/token", paramsMap, OAuth2AccessToken.class);
+        return token;
     }
-
 }

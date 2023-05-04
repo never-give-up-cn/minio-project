@@ -16,7 +16,7 @@ public class TokenConfig {
     }
 
     // JWT 签名秘钥
-    private static final String SIGNING_KEY = "wj-key";
+    private static final String SIGNING_KEY = "test_key";
 
     @Bean
     public JwtAccessTokenConverter jwtAccessTokenConverter(){

@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 import qs from "qs";
 
-let BASE_URL = 'system'
+let BASE_URL = 'auth'
 
 // 新增或更新角色
 export function saveRole(data) {
@@ -9,6 +9,14 @@ export function saveRole(data) {
         url: `${BASE_URL}/role`,
         method: 'post',
         data
+    })
+};
+
+// 获取角色分页
+export function getAllRoles() {
+    return request({
+        url: `${BASE_URL}/role`,
+        method: 'get',
     })
 };
 
@@ -40,8 +48,9 @@ export function delRolesByIds(data) {
 // 绑定角色和菜单关系
 export function saveRoleAndMenu(roleId, menusIds) {
     return request({
-        url: `${BASE_URL}/role/roleMenu/${roleId}/${menusIds}`,
+        url: `${BASE_URL}/role/roleMenu/${roleId}`,
         method: 'post',
+        data:menusIds
     })
 }
 

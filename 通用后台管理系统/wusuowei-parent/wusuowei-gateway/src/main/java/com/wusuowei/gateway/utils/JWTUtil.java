@@ -8,19 +8,40 @@ import com.auth0.jwt.exceptions.JWTDecodeException;
 import com.auth0.jwt.exceptions.TokenExpiredException;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
+import java.io.UnsupportedEncodingException;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 @Component
 public class JWTUtil {
 
-
+    //token有效时长30分钟
+    private static Long EXPIRE;
     //token的密钥
-    private final static String SECRET = "jwt+shiro";
+    private static String SECRET;
+    //refresh-expire续期过期时间
+    private static Long REFRESHTOKENEXPIRE;
 
+    @Value("${jwt.expire}")
+    public void setExpire(Long expire){
+        JWTUtil.EXPIRE = expire*1000;
+    }
+
+    @Value("${jwt.secret}")
+    public void setSecret(String secret){
+        JWTUtil.SECRET = secret;
+    }
+
+    @Value("${jwt.refreshtoken-expire}")
+    public void setRefreshExpire(Long refreshExpire){
+        JWTUtil.REFRESHTOKENEXPIRE = refreshExpire;
+    }
 
     @Autowired
     private RedisTemplate redisTemplate;
@@ -33,6 +54,29 @@ public class JWTUtil {
     @PostConstruct
     public void init(){
         JWTUtil.redisUtil = redisUtil2;
+    }
+
+    public static String createToken(String uid) throws UnsupportedEncodingException {
+        //token过期时间
+        Date date=new Date(System.currentTimeMillis()+EXPIRE);
+
+        //Date now = new Date();
+        long now = System.currentTimeMillis();
+
+        //jwt的header部分
+        Map<String ,Object> map=new HashMap<>();
+        map.put("alg","HS256");
+        map.put("typ","JWT");
+
+        //使用jwt的api生成token
+        String token= JWT.create()
+                .withHeader(map)
+                .withClaim("uid", uid)//私有声明
+                .withExpiresAt(date)//过期时间
+                .withIssuedAt(new Date(now))//签发时间
+                .sign(Algorithm.HMAC256(SECRET));//签名
+        redisUtil.hset("refreshToken", uid,Long.valueOf((long) Math.floor(now/1000)), REFRESHTOKENEXPIRE);
+        return token;
     }
 
     //校验token的有效性，1、token的header和payload是否没改过；2、没有过期

@@ -46,9 +46,9 @@ mybatis-plus:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 jwt:
-  expire: 300 #秒
+  expire: 10 #秒
   secret: jwt+shiro
-  refreshtoken-expire: 600 #秒
+  refreshtoken-expire: 30 #秒
 
 
 minio:

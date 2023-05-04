@@ -112,6 +112,7 @@
 
 <script>
     import  {getUsersPage, saveUser, delUserById,delUsersByIds} from '@/api/system/user'
+    import  {getAllRoles} from '@/api/system/role'
     export default {
         components: {},
         props: {},
@@ -233,7 +234,7 @@
                         this.tableData = res.data.records
                     }
                 })
-                this.request.get("system/role").then(res => {
+                getAllRoles().then(res => {
                     this.roles = res.data
                 })
             },
