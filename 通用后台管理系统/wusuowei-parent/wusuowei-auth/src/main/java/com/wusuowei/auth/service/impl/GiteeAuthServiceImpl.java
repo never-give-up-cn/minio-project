@@ -36,7 +36,7 @@ public class GiteeAuthServiceImpl implements AuthService {
     @Override
     public UserExt execute(AuthParamsVo authParamsVo) {
         //获取账号
-        String unionId = authParamsVo.getUnionid();
+        String unionId = authParamsVo.getUnionId();
         User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getUnionid,unionId));
         if(user==null){
             throw new ServiceException(RespEnum.USER_NOT_EXISTS);

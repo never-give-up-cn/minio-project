@@ -9,7 +9,7 @@ import com.wusuowei.system.utils.RedisUtil;
 import com.wusuowei.system.utils.RespEnum;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.shiro.authz.annotation.RequiresAuthentication;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,8 +26,10 @@ import javax.annotation.Resource;
  *
  * 4.保存文件信息到数据库
  */
-@RestController
+
 @Slf4j
+@PreAuthorize("isAuthenticated()")
+@RestController
 @RequestMapping("upload")
 public class FileMinioController {
 
@@ -47,7 +49,6 @@ public class FileMinioController {
      * @author LGY
      * @date 2023/04/26 16:00
      */
-    @RequiresAuthentication
     @GetMapping("/getUploadingFile/{fileMD5}")
     public R getUploadingFile(@PathVariable String fileMD5) {
         if (StringUtils.isBlank(fileMD5)) {
@@ -68,7 +69,6 @@ public class FileMinioController {
      * @param md5 String
      * @return ResponseResult<Object>
      */
-    @RequiresAuthentication
     @GetMapping("/multipart/check")
     public R checkFileUploadedByMd5(@RequestParam("md5") String md5) {
         log.info("REST: 通过查询 <{}> 文件是否存在、是否进行断点续传", md5);
@@ -85,7 +85,6 @@ public class FileMinioController {
      * @param fileUploadInfo 文件信息
      * @return ResponseResult<Object>
      */
-    @RequiresAuthentication
     @PostMapping("/multipart/init")
     public R initMultiPartUpload(@RequestBody FileUploadInfo fileUploadInfo) {
         log.info("REST: 通过 <{}> 初始化上传任务", fileUploadInfo);
@@ -98,7 +97,6 @@ public class FileMinioController {
      * @param fileUploadInfo  文件信息
      * @return ResponseResult<Object>
      */
-    @RequiresAuthentication
     @PostMapping("/multipart/merge")
     public R completeMultiPartUpload(@RequestBody FileUploadInfo fileUploadInfo) {
         log.info("REST: 通过 {} 合并上传任务", fileUploadInfo);
@@ -111,7 +109,6 @@ public class FileMinioController {
         return R.error();
     }
 
-    @RequiresAuthentication
     @PostMapping("/multipart/uploadScreenshot")
     public R uploaduploadScreenshot(@RequestPart("photos") MultipartFile[] photos,
                                     @RequestParam("buckName") String buckName) {
@@ -126,7 +123,6 @@ public class FileMinioController {
     }
 
 
-    @RequiresAuthentication
     @RequestMapping("/createBucket")
     public void createBucket(@RequestParam("bucketName") String bucketName) {
         minioUtils.createBucket(bucketName);
@@ -139,7 +135,6 @@ public class FileMinioController {
      * @author LGY
      * @date 2023/04/28 10:41
      */
-    @RequiresAuthentication
     @PostMapping("/headImage")
     public R headImage(@RequestParam MultipartFile file) {
         String url = "";

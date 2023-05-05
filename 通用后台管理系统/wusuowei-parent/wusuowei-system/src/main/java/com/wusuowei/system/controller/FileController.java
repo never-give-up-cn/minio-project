@@ -10,9 +10,8 @@ import com.wusuowei.system.model.vo.FileUploadInfo;
 import com.wusuowei.system.utils.MinioUtils;
 import com.wusuowei.system.utils.R;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.shiro.authz.annotation.RequiresAuthentication;
-import org.apache.shiro.authz.annotation.RequiresRoles;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,6 +25,7 @@ import java.util.stream.Collectors;
  * @author lgy
  */
 @Slf4j
+@PreAuthorize("isAuthenticated()")
 @RestController
 @RequestMapping("file")
 public class FileController {
@@ -62,7 +62,6 @@ public class FileController {
      * @author LGY
      * @date 2023/03/27 16:00
      */
-    @RequiresAuthentication
     @GetMapping("/page")
     public R findPage(@RequestParam Integer pageNum,
                       @RequestParam Integer pageSize,
@@ -85,19 +84,17 @@ public class FileController {
      * @author LGY
      * @date 2023/03/27 16:10
      */
-    @RequiresAuthentication
     @PostMapping("/update")
     public R update(@RequestBody Files files) {
         return R.ok().setData(fileMapper.updateById(files));
     }
 
-    @RequiresAuthentication
     @GetMapping("/detail/{id}")
     public R getById(@PathVariable Integer id) {
         return R.ok().setData(fileMapper.selectById(id));
     }
 
-    @RequiresRoles("admin")
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping()
     public R delete(@RequestBody FileUploadInfo fileUploadInfo) {
         try {
@@ -109,7 +106,7 @@ public class FileController {
         return R.ok();
     }
 
-    @RequiresRoles("admin")
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/del/batch")
     public R deleteBatch(@RequestBody List<FileUploadInfo> fileUploadInfos) {
         // select * from sys_file where id in (id,id,id...)

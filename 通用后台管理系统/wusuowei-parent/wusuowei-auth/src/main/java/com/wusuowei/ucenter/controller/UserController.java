@@ -12,6 +12,7 @@ import com.wusuowei.ucenter.service.UserService;
 import com.wusuowei.ucenter.utils.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.DigestUtils;
 import org.springframework.web.bind.annotation.*;
@@ -28,6 +29,7 @@ import java.util.stream.Collectors;
  * @author LGY
  */
 @Slf4j
+@PreAuthorize("isAuthenticated()")
 @RestController
 @RequestMapping("user")
 public class UserController {
@@ -40,7 +42,7 @@ public class UserController {
     @Autowired
     private RoleService roleService;
 
-   // @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)//满足一个角色就能访问
+    @PreAuthorize("hasAnyRole('admin','vip')")
     @GetMapping("/page")
     public Map<String, Object> findPage(@RequestParam Integer pageNum,
                                         @RequestParam Integer pageSize,
@@ -65,7 +67,7 @@ public class UserController {
      * @author LGY
      * @date 2023/03/24 21:10
      */
-  //  @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
+    @PreAuthorize("hasAnyRole('admin','vip')")
     @Transactional
     @PostMapping
     public R save(@RequestBody User user) {
@@ -89,7 +91,7 @@ public class UserController {
         return R.ok();
     }
 
- //   @RequiresRoles("admin")
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}")
     public R delete(@PathVariable Integer id) {
         userService.removeById(id);
@@ -104,7 +106,7 @@ public class UserController {
      * @author LGY
      * @date 2023/03/24 21:10
      */
-  //  @RequiresRoles("admin")
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
         userService.removeBatchByIds(ids);
@@ -119,7 +121,6 @@ public class UserController {
      * @author LGY
      * @date 2023/03/24 21:09
      */
-  //  @RequiresAuthentication
     @GetMapping("/username/{username}")
     public R getByUsername(@PathVariable String username) {
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
@@ -128,7 +129,6 @@ public class UserController {
         return R.ok().setData(one);
     }
 
-   // @RequiresAuthentication
     @PostMapping("/password")
     public R password(@RequestBody UserPasswordVo userPasswordVo) {
         userPasswordVo.setPassword(DigestUtils.md5DigestAsHex(userPasswordVo.getPassword().getBytes()));

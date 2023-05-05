@@ -9,7 +9,9 @@ import com.wusuowei.ucenter.service.RoleService;
 import com.wusuowei.ucenter.service.UserService;
 import com.wusuowei.ucenter.utils.R;
 import com.wusuowei.ucenter.utils.RedisUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,7 +22,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
-
+@Slf4j
+@PreAuthorize("isAuthenticated()")
 @RestController
 @RequestMapping("/echarts")
 public class EchartsController {
@@ -37,7 +40,6 @@ public class EchartsController {
     @Autowired
     private RedisUtil redisUtil;
 
-    //@RequiresAuthentication
     @GetMapping("/members")
     public R members() {
         List<User> list = userService.list();
@@ -72,13 +74,12 @@ public class EchartsController {
         return R.ok().setData(CollUtil.newArrayList(q1, q2, q3, q4));
     }
 
-    //@RequiresAuthentication
     @GetMapping("/allTotal")
     public R allTotal() {
         long utotal = userService.count();
         long rtotal = roleService.count();
         long mtotal = menuService.count();
-        long ototal = redisUtil.hGetMapSize("refreshToken");
+        long ototal = redisUtil.hGetMapSize("accessToken");
         HashMap<String, Long> map = new HashMap<>();
         map.put("utotal",utotal);
         map.put("rtotal",rtotal);

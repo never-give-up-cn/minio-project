@@ -4,6 +4,7 @@ import com.wusuowei.auth.common.JwtTokenEnhancer;
 import com.wusuowei.auth.exception.MyWebResponseExceptionTranslator;
 import com.wusuowei.auth.service.impl.SecurityUserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -30,22 +31,20 @@ import java.util.List;
 @Configuration
 @EnableAuthorizationServer//开启授权服务器
 public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdapter {
+
+    @Value("${jwt.expire}")
+    private Integer EXPIRE;
     @Autowired
     private PasswordEncoder passwordEncoder;
-
     @Autowired
     private AuthenticationManager authenticationManager;
-
     @Autowired
     private SecurityUserServiceImpl userService;
-
     @Autowired
     // @Qualifier("jwtTokenStore")
     private TokenStore tokenStore;
-
     @Autowired
     private JwtAccessTokenConverter jwtAccessTokenConverter;
-
     @Autowired
     private JwtTokenEnhancer jwtTokenEnhancer;
 
@@ -62,11 +61,11 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
 
         //默认除了密码模式都实现了，这里配置密码模式
         endpoints.authenticationManager(authenticationManager)
-                .userDetailsService(userService)
+                .userDetailsService(userService) // 配置自定义的用户权限数据，不配置会导致token无法刷新
                 //accessToken转成JWTtoken
-                .tokenStore(tokenStore)
+                .tokenStore(tokenStore) // 配置token存储
                 .accessTokenConverter(jwtAccessTokenConverter)
-                .exceptionTranslator(new MyWebResponseExceptionTranslator())
+                .exceptionTranslator(new MyWebResponseExceptionTranslator()) // 自定义异常返回
                 .tokenEnhancer(chain)//扩展jwt存储的内容
 
         ;
@@ -86,7 +85,7 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
                 //.redirectUris("http://www.baidu.com") // 回调地址
                 .redirectUris("http://localhost:8080/login") //回调地址 重定向去你请求前被拦截的地址
                 .scopes("all")// 作用域
-                .accessTokenValiditySeconds(10)//设置accessToken失效时间为60秒
+                .accessTokenValiditySeconds(EXPIRE)//设置accessToken失效时间为60秒
               //  .refreshTokenValiditySeconds(1000)//刷新令牌的失效时间
                 .autoApprove(true)//自动授权
                 // 资源的id
@@ -106,5 +105,6 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
                 .allowFormAuthenticationForClients();            //表单认证（申请令牌） 请求/oauth/token的，如果不配置这个/oauth/token访问就会显示没有认证
 
     }
+
 
 }

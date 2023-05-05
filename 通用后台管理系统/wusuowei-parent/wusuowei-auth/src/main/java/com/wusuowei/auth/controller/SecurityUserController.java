@@ -14,8 +14,9 @@ import com.wusuowei.ucenter.utils.RedisUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationContext;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
-import org.springframework.util.DigestUtils;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
@@ -27,12 +28,12 @@ import java.util.List;
 public class SecurityUserController {
 
     //refresh-expire续期过期时间
-    private static Long REFRESHTOKENEXPIRE;
-
     @Value("${jwt.refreshtoken-expire}")
-    public void setRefreshExpire(Long refreshExpire){
-        this.REFRESHTOKENEXPIRE = refreshExpire;
-    }
+    private Long REFRESHTOKENEXPIRE;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     @Autowired
     private UserService userService;
     @Autowired
@@ -61,7 +62,7 @@ public class SecurityUserController {
 
     @PostMapping("/register")
     public R register(@RequestBody UserVo userVo) throws UnsupportedEncodingException {
-        String md5Password = DigestUtils.md5DigestAsHex(userVo.getPassword().getBytes());
+        String md5Password = passwordEncoder.encode(userVo.getPassword());
         User user = new User();
         user.setUsername(userVo.getUsername());
         user.setNickname(userVo.getUsername());
@@ -77,17 +78,15 @@ public class SecurityUserController {
         return R.ok();
     }
 
-//    @PostMapping("/logout")
-//    public R logout() {
-//        User user = (User) SecurityUtils.getSubject().getPrincipal();
-//        redisUtil.hdel("refreshToken",user.getId().toString());
-//        redisUtil.hdel("userInfo",user.getId().toString());
-//        redisUtil.hdel("userPower","permission:"+user.getId());
-//        redisUtil.hdel("userPower","roles:"+user.getId());
-//        System.out.println(user);
-//        return R.ok();
-//
-//    }
+    @PreAuthorize("isAuthenticated()")
+    @PostMapping("/logOut")
+    public R logout(Authentication authentication) {
+        String userJson = (String) authentication.getPrincipal();
+        User user = JSON.parseObject(userJson, User.class);
+        redisUtil.hdel("accessToken",user.getId().toString());
+        return R.ok();
+
+    }
 
     /**
      * @description 检查用户名

@@ -2,7 +2,9 @@ package com.wusuowei.ucenter.exception;
 
 
 import com.wusuowei.ucenter.utils.R;
+import com.wusuowei.ucenter.utils.RespEnum;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -11,6 +13,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
 
+    @ExceptionHandler(value = AccessDeniedException.class)
+    public R handler(AccessDeniedException e){
+        log.error("认证异常：---------{}"+e.getMessage());
+        return R.error(RespEnum.UNAUTHORIZEDEDERROR);
+    }
 
     @ExceptionHandler(value = RuntimeException.class)
     public R handler(RuntimeException e){

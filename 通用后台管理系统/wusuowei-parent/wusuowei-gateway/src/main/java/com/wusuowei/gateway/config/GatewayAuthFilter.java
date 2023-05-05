@@ -9,6 +9,8 @@ import com.wusuowei.gateway.utils.SpringContextUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.annotation.Order;
@@ -41,11 +43,14 @@ import java.util.Set;
  * @date 2023/04/10 21:44
  * @version 1.0.0
  */
+@RefreshScope
 @Component
 @Slf4j
 @Order(0)
 public class GatewayAuthFilter implements GlobalFilter {
 
+    @Value("${jwt.refreshtoken-expire}")
+    private Long REFRESHTOKENEXPIRE;
 
     //白名单
     private static List<String> whitelist = null;
@@ -102,17 +107,11 @@ public class GatewayAuthFilter implements GlobalFilter {
             log.info("认证令牌无效: {}", token);
             return responseError(exchange, RespEnum.TOKEN_ILLEGAL);
         }
-        //判断是否是有效的token
-        RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
 
-//        String refreshToken = (String) redisUtil.hget("accessToken", uid.toString());
-//
-//        if (StringUtils.isBlank(refreshToken)) {
-//            return responseError(exchange, RespEnum.TOKEN_EXPIRATION);
-//        }
 
         //token续期
         if (expired) {
+            RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
             String refreshToken = (String) redisUtil.hget("accessToken", uid.toString());
             if(StringUtils.isNotBlank(refreshToken) && token.equals(refreshToken)){
                 ServerHttpResponse response = exchange.getResponse();
@@ -121,7 +120,7 @@ public class GatewayAuthFilter implements GlobalFilter {
                 try {
                     //token = JWTUtil.createToken(uid);
                     newToken = getNewToken(exchange.getRequest().getHeaders().get("refresh_token").get(0));
-                    redisUtil.hset("accessToken", String.valueOf(uid),newToken.getValue(), 100);
+                    redisUtil.hset("accessToken", String.valueOf(uid),newToken.getValue(), REFRESHTOKENEXPIRE);
                 } catch (Exception e) {
                     e.printStackTrace();
                 }

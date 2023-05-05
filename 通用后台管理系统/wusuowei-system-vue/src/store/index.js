@@ -21,7 +21,7 @@ export default new Vuex.Store({
       this.state.avatarUrl = user.avatarUrl
     },
     logout() {
-      request.post("/system/logout").then(res=>{
+      request.post("/auth/logout").then(res=>{
         if(res.code===200){
           ElementUI.Message({
             message: "退出成功",

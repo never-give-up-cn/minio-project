@@ -23,7 +23,7 @@ public class AuthParamsVo {
     private String phonenumber;//手机号
     private String checkcode;//验证码
     private String checkcodekey;//验证码key
-    private String unionid;//微信个人id
+    private String unionId;//微信个人id
     private String email;//邮箱登录
     private String authType; // 认证的类型   password:用户名密码模式类型   sms:短信模式类型    email:邮箱    wx:微信  gitee:gitee
     private Map<String, Object> payload = new HashMap<>();//附加数据，作为扩展，不同认证类型可拥有不同的附加数据。如认证类型为短信时包含smsKey : sms:3d21042d054548b08477142bbca95cfa; 所有情况下都包含clientId

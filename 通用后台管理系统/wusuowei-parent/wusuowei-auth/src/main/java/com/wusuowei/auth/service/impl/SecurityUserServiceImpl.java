@@ -10,7 +10,6 @@ import com.wusuowei.ucenter.mapper.RoleMapper;
 import com.wusuowei.ucenter.model.po.Menu;
 import com.wusuowei.ucenter.model.po.Role;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -23,9 +22,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 
@@ -70,7 +67,7 @@ public class SecurityUserServiceImpl implements UserDetailsService {
         //开始认证,认证成功拿到用户信息
         UserExt userExt = authService.execute(paramsVo);
         userExt.setPassword(paramsVo.getPassword());
-        BeanUtils.copyProperties(userExt,paramsVo);
+        BeanUtils.copyProperties(userExt, paramsVo);
         return getUserPrincipal(paramsVo);
     }
 
@@ -107,30 +104,19 @@ public class SecurityUserServiceImpl implements UserDetailsService {
     }
 
     public String getUserAuthorityInfo(Integer userId) {
-        StringBuffer authority=new StringBuffer();
+        StringBuffer authority = new StringBuffer();
         // 根据用户id获取所有的角色信息
         List<Role> roleList = roleMapper.selectList(new QueryWrapper<Role>().inSql("id", "SELECT role_id FROM sys_user_role WHERE user_id=" + userId));
-        if(roleList.size()>0){
+        if (roleList.size() > 0) {
             String roleCodeStrs = roleList.stream().map(r -> "ROLE_" + r.getRoleKey()).collect(Collectors.joining(","));
             authority.append(roleCodeStrs);
         }
-        // 遍历所有的角色，获取所有菜单权限 而且不重复
-        Set<String> menuCodeSet=new HashSet<>();
-        for(Role sysRole:roleList){
-            List<Menu> sysMenuList = menuMapper.selectList(new QueryWrapper<Menu>().inSql("id", "SELECT menu_id FROM sys_role_menu WHERE role_id=" + sysRole.getId()));
-            for(Menu sysMenu:sysMenuList){
-                String perms=sysMenu.getPermission();
-                if(StringUtils.isNotEmpty(perms)){
-                    menuCodeSet.add(perms);
-                }
-            }
-        }
-        if(menuCodeSet.size()>0){
+        List<Menu> sysMenuList = menuMapper.getMenusByRoleIds(userId);
+        if (sysMenuList.size() > 0) {
             authority.append(",");
-            String menuCodeStrs = menuCodeSet.stream().collect(Collectors.joining(","));
+            String menuCodeStrs = sysMenuList.stream().map(Menu::getPermission).collect(Collectors.joining(","));
             authority.append(menuCodeStrs);
         }
-        System.out.println("authority:"+authority.toString());
         return authority.toString();
     }
 }

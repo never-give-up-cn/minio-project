@@ -8,6 +8,7 @@ import com.wusuowei.ucenter.model.po.UserRole;
 import com.wusuowei.ucenter.service.RoleService;
 import com.wusuowei.ucenter.service.UserRoleService;
 import com.wusuowei.ucenter.utils.R;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -22,6 +23,8 @@ import java.util.List;
  *
  * @author lgy
  */
+@Slf4j
+@PreAuthorize("isAuthenticated()")
 @RestController
 @RequestMapping("/role")
 public class RoleController {
@@ -33,21 +36,17 @@ public class RoleController {
     private UserRoleService userRoleService;
 
     // 新增或者更新
- //   @RequiresAuthentication
     @GetMapping("/{id}")
     public R findOne(@PathVariable Integer id) {
         return R.ok().setData(roleService.getById(id));
     }
 
- //   @RequiresAuthentication
-    @PreAuthorize("hasRole('admin')")
     @GetMapping
     public R findAll(Authentication authentication) {
         System.out.println(authentication);
         return R.ok().setData(roleService.list());
     }
 
- //  @RequiresAuthentication
     @GetMapping("/page")
     public R findPage(@RequestParam String name,
                       @RequestParam Integer pageNum,
@@ -58,14 +57,14 @@ public class RoleController {
         return R.ok().setData(roleService.page(new Page<>(pageNum, pageSize), queryWrapper));
     }
 
-  //  @RequiresRoles(value = {"admin","vip"},logical = Logical.OR)
+    @PreAuthorize("hasAnyRole('admin','vip')")
     @PostMapping
     public R save(@RequestBody Role role) {
         roleService.saveOrUpdate(role);
         return R.ok();
     }
 
-  //  @RequiresRoles("admin")
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/{id}")
     public R delete(@PathVariable Integer id) {
         long count = userRoleService.count(new LambdaQueryWrapper<UserRole>().eq(UserRole::getRoleId, id));
@@ -76,7 +75,7 @@ public class RoleController {
         return R.ok();
     }
 
-   // @RequiresRoles("admin")
+    @PreAuthorize("hasRole('admin')")
     @DeleteMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
         long count = userRoleService.count(new LambdaQueryWrapper<UserRole>().in(UserRole::getRoleId, ids));
@@ -93,14 +92,13 @@ public class RoleController {
      * @param menuIds 菜单id数组
      * @return
      */
-  //  @RequiresRoles("admin")
+    @PreAuthorize("hasRole('admin')")
     @PostMapping("/roleMenu/{roleId}")
     public R roleMenu(@PathVariable Integer roleId, @RequestBody List<Integer> menuIds) {
         roleService.setRoleMenu(roleId, menuIds);
         return R.ok();
     }
 
-   // @RequiresAuthentication
     @GetMapping("/roleMenu/{roleId}")
     public R getRoleMenu(@PathVariable Integer roleId) {
         return R.ok().setData(roleService.getRoleMenu(roleId));

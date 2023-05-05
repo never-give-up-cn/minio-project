@@ -31,6 +31,9 @@
 </template>
 
 <script>
+    import {logout} from '@/api/system/login'
+    import ElementUI from "element-ui";
+    import router from "@/router";
     export default {
         props: {
             collapseBtnClass: String,
@@ -58,7 +61,18 @@
         methods: {
             handleCommand(command) {
                 if (command === "signOut") {
-                    this.$store.commit("logout")
+                    //this.$store.commit("logout")
+                    logout().then(res=>{
+                        if(res.code===200){
+                            ElementUI.Message({
+                                message: "退出成功",
+                                type: 'info'
+                            });
+                            //清空缓存
+                            localStorage.clear()
+                            router.replace("/login")
+                        }
+                    })
                 } else if (command === "toPerson") {
                     this.$router.replace('/person')
                 } else if (command === "toEditPassword") {

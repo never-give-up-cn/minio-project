@@ -21,4 +21,7 @@ public interface MenuMapper extends BaseMapper<Menu> {
 
     @Select("SELECT * FROM sys_menu WHERE id in(SELECT menu_id from sys_role_menu WHERE role_id IN (SELECT role_id FROM sys_user_role WHERE user_id = #{uid}))")
     List<Menu> getPermissionByUid(String id);
+
+    @Select("SELECT * FROM `sys_menu` WHERE id in (SELECT menu_id FROM sys_role_menu WHERE role_id in (SELECT role_id FROM sys_user_role WHERE user_id=1)) and  ISNULL(permission)=0 and LENGTH(trim(permission))>0;\n")
+    List<Menu> getMenusByRoleIds(Integer userId);
 }

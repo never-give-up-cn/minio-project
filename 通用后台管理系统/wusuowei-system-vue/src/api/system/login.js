@@ -39,3 +39,11 @@ export const getCheckCodeSubmit = () => {
 export const getEmailCodeSubmit = (emailReceiver) => {
     return request.get("/checkcode/email/sendEmail/"+emailReceiver)
 }
+
+/*退出*/
+export const logout = () => {
+    return request({
+        method: "post",
+        url: "/auth/logOut"
+    })
+}
