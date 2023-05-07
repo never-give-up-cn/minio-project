@@ -1,0 +1,351 @@
+<template>
+    <div>
+        <div style="margin: 10px 0">
+            <el-form :model="pagequery" ref="queryForm" size="small" :inline="true" label-width="68px">
+                <el-form-item label="角色名称" prop="title">
+                    <el-input
+                            v-model="pagequery.roleName"
+                            placeholder="请输入角色名称"
+                            clearable
+                            style="width: 240px;"
+                            @keyup.enter.native="handleQuery"
+                    />
+                </el-form-item>
+                <el-form-item label="权限字符" prop="title">
+                    <el-input
+                            v-model="pagequery.roleKey"
+                            placeholder="请输入权限字符"
+                            clearable
+                            style="width: 240px;"
+                            @keyup.enter.native="handleQuery"
+                    />
+                </el-form-item>
+                <el-form-item label="操作时间">
+                    <el-date-picker
+                            v-model="dateRange"
+                            style="width: 240px"
+                            value-format="yyyy-MM-dd HH:mm:ss"
+                            type="daterange"
+                            range-separator="-"
+                            start-placeholder="开始日期"
+                            end-placeholder="结束日期"
+                            @change="dateFormat"
+                            :default-time="['00:00:00', '23:59:59']"
+                    ></el-date-picker>
+                </el-form-item>
+                <el-form-item>
+                    <el-button type="primary" icon="el-icon-search" size="mini" @click="load">搜索</el-button>
+                    <el-button icon="el-icon-refresh" size="mini" @click="reset">重置</el-button>
+                </el-form-item>
+            </el-form>
+        </div>
+
+        <div style="margin: 10px 0">
+            <el-button type="primary" plain @click="handleAdd">新增 <i class="el-icon-circle-plus-outline"></i></el-button>
+            <el-popconfirm
+                    class="ml-5"
+                    confirm-button-text='确定'
+                    cancel-button-text='我再想想'
+                    icon="el-icon-info"
+                    icon-color="red"
+                    title="您确定批量删除这些数据吗？"
+                    @confirm="delBatch"
+            >
+                <el-button type="danger" plain slot="reference">批量删除 <i class="el-icon-remove-outline"></i></el-button>
+            </el-popconfirm>
+        </div>
+
+        <el-table :data="tableData" border stripe v-loading="loading"
+                  @selection-change="handleSelectionChange" :header-cell-style="{background:'#eee',color:'#000000'}">
+            <el-table-column type="selection" width="55"></el-table-column>
+            <el-table-column prop="id" label="角色编号" width="80"></el-table-column>
+            <el-table-column prop="name" label="名称"></el-table-column>
+            <el-table-column prop="roleKey" label="权限字符"></el-table-column>
+            <el-table-column prop="description" label="描述"></el-table-column>
+            <el-table-column prop="createTime" label="创建时间"></el-table-column>
+            <el-table-column label="操作" width="280" align="center">
+                <template slot-scope="scope">
+                    <el-button
+                            size="mini"
+                            type="text"
+                            icon="el-icon-menu"
+                            v-if="!scope.row.path"
+                            @click="selectMenu(scope.row)"
+                            slot="reference">分配菜单
+                    </el-button>
+                    <el-button
+                            size="mini"
+                            type="text"
+                            icon="el-icon-edit"
+                            v-if="!scope.row.path"
+                            @click="handleEdit(scope.row)"
+                            slot="reference">编辑
+                    </el-button>
+                    <el-popconfirm
+                            class="ml-10"
+                            confirm-button-text='确定'
+                            cancel-button-text='我再想想'
+                            icon="el-icon-info"
+                            icon-color="red"
+                            title="您确定删除吗？"
+                            @confirm="del(scope.row.id)"
+                    >
+                        <el-button size="mini"
+                                   type="text"
+                                   icon="el-icon-delete"
+                                   slot="reference">删除
+                        </el-button>
+                    </el-popconfirm>
+                </template>
+            </el-table-column>
+        </el-table>
+        <div style="padding: 10px 0">
+            <el-pagination
+                    @size-change="handleSizeChange"
+                    @current-change="handleCurrentChange"
+                    :current-page="pagequery.pageNum"
+                    :page-sizes="[2, 5, 10, 20]"
+                    :page-size="pagequery.pageSize"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="total">
+            </el-pagination>
+        </div>
+
+        <el-dialog title="角色信息" :visible.sync="dialogFormVisible" width="30%">
+            <el-form :model="form" label-width="80px" size="small" :rules="rules" ref="roleForm">
+                <el-form-item prop="name" label="名称">
+                    <el-input v-model="form.name" autocomplete="off"></el-input>
+                </el-form-item>
+                <el-form-item prop="roleKey" label="唯一标识">
+                    <el-input v-model="form.roleKey" autocomplete="off"></el-input>
+                </el-form-item>
+                <el-form-item label="描述">
+                    <el-input v-model="form.description" autocomplete="off"></el-input>
+                </el-form-item>
+            </el-form>
+            <div slot="footer" class="dialog-footer">
+                <el-button @click="dialogFormVisible = false">取 消</el-button>
+                <el-button type="primary" @click="save">确 定</el-button>
+            </div>
+        </el-dialog>
+
+        <el-dialog title="菜单分配" :visible.sync="menuDialogVis" width="30%">
+            <el-tree
+                    :props="props"
+                    :data="menuData"
+                    show-checkbox
+                    node-key="id"
+                    ref="tree"
+                    :default-expanded-keys="expends"
+                    :default-checked-keys="checks">
+         <span class="custom-tree-node" slot-scope="{ node, data }">
+            <span><i :class="data.icon"></i> {{ data.name }}</span>
+         </span>
+            </el-tree>
+            <div slot="footer" class="dialog-footer">
+                <el-button @click="menuDialogVis = false">取 消</el-button>
+                <el-button type="primary" @click="saveRoleMenu">确 定</el-button>
+            </div>
+        </el-dialog>
+    </div>
+</template>
+
+<script>
+    import {getRolesPage,saveRole,delRoleById,delRolesByIds,saveRoleAndMenu,getMenusByRoleId} from '@/api/system/role'
+    import {getMenus,getAllMenusId} from '@/api/system/menu'
+    import {saveUser} from "@/api/system/user";
+    export default {
+        name: "Role",
+        data() {
+            return {
+                dateRange:'',
+                // 遮罩层
+                loading: true,
+                tableData: [],
+                total: 0,
+                pagequery: {  //分页查询条件
+                    pageNum: 1,
+                    pageSize: 5,
+                    name:''
+                },
+                form: {},
+                dialogFormVisible: false,
+                menuDialogVis: false,
+                multipleSelection: [],
+                menuData: [],
+                props: {
+                    label: 'name',
+                },
+                expends: [],
+                checks: [],
+                roleId: 0,
+                roleFlag: '',
+                ids: [],
+                rules: {
+                    name: [
+                        {required: true, message: '请输入角色名称', trigger: 'blur'},
+                    ],
+                    roleKey: [
+                        {required: true, message: '请输入昵称', trigger: 'blur'},
+                    ],
+                }
+            }
+        },
+        methods: {
+            load() {
+                this.loading = true
+                getRolesPage(this.pagequery).then(res => {
+                    this.tableData = res.data.records
+                    this.total = res.data.total
+                    getAllMenusId().then(r => {
+                        this.ids = r.data
+                    })
+                    this.loading = false
+                })
+            },
+            save() {
+                this.$refs['roleForm'].validate((valid) => {
+                    if (valid) {
+                        saveRole(this.form).then(res => {
+                            if (res.code === 200) {
+                                this.$message.success("保存成功")
+                                this.dialogFormVisible = false
+                                this.load()
+                            } else {
+                                this.$message.error("保存失败")
+                            }
+                        })
+                    } else {
+                        this.$message.error("请填写完整角色信息")
+                        return false;
+                    }
+                });
+            },
+            saveRoleMenu() {
+                saveRoleAndMenu(this.roleId,this.$refs.tree.getCheckedKeys()).then(res => {
+                    let localRoleId = JSON.parse(localStorage.getItem("sysUser")).role.map(k => k.id);
+                    if (res.code === 200) {
+                        this.$message.success("绑定成功")
+                        this.menuDialogVis = false
+                        // 操作管理员角色后需要重新登录
+                        if (localRoleId.indexOf(this.roleId) >= 0) {
+                            this.$store.commit("logout")
+                        }
+
+                    } else {
+                        this.$message.error(res.msg)
+                    }
+                })
+            },
+            handleAdd() {
+                this.dialogFormVisible = true
+                this.form = {}
+            },
+            handleEdit(row) {
+                this.form = JSON.parse(JSON.stringify(row))
+                this.dialogFormVisible = true
+            },
+            del(id) {
+                delRoleById(id).then(res => {
+                    if (res.code === 200) {
+                        this.$message.success("删除成功")
+                        this.load()
+                    } else {
+                        if(res.msg!==''){
+                            this.$message.error(res.msg)
+                        }else{
+                            this.$message.error("删除失败")
+                        }
+                    }
+                })
+            },
+            handleSelectionChange(val) {
+                console.log(val)
+                this.multipleSelection = val
+            },
+            delBatch() {
+                let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
+                if(ids.length===0){
+                    this.$message.warning("请选择删除的角色")
+                    return
+                }
+                delRolesByIds(ids).then(res => {
+                    if (res.code === 200) {
+                        this.$message.success("批量删除成功")
+                        this.load()
+                    } else {
+                        if(res.msg!==''){
+                            this.$message.error(res.msg)
+                        }else{
+                            this.$message.error("删除失败")
+                        }
+                    }
+                })
+            },
+            reset() {
+                this.name = ""
+                this.load()
+            },
+            handleSizeChange(pageSize) {
+                console.log(pageSize)
+                this.pageSize = pageSize
+                this.load()
+            },
+            handleCurrentChange(pageNum) {
+                console.log(pageNum)
+                this.pageNum = pageNum
+                this.load()
+            },
+            selectMenu(role) {
+                this.expends = []
+                this.checks = []
+                this.roleId = role.id
+                this.roleFlag = role.flag
+
+                // 请求菜单数据
+                getMenus().then(res => {
+                    this.menuData = res.data
+                    // 把后台返回的菜单数据处理成 id数组
+                    this.expends = this.menuData.map(v => v.id)
+                })
+
+                getMenusByRoleId(this.roleId).then(res => {
+                    this.checks = res.data
+                    this.$nextTick(() => {
+                        setTimeout(() => {
+                            this.ids.forEach(id => {
+                                // 可能会报错：Uncaught (in promise) TypeError: Cannot read properties of undefined (reading 'setChecked')
+                                //把选中父节点后默认全选的子节点取消选中
+                                if(this.checks.indexOf(id)<0)
+                                    this.$refs.tree.setChecked(id,false)
+                            })
+                            //设置延时，因为只有弹框渲染出来，才能通过this.$refs.tree取到组件
+                        }, 3)
+
+                    })
+                })
+                this.menuDialogVis = true
+            },
+            /** 搜索按钮操作 */
+            handleQuery() {
+                this.load();
+            },
+            //获取时间区间方法
+            dateFormat(picker) {
+                this.pagequery.startTime = picker[0]
+                this.pagequery.endTime = picker[1]
+            },
+        },
+        created() {
+            this.load()
+        },
+
+    }
+</script>
+
+
+<style>
+    .headerBg {
+        background: #eee !important;
+    }
+</style>

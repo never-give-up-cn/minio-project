@@ -4,18 +4,25 @@
             <span :class="collapseBtnClass" style="cursor: pointer; font-size: 18px" @click="collapse"></span>
             <el-breadcrumb separator="/" style="display: inline-block; margin-left: 10px">
                 <el-breadcrumb-item :to="'/'">首页</el-breadcrumb-item>
-                <el-breadcrumb-item v-for="(item,index) in breadcrumb" :key="index" :to="{ path: item.path}">
-                    {{ item.name }}
-                </el-breadcrumb-item>
+                <template v-for="(item,index) in breadcrumb">
+                    <el-breadcrumb-item :key="index" v-if="item.path" :to="{ path: item.path}">
+                        {{ item.name }}
+                    </el-breadcrumb-item>
+                    <el-breadcrumb-item :key="index" v-else>
+                        {{ item.name }}
+                    </el-breadcrumb-item>
+                </template>
+
             </el-breadcrumb>
         </div>
         <el-dropdown @command="handleCommand" class="right">
             <div style="display: inline-block">
                 <img :src="user.avatarUrl" alt="" @click="toPerson"
                      style="width: 40px; border-radius: 50%; position: relative; top: 10px; right: 5px;cursor: pointer">
-                <span style="cursor: pointer">{{ user.nickname }}<i class="el-icon-arrow-down" style="margin-left: 5px;"></i></span>
+                <span style="cursor: pointer">{{ user.nickname }}<i class="el-icon-arrow-down"
+                                                                    style="margin-left: 5px;"></i></span>
             </div>
-            <el-dropdown-menu  slot="dropdown" style="width: 100px; text-align: center">
+            <el-dropdown-menu slot="dropdown" style="width: 100px; text-align: center">
                 <el-dropdown-item command="toPerson" style="font-size: 14px; padding: 5px 0">
                     <span style="display:inline-block;width:100%;text-decoration: none;">个人信息</span>
                 </el-dropdown-item>
@@ -34,6 +41,8 @@
     import {logout} from '@/api/system/login'
     import ElementUI from "element-ui";
     import router from "@/router";
+    let breadMenu = []
+    let flag = false
     export default {
         props: {
             collapseBtnClass: String,
@@ -41,29 +50,63 @@
         data() {
             //这里存放数据
             return {
-                user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {}
+                user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {},
+                nowMenuName: this.$route.matched[this.$route.matched.length-1].name
             };
         },
         //监听属性 类似于data概念
         computed: {
             // 面包屑数据
             breadcrumb() {
-                //console.log(this.$route.matched)
+                breadMenu=[]
+                flag = false
+                console.log(this.$route.matched)
                 //所有嵌套路径的片段的路由记录
                 let matchedArr = this.$route.matched.filter((item) => {
                     return item.path !== "" && item.path !== '/home'
                 })
-                //console.log("当前所有的嵌套路由", matchedArr)
+                let sysMenu = JSON.parse(localStorage.getItem("sysMenus"))
+                if(matchedArr.length<=0){
+                    return matchedArr;
+                }
+                this.getBreadMenu(sysMenu)
+                breadMenu.forEach(item=>{
+                    matchedArr.unshift(item)
+                })
+                console.log("当前所有的嵌套路由", matchedArr)
                 return matchedArr;
             },
         },
         //方法集合
         methods: {
+            getBreadMenu(sysMenus) {
+                if (sysMenus <= 0) {
+                    return false
+                }
+                sysMenus.forEach(item => {
+                    if (item.children.length>0) {
+                       this.getBreadMenu(item.children)
+                    }
+                    if(flag && item.path===''){
+                        breadMenu.push(item)
+                        return flag
+                    }
+
+                    if (item.name === this.nowMenuName) {
+                        console.log(item)
+                        flag = true
+                        return flag
+                    } else {
+                       return false
+                    }
+
+                })
+            },
             handleCommand(command) {
                 if (command === "signOut") {
                     //this.$store.commit("logout")
-                    logout().then(res=>{
-                        if(res.code===200){
+                    logout().then(res => {
+                        if (res.code === 200) {
                             ElementUI.Message({
                                 message: "退出成功",
                                 type: 'info'
@@ -90,7 +133,7 @@
         watch: {
             '$store.state.avatarUrl'(newVal, oldVal) {
                 console.log("更新图片成功")
-                this.user.avatarUrl = newVal
+                this.sysUser.avatarUrl = newVal
             },
         },
     };

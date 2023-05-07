@@ -12,6 +12,12 @@ html,body{
 .mr-5 {
     margin-right: 5px;
 }
+.ml-10 {
+    margin-left: 10px;
+}
+.mr-10 {
+    margin-right: 10px;
+}
 .pd-10 {
     padding: 10px 0;
 }
@@ -34,4 +40,8 @@ html,body{
 /*隐藏横向滚动条*/
 .el-aside{
     overflow: hidden !important;
+}
+/*表单文字加粗*/
+.el-form-item__label{
+    font-weight: bold;
 }

@@ -1,6 +1,6 @@
 package com.wusuowei.auth.model.vo;
 
-import com.wusuowei.ucenter.model.po.Role;
+import com.wusuowei.ucenter.model.po.SysRole;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -38,6 +38,6 @@ public class AuthParamsVo {
     private LocalDateTime loginTime;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
-    private List<Role> role;
+    private List<SysRole> role;
     private List<Integer> roleid;
 }

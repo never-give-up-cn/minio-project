@@ -1,6 +1,6 @@
 package com.wusuowei.auth.common;
 
-import com.wusuowei.ucenter.model.po.User;
+import com.wusuowei.ucenter.model.po.SysUser;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.oauth2.provider.token.DefaultAccessTokenConverter;
@@ -21,8 +21,8 @@ public class JwtCustomerAccessTokenConverter extends DefaultAccessTokenConverter
         public Map<String, ?> convertUserAuthentication(Authentication authentication) {
             LinkedHashMap<String, Object> response = new LinkedHashMap<String, Object>();
             //这里添加你的参数
-            response.put("id", ((User) authentication.getPrincipal()).getId());
-            response.put("username", ((User) authentication.getPrincipal()).getUsername());
+            response.put("id", ((SysUser) authentication.getPrincipal()).getId());
+            response.put("username", ((SysUser) authentication.getPrincipal()).getUsername());
             if (authentication.getAuthorities() != null && !authentication.getAuthorities().isEmpty()) {
                 response.put("authorities", AuthorityUtils.authorityListToSet(authentication.getAuthorities()));
             }

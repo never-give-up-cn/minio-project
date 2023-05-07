@@ -24,7 +24,7 @@ export default {
   data() {
     return {
       form: {},
-      user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {},
+      sysUser: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {},
       rules: {
         password: [
           { required: true, message: '请输入原密码', trigger: 'blur' },
@@ -42,7 +42,7 @@ export default {
     }
   },
   created() {
-    this.form.username = this.user.username
+    this.form.username = this.sysUser.username
   },
   methods: {
     save() {
@@ -53,7 +53,7 @@ export default {
             return false
           }
           this.form.id = JSON.parse(localStorage.getItem("userInfo")).id
-          this.request.post("/user/password", this.form).then(res => {
+          this.request.post("/sysUser/password", this.form).then(res => {
             if (res.code === 200) {
               this.$message.success("修改成功")
               this.$store.commit("logout")

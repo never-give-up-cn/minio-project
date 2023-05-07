@@ -1,10 +1,10 @@
 package com.wusuowei.auth.controller;
 
 import com.wusuowei.auth.service.impl.ThreeUserServiceImpl;
-import com.wusuowei.ucenter.mapper.UserMapper;
-import com.wusuowei.ucenter.model.po.User;
-import com.wusuowei.ucenter.service.MenuService;
-import com.wusuowei.ucenter.service.impl.UserServiceImpl;
+import com.wusuowei.ucenter.mapper.SysUserMapper;
+import com.wusuowei.ucenter.model.po.SysUser;
+import com.wusuowei.ucenter.service.ISysMenuService;
+import com.wusuowei.ucenter.service.impl.SysUserServiceImpl;
 import com.xkcoding.justauth.AuthRequestFactory;
 import me.zhyd.oauth.model.AuthCallback;
 import me.zhyd.oauth.model.AuthResponse;
@@ -32,19 +32,19 @@ import java.util.List;
 public class RestAuthController {
 
     @Autowired
-    UserMapper userMapper;
+    SysUserMapper sysUserMapper;
 
     @Autowired
     AuthRequestFactory factory;
 
     @Autowired
-    UserServiceImpl userService;
+    SysUserServiceImpl userService;
 
     @Autowired
     ThreeUserServiceImpl threeUserService;
 
     @Autowired
-    MenuService menuService;
+    ISysMenuService ISysMenuService;
 
     @GetMapping
     public List<String> list() {
@@ -78,12 +78,12 @@ public class RestAuthController {
     public String callback(@PathVariable String type, AuthCallback callback) {
         AuthRequest authRequest = factory.get(type);
         AuthResponse<AuthUser> response = authRequest.login(callback);
-        User user = threeUserService.addUser(response.getData());
-        if (user == null) {
+        SysUser sysUser = threeUserService.addUser(response.getData());
+        if (sysUser == null) {
             //重定向到一个错误页面
             return "redirect:http://localhost:8080/login/?error="+"登录失败";
         } else {
-            String unionId = user.getUnionid();
+            String unionId = sysUser.getUnionid();
             //重定向到登录页面，自动登录
             return "redirect:http://localhost:8080/login?unionId=" + unionId + "&authType="+type;
         }

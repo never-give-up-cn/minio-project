@@ -1,13 +1,13 @@
 package com.wusuowei.auth.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.wusuowei.auth.model.dto.UserExt;
+import com.wusuowei.auth.model.dto.SysUserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.auth.service.AuthService;
 import com.wusuowei.ucenter.exception.ServiceException;
-import com.wusuowei.ucenter.mapper.UserMapper;
-import com.wusuowei.ucenter.model.po.User;
-import com.wusuowei.ucenter.service.RoleService;
+import com.wusuowei.ucenter.mapper.SysUserMapper;
+import com.wusuowei.ucenter.model.po.SysUser;
+import com.wusuowei.ucenter.service.ISysRoleService;
 import com.wusuowei.ucenter.utils.RespEnum;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,23 +23,23 @@ import org.springframework.stereotype.Service;
 public class WxAuthServiceImpl implements AuthService {
 
     @Autowired
-    UserMapper userMapper;
+    SysUserMapper sysUserMapper;
 
     @Autowired
-    RoleService roleService;
+    ISysRoleService roleService;
 
     //微信认证方法
     @Override
-    public UserExt execute(AuthParamsVo authParamsVo) {
+    public SysUserExt execute(AuthParamsVo authParamsVo) {
         //获取账号
         String unionId = authParamsVo.getUnionId();
-        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getUnionid,unionId));
-        if(user==null){
+        SysUser sysUser = sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>().eq(SysUser::getUnionid,unionId));
+        if(sysUser ==null){
             throw new ServiceException(RespEnum.USER_NOT_EXISTS);
         }
-        UserExt userExt = new UserExt();
-        user.setRole(roleService.getRoles(String.valueOf(user.getId())));
-        BeanUtils.copyProperties(user, userExt);
+        SysUserExt userExt = new SysUserExt();
+        sysUser.setRole(roleService.getRoles(String.valueOf(sysUser.getId())));
+        BeanUtils.copyProperties(sysUser, userExt);
 
         return userExt;
     }

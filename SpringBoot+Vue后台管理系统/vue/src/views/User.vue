@@ -183,7 +183,7 @@
             //新增
             save() {
                 console.log(this.form)
-                this.request.post("/user", this.form).then(res => {
+                this.request.post("/sysUser", this.form).then(res => {
                     console.log("@", res)
                     if (res) {
                         this.$message.success("保存成功")
@@ -196,7 +196,7 @@
             },
             //单个删除
             del(id) {
-                this.request.delete("/user/" + id).then(res => {
+                this.request.delete("/sysUser/" + id).then(res => {
                     console.log(res)
                     if (res) {
                         this.$message.success("删除成功")
@@ -209,7 +209,7 @@
             //批量删除
             delBatch() {
                 let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
-                this.request.post("/user/del/batch", ids).then(res => {
+                this.request.post("/sysUser/del/batch", ids).then(res => {
                     if (res) {
                         this.$message.success("批量删除成功")
                         this.load()
@@ -229,7 +229,7 @@
                 this.load()
             },
             load() {
-                this.request.get("/user/page?" + qs.stringify(this.pagequery)).then(res => {
+                this.request.get("/sysUser/page?" + qs.stringify(this.pagequery)).then(res => {
                     console.log(res)
                     this.total = res.data.total
                     this.tableData = res.data.records

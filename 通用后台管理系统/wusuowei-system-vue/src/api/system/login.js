@@ -44,6 +44,6 @@ export const getEmailCodeSubmit = (emailReceiver) => {
 export const logout = () => {
     return request({
         method: "post",
-        url: "/auth/logOut"
+        url: "/auth/logout"
     })
 }

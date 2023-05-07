@@ -18,10 +18,10 @@ SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- ----------------------------
--- Table structure for user
+-- Table structure for sysUser
 -- ----------------------------
-DROP TABLE IF EXISTS `user`;
-CREATE TABLE `user`  (
+DROP TABLE IF EXISTS `sysUser`;
+CREATE TABLE `sysUser`  (
   `id` int(0) UNSIGNED NOT NULL AUTO_INCREMENT,
   `username` char(255) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '用户名',
   `password` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '密码',
@@ -29,9 +29,9 @@ CREATE TABLE `user`  (
 ) ENGINE = InnoDB AUTO_INCREMENT = 116 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
--- Records of user
+-- Records of sysUser
 -- ----------------------------
-INSERT INTO `user` VALUES (119, '123', '123');
-INSERT INTO `user` VALUES (123, 'admin', 'admin');
+INSERT INTO `sysUser` VALUES (119, '123', '123');
+INSERT INTO `sysUser` VALUES (123, 'admin', 'admin');
 
 SET FOREIGN_KEY_CHECKS = 1;

@@ -2,24 +2,23 @@ package com.wusuowei.auth.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.wusuowei.ucenter.model.po.Menu;
-import com.wusuowei.ucenter.model.po.User;
-import com.wusuowei.ucenter.model.po.UserRole;
+import com.wusuowei.common.utils.SecurityUserUtil;
+import com.wusuowei.ucenter.model.po.SysMenu;
+import com.wusuowei.ucenter.model.po.SysUser;
+import com.wusuowei.ucenter.model.po.SysUserRole;
 import com.wusuowei.ucenter.model.vo.UserVo;
-import com.wusuowei.ucenter.service.MenuService;
-import com.wusuowei.ucenter.service.UserRoleService;
-import com.wusuowei.ucenter.service.UserService;
+import com.wusuowei.ucenter.service.ISysMenuService;
+import com.wusuowei.ucenter.service.ISysUserRoleService;
+import com.wusuowei.ucenter.service.ISysUserService;
 import com.wusuowei.ucenter.utils.R;
 import com.wusuowei.ucenter.utils.RedisUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationContext;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
 import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
 import java.util.List;
@@ -35,57 +34,54 @@ public class SecurityUserController {
     private PasswordEncoder passwordEncoder;
 
     @Autowired
-    private UserService userService;
+    private ISysUserService userService;
     @Autowired
-    private MenuService menuService;
+    private ISysMenuService ISysMenuService;
     @Autowired
-    private UserRoleService userRoleService;
+    private ISysUserRoleService userRoleService;
     @Autowired
     private RedisUtil redisUtil;
     @Autowired
     ApplicationContext applicationContext;
-    @PostMapping("/login")
-    public R login(Authentication authentication, HttpServletRequest request) throws UnsupportedEncodingException {
-        String userJson = (String) authentication.getPrincipal();
-        User user = JSON.parseObject(userJson, User.class);
 
-        List<Menu> menus = menuService.getUserMenus(user.getId());
+
+    @PostMapping("/login")
+    public R login(@RequestHeader("Authorization") String authorization) throws UnsupportedEncodingException {
+        com.wusuowei.common.model.po.SysUser sysUser = SecurityUserUtil.getSecurityUser();
+        List<SysMenu> sysMenus = ISysMenuService.getUserMenus(sysUser.getId());
         HashMap<String, Object> resmap = new HashMap<>();
-        resmap.put("user",user);
-        resmap.put("menus",menus);
-        String authorization = request.getHeader("Authorization");
+        resmap.put("user", sysUser);
+        resmap.put("menus", sysMenus);
         String[] split = authorization.split("\\s+");
         String access_token = split[1];
-        redisUtil.hset("accessToken",String.valueOf(user.getId()),access_token, REFRESHTOKENEXPIRE);
+        redisUtil.hset("accessToken",String.valueOf(sysUser.getId()),access_token, REFRESHTOKENEXPIRE);
         return R.ok("登录成功！").setData(resmap);
     }
 
     @PostMapping("/register")
     public R register(@RequestBody UserVo userVo) throws UnsupportedEncodingException {
         String md5Password = passwordEncoder.encode(userVo.getPassword());
-        User user = new User();
-        user.setUsername(userVo.getUsername());
-        user.setNickname(userVo.getUsername());
-        user.setPassword(md5Password);
-        userService.save(user);
+        SysUser sysUser = new SysUser();
+        sysUser.setUsername(userVo.getUsername());
+        sysUser.setNickname(userVo.getUsername());
+        sysUser.setPassword(md5Password);
+        userService.save(sysUser);
 
         //设置默认角色
-        UserRole userRole = new UserRole();
-        userRole.setUserId(user.getId().toString());
-        userRole.setRoleId("2");
-        userRoleService.save(userRole);
+        SysUserRole sysUserRole = new SysUserRole();
+        sysUserRole.setUserId(sysUser.getId().toString());
+        sysUserRole.setRoleId("2");
+        userRoleService.save(sysUserRole);
 
         return R.ok();
     }
 
-    @PreAuthorize("isAuthenticated()")
-    @PostMapping("/logOut")
+    @PostMapping("/logout")
     public R logout(Authentication authentication) {
         String userJson = (String) authentication.getPrincipal();
-        User user = JSON.parseObject(userJson, User.class);
-        redisUtil.hdel("accessToken",user.getId().toString());
+        SysUser sysUser = JSON.parseObject(userJson, SysUser.class);
+        redisUtil.hdel("accessToken", sysUser.getId().toString());
         return R.ok();
-
     }
 
     /**
@@ -97,7 +93,7 @@ public class SecurityUserController {
      */
     @GetMapping("/check")
     public R countByUsername(@RequestParam String username) {
-        long count = userService.count(new LambdaQueryWrapper<User>().eq(User::getUsername, username));
+        long count = userService.count(new LambdaQueryWrapper<SysUser>().eq(SysUser::getUsername, username));
         if (count != 0) {
             return R.error("用户名已存在");
         }

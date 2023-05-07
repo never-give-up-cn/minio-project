@@ -43,7 +43,7 @@
             <el-table-column label="操作" width="300" align="center">
                 <template slot-scope="scope">
 
-                    <el-button type="text" v-if="!scope.row.pid && !scope.row.path" @click="handleAdd(scope.row.id)"><i class="el-icon-plus"></i>新增子菜单</el-button>
+                    <el-button type="text" v-if="!scope.row.path" @click="handleAdd(scope.row.id)"><i class="el-icon-plus"></i>新增子菜单</el-button>
                     <el-button type="text" @click="handleEdit(scope.row)"><i class="el-icon-edit"></i>编辑</el-button>
                     <el-popconfirm
                             class="ml-5"

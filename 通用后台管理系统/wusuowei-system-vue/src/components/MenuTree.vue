@@ -6,7 +6,7 @@
                     <i :class="menu.icon"></i>
                     <span slot="title">{{menu.name}}</span>
                 </template>
-                <menu-tree :menuData="menu.children"></menu-tree>
+                <Menu-tree :menuData="menu.children"></Menu-tree>
             </el-submenu>
             <el-menu-item :key="menu.id" :index="menu.path" v-else>
                 <i :class="menu.icon"></i>
@@ -40,7 +40,7 @@
     /*}*/
     /*子菜单的背景色*/
     .el-menu-item {
-        background-color: #1F2D3D
+        background-color: white;
     }
     /*隐藏文字*/
     .el-menu--collapse .el-submenu__title span {

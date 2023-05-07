@@ -1,6 +1,6 @@
 package com.wusuowei.auth.service;
 
-import com.wusuowei.ucenter.model.po.User;
+import com.wusuowei.ucenter.model.po.SysUser;
 import me.zhyd.oauth.model.AuthUser;
 
 
@@ -16,11 +16,11 @@ public interface ThreeUserService {
   /**
    * @description 添加第三方应用的用户
    * @param authUser 身份验证用户
-   * @return {@link User }
+   * @return {@link SysUser }
    * @author LGY
    * @date 2023/04/02 23:01
    */
-  User addUser(AuthUser authUser);
+  SysUser addUser(AuthUser authUser);
 
 
 }

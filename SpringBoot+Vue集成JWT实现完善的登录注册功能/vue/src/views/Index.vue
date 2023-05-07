@@ -51,7 +51,7 @@
             },
         },
         created() {
-            this.username = sessionStorage.getItem("user");
+            this.username = sessionStorage.getItem("sysUser");
         }
     }
 </script>

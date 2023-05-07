@@ -2,13 +2,13 @@ package com.wusuowei.auth.service.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.wusuowei.auth.model.dto.UserExt;
+import com.wusuowei.auth.model.dto.SysUserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.auth.service.AuthService;
-import com.wusuowei.ucenter.mapper.MenuMapper;
-import com.wusuowei.ucenter.mapper.RoleMapper;
-import com.wusuowei.ucenter.model.po.Menu;
-import com.wusuowei.ucenter.model.po.Role;
+import com.wusuowei.ucenter.mapper.SysMenuMapper;
+import com.wusuowei.ucenter.mapper.SysRoleMapper;
+import com.wusuowei.ucenter.model.po.SysMenu;
+import com.wusuowei.ucenter.model.po.SysRole;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,10 +37,10 @@ import java.util.stream.Collectors;
 public class SecurityUserServiceImpl implements UserDetailsService {
 
     @Autowired
-    MenuMapper menuMapper;
+    SysMenuMapper sysMenuMapper;
 
     @Autowired
-    RoleMapper roleMapper;
+    SysRoleMapper sysRoleMapper;
 
     @Autowired
     ApplicationContext applicationContext;
@@ -65,7 +65,7 @@ public class SecurityUserServiceImpl implements UserDetailsService {
         //从spring容器中拿具体的认证bean实例
         AuthService authService = applicationContext.getBean(authType + "_authservice", AuthService.class);
         //开始认证,认证成功拿到用户信息
-        UserExt userExt = authService.execute(paramsVo);
+        SysUserExt userExt = authService.execute(paramsVo);
         userExt.setPassword(paramsVo.getPassword());
         BeanUtils.copyProperties(userExt, paramsVo);
         return getUserPrincipal(paramsVo);
@@ -75,13 +75,13 @@ public class SecurityUserServiceImpl implements UserDetailsService {
 
         String password = user.getPassword();
         //查询用户权限
-        List<Menu> menus = menuMapper.getPermissionByUid(user.getId().toString());
+        List<SysMenu> sysMenus = sysMenuMapper.getPermissionByUid(user.getId().toString());
         List<String> permissions = new ArrayList<>();
-        if (menus.size() <= 0) {
+        if (sysMenus.size() <= 0) {
             //用户权限,如果不加则报Cannot pass a null GrantedAuthority collection
             permissions.add("p1");
         } else {
-            menus.forEach(menu -> {
+            sysMenus.forEach(menu -> {
                 permissions.add("ROLE_" + menu.getPermission());
             });
         }
@@ -106,15 +106,15 @@ public class SecurityUserServiceImpl implements UserDetailsService {
     public String getUserAuthorityInfo(Integer userId) {
         StringBuffer authority = new StringBuffer();
         // 根据用户id获取所有的角色信息
-        List<Role> roleList = roleMapper.selectList(new QueryWrapper<Role>().inSql("id", "SELECT role_id FROM sys_user_role WHERE user_id=" + userId));
+        List<SysRole> roleList = sysRoleMapper.selectList(new QueryWrapper<SysRole>().inSql("id", "SELECT role_id FROM sys_user_role WHERE user_id=" + userId));
         if (roleList.size() > 0) {
             String roleCodeStrs = roleList.stream().map(r -> "ROLE_" + r.getRoleKey()).collect(Collectors.joining(","));
             authority.append(roleCodeStrs);
         }
-        List<Menu> sysMenuList = menuMapper.getMenusByRoleIds(userId);
-        if (sysMenuList.size() > 0) {
+        List<SysMenu> sysSysMenuList = sysMenuMapper.getMenusByRoleIds(userId);
+        if (sysSysMenuList.size() > 0) {
             authority.append(",");
-            String menuCodeStrs = sysMenuList.stream().map(Menu::getPermission).collect(Collectors.joining(","));
+            String menuCodeStrs = sysSysMenuList.stream().map(SysMenu::getPermission).collect(Collectors.joining(","));
             authority.append(menuCodeStrs);
         }
         return authority.toString();

@@ -1,7 +1,7 @@
 package com.wusuowei.ucenter.model.dto;
 
 
-import com.wusuowei.auth.model.dto.UserExt;
+import com.wusuowei.auth.model.dto.SysUserExt;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -10,17 +10,17 @@ import java.util.Collection;
 public class LoginUser implements UserDetails {
 
     private Collection<GrantedAuthority> authorities;
-    private UserExt userExt;
+    private SysUserExt userExt;
 
 
     public LoginUser() {
     }
 
-    public LoginUser(UserExt user){
+    public LoginUser(SysUserExt user){
         this.userExt = user;
     }
 
-    public LoginUser(Collection<GrantedAuthority> authorities, UserExt user) {
+    public LoginUser(Collection<GrantedAuthority> authorities, SysUserExt user) {
         this.authorities = authorities;
         this.userExt = user;
     }

@@ -3,7 +3,7 @@
         <el-row :gutter="10" style="margin-bottom: 40px">
             <el-col :span="6">
                 <el-card style="color: #409EFF">
-                    <div><i class="el-icon-user-solid"/>用户总数</div>
+                    <div><i class="el-icon-sysUser-solid"/>用户总数</div>
                     <div style="padding: 10px 0; text-align: center; font-weight: bold">
                         {{ utotal }}
                     </div>

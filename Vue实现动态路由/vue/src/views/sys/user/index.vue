@@ -78,7 +78,7 @@
         //方法集合
         methods: {
             load() {
-                request.get("/user/page?"+qs.stringify(this.pagequery)).then(res => {
+                request.get("/sysUser/page?"+qs.stringify(this.pagequery)).then(res => {
                     this.total = res.total
                     this.tableData = res.data
                 })

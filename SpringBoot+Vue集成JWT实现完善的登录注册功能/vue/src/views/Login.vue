@@ -3,7 +3,7 @@
         <el-form :model="form" :rules="rules" label width=" 80px" class="login-box" status-icon style="background-color: #fff;border-radius: 10px;position: relative;top:100px" ref="loginForm">
             <h3 class="login-title">欢迎登录</h3>
             <el-form-item label="用户名" prop="username">
-                <el-input prefix-icon="el-icon-user" type="text" placeholder=" 请输入用户名" v-model="form.username"/>
+                <el-input prefix-icon="el-icon-sysUser" type="text" placeholder=" 请输入用户名" v-model="form.username"/>
             </el-form-item>
             <el-form-item label="密码" prop="password">
                 <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码" v-model=" form.password"/>
@@ -59,7 +59,7 @@
                             .then(res => {
                                 if(res.code===200){
                                     console.log(res);
-                                    sessionStorage.setItem("user",res.data.username)
+                                    sessionStorage.setItem("sysUser",res.data.username)
                                     sessionStorage.setItem("token",res.data.token)
                                     //使用vue-router 路由到指定页面，该方式称之为编程式导航
                                     this.$router.replace("/index")

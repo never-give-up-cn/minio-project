@@ -1,9 +1,9 @@
 package com.wusuowei.auth.service;
 
 
-import com.wusuowei.auth.model.dto.UserExt;
+import com.wusuowei.auth.model.dto.SysUserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
-import com.wusuowei.ucenter.model.po.User;
+import com.wusuowei.ucenter.model.po.SysUser;
 
 /**
  * @description 身份认证接口
@@ -17,11 +17,11 @@ public interface AuthService {
   /**
    * @description 认证方法
    * @param authParamsVo 身份验证参数
-   * @return {@link User }
+   * @return {@link SysUser }
    * @author LGY
    * @date 2023/03/31 17:20
    */
-  UserExt execute(AuthParamsVo authParamsVo);
+  SysUserExt execute(AuthParamsVo authParamsVo);
 
 
 }

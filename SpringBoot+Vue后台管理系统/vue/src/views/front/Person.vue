@@ -42,7 +42,7 @@
             return {
                 uploadHeaders: {token: this.$store.state.uploadHeaders},
                 form: {},
-                user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {}
+                sysUser: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {}
             }
         },
         created() {
@@ -53,10 +53,10 @@
         },
         methods: {
             async getUser() {
-                return (await this.request.get("/user/username/" + this.user.username)).data
+                return (await this.request.get("/sysUser/username/" + this.sysUser.username)).data
             },
             save() {
-                this.request.post("/user", this.form).then(res => {
+                this.request.post("/sysUser", this.form).then(res => {
                     if (res.code === 200) {
                         this.$message.success("保存成功")
                         // 触发父级更新User的方法

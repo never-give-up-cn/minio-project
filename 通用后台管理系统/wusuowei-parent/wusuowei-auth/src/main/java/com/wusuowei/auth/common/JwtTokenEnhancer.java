@@ -1,7 +1,7 @@
 package com.wusuowei.auth.common;
 
 import com.alibaba.fastjson.JSON;
-import com.wusuowei.ucenter.model.po.User;
+import com.wusuowei.ucenter.model.po.SysUser;
 import org.springframework.security.oauth2.common.DefaultOAuth2AccessToken;
 import org.springframework.security.oauth2.common.OAuth2AccessToken;
 import org.springframework.security.oauth2.provider.OAuth2Authentication;
@@ -23,8 +23,8 @@ public class JwtTokenEnhancer implements TokenEnhancer {
     public OAuth2AccessToken enhance(OAuth2AccessToken oAuth2AccessToken, OAuth2Authentication oAuth2Authentication) {
         Map<String, Object> map = new HashMap<>();
         String userJson = (String) oAuth2Authentication.getName();
-        User user = JSON.parseObject(userJson, User.class);
-        map.put("uid",user.getId());
+        SysUser sysUser = JSON.parseObject(userJson, SysUser.class);
+        map.put("uid", sysUser.getId());
         ((DefaultOAuth2AccessToken)oAuth2AccessToken).setAdditionalInformation(map);
         return oAuth2AccessToken;
     }

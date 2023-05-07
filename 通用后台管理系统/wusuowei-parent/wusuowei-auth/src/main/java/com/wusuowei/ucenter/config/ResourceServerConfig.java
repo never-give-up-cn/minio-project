@@ -41,11 +41,12 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
                 //不创建session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and()
-                //资源授权规则
-                .authorizeRequests().anyRequest().permitAll();
-              //  .antMatchers("/product/**").hasAuthority("product")
-                //所有的请求对应访问的用户都要有all范围的权限
-             //   .antMatchers("/**").access("#oauth2.hasScope('all')");
+                .csrf().disable()
+                ;
+        http.logout().logoutUrl("logout");
+        http.authorizeRequests()
+                .anyRequest().authenticated();//所有请求都必须认证才能访问，必须登录
     }
+
 
 }

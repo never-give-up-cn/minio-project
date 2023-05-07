@@ -21,7 +21,7 @@
       >
         <el-button type="danger" slot="reference">批量删除 <i class="el-icon-remove-outline"></i></el-button>
       </el-popconfirm>
-<!--      <el-upload action="http://localhost:9090/user/import" :show-file-list="false" accept="xlsx" :on-success="handleExcelImportSuccess" style="display: inline-block">-->
+<!--      <el-upload action="http://localhost:9090/sysUser/import" :show-file-list="false" accept="xlsx" :on-success="handleExcelImportSuccess" style="display: inline-block">-->
 <!--        <el-button type="primary" class="ml-5">导入 <i class="el-icon-bottom"></i></el-button>-->
 <!--      </el-upload>-->
 <!--      <el-button type="primary" @click="exp" class="ml-5">导出 <i class="el-icon-top"></i></el-button>-->
@@ -35,7 +35,7 @@
       <el-table-column prop="description" label="描述"></el-table-column>
       <el-table-column label="操作"  width="280" align="center">
         <template slot-scope="scope">
-          <el-button type="info" @click="selectMenu(scope.row)">分配菜单 <i class="el-icon-menu"></i></el-button>
+          <el-button type="info" @click="selectMenu(scope.row)">分配菜单 <i class="el-icon-sysMenu"></i></el-button>
           <el-button type="success" @click="handleEdit(scope.row)">编辑 <i class="el-icon-edit"></i></el-button>
           <el-popconfirm
               class="ml-5"
@@ -143,7 +143,7 @@ export default {
         this.total = res.data.total
       })
 
-      this.request.get("/menu/ids").then(r => {
+      this.request.get("/sysMenu/ids").then(r => {
         this.ids = r.data
       })
 
@@ -160,7 +160,7 @@ export default {
       })
     },
     saveRoleMenu() {
-      this.request.post("/role/roleMenu/" + this.roleId, this.$refs.tree.getCheckedKeys()).then(res => {
+      this.request.post("/role/sysRoleMenu/" + this.roleId, this.$refs.tree.getCheckedKeys()).then(res => {
         if (res.code === 200) {
           this.$message.success("绑定成功")
           this.menuDialogVis = false
@@ -227,14 +227,14 @@ export default {
       this.roleFlag = role.flag
 
       // 请求菜单数据
-      this.request.get("/menu").then(res => {
+      this.request.get("/sysMenu").then(res => {
         this.menuData = res.data
 
         // 把后台返回的菜单数据处理成 id数组
         this.expends = this.menuData.map(v => v.id)
       })
 
-      this.request.get("/role/roleMenu/" + this.roleId).then(res => {
+      this.request.get("/role/sysRoleMenu/" + this.roleId).then(res => {
         this.checks = res.data
         this.ids.forEach(id => {
           if (!this.checks.includes(id)) {

@@ -1,0 +1,86 @@
+package com.wusuowei.system.controller;
+
+
+import com.wusuowei.common.annotation.Log;
+import com.wusuowei.common.constant.BusinessTypeEnum;
+import com.wusuowei.system.mapper.SysFileMapper;
+import com.wusuowei.system.model.po.SysFile;
+import com.wusuowei.system.model.vo.FileUploadInfo;
+import com.wusuowei.system.model.vo.PageFileVo;
+import com.wusuowei.system.service.SysFileService;
+import com.wusuowei.system.utils.MinioUtils;
+import com.wusuowei.system.utils.R;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+import java.util.HashMap;
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * <p>
+ *  前端控制器
+ * </p>
+ *
+ * @author lgy
+ */
+@Slf4j
+@PreAuthorize("isAuthenticated()")
+@RestController
+@RequestMapping("file")
+public class SysFileController {
+
+    @Resource
+    private SysFileMapper fileMapper;
+    @Resource
+    private MinioUtils minioUtils;
+    @Resource
+    private SysFileService sysFileService;
+
+
+    @GetMapping("/page")
+    public R findPage(PageFileVo pagequery) {
+        List<SysFile> page = sysFileService.findPage(pagequery);
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("records",page);
+        map.put("total",page.size());
+        return R.ok().setData(map);
+    }
+
+    @Log(title = "文件模块",businessType = BusinessTypeEnum.UPDATE)
+    @PostMapping("/update")
+    public R update(@RequestBody SysFile files) {
+        return R.ok().setData(fileMapper.updateById(files));
+    }
+
+    @PreAuthorize("hasRole('admin')")
+    @DeleteMapping()
+    public R delete(@RequestBody FileUploadInfo fileUploadInfo) {
+        try {
+            minioUtils.deleteObject(fileUploadInfo.getFileType(), fileUploadInfo.getFileName());
+        } catch (Exception e) {
+            return R.error("文件删除失败");
+        }
+        fileMapper.deleteById(fileUploadInfo.getId());
+        return R.ok();
+    }
+
+    @PreAuthorize("hasRole('admin')")
+    @DeleteMapping("/del/batch")
+    public R deleteBatch(@RequestBody List<FileUploadInfo> fileUploadInfos) {
+        // select * from sys_file where id in (id,id,id...)
+        List<Integer> collect = fileUploadInfos.stream().map(FileUploadInfo::getId).collect(Collectors.toList());
+        for (FileUploadInfo fileUploadInfo : fileUploadInfos) {
+            try {
+                minioUtils.deleteObject(fileUploadInfo.getFileType(), fileUploadInfo.getFileName());
+            } catch (Exception e) {
+                return R.error("文件删除失败");
+            }
+        }
+        fileMapper.deleteBatchIds(collect);
+        return R.ok();
+    }
+
+}

@@ -79,7 +79,7 @@
                     <el-input v-model="form.username" autocomplete="off"></el-input>
                 </el-form-item>
                 <el-form-item prop="roleid" label="角色">
-                    <el-select v-model="form.roleid" multiple placeholder="请选择角色">
+                    <el-select v-model="roleid" multiple placeholder="请选择角色">
                         <el-option
                                 v-for="item in roles"
                                 :key="item.id"

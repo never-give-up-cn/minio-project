@@ -2,8 +2,12 @@ package com.wusuowei.system.service.impl;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.wusuowei.system.mapper.FilesMapper;
-import com.wusuowei.system.model.po.Files;
+import com.wusuowei.common.model.po.SysUser;
+import com.wusuowei.common.utils.SecurityUserUtil;
+import com.wusuowei.system.mapper.SysFileMapper;
+import com.wusuowei.system.mapper.SysFileUserMapper;
+import com.wusuowei.system.model.po.SysFile;
+import com.wusuowei.system.model.po.SysFileUser;
 import com.wusuowei.system.model.vo.FileUploadInfo;
 import com.wusuowei.system.service.UploadService;
 import com.wusuowei.system.utils.MinioUtils;
@@ -25,11 +29,11 @@ import java.util.Map;
 public class UploadServiceImpl implements UploadService {
 
     @Resource
-    private FilesMapper filesMapper;
-
+    private SysFileUserMapper sysFileUserMapper;
+    @Resource
+    private SysFileMapper sysFileMapper;
     @Resource
     private MinioUtils minioUtils;
-
     @Resource
     private RedisUtil redisUtil;
 
@@ -58,7 +62,7 @@ public class UploadServiceImpl implements UploadService {
 
         log.info("tip message: 通过 <{}> 查询mysql是否存在", md5);
         // 查询数据库是否上传成功
-        Files one = filesMapper.selectOne(new LambdaQueryWrapper<Files>().eq(Files::getFileMd5, md5));
+        SysFile one = sysFileMapper.selectOne(new LambdaQueryWrapper<SysFile>().eq(SysFile::getFileMd5, md5));
         if (one != null) {
             FileUploadInfo mysqlsFileUploadInfo = new FileUploadInfo();
             BeanUtils.copyProperties(one, mysqlsFileUploadInfo);
@@ -122,7 +126,7 @@ public class UploadServiceImpl implements UploadService {
         //合并成功
         if (result) {
             //存入数据库
-            Files files = saveFileToDB(fileUploadInfo);
+            SysFile files = saveFileToDB(fileUploadInfo);
             redisUtil.del(fileUploadInfo.getFileMd5());
             return files.getUrl();
         }
@@ -140,14 +144,22 @@ public class UploadServiceImpl implements UploadService {
         return getFliePath(bucketName, file.getName());
     }
 
-    private Files saveFileToDB(FileUploadInfo fileUploadInfo) {
+    private SysFile saveFileToDB(FileUploadInfo fileUploadInfo) {
+        SysUser user = SecurityUserUtil.getSecurityUser();
+
         String url = this.getFliePath(fileUploadInfo.getFileType().toLowerCase(), fileUploadInfo.getFileName());
-        //存入数据库
-        Files files = new Files();
+        //存入sys_file数据库
+        SysFile files = new SysFile();
         BeanUtils.copyProperties(fileUploadInfo, files);
         files.setBucketName(fileUploadInfo.getFileType());
         files.setUrl(url);
-        filesMapper.insert(files);
+        sysFileMapper.insert(files);
+
+        //存入sys_file_user数据库
+        SysFileUser sysFileUser = new SysFileUser();
+        sysFileUser.setFileId(files.getId());
+        sysFileUser.setUserId(user.getId());
+        sysFileUserMapper.insert(sysFileUser);
         return files;
     }
 }

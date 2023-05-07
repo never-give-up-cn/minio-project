@@ -8,7 +8,7 @@
                 <el-tab-pane label="密码登录" name="first">
                     <div v-show="showLoginType===1">
                         <el-form-item prop="username">
-                            <el-input prefix-icon="el-icon-user" type="text" placeholder=" 请输入用户名"
+                            <el-input prefix-icon="el-icon-sysUser" type="text" placeholder=" 请输入用户名"
                                       v-model="form.username"/>
                         </el-form-item>
                         <el-form-item prop="password">
@@ -49,7 +49,7 @@
                 <el-tab-pane label="免密码登录" name="second">
                     <div v-show="showLoginType===2">
                         <!--                        <el-form-item prop="username">-->
-                        <!--                            <el-input prefix-icon="el-icon-user" type="text" placeholder=" 请输入邮箱" v-model="form.username"/>-->
+                        <!--                            <el-input prefix-icon="el-icon-sysUser" type="text" placeholder=" 请输入邮箱" v-model="form.username"/>-->
                         <!--                        </el-form-item>-->
                         <el-form-item prop="email">
                             <el-autocomplete prefix-icon="el-icon-message" style="width: 100%"

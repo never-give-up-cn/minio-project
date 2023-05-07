@@ -10,7 +10,7 @@
       <div style="padding: 10px 0; border-bottom: 1px dashed #ccc" v-for="item in tableData" :key="item.id">
         <div class="pd-10" style="font-size: 20px; color: #3F5EFB; cursor: pointer" @click="$router.push('/front/articleDetail?id=' + item.id)">{{ item.name }}</div>
         <div style="font-size: 14px; margin-top: 10px">
-          <i class="el-icon-user-solid"></i> <span>{{ item.user }}</span>
+          <i class="el-icon-sysUser-solid"></i> <span>{{ item.sysUser }}</span>
           <i class="el-icon-time" style="margin-left: 10px"></i> <span>{{ item.time }}</span>
         </div>
       </div>
@@ -48,7 +48,7 @@ export default {
       total: 0,
       dialogFormVisible: false,
       teachers: [],
-      user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {},
+      sysUser: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {},
       content: '',
       viewDialogVis: false
     }

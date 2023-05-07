@@ -6,7 +6,7 @@
             <el-button type="warning" @click="reset">重置</el-button>
         </div>
         <div style="margin: 10px 0">
-            <el-button type="primary" @click="handleAdd" v-if="user.role === 'ROLE_ADMIN'">新增 <i
+            <el-button type="primary" @click="handleAdd" v-if="sysUser.role === 'ROLE_ADMIN'">新增 <i
                     class="el-icon-circle-plus-outline"></i></el-button>
             <el-popconfirm
                     class="ml-5"
@@ -38,7 +38,7 @@
             <el-table-column label="操作" width="280" align="center">
                 <template slot-scope="scope">
                     <el-button type="primary" @click="selectCourse(scope.row.id)">选课</el-button>
-                    <el-button type="success" @click="handleEdit(scope.row)" v-if="user.role === 'ROLE_ADMIN'">编辑 <i
+                    <el-button type="success" @click="handleEdit(scope.row)" v-if="sysUser.role === 'ROLE_ADMIN'">编辑 <i
                             class="el-icon-edit"></i></el-button>
                     <el-popconfirm
                             class="ml-5"
@@ -49,7 +49,7 @@
                             title="您确定删除吗？"
                             @confirm="del(scope.row.id)"
                     >
-                        <el-button type="danger" slot="reference" v-if="user.role === 'ROLE_ADMIN'">删除 <i
+                        <el-button type="danger" slot="reference" v-if="sysUser.role === 'ROLE_ADMIN'">删除 <i
                                 class="el-icon-remove-outline"></i></el-button>
                     </el-popconfirm>
                 </template>
@@ -110,7 +110,7 @@
                 total: 0,
                 dialogFormVisible: false,
                 teachers: [],
-                user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {}
+                sysUser: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {}
             }
         },
         created() {
@@ -118,8 +118,8 @@
         },
         methods: {
             selectCourse(courseId) {
-                console.log(courseId,this.user.id)
-                this.request.post('/course/studentCourse/' + courseId + "/" + this.user.id).then(res => {
+                console.log(courseId,this.sysUser.id)
+                this.request.post('/course/studentCourse/' + courseId + "/" + this.sysUser.id).then(res => {
                     if (res.code === 200) {
                         this.$message.success("选课成功")
                     } else {
@@ -140,7 +140,7 @@
 
                 })
 
-                this.request.get("/user/role/ROLE_TEACHER").then(res => {
+                this.request.get("/sysUser/role/ROLE_TEACHER").then(res => {
                     this.teachers = res.data
                 })
             },

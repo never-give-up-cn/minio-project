@@ -21,7 +21,7 @@
       >
         <el-button type="danger" slot="reference">批量删除 <i class="el-icon-remove-outline"></i></el-button>
       </el-popconfirm>
-<!--      <el-upload action="http://localhost:9090/user/import" :show-file-list="false" accept="xlsx" :on-success="handleExcelImportSuccess" style="display: inline-block">-->
+<!--      <el-upload action="http://localhost:9090/sysUser/import" :show-file-list="false" accept="xlsx" :on-success="handleExcelImportSuccess" style="display: inline-block">-->
 <!--        <el-button type="primary" class="ml-5">导入 <i class="el-icon-bottom"></i></el-button>-->
 <!--      </el-upload>-->
 <!--      <el-button type="primary" @click="exp" class="ml-5">导出 <i class="el-icon-top"></i></el-button>-->
@@ -115,7 +115,7 @@ export default {
   },
   methods: {
     load() {
-      this.request.get("/menu", {
+      this.request.get("/sysMenu", {
         params: {
           name: this.name,
         }
@@ -124,12 +124,12 @@ export default {
       })
 
       // 请求图标的数据
-      this.request.get("/menu/icons").then(res => {
+      this.request.get("/sysMenu/icons").then(res => {
         this.options = res.data
       })
     },
     save() {
-      this.request.post("/menu", this.form).then(res => {
+      this.request.post("/sysMenu", this.form).then(res => {
         if (res.code === 200) {
           this.$message.success("保存成功")
           this.dialogFormVisible = false
@@ -151,7 +151,7 @@ export default {
       this.dialogFormVisible = true
     },
     del(id) {
-      this.request.delete("/menu/" + id).then(res => {
+      this.request.delete("/sysMenu/" + id).then(res => {
         if (res.code === 200) {
           this.$message.success("删除成功")
           this.load()
@@ -166,7 +166,7 @@ export default {
     },
     delBatch() {
       let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
-      this.request.post("/menu/del/batch", ids).then(res => {
+      this.request.post("/sysMenu/del/batch", ids).then(res => {
         if (res.code === 200) {
           this.$message.success("批量删除成功")
           this.load()

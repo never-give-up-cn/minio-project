@@ -59,9 +59,9 @@ CREATE TABLE `sys_dict`  (
 -- ----------------------------
 -- Records of sys_dict
 -- ----------------------------
-INSERT INTO `sys_dict` VALUES ('user', 'el-icon-user', 'icon');
+INSERT INTO `sys_dict` VALUES ('sysUser', 'el-icon-sysUser', 'icon');
 INSERT INTO `sys_dict` VALUES ('house', 'el-icon-house', 'icon');
-INSERT INTO `sys_dict` VALUES ('menu', 'el-icon-menu', 'icon');
+INSERT INTO `sys_dict` VALUES ('sysMenu', 'el-icon-sysMenu', 'icon');
 INSERT INTO `sys_dict` VALUES ('s-custom', 'el-icon-s-custom', 'icon');
 INSERT INTO `sys_dict` VALUES ('s-grid', 'el-icon-s-grid', 'icon');
 INSERT INTO `sys_dict` VALUES ('document', 'el-icon-document', 'icon');
@@ -93,9 +93,9 @@ CREATE TABLE `sys_menu`  (
 -- Records of sys_menu
 -- ----------------------------
 INSERT INTO `sys_menu` VALUES (4, '系统管理', NULL, 'el-icon-s-grid', NULL, NULL, NULL, NULL, 300, NULL, NULL, 0);
-INSERT INTO `sys_menu` VALUES (5, '用户管理', '/user', 'el-icon-user', NULL, 'user', 4, 'User', 301, NULL, '2023-04-20 10:17:23', 0);
+INSERT INTO `sys_menu` VALUES (5, '用户管理', '/sysUser', 'el-icon-sysUser', NULL, 'sysUser', 4, 'User', 301, NULL, '2023-04-20 10:17:23', 0);
 INSERT INTO `sys_menu` VALUES (6, '角色管理', '/role', 'el-icon-s-custom', NULL, 'role', 4, 'Role', 302, NULL, '2023-04-20 10:53:11', 0);
-INSERT INTO `sys_menu` VALUES (7, '菜单管理', '/menu', 'el-icon-menu', NULL, NULL, 4, 'Menu', 303, NULL, NULL, 0);
+INSERT INTO `sys_menu` VALUES (7, '菜单管理', '/sysMenu', 'el-icon-sysMenu', NULL, NULL, 4, 'Menu', 303, NULL, NULL, 0);
 INSERT INTO `sys_menu` VALUES (10, '主页', '/home', 'el-icon-house', '主页', NULL, NULL, 'Home', 0, NULL, '2023-04-20 09:45:07', 0);
 INSERT INTO `sys_menu` VALUES (47, '文件管理', '/allfile', 'el-icon-files', NULL, 'file', 4, 'File', 304, '2023-04-21 17:02:22', '2023-04-21 17:05:54', 0);
 
@@ -118,7 +118,7 @@ CREATE TABLE `sys_role`  (
 -- Records of sys_role
 -- ----------------------------
 INSERT INTO `sys_role` VALUES (1, 'admin', '超级管理员', '烦烦烦', NULL, '2023-04-20 09:32:12', 0);
-INSERT INTO `sys_role` VALUES (2, 'user', '普通用户', NULL, NULL, NULL, 0);
+INSERT INTO `sys_role` VALUES (2, 'sysUser', '普通用户', NULL, NULL, NULL, 0);
 INSERT INTO `sys_role` VALUES (3, 'vip', 'Vip用户', NULL, NULL, NULL, 0);
 INSERT INTO `sys_role` VALUES (5, 'aa', 'aa', 'aa', '2023-04-21 23:30:38', '2023-04-21 23:32:45', 1);
 

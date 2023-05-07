@@ -3,10 +3,10 @@ package com.wusuowei.ucenter.controller;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.date.Quarter;
-import com.wusuowei.ucenter.model.po.User;
-import com.wusuowei.ucenter.service.MenuService;
-import com.wusuowei.ucenter.service.RoleService;
-import com.wusuowei.ucenter.service.UserService;
+import com.wusuowei.ucenter.model.po.SysUser;
+import com.wusuowei.ucenter.service.ISysMenuService;
+import com.wusuowei.ucenter.service.ISysRoleService;
+import com.wusuowei.ucenter.service.ISysUserService;
 import com.wusuowei.ucenter.utils.R;
 import com.wusuowei.ucenter.utils.RedisUtil;
 import lombok.extern.slf4j.Slf4j;
@@ -29,30 +29,30 @@ import java.util.List;
 public class EchartsController {
 
     @Autowired
-    private UserService userService;
+    private ISysUserService userService;
     
     @Autowired
-    private RoleService roleService;
+    private ISysRoleService roleService;
     
     @Autowired
-    private MenuService menuService;
+    private ISysMenuService ISysMenuService;
 
     @Autowired
     private RedisUtil redisUtil;
 
     @GetMapping("/members")
     public R members() {
-        List<User> list = userService.list();
+        List<SysUser> list = userService.list();
         int q1 = 0; // 第一季度
         int q2 = 0; // 第二季度
         int q3 = 0; // 第三季度
         int q4 = 0; // 第四季度
-        for (User user : list) {
-            LocalDateTime localDateTime = user.getCreateTime();
+        for (SysUser sysUser : list) {
+            LocalDateTime localDateTime = sysUser.getCreateTime();
             Date createTime = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
             System.out.println(createTime);
 
-            //Date createTime = user.getCreateTime();
+            //Date createTime = sysUser.getCreateTime();
             Quarter quarter = DateUtil.quarterEnum(createTime);
             switch (quarter) {
                 case Q1:
@@ -78,7 +78,7 @@ public class EchartsController {
     public R allTotal() {
         long utotal = userService.count();
         long rtotal = roleService.count();
-        long mtotal = menuService.count();
+        long mtotal = ISysMenuService.count();
         long ototal = redisUtil.hGetMapSize("accessToken");
         HashMap<String, Long> map = new HashMap<>();
         map.put("utotal",utotal);
