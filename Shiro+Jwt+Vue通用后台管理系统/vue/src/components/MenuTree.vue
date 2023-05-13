@@ -25,6 +25,12 @@
     }
 </script>
 <style scoped>
+    .el-menu-item {
+        background-color: rgba(0, 0, 0, 0.1);
+    }
+    .el-menu-item.is-active {
+        background-color: rgb(48,65,86) !important;
+    }
     /*子菜单悬停颜色*/
     .el-menu-item:hover {
         background-color: #001528 !important;
@@ -39,16 +45,13 @@
     /*    background-color: #001528 !important;*/
     /*}*/
     /*子菜单的背景色*/
-    .el-menu-item {
-        background-color: #1F2D3D
-    }
     /*隐藏文字*/
-    .el-menu--collapse .el-submenu__title span {
-        display: none;
-    }
-    /*隐藏 > */
-    .el-menu--collapse .el-submenu__title .el-submenu__icon-arrow {
-        display: none;
-    }
+    /*.el-menu--collapse .el-submenu__title span {*/
+    /*    display: none;*/
+    /*}*/
+    /*!*隐藏 > *!*/
+    /*.el-menu--collapse .el-submenu__title .el-submenu__icon-arrow {*/
+    /*    display: none;*/
+    /*}*/
 
 </style>

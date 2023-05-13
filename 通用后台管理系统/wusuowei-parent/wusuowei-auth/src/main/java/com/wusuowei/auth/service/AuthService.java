@@ -1,7 +1,7 @@
 package com.wusuowei.auth.service;
 
 
-import com.wusuowei.auth.model.dto.SysUserExt;
+import com.wusuowei.auth.model.dto.UserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.ucenter.model.po.SysUser;
 
@@ -21,7 +21,7 @@ public interface AuthService {
    * @author LGY
    * @date 2023/03/31 17:20
    */
-  SysUserExt execute(AuthParamsVo authParamsVo);
+  UserExt execute(AuthParamsVo authParamsVo);
 
 
 }

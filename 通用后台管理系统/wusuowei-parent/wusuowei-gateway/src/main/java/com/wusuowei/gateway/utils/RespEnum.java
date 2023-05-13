@@ -11,6 +11,8 @@ public enum RespEnum {
     TOKEN_AUTHENTICATION_FAILURE(4001,"token认证失效，token错误或者过期，请重新登陆"),
     TOKEN_ILLEGAL(4001,"token非法，不是规范的token，可能被篡改了"),
     TOKEN_NOT_EXIST(4001,"token不存在"),
+    MULTIPLE_BROWSER_LOGINS(4001,"多人登录或强退，请重新登录"),
+    REFRESH_TOKEN_EXPIRATION(4001,"刷新令牌过期，请重新登录"),
 
     UPLOADSUCCESSFUL(1, "上传成功"),
     UPLOADING(2, "上传中"),

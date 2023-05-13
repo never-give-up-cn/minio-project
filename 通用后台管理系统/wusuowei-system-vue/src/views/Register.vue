@@ -3,13 +3,13 @@
         <el-form ref="loginForm" class="login-box" :model="form" status-icon :rules="rules" label width=" 80px" style="background-color: #fff;border-radius: 10px;position: relative;top:100px">
             <h3 class="login-title">欢迎注册</h3>
             <el-form-item label="用户名" prop="username">
-                <el-input prefix-icon="el-icon-sysUser"  type="text" placeholder=" 请输入用户名" v-model="form.username"/>
+                <el-input prefix-icon="el-icon-user"  type="text" placeholder=" 请输入用户名" v-model="form.username"/>
             </el-form-item>
             <el-form-item label="密码" prop="password">
-                <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码" v-model=" form.password"/>
+                <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码" show-password v-model=" form.password"/>
             </el-form-item>
             <el-form-item label="确认密码" prop="checkPass">
-                <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请确认密码" v-model="form.checkPass" />
+                <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请确认密码" show-password v-model="form.checkPass" />
             </el-form-item>
             <el-form-item>
                 <el-button type="primary" v-on:click="onSubmit('loginForm')">注册</el-button>

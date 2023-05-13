@@ -14,13 +14,13 @@
 <!--          <li class="item">-->
 <!--            <el-dropdown size="medium">-->
 <!--              <span>更多菜单<i class="el-icon-arrow-down el-icon&#45;&#45;right"></i></span>-->
-<!--              <el-dropdown-sysMenu slot="dropdown">-->
+<!--              <el-dropdown-menu slot="dropdown">-->
 <!--                <el-dropdown-item icon="el-icon-plus">黄金糕</el-dropdown-item>-->
 <!--                <el-dropdown-item>狮子头</el-dropdown-item>-->
 <!--                <el-dropdown-item>螺蛳粉</el-dropdown-item>-->
 <!--                <el-dropdown-item>双皮奶</el-dropdown-item>-->
 <!--                <el-dropdown-item>蚵仔煎</el-dropdown-item>-->
-<!--              </el-dropdown-sysMenu>-->
+<!--              </el-dropdown-menu>-->
 <!--            </el-dropdown>-->
 <!--          </li>-->
 <!--          <li class="item"><a href="/">菜单2</a></li>-->
@@ -28,39 +28,39 @@
 <!--          <li class="item"><a href="/">菜单4</a></li>-->
 <!--        </ul>-->
 
-        <el-sysMenu :default-active="'1'" class="el-sysMenu-demo" mode="horizontal" router>
-          <el-sysMenu-item index="/front/home">首页</el-sysMenu-item>
-          <el-sysMenu-item index="/front/video">视频播放</el-sysMenu-item>
-          <el-sysMenu-item index="/front/article">文章列表</el-sysMenu-item>
+        <el-menu :default-active="'1'" class="el-menu-demo" mode="horizontal" router>
+          <el-menu-item index="/front/home">首页</el-menu-item>
+          <el-menu-item index="/front/video">视频播放</el-menu-item>
+          <el-menu-item index="/front/article">文章列表</el-menu-item>
           <el-submenu index="2">
             <template slot="title">我的工作台</template>
-            <el-sysMenu-item index="/front/item1">选项1</el-sysMenu-item>
-            <el-sysMenu-item index="2-2">选项2</el-sysMenu-item>
-            <el-sysMenu-item index="2-3">选项3</el-sysMenu-item>
+            <el-menu-item index="/front/item1">选项1</el-menu-item>
+            <el-menu-item index="2-2">选项2</el-menu-item>
+            <el-menu-item index="2-3">选项3</el-menu-item>
             <el-submenu index="2-4">
               <template slot="title">选项4</template>
-              <el-sysMenu-item index="2-4-1">选项1</el-sysMenu-item>
-              <el-sysMenu-item index="2-4-2">选项2</el-sysMenu-item>
-              <el-sysMenu-item index="2-4-3">选项3</el-sysMenu-item>
+              <el-menu-item index="2-4-1">选项1</el-menu-item>
+              <el-menu-item index="2-4-2">选项2</el-menu-item>
+              <el-menu-item index="2-4-3">选项3</el-menu-item>
             </el-submenu>
           </el-submenu>
-          <el-sysMenu-item index="3" disabled>消息中心</el-sysMenu-item>
-          <el-sysMenu-item index="4"><a href="https://www.ele.me" target="_blank">订单管理</a></el-sysMenu-item>
-        </el-sysMenu>
+          <el-menu-item index="3" disabled>消息中心</el-menu-item>
+          <el-menu-item index="4"><a href="https://www.ele.me" target="_blank">订单管理</a></el-menu-item>
+        </el-menu>
       </div>
       <div style="width: 200px">
-        <div v-if="!sysUser.username" style="text-align: right; padding-right: 30px">
+        <div v-if="!user.username" style="text-align: right; padding-right: 30px">
           <el-button @click="$router.push('/login')">登录</el-button>
           <el-button @click="$router.push('/register')">注册</el-button>
         </div>
         <div v-else>
           <el-dropdown style="width: 150px; cursor: pointer; text-align: right">
             <div style="display: inline-block">
-              <img :src="sysUser.avatarUrl" alt=""
+              <img :src="user.avatarUrl" alt=""
                    style="width: 30px; border-radius: 50%; position: relative; top: 10px; right: 5px">
-              <span>{{ sysUser.nickname }}</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
+              <span>{{ user.nickname }}</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
             </div>
-            <el-dropdown-sysMenu slot="dropdown" style="width: 100px; text-align: center">
+            <el-dropdown-menu slot="dropdown" style="width: 100px; text-align: center">
               <el-dropdown-item style="font-size: 14px; padding: 5px 0">
                 <router-link to="/front/password">修改密码</router-link>
               </el-dropdown-item>
@@ -70,7 +70,7 @@
               <el-dropdown-item style="font-size: 14px; padding: 5px 0">
                 <span style="text-decoration: none" @click="logout">退出</span>
               </el-dropdown-item>
-            </el-dropdown-sysMenu>
+            </el-dropdown-menu>
           </el-dropdown>
         </div>
       </div>
@@ -87,7 +87,7 @@ export default {
   name: "Front",
   data() {
     return {
-      sysUser: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {}
+      user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {}
     }
   },
   created() {
@@ -102,9 +102,9 @@ export default {
       let username = localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")).username : ""
       if (username) {
         // 从后台获取User数据
-        this.request.get("/sysUser/username/" + username).then(res => {
+        this.request.get("/user/username/" + username).then(res => {
           // 重新赋值后台的最新User数据
-          this.sysUser = res.data
+          this.user = res.data
         })
       }
     }

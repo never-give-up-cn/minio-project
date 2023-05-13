@@ -22,7 +22,7 @@ public class SysFileUser implements Serializable {
     private Integer fileId;
 
     @TableField("user_id")
-    private Integer userId;
+    private String userId;
 
 
 }

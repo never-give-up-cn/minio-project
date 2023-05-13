@@ -1,0 +1,44 @@
+{
+  "id": "4063127",
+  "name": "wusuowei",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "5434087",
+      "name": "字典管理",
+      "font_class": "zidianguanli",
+      "unicode": "e621",
+      "unicode_decimal": 58913
+    },
+    {
+      "icon_id": "576402",
+      "name": "在线用户",
+      "font_class": "zaixianyonhu",
+      "unicode": "e675",
+      "unicode_decimal": 58997
+    },
+    {
+      "icon_id": "9454030",
+      "name": "系统监控",
+      "font_class": "xitongjiankong",
+      "unicode": "e66c",
+      "unicode_decimal": 58988
+    },
+    {
+      "icon_id": "11975178",
+      "name": "代码",
+      "font_class": "daima",
+      "unicode": "e60e",
+      "unicode_decimal": 58894
+    },
+    {
+      "icon_id": "1727460",
+      "name": "226角色、群体",
+      "font_class": "jiaosequnti",
+      "unicode": "e8c9",
+      "unicode_decimal": 59593
+    }
+  ]
+}

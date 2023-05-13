@@ -165,8 +165,10 @@ public class RedisUtil {
      * @return 对应的多个键值
      */
     public Map<Object, Object> hmget(String key) {
+
         return redisTemplate.opsForHash().entries(key);
     }
+
     /**
      * HashSet
      * @param key 键

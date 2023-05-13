@@ -1,16 +1,32 @@
 <template>
     <div>
         <div style="margin: 10px 0">
-            <el-input style="width: 200px" placeholder="请输入名称" suffix-icon="el-icon-search" v-model="name"></el-input>
-            <!--      <el-input style="width: 200px" placeholder="请输入邮箱" suffix-icon="el-icon-message" class="ml-5" v-model="email"></el-input>-->
-            <!--      <el-input style="width: 200px" placeholder="请输入地址" suffix-icon="el-icon-position" class="ml-5" v-model="address"></el-input>-->
-            <el-button class="ml-5" type="primary" @click="load">搜索</el-button>
-            <el-button type="info" @click="reset">重置</el-button>
+            <el-form :model="pagequery" ref="queryForm" size="small" :inline="true" label-width="68px">
+                <el-form-item label="菜单名称" prop="title">
+                    <el-input
+                            v-model="pagequery.menuName"
+                            placeholder="请输入菜单名称"
+                            clearable
+                            style="width: 240px;"
+                            @keyup.enter.native="handleQuery"
+                    />
+                </el-form-item>
+                <el-form-item>
+                    <el-button type="primary" icon="el-icon-search" size="mini" @click="load">搜索</el-button>
+                    <el-button icon="el-icon-refresh" size="mini" @click="reset">重置</el-button>
+                </el-form-item>
+            </el-form>
+
         </div>
 
         <div style="margin: 10px 0">
-            <el-button type="primary" @click="handleAdd(null)">新增 <i class="el-icon-circle-plus-outline"></i>
-            </el-button>
+            <el-button
+                    type="primary"
+                    plain
+                    icon="el-icon-plus"
+                    size="small"
+                    @click="handleAdd(null)"
+            >新增</el-button>
             <el-popconfirm
                     class="ml-5"
                     confirm-button-text='确定'
@@ -20,25 +36,25 @@
                     title="您确定批量删除这些数据吗？"
                     @confirm="delBatch"
             >
-                <el-button type="danger" slot="reference">批量删除 <i class="el-icon-remove-outline"></i></el-button>
+                <el-button size="small" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>
             </el-popconfirm>
         </div>
 
         <el-table :data="tableData" border v-loading="loading"
                   stripe row-key="id" default-expand-all @selection-change="handleSelectionChange"
-                  :header-cell-style="{background:'#eee',color:'#000000'}">
+                  >
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column prop="name" label="名称"></el-table-column>
-            <el-table-column prop="path" label="路径"></el-table-column>
-            <el-table-column prop="pagePath" label="页面路径"></el-table-column>
+            <el-table-column prop="path" label="url路径"></el-table-column>
+            <el-table-column prop="pagePath" width="200" label="文件路径"></el-table-column>
             <el-table-column label="图标" class-name="fontSize18" align="center" label-class-name="fontSize12">
                 <template slot-scope="scope">
                     <span :class="scope.row.icon"/>
                 </template>
             </el-table-column>
-            <el-table-column prop="description" label="描述"></el-table-column>
+            <el-table-column prop="description" label="描述" :show-overflow-tooltip="true"></el-table-column>
             <el-table-column prop="sortNum" label="顺序"></el-table-column>
-            <el-table-column label="操作" width="300" align="center">
+            <el-table-column fixed="right" label="操作" width="300" align="center">
                 <template slot-scope="scope">
                     <el-button
                             size="mini"
@@ -52,7 +68,6 @@
                             size="mini"
                             type="text"
                             icon="el-icon-edit"
-                            v-if="!scope.row.path"
                             @click="handleEdit(scope.row)"
                             slot="reference">编辑
                     </el-button>
@@ -80,21 +95,21 @@
                 <el-form-item prop="name" label="名称">
                     <el-input v-model="form.name" autocomplete="off" placeholder="测试"></el-input>
                 </el-form-item>
-                <el-form-item prop="path" label="路径">
+                <el-form-item prop="path" label="url路径">
                     <el-input v-model="form.path" autocomplete="off" placeholder="/test"></el-input>
                 </el-form-item>
-                <el-form-item prop="pagePath" label="页面路径">
+                <el-form-item prop="pagePath" label="文件路径">
                     <el-input v-model="form.pagePath" autocomplete="off" placeholder="Test"></el-input>
                 </el-form-item>
                 <el-form-item prop="icon" label="图标">
                     <el-select clearable v-model="form.icon" placeholder="请选择" style="width: 100%">
-                        <el-option v-for="item in options" :key="item.name" :label="item.name" :value="item.value">
-                            <i :class="item.value"/> {{ item.name }}
+                        <el-option v-for="item in options" :key="item.id" :label="item.name" :value="item.value">
+                            <i :class="item.value" style="margin: 0px"/> {{ item.name }}
                         </el-option>
                     </el-select>
                 </el-form-item>
                 <el-form-item prop="permission" label="权限标识">
-                    <el-input placeholder="例如：sysUser:add" v-model="form.permission" autocomplete="off"></el-input>
+                    <el-input placeholder="例如：user:add" v-model="form.permission" autocomplete="off"></el-input>
                 </el-form-item>
                 <el-form-item label="顺序">
                     <el-input-number v-model="form.sortNum" :min="1" :max="999" label="描述文字"></el-input-number>
@@ -104,8 +119,8 @@
                 </el-form-item>
             </el-form>
             <div slot="footer" class="dialog-footer">
-                <el-button @click="dialogFormVisible = false">取 消</el-button>
-                <el-button type="primary" @click="save">确 定</el-button>
+                <el-button size="small" @click="dialogFormVisible = false">取 消</el-button>
+                <el-button size="small" type="primary" @click="save">确 定</el-button>
             </div>
         </el-dialog>
     </div>
@@ -124,7 +139,8 @@
                 loading: true,
                 tableData: [],
                 total: 0,
-                name: '',
+                pagequery: {
+                },
                 form: {
                     sortNum: 100,
                 },
@@ -139,9 +155,10 @@
                         // {required: true, message: '请输入路径', trigger: 'blur'},
                         {pattern: /^\/.*$/, message: '请以斜杠开头'}
                     ],
-                    // pagePath: [
-                    //     { required: true, message: '请输入页面路径', trigger: 'blur' },
-                    // ],
+                    pagePath: [
+                        { required: true, message: '请输入文件路径', trigger: 'blur' },
+                        {pattern: /^\/.*$/, message: '请以斜杠开头'}
+                    ],
                     permission: [
                         {required: true, message: '请输入权限标识', trigger: 'blur'},
                     ],
@@ -154,7 +171,7 @@
         methods: {
             load() {
                 this.loading = true
-                getMenus(this.name).then(res => {
+                getMenus(this.pagequery.menuName).then(res => {
                     this.tableData = res.data
                     // 请求图标的数据
                     getMenusIcon().then(res => {
@@ -188,9 +205,8 @@
                 this.form = {
                     sortNum: 100
                 }
-                if (pid) {
-                    this.form.pid = pid
-                }
+                this.form.pid = pid
+
             },
             handleEdit(row) {
                 this.form = JSON.parse(JSON.stringify(row))
@@ -226,7 +242,9 @@
                 })
             },
             reset() {
-                this.name = ""
+                this.pagequery = {
+
+                }
                 this.load()
             },
             /** 搜索按钮操作 */
@@ -244,10 +262,6 @@
 
 
 <style>
-    .headerBg {
-        background: #eee !important;
-    }
-
     .fontSize18 {
         font-size: 18px;
     }

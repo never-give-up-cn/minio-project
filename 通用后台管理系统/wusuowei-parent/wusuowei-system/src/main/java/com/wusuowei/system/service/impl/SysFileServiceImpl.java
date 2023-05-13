@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.wusuowei.system.mapper.SysFileMapper;
 import com.wusuowei.system.model.po.SysFile;
 import com.wusuowei.system.model.vo.PageFileVo;
-import com.wusuowei.system.service.SysFileService;
+import com.wusuowei.system.service.ISysFileService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +21,7 @@ import java.util.List;
  */
 @Slf4j
 @Service
-public class SysFileServiceImpl extends ServiceImpl<SysFileMapper, SysFile> implements SysFileService {
+public class SysFileServiceImpl extends ServiceImpl<SysFileMapper, SysFile> implements ISysFileService {
 
     @Resource
     private SysFileMapper sysFileMapper;

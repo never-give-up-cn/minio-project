@@ -43,7 +43,7 @@
             return {
                 uploadHeaders: {"token": this.$store.state.uploadHeaders},
                 form: {},
-                sysUser: localStorage.getItem("sysUser") ? JSON.parse(localStorage.getItem("sysUser")) : {}
+                user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {}
             }
         },
         created() {
@@ -54,7 +54,7 @@
         },
         methods: {
             async getUser() {
-                return (await getUserByName(this.sysUser.username)).data
+                return (await getUserByName(this.user.username)).data
             },
             save() {
                 saveUser(this.form).then(res => {
@@ -62,7 +62,7 @@
                         this.$message.success("保存成功")
                         // 更新浏览器存储的用户信息
                         this.getUser().then(res => {
-                            localStorage.setItem("sysUser", JSON.stringify(res))
+                            localStorage.setItem("user", JSON.stringify(res))
                             this.$store.commit("changeAvatarUrl")
                         })
                     } else {

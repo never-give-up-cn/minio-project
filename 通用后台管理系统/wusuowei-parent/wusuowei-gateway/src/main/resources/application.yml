@@ -32,8 +32,7 @@ spring:
           uri: lb://system
           predicates:
             - Path=/system/**
-
-jwt:
-  expire: 3000 #秒
-  secret: jwt+shiro
-  refreshtoken-expire: 5000 #秒
+        - id: generator
+          uri: lb://generator
+          predicates:
+            - Path=/generator/**

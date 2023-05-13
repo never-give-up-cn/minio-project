@@ -3,7 +3,7 @@
         <div style="margin: 20px 0; ">
             <div class="pd-10" style="font-size: 20px; color: #3F5EFB; cursor: pointer">{{ article.name }}</div>
             <div style="font-size: 14px; margin-top: 10px">
-                <i class="el-icon-sysUser-solid"></i> <span>{{ article.sysUser }}</span>
+                <i class="el-icon-user-solid"></i> <span>{{ article.user }}</span>
                 <i class="el-icon-time" style="margin-left: 10px"></i> <span>{{ article.time }}</span>
             </div>
         </div>
@@ -55,7 +55,7 @@
                                     <el-button style="margin-left: 5px" type="text" @click="handleReply(item.id)">回复
                                     </el-button>
                                     <el-button type="text" style="color: red" @click="del(item.id)"
-                                               v-if="sysUser.id === item.userId">删除
+                                               v-if="user.id === item.userId">删除
                                     </el-button>
                                 </div>
                             </div>
@@ -86,7 +86,7 @@
                                                    @click="handleReply(subItem.id)">回复
                                         </el-button>
                                         <el-button type="text" style="color: red" @click="del(subItem.id)"
-                                                   v-if="sysUser.id === subItem.userId">删除
+                                                   v-if="user.id === subItem.userId">删除
                                         </el-button>
                                     </div>
                                 </div>
@@ -120,7 +120,7 @@
         data() {
             return {
                 article: {},
-                sysUser: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {},
+                user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {},
                 comments: [],
                 commentForm: {},
                 id: this.$route.query.id,
@@ -158,7 +158,7 @@
                 this.save()
             },
             save() {
-                if (!this.sysUser.id) {
+                if (!this.user.id) {
                     this.$message.warning("请登录后操作")
                     return
                 }

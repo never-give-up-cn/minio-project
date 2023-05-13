@@ -41,66 +41,64 @@
     import {logout} from '@/api/system/login'
     import ElementUI from "element-ui";
     import router from "@/router";
-    let breadMenu = []
-    let flag = false
+
     export default {
+        components: {},
         props: {
             collapseBtnClass: String,
         },
         data() {
             //这里存放数据
             return {
+                breadMenu : [],
                 user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {},
-                nowMenuName: this.$route.matched[this.$route.matched.length-1].name
+                nowMenuName: this.$route.matched[this.$route.matched.length - 1].name
             };
         },
         //监听属性 类似于data概念
         computed: {
             // 面包屑数据
             breadcrumb() {
-                breadMenu=[]
-                flag = false
-                console.log(this.$route.matched)
-                //所有嵌套路径的片段的路由记录
+                this.breadMenu = []
+                this.nowMenuName = this.$route.matched[this.$route.matched.length - 1].name
+                //当前点击的菜单
                 let matchedArr = this.$route.matched.filter((item) => {
                     return item.path !== "" && item.path !== '/home'
                 })
-                let sysMenu = JSON.parse(localStorage.getItem("sysMenus"))
-                if(matchedArr.length<=0){
+                let menus = JSON.parse(localStorage.getItem("menus"))
+                if (matchedArr.length <= 0) {
                     return matchedArr;
                 }
-                this.getBreadMenu(sysMenu)
-                breadMenu.forEach(item=>{
+                this.getBreadMenu(menus)
+                this.breadMenu.forEach(item => {
                     matchedArr.unshift(item)
                 })
-                console.log("当前所有的嵌套路由", matchedArr)
+              //  console.log("当前所有的嵌套路由", matchedArr)
                 return matchedArr;
             },
         },
         //方法集合
         methods: {
-            getBreadMenu(sysMenus) {
-                if (sysMenus <= 0) {
+            getBreadMenu(menus) {
+                if (menus.length <= 0) {
                     return false
                 }
-                sysMenus.forEach(item => {
-                    if (item.children.length>0) {
-                       this.getBreadMenu(item.children)
-                    }
-                    if(flag && item.path===''){
-                        breadMenu.push(item)
-                        return flag
-                    }
+                let flag = false
+                for (let i = 0; i < menus.length; i++) {
+                    let item = menus[i]
 
-                    if (item.name === this.nowMenuName) {
-                        console.log(item)
+                    flag = this.getBreadMenu(item.children)
+
+                    if (flag && (item.path === '' || item.path === null)) {
+                        this.breadMenu.push(item)
                         flag = true
                         return flag
-                    } else {
-                       return false
                     }
-
-                })
+                    if (item.name === this.nowMenuName) {
+                        flag = true
+                        return flag
+                    }
+                }
             },
             handleCommand(command) {
                 if (command === "signOut") {
@@ -133,9 +131,11 @@
         watch: {
             '$store.state.avatarUrl'(newVal, oldVal) {
                 console.log("更新图片成功")
-                this.sysUser.avatarUrl = newVal
+                this.user.avatarUrl = newVal
             },
         },
+        created() {
+        }
     };
 </script>
 <style scoped>

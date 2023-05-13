@@ -26,7 +26,7 @@
         data() {
             return {
                 form: {},
-                sysUser: localStorage.getItem("sysUser") ? JSON.parse(localStorage.getItem("sysUser")) : {},
+                user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {},
                 rules: {
                     password: [
                         {required: true, message: '请输入原密码', trigger: 'blur'},
@@ -44,7 +44,7 @@
             }
         },
         created() {
-            this.form.username = this.sysUser.username
+            this.form.username = this.user.username
         },
         methods: {
             save() {
@@ -54,7 +54,7 @@
                             this.$message.error("2次输入的新密码不相同")
                             return false
                         }
-                        this.form.id = JSON.parse(localStorage.getItem("sysUser")).id
+                        this.form.id = JSON.parse(localStorage.getItem("user")).id
                         editPassword(this.form).then(res => {
                             if (res.code === 200) {
                                 this.$message.success("修改成功")

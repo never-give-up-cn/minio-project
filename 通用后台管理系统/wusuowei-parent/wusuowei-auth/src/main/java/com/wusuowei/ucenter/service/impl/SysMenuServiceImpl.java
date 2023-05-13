@@ -48,7 +48,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
         // 找出pid为null的一级菜单
         List<SysMenu> collect = list.stream().filter(menu -> menu.getPid() == null)
                 .map(menu -> {
-                    menu.setChildren(getChildren(menu, list));
+                    menu.setChildren(getChildren2(menu, list));
                     return menu;
                 }).sorted((menu1, menu2) -> {
                     return (menu1.getSortNum() == null ? 0 : menu1.getSortNum()) - (menu2.getSortNum() == null ? 0 : menu2.getSortNum());
@@ -70,7 +70,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
      * @date 2023/04/01 10:43
      */
     @Override
-    public List<SysMenu> getUserMenus(Integer id) {
+    public List<SysMenu> getUserMenus(String id) {
         List<SysMenu> userSysMenus = sysMenuMapper.getUserMenus(id);
         List<SysMenu> collect = userSysMenus.stream().filter(item -> {
             return item.getPid() == null;
@@ -90,12 +90,27 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
         return list;
     }
 
+    //前端渲染用
     private List<SysMenu> getChildren(SysMenu sysMenu, List<SysMenu> userSysMenus) {
         List<SysMenu> collect = userSysMenus.stream()
                 .filter(item -> {
                     return item.getPid() != null && item.getPid().equals(sysMenu.getId());
                 }).map(children -> {
+                    children.setPagePath((sysMenu.getPagePath()==null? "" : sysMenu.getPagePath())+(children.getPagePath()==null?"":children.getPagePath()));
                     children.setChildren(getChildren(children, userSysMenus));
+                    return children;
+                }).collect(Collectors.toList());
+        return collect;
+    }
+
+    //前端菜单显示
+    private List<SysMenu> getChildren2(SysMenu sysMenu, List<SysMenu> userSysMenus) {
+        List<SysMenu> collect = userSysMenus.stream()
+                .filter(item -> {
+                    return item.getPid() != null && item.getPid().equals(sysMenu.getId());
+                }).map(children -> {
+                 //   children.setPagePath((sysMenu.getPagePath()==null? "" : sysMenu.getPagePath())+(children.getPagePath()==null?"":children.getPagePath()));
+                    children.setChildren(getChildren2(children, userSysMenus));
                     return children;
                 }).collect(Collectors.toList());
         return collect;

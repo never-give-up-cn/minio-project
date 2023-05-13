@@ -3,6 +3,7 @@ package com.wusuowei.ucenter.controller;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.date.Quarter;
+import com.wusuowei.common.constant.CacheConstants;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.service.ISysMenuService;
 import com.wusuowei.ucenter.service.ISysRoleService;
@@ -79,7 +80,7 @@ public class EchartsController {
         long utotal = userService.count();
         long rtotal = roleService.count();
         long mtotal = ISysMenuService.count();
-        long ototal = redisUtil.hGetMapSize("accessToken");
+        long ototal = redisUtil.hGetMapSize(CacheConstants.ACCESS_TOKEN_KEY);
         HashMap<String, Long> map = new HashMap<>();
         map.put("utotal",utotal);
         map.put("rtotal",rtotal);

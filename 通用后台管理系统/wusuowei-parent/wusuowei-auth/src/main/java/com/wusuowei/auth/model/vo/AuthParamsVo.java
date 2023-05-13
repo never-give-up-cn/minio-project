@@ -1,6 +1,6 @@
 package com.wusuowei.auth.model.vo;
 
-import com.wusuowei.ucenter.model.po.SysRole;
+import com.wusuowei.common.model.po.ComRole;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -28,7 +28,7 @@ public class AuthParamsVo {
     private String authType; // 认证的类型   password:用户名密码模式类型   sms:短信模式类型    email:邮箱    wx:微信  gitee:gitee
     private Map<String, Object> payload = new HashMap<>();//附加数据，作为扩展，不同认证类型可拥有不同的附加数据。如认证类型为短信时包含smsKey : sms:3d21042d054548b08477142bbca95cfa; 所有情况下都包含clientId
 
-    private Integer id;
+    private String id;
     private String nickname;
     private Integer sex;
     private String address;
@@ -38,6 +38,6 @@ public class AuthParamsVo {
     private LocalDateTime loginTime;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
-    private List<SysRole> role;
+    private List<ComRole> role;
     private List<Integer> roleid;
 }

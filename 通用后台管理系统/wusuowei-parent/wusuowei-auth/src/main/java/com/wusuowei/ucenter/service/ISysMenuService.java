@@ -19,7 +19,7 @@ public interface ISysMenuService extends IService<SysMenu> {
 
     List<SysMenu> getPermission(Set<Integer> rids);
 
-    List<SysMenu> getUserMenus(Integer id);
+    List<SysMenu> getUserMenus(String id);
 
     Object findMenus(String name);
 

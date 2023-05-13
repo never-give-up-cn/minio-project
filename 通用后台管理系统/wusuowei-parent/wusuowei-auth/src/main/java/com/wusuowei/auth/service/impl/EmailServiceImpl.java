@@ -2,7 +2,7 @@ package com.wusuowei.auth.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.wusuowei.auth.feignclient.CheckCodeClient;
-import com.wusuowei.auth.model.dto.SysUserExt;
+import com.wusuowei.auth.model.dto.UserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.auth.service.AuthService;
 import com.wusuowei.ucenter.exception.ServiceException;
@@ -37,7 +37,7 @@ public class EmailServiceImpl implements AuthService {
     ISysRoleService roleService;
 
     @Override
-    public SysUserExt execute(AuthParamsVo authParamsVo) {
+    public UserExt execute(AuthParamsVo authParamsVo) {
         //得到验证码
         String checkcode = authParamsVo.getCheckcode();
         String emailkey = authParamsVo.getEmail();
@@ -61,9 +61,9 @@ public class EmailServiceImpl implements AuthService {
         sysUser.setLoginTime(LocalDateTime.now());
         sysUserMapper.updateById(sysUser);
         sysUser.setRole(roleService.getRoles(String.valueOf(sysUser.getId())));
-        SysUserExt xcUserExt = new SysUserExt();
-        BeanUtils.copyProperties(sysUser,xcUserExt);
-        return xcUserExt;
+        UserExt userExt = new UserExt();
+        BeanUtils.copyProperties(sysUser,userExt);
+        return userExt;
     }
 
 }

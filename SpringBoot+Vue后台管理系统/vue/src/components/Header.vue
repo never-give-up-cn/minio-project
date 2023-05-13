@@ -12,11 +12,11 @@
         </div>
         <el-dropdown style="width: 150px; cursor: pointer;text-align: right">
             <div style="display: inline-block">
-                <img :src="sysUser.avatarUrl" alt=""
+                <img :src="user.avatarUrl" alt=""
                      style="width: 30px; border-radius: 50%; position: relative; top: 10px; right: 5px">
-                <span>{{ sysUser.nickname }}</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
+                <span>{{ user.nickname }}</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
             </div>
-            <el-dropdown-sysMenu slot="dropdown" style="width: 100px; text-align: center">
+            <el-dropdown-menu slot="dropdown" style="width: 100px; text-align: center">
                 <el-dropdown-item style="font-size: 14px; padding: 5px 0">
                     <span style="display:inline-block;width:100%;text-decoration: none;" @click="toPerson">个人信息</span>
                 </el-dropdown-item>
@@ -26,7 +26,7 @@
                 <el-dropdown-item style="font-size: 14px; padding: 5px 0">
                     <span style="display:inline-block;width:100%;display: inline-block;width: 100%;" @click="logout">退出</span>
                 </el-dropdown-item>
-            </el-dropdown-sysMenu>
+            </el-dropdown-menu>
         </el-dropdown>
     </div>
 </template>
@@ -44,7 +44,7 @@
         data() {
             //这里存放数据
             return {
-                sysUser: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {}
+                user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {}
             };
         },
         //监听属性 类似于data概念
@@ -62,7 +62,7 @@
         //监控data中的数据变化
         watch: {
             '$store.state.avatarUrl'(newVal,oldVal){
-                this.sysUser.avatarUrl = newVal
+                this.user.avatarUrl = newVal
             },
         },
         //方法集合
@@ -84,7 +84,7 @@
         },
         //生命周期 - 创建完成（可以访问当前this实例）
         created() {
-            console.log(this.sysUser)
+            console.log(this.user)
         },
         //生命周期 - 挂载完成（可以访问DOM元素）
         mounted() {

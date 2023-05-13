@@ -13,11 +13,14 @@ spring:
         group: wusuowei
         file-extension: yaml
         refresh-enabled: true
-#扩展配置
-#        shared-configs:
-#          - data-id: logging-${spring.profiles.active}.yaml
-#            group: xuecheng-plus-common
-#            refresh: true
+        #共享配置
+        shared-configs:
+          - data-id: wusuowei-${spring.profiles.active}.yaml
+            group: wusuowei
+            refresh: true
+          - data-id: common-${spring.profiles.active}.yaml
+            group: wusuowei
+            refresh: true
 
 
   profiles:

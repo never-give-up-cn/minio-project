@@ -7,9 +7,9 @@
                        :auto-upload="false"
                        :on-change="handleFileChange"
                        :on-success="handleFileUploadSuccess" style="display: inline-block">
-                <el-button slot="trigger" type="primary" plain>选择文件</el-button>
-                <el-button style="margin-left: 5px;" type="success" @click="handler" plain>开始上传</el-button>
-                <el-button type="danger" @click="clearFileHandler" plain>清空</el-button>
+                <el-button size="small" slot="trigger" type="primary" plain>选择文件</el-button>
+                <el-button size="small" style="margin-left: 5px;" type="success" @click="handler" plain>开始上传</el-button>
+                <el-button size="small" type="danger" @click="clearFileHandler" plain>清空</el-button>
             </el-upload>
             <table style="margin-top: 20px">
                 <th style="display:inline-block;font-size: 10px;color: #909399;margin-left: 100px">

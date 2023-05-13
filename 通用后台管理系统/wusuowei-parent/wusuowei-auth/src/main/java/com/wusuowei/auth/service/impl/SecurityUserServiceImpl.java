@@ -2,7 +2,7 @@ package com.wusuowei.auth.service.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.wusuowei.auth.model.dto.SysUserExt;
+import com.wusuowei.auth.model.dto.UserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.auth.service.AuthService;
 import com.wusuowei.ucenter.mapper.SysMenuMapper;
@@ -65,9 +65,10 @@ public class SecurityUserServiceImpl implements UserDetailsService {
         //从spring容器中拿具体的认证bean实例
         AuthService authService = applicationContext.getBean(authType + "_authservice", AuthService.class);
         //开始认证,认证成功拿到用户信息
-        SysUserExt userExt = authService.execute(paramsVo);
+        UserExt userExt = authService.execute(paramsVo);
         userExt.setPassword(paramsVo.getPassword());
         BeanUtils.copyProperties(userExt, paramsVo);
+        paramsVo.setRole(userExt.getRolesExt());
         return getUserPrincipal(paramsVo);
     }
 
@@ -75,7 +76,7 @@ public class SecurityUserServiceImpl implements UserDetailsService {
 
         String password = user.getPassword();
         //查询用户权限
-        List<SysMenu> sysMenus = sysMenuMapper.getPermissionByUid(user.getId().toString());
+        List<SysMenu> sysMenus = sysMenuMapper.getPermissionByUid(user.getId());
         List<String> permissions = new ArrayList<>();
         if (sysMenus.size() <= 0) {
             //用户权限,如果不加则报Cannot pass a null GrantedAuthority collection
@@ -97,13 +98,13 @@ public class SecurityUserServiceImpl implements UserDetailsService {
         return userDetails;
     }
 
-    public List<GrantedAuthority> getUserAuthority(Integer userId) {
+    public List<GrantedAuthority> getUserAuthority(String userId) {
         //  格式ROLE_admin,ROLE_common,system:user:resetPwd,system:role:delete,system:user:list,system:menu:query,system:menu:list,system:menu:add,system:user:delete,system:role:list,system:role:menu,system:user:edit,system:user:query,system:role:edit,system:user:add,system:user:role,system:menu:delete,system:role:add,system:role:query,system:menu:edit
         String authority = this.getUserAuthorityInfo(userId);
         return AuthorityUtils.commaSeparatedStringToAuthorityList(authority);
     }
 
-    public String getUserAuthorityInfo(Integer userId) {
+    public String getUserAuthorityInfo(String userId) {
         StringBuffer authority = new StringBuffer();
         // 根据用户id获取所有的角色信息
         List<SysRole> roleList = sysRoleMapper.selectList(new QueryWrapper<SysRole>().inSql("id", "SELECT role_id FROM sys_user_role WHERE user_id=" + userId));

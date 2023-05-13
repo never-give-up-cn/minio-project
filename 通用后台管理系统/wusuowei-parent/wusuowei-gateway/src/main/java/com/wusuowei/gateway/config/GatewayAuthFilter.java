@@ -2,6 +2,8 @@ package com.wusuowei.gateway.config;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.wusuowei.common.config.WuSuoWeiConfig;
+import com.wusuowei.common.constant.CacheConstants;
 import com.wusuowei.gateway.utils.R;
 import com.wusuowei.gateway.utils.RedisUtil;
 import com.wusuowei.gateway.utils.RespEnum;
@@ -9,7 +11,6 @@ import com.wusuowei.gateway.utils.SpringContextUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
@@ -49,8 +50,8 @@ import java.util.Set;
 @Order(0)
 public class GatewayAuthFilter implements GlobalFilter {
 
-    @Value("${jwt.refreshtoken-expire}")
-    private Long REFRESHTOKENEXPIRE;
+    @Autowired
+    private WuSuoWeiConfig wuSuoWeiConfig;
 
     //白名单
     private static List<String> whitelist = null;
@@ -93,36 +94,40 @@ public class GatewayAuthFilter implements GlobalFilter {
         //检查token是否存在
         String token = getToken(exchange);
         if (StringUtils.isBlank(token)) {
-            return responseError(exchange, RespEnum.UNAUTHENTICATEDERROR);
+            return responseError(exchange, RespEnum.UNAUTHENTICATEDERROR, null);
         }
         //判断是否是有效的token
         OAuth2AccessToken oAuth2AccessToken;
-        Integer uid = null;
-        boolean expired = false;
+        String uid = null;
+
         try {
             oAuth2AccessToken = tokenStore.readAccessToken(token);
-            uid = (Integer) oAuth2AccessToken.getAdditionalInformation().get("uid");
-            expired = oAuth2AccessToken.isExpired();
+            uid = (String) oAuth2AccessToken.getAdditionalInformation().get("uid");
         } catch (Exception e) {
             log.info("认证令牌无效: {}", token);
-            return responseError(exchange, RespEnum.TOKEN_ILLEGAL);
+            return responseError(exchange, RespEnum.TOKEN_ILLEGAL,uid);
         }
 
+        //判断是否多次登录，多个浏览器的情况
+        RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
+        String accessToken = (String) redisUtil.hget(CacheConstants.ACCESS_TOKEN_KEY, uid.toString());
+        if(!token.equals(accessToken)){
+            return responseError(exchange, RespEnum.MULTIPLE_BROWSER_LOGINS, uid);
+        }
+        boolean expired = oAuth2AccessToken.isExpired();
 
-        //token续期
+        //token续期  如果请求中没有refreshToken，直接返回过期，否则续期
         if (expired) {
-            RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
-            String refreshToken = (String) redisUtil.hget("accessToken", uid.toString());
-            if(StringUtils.isNotBlank(refreshToken) && token.equals(refreshToken)){
+            String refreshToken = exchange.getRequest().getHeaders().get("refresh_token").get(0);
+            if(StringUtils.isNotBlank(refreshToken)){
                 ServerHttpResponse response = exchange.getResponse();
                 OAuth2AccessToken newToken = null;
                 //生成新token
                 try {
-                    //token = JWTUtil.createToken(uid);
-                    newToken = getNewToken(exchange.getRequest().getHeaders().get("refresh_token").get(0));
-                    redisUtil.hset("accessToken", String.valueOf(uid),newToken.getValue(), REFRESHTOKENEXPIRE);
+                    newToken = getNewToken(refreshToken);
+                    redisUtil.hset(CacheConstants.ACCESS_TOKEN_KEY, String.valueOf(uid),newToken.getValue(), wuSuoWeiConfig.getRefreshTokenexpire());
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    return responseError(exchange, RespEnum.REFRESH_TOKEN_EXPIRATION, uid);
                 }
                 log.info("token续期成功:" + newToken.getValue());
                 response.getHeaders().add("refreshToken", String.valueOf(newToken.getRefreshToken()));
@@ -131,7 +136,7 @@ public class GatewayAuthFilter implements GlobalFilter {
                 response.getHeaders().add("Access-Control-Expose-Headers", "accessToken");
                 return response.setComplete();
             }else{
-                return responseError(exchange, RespEnum.TOKEN_EXPIRATION);
+                return responseError(exchange, RespEnum.TOKEN_EXPIRATION, uid);
             }
         }
 
@@ -143,7 +148,11 @@ public class GatewayAuthFilter implements GlobalFilter {
      * 将非法请求返回
      * @return
      */
-    private Mono<Void> responseError(ServerWebExchange exchange, RespEnum respEnum) {
+    private Mono<Void> responseError(ServerWebExchange exchange, RespEnum respEnum, String uid) {
+        if(uid!=null){
+            RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
+            redisUtil.hdel(CacheConstants.LOGIN_TOKEN_KEY,uid);
+        }
         ServerHttpResponse response = exchange.getResponse();
         // 设置响应头
         response.getHeaders().setContentType(MediaType.APPLICATION_JSON);

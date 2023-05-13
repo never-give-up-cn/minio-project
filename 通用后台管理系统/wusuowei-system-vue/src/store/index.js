@@ -3,21 +3,22 @@ import Vuex from 'vuex'
 import router  from "@/router";
 import request from "@/utils/request";
 import ElementUI from "element-ui";
+
+import tagsView from './modules/tags-view'
 Vue.use(Vuex)
 
 export default new Vuex.Store({
   state: {
     hasRoutes:false,
     uploadHeaders: localStorage.getItem("token"),
-    avatarUrl: localStorage.getItem("user") === null ? "" : JSON.parse(localStorage.getItem("user" || "[]")).avatarUrl
+    avatarUrl: localStorage.getItem("user") === null ? "" : JSON.parse(localStorage.getItem("user" || "[]")).avatarUrl,
+    routes:JSON.parse(localStorage.getItem("menus"))
   },
   getters: {
   },
   mutations: {
     changeAvatarUrl() {
       let user = JSON.parse(localStorage.getItem("user"))
-      console.log(this.state.avatarUrl)
-      console.log(user.avatarUrl)
       this.state.avatarUrl = user.avatarUrl
     },
     logout() {
@@ -40,5 +41,6 @@ export default new Vuex.Store({
   actions: {
   },
   modules: {
+    tagsView
   }
 })

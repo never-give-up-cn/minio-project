@@ -3,13 +3,13 @@
         <template v-for="menu in this.menuData">
             <el-submenu :key="menu.id" :index="menu.id+''" v-if="menu.children.length!==0">
                 <template slot="title">
-                    <i :class="menu.icon"></i>
+                    <i style="font-size: 18px;" :class="menu.icon"></i>
                     <span slot="title">{{menu.name}}</span>
                 </template>
                 <Menu-tree :menuData="menu.children"></Menu-tree>
             </el-submenu>
             <el-menu-item :key="menu.id" :index="menu.path" v-else>
-                <i :class="menu.icon"></i>
+                <i style="font-size: 18px;" :class="menu.icon"></i>
                 <span slot="title">{{menu.name}}</span>
             </el-menu-item>
         </template>
@@ -25,6 +25,7 @@
     }
 </script>
 <style scoped>
+
     /*子菜单悬停颜色*/
     .el-menu-item:hover {
         background-color: #001528 !important;
@@ -40,7 +41,7 @@
     /*}*/
     /*子菜单的背景色*/
     .el-menu-item {
-        background-color: white;
+        background-color: #1F2D3D
     }
     /*隐藏文字*/
     .el-menu--collapse .el-submenu__title span {
@@ -50,5 +51,4 @@
     .el-menu--collapse .el-submenu__title .el-submenu__icon-arrow {
         display: none;
     }
-
 </style>

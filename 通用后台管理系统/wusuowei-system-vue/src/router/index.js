@@ -51,8 +51,9 @@ function inWhiteList(toPath) {
     const whiteList = ['/login', '/register', '/404']
     const path = whiteList.find((value) => {
         // 使用正则匹配
-        const reg = new RegExp('^' + value)
-        return reg.test(toPath)
+        //const reg = new RegExp('^' + value)
+       // return reg.test(toPath)
+        return value === toPath
     })
     return !!path
 }
@@ -84,6 +85,7 @@ function getRouterMenus(menus){
         return
     }
     menus.forEach(item => {
+        item.pagePath = item.pagePath.replace("/", "")
         if (item.path) {  // 当且仅当path不为空的时候才去设置路由
             let itemMenu = {
                 path: item.path.replace("/", ""),
@@ -93,6 +95,7 @@ function getRouterMenus(menus){
             manageRoute.children.push(itemMenu)
         } else if (item.children.length) {
             item.children.forEach(item => {
+                item.pagePath = item.pagePath.replace("/", "")
                 getRouterMenus(item.children)
                 if (item.path) {
                     let itemMenu = {

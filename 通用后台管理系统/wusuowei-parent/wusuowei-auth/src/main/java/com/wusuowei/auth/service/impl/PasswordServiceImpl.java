@@ -2,11 +2,13 @@ package com.wusuowei.auth.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.wusuowei.auth.feignclient.CheckCodeClient;
-import com.wusuowei.auth.model.dto.SysUserExt;
+import com.wusuowei.auth.model.dto.UserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.auth.service.AuthService;
+import com.wusuowei.common.model.po.ComRole;
 import com.wusuowei.ucenter.exception.ServiceException;
 import com.wusuowei.ucenter.mapper.SysUserMapper;
+import com.wusuowei.ucenter.model.po.SysRole;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.service.ISysRoleService;
 import com.wusuowei.ucenter.utils.RespEnum;
@@ -16,6 +18,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @description 用户名密码认证
@@ -39,7 +43,7 @@ public class PasswordServiceImpl implements AuthService {
     ISysRoleService roleService;
 
     @Override
-    public SysUserExt execute(AuthParamsVo authParamsVo) {
+    public UserExt execute(AuthParamsVo authParamsVo) {
         //得到验证码
 //        String checkcode = authParamsVo.getCheckcode();
 //        String checkcodekey = authParamsVo.getCheckcodekey();
@@ -69,11 +73,20 @@ public class PasswordServiceImpl implements AuthService {
         }
         sysUser.setLoginTime(LocalDateTime.now());
         sysUserMapper.updateById(sysUser);
-        sysUser.setRole(roleService.getRoles(String.valueOf(sysUser.getId())));
+        List<SysRole> roles = roleService.getRoles(sysUser.getId());
+        List<ComRole> comRoles = new ArrayList<>();
+        roles.stream().forEach(item->{
+            ComRole comRole = new ComRole();
+            BeanUtils.copyProperties(item,comRole);
+            comRoles.add(comRole);
+        });
 
-        SysUserExt xcUserExt = new SysUserExt();
-        BeanUtils.copyProperties(sysUser,xcUserExt);
-        return xcUserExt;
+        //sysUser.setRole(roleService.getRoles(sysUser.getId()));
+
+        UserExt userExt = new UserExt();
+        BeanUtils.copyProperties(sysUser,userExt);
+        userExt.setRolesExt(comRoles);
+        return userExt;
     }
 
 }

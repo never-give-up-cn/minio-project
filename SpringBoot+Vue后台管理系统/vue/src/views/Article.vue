@@ -6,7 +6,7 @@
             <el-button type="warning" @click="reset">重置</el-button>
         </div>
         <div style="margin: 10px 0">
-            <el-button type="primary" @click="handleAdd" v-if="sysUser.role === 'ROLE_ADMIN'">新增 <i
+            <el-button type="primary" @click="handleAdd" v-if="user.role === 'ROLE_ADMIN'">新增 <i
                     class="el-icon-circle-plus-outline"></i></el-button>
             <el-popconfirm
                     class="ml-5"
@@ -31,11 +31,11 @@
                     <el-button @click="view(scope.row.content)" type="primary">查看内容</el-button>
                 </template>
             </el-table-column>
-            <el-table-column prop="sysUser" label="发布人"></el-table-column>
+            <el-table-column prop="user" label="发布人"></el-table-column>
             <el-table-column prop="time" label="发布时间"></el-table-column>
             <el-table-column label="操作" width="280" align="center">
                 <template slot-scope="scope">
-                    <el-button type="success" @click="handleEdit(scope.row)" v-if="sysUser.role === '1'">编辑 <i
+                    <el-button type="success" @click="handleEdit(scope.row)" v-if="user.role === '1'">编辑 <i
                             class="el-icon-edit"></i></el-button>
                     <el-popconfirm
                             class="ml-5"
@@ -46,7 +46,7 @@
                             title="您确定删除吗？"
                             @confirm="del(scope.row.id)"
                     >
-                        <el-button type="danger" slot="reference" v-if="sysUser.role === '1'">删除 <i
+                        <el-button type="danger" slot="reference" v-if="user.role === '1'">删除 <i
                                 class="el-icon-remove-outline"></i></el-button>
                     </el-popconfirm>
                 </template>
@@ -117,7 +117,7 @@
                 total: 0,
                 dialogFormVisible: false,
                 teachers: [],
-                sysUser: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {},
+                user: localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : {},
                 content: '',
                 viewDialogVis: false
             }
