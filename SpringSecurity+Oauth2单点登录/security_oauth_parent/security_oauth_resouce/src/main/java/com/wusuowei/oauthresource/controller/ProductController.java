@@ -13,7 +13,7 @@ import java.util.List;
 public class ProductController {
 
     @GetMapping("/list")
-    @PreAuthorize("hasRole('admin')")
+    @PreAuthorize("hasAuthority('product')")
     public R list(Authentication authentication) {
         List<String> list = new ArrayList<>();
         list.add("huawei");

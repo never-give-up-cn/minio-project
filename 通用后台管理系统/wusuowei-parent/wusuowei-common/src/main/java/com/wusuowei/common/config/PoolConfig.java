@@ -1,5 +1,6 @@
 package com.wusuowei.common.config;
 
+import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -13,6 +14,7 @@ import java.util.concurrent.TimeUnit;
  * @date 2022/11/25 8:47
  */
 @Configuration
+@MapperScan("com.wusuowei.common.mapper")
 public class PoolConfig {
 
     @Bean

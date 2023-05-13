@@ -17,6 +17,6 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String u) throws UsernameNotFoundException {
         return new User("admin", passwordEncoder.encode("1234"),
-                AuthorityUtils.commaSeparatedStringToAuthorityList("product1"));
+                AuthorityUtils.commaSeparatedStringToAuthorityList("product"));
     }
 }

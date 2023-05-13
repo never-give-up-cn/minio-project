@@ -33,16 +33,12 @@ public class RestAuthController {
 
     @Autowired
     SysUserMapper sysUserMapper;
-
     @Autowired
     AuthRequestFactory factory;
-
     @Autowired
     SysUserServiceImpl userService;
-
     @Autowired
     ThreeUserServiceImpl threeUserService;
-
     @Autowired
     ISysMenuService ISysMenuService;
 

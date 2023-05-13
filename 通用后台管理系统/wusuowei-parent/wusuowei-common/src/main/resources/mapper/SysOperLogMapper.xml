@@ -4,7 +4,7 @@
 
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.wusuowei.common.model.po.SysOperLog">
-        <id column="oper_id" property="operId" />
+        <id column="id" property="id" />
         <result column="title" property="title" />
         <result column="business_type" property="businessType" />
         <result column="method" property="method" />

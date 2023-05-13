@@ -2,7 +2,7 @@ package com.wusuowei.system.service.impl;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.wusuowei.common.model.po.SysUser;
+import com.wusuowei.common.model.po.ComUser;
 import com.wusuowei.common.utils.SecurityUserUtil;
 import com.wusuowei.system.mapper.SysFileMapper;
 import com.wusuowei.system.mapper.SysFileUserMapper;
@@ -145,7 +145,7 @@ public class UploadServiceImpl implements UploadService {
     }
 
     private SysFile saveFileToDB(FileUploadInfo fileUploadInfo) {
-        SysUser user = SecurityUserUtil.getSecurityUser();
+        ComUser user = SecurityUserUtil.getSecurityUser();
 
         String url = this.getFliePath(fileUploadInfo.getFileType().toLowerCase(), fileUploadInfo.getFileName());
         //存入sys_file数据库

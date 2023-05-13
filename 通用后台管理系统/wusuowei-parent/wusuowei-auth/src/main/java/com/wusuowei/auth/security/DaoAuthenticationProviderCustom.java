@@ -1,4 +1,4 @@
-package com.wusuowei.auth.common;
+package com.wusuowei.auth.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

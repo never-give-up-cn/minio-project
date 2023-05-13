@@ -4,9 +4,9 @@ import cn.hutool.core.util.ReflectUtil;
 import com.alibaba.fastjson.JSON;
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.listener.EventPubListener;
+import com.wusuowei.common.model.dto.ClientMsg;
+import com.wusuowei.common.model.po.ComUser;
 import com.wusuowei.common.model.po.SysOperLog;
-import com.wusuowei.common.model.po.SysRole;
-import com.wusuowei.common.model.po.SysUser;
 import com.wusuowei.common.utils.IpUtil;
 import com.wusuowei.common.utils.SecurityUserUtil;
 import lombok.extern.slf4j.Slf4j;
@@ -62,7 +62,7 @@ public class SysOperLogAspect {
     @Before("sysLog()")
     public void before(JoinPoint joinPoint) {
         Log log = ((MethodSignature) joinPoint.getSignature()).getMethod().getAnnotation(Log.class);
-        SysUser user = SecurityUserUtil.getSecurityUser();
+        ComUser user = SecurityUserUtil.getSecurityUser();
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         HttpServletRequest request = attributes.getRequest();
 
@@ -84,11 +84,8 @@ public class SysOperLogAspect {
             params.put(parameterNames[i], args[i]);
         }
 
-        String ip = IpUtil.getIpAddr(request);
-        String address = IpUtil.getCityInfo(ip);
-        if(address.contains("内网")){
-            address = "内网";
-        }
+        ClientMsg clientMsg = IpUtil.getClientMsg(request);
+
         SysOperLog sysLog = new SysOperLog();
         sysLog.setTitle(log.title());
         sysLog.setBusinessType(log.businessType().getCode());
@@ -98,10 +95,10 @@ public class SysOperLogAspect {
         sysLog.setRequestMethod(request.getMethod());
         //sysLog.setOperatorType();
         sysLog.setOperName(user.getUsername());
-        sysLog.setDeptName(user.getRole().stream().map(SysRole::getName).collect(Collectors.joining(",")));
+        sysLog.setDeptName(user.getRole().stream().map(item->item.getName()).collect(Collectors.joining(",")));
         sysLog.setOperUrl(request.getRequestURL().toString());
-        sysLog.setOperIp(ip);
-        sysLog.setOperLocation(address);
+        sysLog.setOperIp(clientMsg.getIp());
+        sysLog.setOperLocation(clientMsg.getAddress());
         sysLog.setOperParam(JSON.toJSONString(params));
         // sysLog.setJsonResult();
         sysLog.setStatus(0);

@@ -1,4 +1,4 @@
-package com.wusuowei.auth.common;
+package com.wusuowei.auth.security;
 
 import com.wusuowei.ucenter.model.po.SysUser;
 import org.springframework.security.core.Authentication;

@@ -80,14 +80,14 @@
                     title="您确定批量删除这些数据吗？"
                     @confirm="delBatch"
             >
-                <el-button type="danger" plain slot="reference">删除 <i class="el-icon-remove-outline"></i></el-button>
+                <el-button size="small" icon="el-icon-delete" type="danger" plain slot="reference">删除</el-button>
             </el-popconfirm>
         </div>
 
-        <el-table ref="tables" border stripe :header-cell-style="{background:'#eee',color:'#000000'}" v-loading="loading" :data="tableData"
+        <el-table ref="tables" border stripe v-loading="loading" :data="tableData"
                   @selection-change="handleSelectionChange">
             <el-table-column type="selection" width="50" align="center"/>
-            <el-table-column label="日志编号" align="center" prop="operId"/>
+            <el-table-column label="日志编号" align="center" prop="id"/>
             <el-table-column label="系统模块" align="center" prop="title" :show-overflow-tooltip="true"/>
             <el-table-column label="操作类型" align="center" prop="businessType">
                 <template slot-scope="scope">
@@ -119,7 +119,7 @@
                     <span>{{ scope.row.costTime }}毫秒</span>
                 </template>
             </el-table-column>
-            <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+            <el-table-column fixed="right" label="操作" align="center" class-name="small-padding fixed-width">
                 <template slot-scope="scope">
                     <el-button
                             size="mini"
@@ -185,7 +185,7 @@
                 </el-row>
             </el-form>
             <div slot="footer" class="dialog-footer">
-                <el-button @click="open = false">关 闭</el-button>
+                <el-button size="small" @click="open = false">关 闭</el-button>
             </div>
         </el-dialog>
 
@@ -193,7 +193,7 @@
 </template>
 
 <script>
-    import * as operlogApi from '@/api/system/operlog'
+    import * as operlogApi from '@/api/system/log/operlog'
 
     export default {
         name: "Role",
@@ -213,25 +213,7 @@
                     pageSize: 5,
                 },
                 form: {},
-                menuDialogVis: false,
                 multipleSelection: [],
-                menuData: [],
-                props: {
-                    label: 'name',
-                },
-                expends: [],
-                checks: [],
-                roleId: 0,
-                roleFlag: '',
-                ids: [],
-                rules: {
-                    name: [
-                        {required: true, message: '请输入角色名称', trigger: 'blur'},
-                    ],
-                    roleKey: [
-                        {required: true, message: '请输入昵称', trigger: 'blur'},
-                    ],
-                }
             }
         },
         methods: {
@@ -280,11 +262,11 @@
                 this.load()
             },
             handleSizeChange(pageSize) {
-                this.pageSize = pageSize
+                this.pagequery.pageSize = pageSize
                 this.load()
             },
             handleCurrentChange(pageNum) {
-                this.pageNum = pageNum
+                this.pagequery.pageNum = pageNum
                 this.load()
             },
             //获取时间区间方法
@@ -314,7 +296,5 @@
 
 
 <style>
-    .headerBg {
-        background: #eee !important;
-    }
+
 </style>

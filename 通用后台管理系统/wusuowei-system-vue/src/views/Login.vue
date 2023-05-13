@@ -8,11 +8,11 @@
                 <el-tab-pane label="密码登录" name="first">
                     <div v-show="showLoginType===1">
                         <el-form-item prop="username">
-                            <el-input prefix-icon="el-icon-sysUser" type="text" placeholder=" 请输入用户名"
+                            <el-input prefix-icon="el-icon-user" type="text" placeholder=" 请输入用户名"
                                       v-model="form.username"/>
                         </el-form-item>
                         <el-form-item prop="password">
-                            <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码"
+                            <el-input prefix-icon="el-icon-lock" type="password" placeholder=" 请输入密码" show-password
                                       v-model=" form.password"/>
                         </el-form-item>
                         <div style="display: flex">
@@ -48,9 +48,6 @@
                 </el-tab-pane>
                 <el-tab-pane label="免密码登录" name="second">
                     <div v-show="showLoginType===2">
-                        <!--                        <el-form-item prop="username">-->
-                        <!--                            <el-input prefix-icon="el-icon-sysUser" type="text" placeholder=" 请输入邮箱" v-model="form.username"/>-->
-                        <!--                        </el-form-item>-->
                         <el-form-item prop="email">
                             <el-autocomplete prefix-icon="el-icon-message" style="width: 100%"
                                              v-model="form.email"
@@ -111,7 +108,7 @@
         name: "Login",
         data() {
             return {
-                sysUser: {
+                user: {
                     username: "",
                     password: ""
                 },
@@ -133,7 +130,7 @@
                     username: '',
                     grant_type: 'password',
                     client_secret: '112233',
-                    client_id: 'client'
+                    client_id: 'client',
                 },
                 //请求后端的表单数据
                 form: {
@@ -166,24 +163,20 @@
                     }
                 });
             },
-            //登录方法
             login() {
                 this.usernamejson.username = JSON.stringify(this.form)
-                getToken(this.usernamejson).then(res => {
-                    this.$Loading.close()
-                    if (res) {
-                        localStorage.setItem("token",res.access_token)
-                        localStorage.setItem("refresh_token",res.refresh_token)
-                        login().then(res=>{
-                            localStorage.setItem("user",JSON.stringify(res.data.user))
-                            localStorage.setItem("menus",JSON.stringify(res.data.menus))
-                            this.$router.replace("/home")
-                            this.$message.success("登录成功")
-                        })
+                getToken(this.usernamejson).then(res=>{
+                    localStorage.setItem("token",res.access_token)
+                    localStorage.setItem("refresh_token",res.refresh_token)
+                    login().then(res=>{
+                        localStorage.setItem("user",JSON.stringify(res.data.user))
+                        localStorage.setItem("menus",JSON.stringify(res.data.menus))
+                        this.$router.replace("/home")
+                        this.$message.success("登录成功")
+                        this.$Loading.close()
                         if (this.checked) {
                             Cookies.set("username", this.form.username, {expires: 30})//设置30天
                             Cookies.set("password", encrypt(this.form.password), {expires: 30})
-                            localStorage.setItem("token",res.data.token)
                             // Cookies.set("token", res.access_token, {expires: 30});//设置30天
                         } else {
                             // 否则移除
@@ -191,14 +184,14 @@
                             Cookies.remove("password")
                             //Cookies.set("token", res.access_token, {expires: 1});//设置30天
                         }
-
-                    }
-                }).catch(res => {
+                    })
+                }).catch(err => {
                     this.$Loading.close()
                     this.form.checkcode = ''
                     this.form.checkcodekey = ''
                     this.getCheckCode()
                 })
+
             },
             //获取邮箱验证码
             getEmailCode() {

@@ -1,10 +1,11 @@
 package com.wusuowei.auth.config;
 
-import com.wusuowei.auth.common.JwtTokenEnhancer;
-import com.wusuowei.auth.exception.MyWebResponseExceptionTranslator;
+import com.wusuowei.auth.security.JwtTokenEnhancer;
+import com.wusuowei.auth.security.exception.MyWebResponseExceptionTranslator;
 import com.wusuowei.auth.service.impl.SecurityUserServiceImpl;
+import com.wusuowei.common.config.WuSuoWeiConfig;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -28,12 +29,13 @@ import java.util.List;
  * @date 2023/03/31 00:23
  * @version 1.0.0
  */
+@RefreshScope
 @Configuration
 @EnableAuthorizationServer//开启授权服务器
 public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdapter {
 
-    @Value("${jwt.expire}")
-    private Integer EXPIRE;
+    @Autowired
+    private WuSuoWeiConfig wuSuoWeiConfig;
     @Autowired
     private PasswordEncoder passwordEncoder;
     @Autowired
@@ -85,11 +87,11 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
                 //.redirectUris("http://www.baidu.com") // 回调地址
                 .redirectUris("http://localhost:8080/login") //回调地址 重定向去你请求前被拦截的地址
                 .scopes("all")// 作用域
-                .accessTokenValiditySeconds(EXPIRE)//设置accessToken失效时间为60秒
-              //  .refreshTokenValiditySeconds(1000)//刷新令牌的失效时间
+                .accessTokenValiditySeconds(wuSuoWeiConfig.getExpire())//设置accessToken失效时间为60秒
+                .refreshTokenValiditySeconds(wuSuoWeiConfig.getRefreshTokenexpire())//刷新令牌的失效时间
                 .autoApprove(true)//自动授权
                 // 资源的id
-                .resourceIds("ssodemo")
+                .resourceIds("wusuowei")
                 // 授权类型：授权码
                 .authorizedGrantTypes("authorization_code", "password", "implicit","client_credentials","refresh_token")
         ;

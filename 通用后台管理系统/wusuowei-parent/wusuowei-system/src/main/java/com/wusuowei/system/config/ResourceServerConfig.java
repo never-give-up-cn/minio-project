@@ -19,7 +19,7 @@ import org.springframework.security.oauth2.provider.token.TokenStore;
 public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
 
     //配置当前资源服务器的ID
-    private static final String RESOURCE_ID = "ssodemo";
+    private static final String RESOURCE_ID = "wusuowei";
 
 
     @Autowired

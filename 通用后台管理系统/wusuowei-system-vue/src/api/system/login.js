@@ -1,16 +1,15 @@
 import request from "@/utils/request";
 import qs from "qs";
 
-//登录
-export const login = (data)=>{
+//登录(只有这种方式，securityoauth默认可以接收到参数)
+export const login = () => {
     return request({
         url: "/auth/login",
-        method: "post",
-       data
+        method: "post"
     })
 }
 
-//获取token
+// //获取token
 export const getToken = usernamejson => {
     localStorage.clear()
     return request({
@@ -29,15 +28,15 @@ export const getUser = () => {
 /*获取图片验证码*/
 export const getCheckCodeSubmit = () => {
     return request({
-        method:"post",
+        method: "post",
         //url:"http://localhost:4000/checkcode/pic"
-        url:"/checkcode/pic"
+        url: "/checkcode/pic"
     });
 }
 
 /*获取邮箱验证码*/
 export const getEmailCodeSubmit = (emailReceiver) => {
-    return request.get("/checkcode/email/sendEmail/"+emailReceiver)
+    return request.get("/checkcode/email/sendEmail/" + emailReceiver)
 }
 
 /*退出*/

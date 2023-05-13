@@ -1,12 +1,12 @@
 package com.wusuowei.ucenter.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.wusuowei.ucenter.mapper.SysUserMapper;
 import com.wusuowei.ucenter.mapper.SysUserRoleMapper;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.model.po.SysUserRole;
+import com.wusuowei.ucenter.model.vo.PageUserVo;
 import com.wusuowei.ucenter.model.vo.UserPasswordVo;
 import com.wusuowei.ucenter.service.ISysUserService;
 import lombok.extern.slf4j.Slf4j;
@@ -49,10 +49,10 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         return sysUser;
     }
 
-    @Override
-    public Page<SysUser> findPage(Page<SysUser> page, String username, String email, String address) {
-        return sysUserMapper.findPage(page, username, email, address);
-    }
+//    @Override
+//    public Page<ComUser> findPage(Page<ComUser> page, String username, String email, String address) {
+//        return sysUserMapper.findPage(page, username, email, address);
+//    }
 
     @Override
     public void updatePassword(UserPasswordVo userPasswordVo) {
@@ -60,6 +60,11 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         if (update < 1) {
             throw new RuntimeException("密码错误");
         }
+    }
+
+    @Override
+    public List<SysUser> findPage(PageUserVo pagequery) {
+        return sysUserMapper.findPage(pagequery);
     }
 
 }

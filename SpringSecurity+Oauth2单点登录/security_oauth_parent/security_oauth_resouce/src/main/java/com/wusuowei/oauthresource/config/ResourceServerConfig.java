@@ -18,7 +18,7 @@ import org.springframework.security.oauth2.provider.token.TokenStore;
 public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
 
     //配置当前资源服务器的ID
-    private static final String RESOURCE_ID = "ssodemo";
+    private static final String RESOURCE_ID = "product-server";
 
 
     @Autowired
@@ -27,10 +27,10 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
     @Override
     public void configure(ResourceServerSecurityConfigurer resources) {
         // 配置当前资源服务器的ID, 会在认证服务器验证(客户端表的resources配置了就可以访问这个服务)
-        resources.resourceId(RESOURCE_ID)
+        resources.resourceId(RESOURCE_ID);
                 //TODO 可以把配置文件的security配置整个去掉，也要把启动类的@EnableOAuth2Sso注解去掉，不然会报错
                 // 在本地配置一个TokenConfig，跟认证服务器一样的类，进行本地token校验
-                .tokenStore(tokenStore);
+              //  .tokenStore(tokenStore);
     }
 
     @Override

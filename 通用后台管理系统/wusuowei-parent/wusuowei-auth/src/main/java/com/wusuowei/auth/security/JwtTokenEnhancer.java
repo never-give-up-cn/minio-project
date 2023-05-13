@@ -1,4 +1,4 @@
-package com.wusuowei.auth.common;
+package com.wusuowei.auth.security;
 
 import com.alibaba.fastjson.JSON;
 import com.wusuowei.ucenter.model.po.SysUser;

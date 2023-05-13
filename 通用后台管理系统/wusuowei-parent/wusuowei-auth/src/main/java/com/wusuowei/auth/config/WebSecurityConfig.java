@@ -44,10 +44,12 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-        http.requestMatchers().antMatchers(HttpMethod.OPTIONS, "/auth/oauth/**");//放行/oauth/**的预检请求，不然有跨域问题;
+        http.requestMatchers().antMatchers(HttpMethod.OPTIONS, "/oauth/**");//放行/oauth/**的预检请求，不然有跨域问题;
+
     // session禁用配置
         http.sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS) ; // 无状态
+
         // 处理异常
 //        http.exceptionHandling()
 //                .accessDeniedHandler(new MyAccessDeniedHandler())

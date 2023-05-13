@@ -38,35 +38,34 @@
                     <el-button icon="el-icon-refresh" size="mini" @click="reset">重置</el-button>
                 </el-form-item>
             </el-form>
-            <el-input style="width: 200px" placeholder="请输入名称" suffix-icon="el-icon-search"
-                      v-model="pagequery.username"></el-input>
-            <el-input style="width: 200px" placeholder="请输入邮箱" suffix-icon="el-icon-message"
-                      class="ml-5" v-model="pagequery.email"></el-input>
-            <el-input style="width: 200px" placeholder="请输入地址" suffix-icon="el-icon-position"
-                      class="ml-5" v-model="pagequery.address"></el-input>
-            <el-button class="ml-5" type="primary" @click="load">搜索</el-button>
-            <el-button class="ml-5" type="info" @click="reset">重置</el-button>
         </div>
         <div style="margin: 10px 0">
-            <el-button type="primary" @click="handleAdd">新增 <i class="el-icon-circle-plus-outline"></i></el-button>
-            <el-popconfirm class="ml-5"
-                           confirm-button-text='确定'
-                           cancel-button-text='我再想想'
-                           icon="el-icon-info"
-                           icon-color="red"
-                           title="您确定批量删除这些数据吗？"
-                           @confirm="delBatch"
+            <el-button
+                    type="primary"
+                    plain
+                    icon="el-icon-plus"
+                    size="small"
+                    @click="handleAdd"
+            >新增</el-button>
+            <el-popconfirm
+                    class="ml-5"
+                    confirm-button-text='确定'
+                    cancel-button-text='我再想想'
+                    icon="el-icon-info"
+                    icon-color="red"
+                    title="您确定批量删除这些数据吗？"
+                    @confirm="delBatch"
             >
-                <el-button type="danger" slot="reference">批量删除 <i class="el-icon-remove-outline"></i></el-button>
+                <el-button size="small" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>
             </el-popconfirm>
         </div>
 
         <el-table v-loading="loading" @selection-change="handleSelectionChange" :data="tableData" border stripe
-                  :header-cell-style="{background:'#eee',color:'#000000'}">
+                  >
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column prop="id" label="用户编号" width="80"></el-table-column>
-            <el-table-column prop="username" label="用户名" width="100"></el-table-column>
-            <el-table-column prop="nickname" label="用户昵称" width="120"></el-table-column>
+            <el-table-column prop="username" label="用户名" width="100" :show-overflow-tooltip="true"></el-table-column>
+            <el-table-column prop="nickname" label="用户昵称" width="120" :show-overflow-tooltip="true"></el-table-column>
             <el-table-column prop="role"
                              label="角色"
                              width="240">
@@ -79,11 +78,11 @@
                     </div>
                 </template>
             </el-table-column>
-            <el-table-column prop="email" width="160" label="邮箱"></el-table-column>
-            <el-table-column prop="phonenumber" width="120" label="电话"></el-table-column>
+            <el-table-column prop="email" width="160" label="邮箱" :show-overflow-tooltip="true"></el-table-column>
+            <el-table-column prop="phonenumber" width="120" label="电话" :show-overflow-tooltip="true"></el-table-column>
 <!--            <el-table-column prop="address" label="地址"></el-table-column>-->
             <el-table-column prop="createTime" label="创建时间"></el-table-column>
-            <el-table-column label="操作" width="200" align="center">
+            <el-table-column fixed="right" label="操作" width="200" align="center">
                 <template slot-scope="scope">
                     <el-button
                             size="mini"
@@ -150,8 +149,8 @@
                 </el-form-item>
             </el-form>
             <div slot="footer" class="dialog-footer">
-                <el-button @click="dialogFormVisible = false">取 消</el-button>
-                <el-button type="primary" @click="save">确 定</el-button>
+                <el-button size="small" @click="dialogFormVisible = false">取 消</el-button>
+                <el-button size="small" type="primary" @click="save">确 定</el-button>
             </div>
         </el-dialog>
 
@@ -167,6 +166,7 @@
         props: {},
         data() {
             return {
+                dateRange:'',
                 // 遮罩层
                 loading: true,
                 roleid: [],
@@ -250,6 +250,7 @@
                 })
             },
             reset() {
+                this.dateRange=''
                 this.pagequery = {
                     pageNum: 1,
                     pageSize: 5,
@@ -260,12 +261,10 @@
                 this.load()
             },
             handleSizeChange(pageSize) {
-                console.log(pageSize)
                 this.pagequery.pageSize = pageSize
                 this.load()
             },
             handleCurrentChange(pageNum) {
-                console.log(pageNum)
                 this.pagequery.pageNum = pageNum
                 this.load()
             },

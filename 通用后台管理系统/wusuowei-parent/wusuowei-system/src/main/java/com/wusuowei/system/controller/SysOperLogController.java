@@ -22,7 +22,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("operLog")
+@RequestMapping("/log/operLog")
 public class SysOperLogController {
 
     @Autowired
@@ -41,7 +41,7 @@ public class SysOperLogController {
 
         LambdaQueryWrapper<SysOperLog> queryWrapper = new LambdaQueryWrapper<>();
 
-        queryWrapper.orderByAsc(SysOperLog::getOperId);
+        queryWrapper.orderByAsc(SysOperLog::getId);
         //系统模块
         queryWrapper.like(StringUtils.isNotBlank(pagequery.getTitle()),SysOperLog::getTitle,pagequery.getTitle());
         //操作人员

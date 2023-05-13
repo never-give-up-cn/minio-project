@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  */
 @Slf4j
 @Configuration
-@MapperScan("com.wusuowei.ucenter.mapper")
+@MapperScan({"com.wusuowei.ucenter.mapper", "com.wusuowei.auth.mapper"})
 public class MybatisPlusConfig implements MetaObjectHandler {
     /**
      * 新的分页插件

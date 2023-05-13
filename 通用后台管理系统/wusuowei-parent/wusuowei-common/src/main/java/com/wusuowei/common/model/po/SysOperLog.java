@@ -23,8 +23,8 @@ public class SysOperLog implements Serializable {
     private static final long serialVersionUID = 1L;
 
     //@ApiModelProperty(value = "日志主键")
-    @TableId(value = "oper_id", type = IdType.AUTO)
-    private Long operId;
+    @TableId(value = "id", type = IdType.AUTO)
+    private Long id;
 
     //@ApiModelProperty(value = "模块标题")
     @TableField("title")

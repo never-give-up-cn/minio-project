@@ -46,8 +46,13 @@
             </el-form>
         </div>
         <div style="margin: 10px 0">
-            <el-button type="primary" @click="showUploadDialog" plain class="ml-5">点击上传 <i class="el-icon-top"></i>
-            </el-button>
+            <el-button
+                    type="primary"
+                    plain
+                    icon="el-icon-top"
+                    size="small"
+                    @click="showUploadDialog"
+            >点击上传</el-button>
             <el-popconfirm
                     class="ml-5"
                     confirm-button-text='确定'
@@ -57,15 +62,15 @@
                     title="您确定批量删除这些数据吗？"
                     @confirm="delBatch"
             >
-                <el-button type="danger" slot="reference" plain>批量删除 <i class="el-icon-remove-outline"></i></el-button>
+                <el-button icon="el-icon-delete" size="small" type="danger" slot="reference" plain>批量删除</el-button>
             </el-popconfirm>
         </div>
         <el-table :data="tableData" border stripe v-loading="loading"
-                  @selection-change="handleSelectionChange" :header-cell-style="{background:'#eee',color:'#000000'}">
+                  @selection-change="handleSelectionChange">
 
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column prop="id" label="ID" width="80"></el-table-column>
-            <el-table-column prop="fileName" width="250" label="文件名称"></el-table-column>
+            <el-table-column prop="fileName" width="250" label="文件名称" :show-overflow-tooltip="true"></el-table-column>
             <el-table-column prop="fileType" label="文件类型">
                 <template slot-scope="scope">
                     {{ scope.row.fileName | transformType }}
@@ -76,7 +81,7 @@
                     {{ scope.row.fileSize | transformByte }}
                 </template>
             </el-table-column>
-            <el-table-column prop="nickName" label="上传用户">
+            <el-table-column prop="nickName" label="上传用户" :show-overflow-tooltip="true">
             </el-table-column>
             <el-table-column prop="createTime" label="上传时间"></el-table-column>
             <el-table-column width="80" label="启用">
@@ -85,7 +90,7 @@
                                @change="changeEnable(scope.row)"></el-switch>
                 </template>
             </el-table-column>
-            <el-table-column label="操作" width="200" align="center">
+            <el-table-column fixed="right" label="操作" width="200" align="center">
                 <template slot-scope="scope">
                     <el-button
                             size="mini"
@@ -226,17 +231,22 @@
                 })
             },
             reset() {
-                this.name = ""
+                this.dateRange=''
+                this.pagequery = {
+                    pageNum: 1,
+                    pageSize: 5,
+                    username: "",
+                    email: "",
+                    address: "",
+                }
                 this.load()
             },
             handleSizeChange(pageSize) {
-                console.log(pageSize)
-                this.pageSize = pageSize
+                this.pagequery.pageSize = pageSize
                 this.load()
             },
             handleCurrentChange(pageNum) {
-                console.log(pageNum)
-                this.pageNum = pageNum
+                this.pagequery.pageNum = pageNum
                 this.load()
             },
 

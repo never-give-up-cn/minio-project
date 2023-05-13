@@ -41,7 +41,13 @@
         </div>
 
         <div style="margin: 10px 0">
-            <el-button type="primary" plain @click="handleAdd">新增 <i class="el-icon-circle-plus-outline"></i></el-button>
+            <el-button
+                    type="primary"
+                    plain
+                    icon="el-icon-plus"
+                    size="small"
+                    @click="handleAdd"
+            >新增</el-button>
             <el-popconfirm
                     class="ml-5"
                     confirm-button-text='确定'
@@ -51,19 +57,19 @@
                     title="您确定批量删除这些数据吗？"
                     @confirm="delBatch"
             >
-                <el-button type="danger" plain slot="reference">批量删除 <i class="el-icon-remove-outline"></i></el-button>
+                <el-button size="small" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>
             </el-popconfirm>
         </div>
 
         <el-table :data="tableData" border stripe v-loading="loading"
-                  @selection-change="handleSelectionChange" :header-cell-style="{background:'#eee',color:'#000000'}">
+                  @selection-change="handleSelectionChange" >
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column prop="id" label="角色编号" width="80"></el-table-column>
             <el-table-column prop="name" label="名称"></el-table-column>
             <el-table-column prop="roleKey" label="权限字符"></el-table-column>
-            <el-table-column prop="description" label="描述"></el-table-column>
+            <el-table-column prop="description" label="描述" :show-overflow-tooltip="true"></el-table-column>
             <el-table-column prop="createTime" label="创建时间"></el-table-column>
-            <el-table-column label="操作" width="280" align="center">
+            <el-table-column fixed="right" label="操作" width="280" align="center">
                 <template slot-scope="scope">
                     <el-button
                             size="mini"
@@ -124,8 +130,8 @@
                 </el-form-item>
             </el-form>
             <div slot="footer" class="dialog-footer">
-                <el-button @click="dialogFormVisible = false">取 消</el-button>
-                <el-button type="primary" @click="save">确 定</el-button>
+                <el-button size="small" @click="dialogFormVisible = false">取 消</el-button>
+                <el-button size="small" type="primary" @click="save">确 定</el-button>
             </div>
         </el-dialog>
 
@@ -143,8 +149,8 @@
          </span>
             </el-tree>
             <div slot="footer" class="dialog-footer">
-                <el-button @click="menuDialogVis = false">取 消</el-button>
-                <el-button type="primary" @click="saveRoleMenu">确 定</el-button>
+                <el-button size="small" @click="menuDialogVis = false">取 消</el-button>
+                <el-button size="small" type="primary" @click="saveRoleMenu">确 定</el-button>
             </div>
         </el-dialog>
     </div>
@@ -223,7 +229,7 @@
             },
             saveRoleMenu() {
                 saveRoleAndMenu(this.roleId,this.$refs.tree.getCheckedKeys()).then(res => {
-                    let localRoleId = JSON.parse(localStorage.getItem("sysUser")).role.map(k => k.id);
+                    let localRoleId = JSON.parse(localStorage.getItem("user")).role.map(k => k.id);
                     if (res.code === 200) {
                         this.$message.success("绑定成功")
                         this.menuDialogVis = false
@@ -283,17 +289,23 @@
                 })
             },
             reset() {
-                this.name = ""
+                this.dateRange=''
+                this.pagequery = {
+                    pageNum: 1,
+                    pageSize: 5,
+                    username: "",
+                    email: "",
+                    address: "",
+                }
                 this.load()
             },
             handleSizeChange(pageSize) {
                 console.log(pageSize)
-                this.pageSize = pageSize
+                this.pagequery.pageSize = pageSize
                 this.load()
             },
             handleCurrentChange(pageNum) {
-                console.log(pageNum)
-                this.pageNum = pageNum
+                this.pagequery.pageNum = pageNum
                 this.load()
             },
             selectMenu(role) {
@@ -345,7 +357,5 @@
 
 
 <style>
-    .headerBg {
-        background: #eee !important;
-    }
+
 </style>

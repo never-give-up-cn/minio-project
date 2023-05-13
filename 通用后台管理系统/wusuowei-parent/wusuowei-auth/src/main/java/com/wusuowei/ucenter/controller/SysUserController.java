@@ -2,9 +2,9 @@ package com.wusuowei.ucenter.controller;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.model.po.SysUserRole;
+import com.wusuowei.ucenter.model.vo.PageUserVo;
 import com.wusuowei.ucenter.model.vo.UserPasswordVo;
 import com.wusuowei.ucenter.service.ISysRoleService;
 import com.wusuowei.ucenter.service.ISysUserRoleService;
@@ -17,9 +17,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.DigestUtils;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -35,29 +35,19 @@ import java.util.stream.Collectors;
 public class SysUserController {
     @Autowired
     private ISysUserService userService;
-
     @Autowired
     private ISysUserRoleService userRoleService;
-
     @Autowired
     private ISysRoleService roleService;
 
     @PreAuthorize("hasAnyRole('admin','vip')")
     @GetMapping("/page")
-    public Map<String, Object> findPage(@RequestParam Integer pageNum,
-                                        @RequestParam Integer pageSize,
-                                        @RequestParam(required = false) String username,
-                                        @RequestParam(required = false) String email,
-                                        @RequestParam(required = false) String address) {
-
-        Page<SysUser> page = userService.findPage(new Page<>(pageNum, pageSize), username, email, address);
-        List<SysUser> records = page.getRecords();
-        List<SysUser> collect = records.stream().map(item -> {
-            item.setRole(roleService.getRoles(String.valueOf(item.getId())));
-            return item;
-        }).collect(Collectors.toList());
-        page.setRecords(collect);
-        return R.ok().setData(page);
+    public Map<String, Object> findPage(PageUserVo pagequery) {
+        List<SysUser> page = userService.findPage(pagequery);
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("records",page);
+        map.put("total",page.size());
+        return R.ok().setData(map);
     }
 
     /**
