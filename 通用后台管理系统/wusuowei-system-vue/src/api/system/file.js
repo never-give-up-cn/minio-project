@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 import qs from "qs";
-let BASE_URL = 'system'
+const BASE_URL = 'system'
 
 // 更新文件
 export function updateFile(data) {

@@ -46,3 +46,11 @@ html,body{
     color: #515a6e;
     font-weight: bold;
 }
+
+.link-type{
+    text-decoration: none;
+    color: #337ab7;
+}
+.link-type:hover {
+    color: rgb(32, 160, 255);
+}

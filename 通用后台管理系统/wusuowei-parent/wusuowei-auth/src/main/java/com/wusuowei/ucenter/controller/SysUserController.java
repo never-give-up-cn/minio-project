@@ -1,6 +1,7 @@
 package com.wusuowei.ucenter.controller;
 
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.model.po.SysUserRole;
@@ -43,10 +44,11 @@ public class SysUserController {
     @PreAuthorize("hasAnyRole('admin','vip')")
     @GetMapping("/page")
     public Map<String, Object> findPage(PageUserVo pagequery) {
-        List<SysUser> page = userService.findPage(pagequery);
+        List<SysUser> all = userService.findPage(pagequery);
+        List<SysUser> users = CollectionUtil.sub(all, (pagequery.getPageNum() - 1) * pagequery.getPageSize(), pagequery.getPageNum() * pagequery.getPageSize());
         HashMap<String, Object> map = new HashMap<>();
-        map.put("records",page);
-        map.put("total",page.size());
+        map.put("records",users);
+        map.put("total",all.size());
         return R.ok().setData(map);
     }
 
@@ -82,26 +84,26 @@ public class SysUserController {
         return R.ok();
     }
 
-    @PreAuthorize("hasRole('admin')")
-    @DeleteMapping("/{id}")
-    public R delete(@PathVariable Integer id) {
-        userService.removeById(id);
-        userRoleService.remove(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId,id));
-        return R.ok();
-    }
+//    @PreAuthorize("hasRole('admin')")
+//    @DeleteMapping("/{userIds}")
+//    public R delete(@PathVariable Integer id) {
+//        userService.removeById(id);
+//        userRoleService.remove(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId,id));
+//        return R.ok();
+//    }
 
     /**
      * @description 批量删除
-     * @param ids
+     * @param userIds
      * @return {@link R }
      * @author LGY
      * @date 2023/03/24 21:10
      */
     @PreAuthorize("hasRole('admin')")
-    @DeleteMapping("/del/batch")
-    public R deleteBatch(@RequestBody List<Integer> ids) {
-        userService.removeBatchByIds(ids);
-        userRoleService.remove(new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getUserId,ids));
+    @DeleteMapping("/{userIds}")
+    public R deleteBatch(@PathVariable List<String> userIds) {
+        userService.removeBatchByIds(userIds);
+        userRoleService.remove(new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getUserId,userIds));
         return R.ok();
     }
 

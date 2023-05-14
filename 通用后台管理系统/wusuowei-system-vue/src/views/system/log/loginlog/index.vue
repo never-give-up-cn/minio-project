@@ -65,7 +65,7 @@
                     title="您确定批量删除这些数据吗？"
                     @confirm="delBatch"
             >
-                <el-button size="small" icon="el-icon-delete" type="danger" plain slot="reference">删除</el-button>
+                <el-button style="margin: 0 5px" size="mini" icon="el-icon-delete" type="danger" plain slot="reference">删除</el-button>
             </el-popconfirm>
         </div>
 

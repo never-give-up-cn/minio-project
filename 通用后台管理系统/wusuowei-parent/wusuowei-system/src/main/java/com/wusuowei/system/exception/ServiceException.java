@@ -15,7 +15,10 @@ public class ServiceException extends RuntimeException {
         super(msg);
         this.code = code;
     }
-
+    public ServiceException(String msg) {
+        super(msg);
+        this.code = 500;
+    }
     public ServiceException(RespEnum respEnum){
         super(respEnum.getMessage());
         this.code = respEnum.getCode();

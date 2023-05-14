@@ -44,7 +44,7 @@
                     type="primary"
                     plain
                     icon="el-icon-plus"
-                    size="small"
+                    size="mini"
                     @click="handleAdd"
             >新增</el-button>
             <el-popconfirm
@@ -54,9 +54,9 @@
                     icon="el-icon-info"
                     icon-color="red"
                     title="您确定批量删除这些数据吗？"
-                    @confirm="delBatch"
+                    @confirm="handleDelete"
             >
-                <el-button size="small" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>
+                <el-button  style="margin: 0 5px" size="mini" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>
             </el-popconfirm>
         </div>
 
@@ -87,23 +87,20 @@
                     <el-button
                             size="mini"
                             type="text"
-                            icon="el-icon-edit"
                             @click="handleEdit(scope.row)"
-                            slot="reference">编辑
+                            slot="reference"><i class="el-icon-edit"></i>编辑
                     </el-button>
                     <el-popconfirm
-                            class="ml-10"
                             confirm-button-text='确定'
                             cancel-button-text='我再想想'
                             icon="el-icon-info"
                             icon-color="red"
                             title="您确定删除吗？"
-                            @confirm="del(scope.row.id)"
+                            @confirm="handleDelete(scope.row)"
                     >
-                        <el-button size="mini"
+                        <el-button style="margin: 0 10px" size="mini"
                                    type="text"
-                                   icon="el-icon-delete"
-                                   slot="reference">删除
+                                   slot="reference"><i class="el-icon-delete"></i>删除
                         </el-button>
                     </el-popconfirm>
                 </template>
@@ -126,7 +123,7 @@
                     <el-input v-model="form.username" autocomplete="off"></el-input>
                 </el-form-item>
                 <el-form-item prop="roleid" label="角色">
-                    <el-select v-model="roleid" multiple placeholder="请选择角色">
+                    <el-select v-model="form.roleid" multiple placeholder="请选择角色">
                         <el-option
                                 v-for="item in roles"
                                 :key="item.id"
@@ -169,13 +166,13 @@
                 dateRange:'',
                 // 遮罩层
                 loading: true,
-                roleid: [],
                 dialogFormVisible: false,//新增的对话框
-                multipleSelection: [],//批量删除传递id
+                multipleSelection: [],
                 form: {},//新增的表单
                 roles: [],//角色
                 tableData: [],//表格数据
                 total: 0,
+                ids:[],//删除传递id
                 pagequery: {  //分页查询条件
                     pageNum: 1,
                     pageSize: 5,
@@ -221,6 +218,22 @@
                     this.loading = false
                 })
 
+            },
+            /** 删除按钮操作 */
+            handleDelete(row) {
+                const userIds =  row?.id || this.ids;
+                if(userIds.length<=0){
+                    this.$message.warning("请选择删除的用户")
+                    return
+                }
+                delUserById(userIds).then(res => {
+                    if (res.code===200) {
+                        this.$message.success("删除成功")
+                        this.load();
+                    } else {
+                        this.$message.error(res.msg)
+                    }
+                })
             },
             del(id) {
                 delUserById(id).then(res => {
@@ -268,8 +281,8 @@
                 this.pagequery.pageNum = pageNum
                 this.load()
             },
-            handleSelectionChange(val) {
-                this.multipleSelection = val;
+            handleSelectionChange(selection) {
+                this.ids = selection.map(item => item.id)
             },
             save() {
                 //单个删除
@@ -294,12 +307,11 @@
             handleAdd() {
                 this.dialogFormVisible = true
                 this.form = {}
-                this.roleid = []
             },
             //新增
             handleEdit(row) {
                 this.form = row
-                this.roleid = row.role.map(k => k.id)
+                this.form.roleid = row.role.map(k => k.id)
                 this.dialogFormVisible = true
             },
             /** 搜索按钮操作 */

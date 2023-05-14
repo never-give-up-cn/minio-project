@@ -29,9 +29,9 @@ public class SysOperLogController {
     private ISysOperLogService sysOperLogService;
 
 
-    @DeleteMapping("/del/batch")
-    public R deleteBatch(@RequestBody List<Integer> ids) {
-        sysOperLogService.removeByIds(ids);
+    @DeleteMapping("/{operlogIds}")
+    public R deleteBatch(@PathVariable List<String> operlogIds) {
+        sysOperLogService.removeByIds(operlogIds);
         return R.ok();
     }
 

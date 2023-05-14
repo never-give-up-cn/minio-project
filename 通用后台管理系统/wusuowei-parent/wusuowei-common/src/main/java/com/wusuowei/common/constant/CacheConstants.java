@@ -23,4 +23,8 @@ public class CacheConstants
     public static final String REFRESH_TOKEN_KEY = "refresh_token";
 
 
+    /**
+     * 字典管理 cache key
+     */
+    public static final String SYS_DICT_KEY = "sys_dict:";
 }

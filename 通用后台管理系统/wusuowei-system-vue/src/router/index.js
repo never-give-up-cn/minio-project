@@ -61,7 +61,8 @@ function inWhiteList(toPath) {
 const manageRoute = {
     path: '/', name: 'Manage', component: () => import('../views/Manage.vue'), redirect: "/home", children: [
         {path: 'person', name: '个人信息', component: () => import('../views/Person.vue')},
-        {path: 'password', name: '修改密码', component: () => import('../views/Password.vue')}
+        {path: 'password', name: '修改密码', component: () => import('../views/Password.vue')},
+        {path: '/dict-data', name: 'Dict-data', component: () => import("@/views/system/dict/data.vue"), children: [{path: 'index/:dictId(\\d+)', component: () => import('@/views/system/dict/data'), name: '字典详情',}]},
     ]
 }
 export const setRoutes = () => {

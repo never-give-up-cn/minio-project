@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 import qs from "qs";
 
-let BASE_URL = 'auth'
+const BASE_URL = 'auth'
 
 // 新增或更新角色
 export function saveRole(data) {

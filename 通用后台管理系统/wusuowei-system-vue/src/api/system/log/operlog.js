@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 import qs from "qs";
 
-let BASE_URL = 'system/log'
+const BASE_URL = 'system/log'
 
 // 新增或更新角色
 export function saveOperlog(data) {

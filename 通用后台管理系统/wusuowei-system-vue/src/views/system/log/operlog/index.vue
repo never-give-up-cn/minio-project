@@ -78,9 +78,9 @@
                     icon="el-icon-info"
                     icon-color="red"
                     title="您确定批量删除这些数据吗？"
-                    @confirm="delBatch"
+                    @confirm="handleDelete"
             >
-                <el-button size="small" icon="el-icon-delete" type="danger" plain slot="reference">删除</el-button>
+                <el-button style="margin: 0 5px" size="mini" icon="el-icon-delete" type="danger" plain slot="reference">批量删除</el-button>
             </el-popconfirm>
         </div>
 
@@ -194,6 +194,7 @@
 
 <script>
     import * as operlogApi from '@/api/system/log/operlog'
+    import {delOperlogById} from "@/api/system/log/operlog";
 
     export default {
         name: "Role",
@@ -213,7 +214,7 @@
                     pageSize: 5,
                 },
                 form: {},
-                multipleSelection: [],
+                ids:[],
             }
         },
         methods: {
@@ -225,33 +226,29 @@
                     this.loading = false;
                 })
             },
+            /** 删除按钮操作 */
+            handleDelete(row) {
+                const operlogIds =  row?.id || this.ids;
+                if(operlogIds.length<=0){
+                    this.$message.warning("请选择删除的日志")
+                    return
+                }
+                delOperlogById(operlogIds).then(res => {
+                    if (res.code===200) {
+                        this.$message.success("删除成功")
+                        this.load();
+                    } else {
+                        this.$message.error(res.msg)
+                    }
+                })
+            },
             /** 详细按钮操作 */
             handleView(row) {
                 this.open = true;
                 this.form = row;
             },
-            handleSelectionChange(val) {
-                console.log("@",val)
-                this.multipleSelection = val
-            },
-            delBatch() {
-                let ids = this.multipleSelection.map(v => v.operId)  // [{}, {}, {}] => [1,2,3]
-                if (ids.length === 0) {
-                    this.$message.warning("请选择删除的操作日志")
-                    return
-                }
-                operlogApi.delOperlogsByIds(ids).then(res => {
-                    if (res.code === 200) {
-                        this.$message.success("批量删除成功")
-                        this.load()
-                    } else {
-                        if (res.msg !== '') {
-                            this.$message.error(res.msg)
-                        } else {
-                            this.$message.error("删除失败")
-                        }
-                    }
-                })
+            handleSelectionChange(selection) {
+                this.ids = selection.map(item => item.id)
             },
             reset() {
                 this.pagequery = {  //分页查询条件

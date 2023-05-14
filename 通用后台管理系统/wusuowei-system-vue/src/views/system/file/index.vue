@@ -50,7 +50,7 @@
                     type="primary"
                     plain
                     icon="el-icon-top"
-                    size="small"
+                    size="mini"
                     @click="showUploadDialog"
             >点击上传</el-button>
             <el-popconfirm
@@ -62,7 +62,7 @@
                     title="您确定批量删除这些数据吗？"
                     @confirm="delBatch"
             >
-                <el-button icon="el-icon-delete" size="small" type="danger" slot="reference" plain>批量删除</el-button>
+                <el-button style="margin: 0 5px" icon="el-icon-delete" size="mini" type="danger" slot="reference" plain>批量删除</el-button>
             </el-popconfirm>
         </div>
         <el-table :data="tableData" border stripe v-loading="loading"
@@ -95,19 +95,17 @@
                     <el-button
                             size="mini"
                             type="text"
-                            icon="el-icon-view"
                             @click="lookonline(scope.row.url)"
-                            slot="reference">预览
+                            slot="reference"><i class="el-icon-view"></i>预览
                     </el-button>
                     <el-button
                             size="mini"
                             type="text"
-                            icon="el-icon-download"
+
                             @click="download(scope.row.url,scope.row.fileType)"
-                            slot="reference">下载
+                            slot="reference"><i class="el-icon-download"></i>下载
                     </el-button>
                     <el-popconfirm
-                            class="ml-10"
                             confirm-button-text='确定'
                             cancel-button-text='我再想想'
                             icon="el-icon-info"
@@ -115,10 +113,9 @@
                             title="您确定删除吗？"
                             @confirm="del(scope.row)"
                     >
-                        <el-button size="mini"
+                        <el-button style="margin: 0 10px" size="mini"
                                    type="text"
-                                   icon="el-icon-delete"
-                                   slot="reference">删除
+                                   slot="reference"><i class="el-icon-delete"></i>删除
                         </el-button>
                     </el-popconfirm>
                 </template>

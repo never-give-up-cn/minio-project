@@ -1,11 +1,11 @@
 import request from '@/utils/request'
 import qs from "qs";
-let BASE_URL = 'auth'
+const BASE_URL = 'auth/user'
 
 // 新增或更新用户
 export function saveUser(data) {
     return request({
-        url: `${BASE_URL}/user`,
+        url: `${BASE_URL}`,
         method: 'post',
         data
     })
@@ -14,7 +14,7 @@ export function saveUser(data) {
 // 获取用户分页
 export function getUsersPage(data) {
     return request({
-        url: `${BASE_URL}/user/page?`+qs.stringify(data),
+        url: `${BASE_URL}/page?`+qs.stringify(data),
         method: 'get',
     })
 };
@@ -22,7 +22,7 @@ export function getUsersPage(data) {
 // 根据用户id删除用户
 export function delUserById(data){
     return request({
-        url: `${BASE_URL}/user/`+data,
+        url: `${BASE_URL}/`+data,
         method: 'delete',
     })
 }
@@ -30,7 +30,7 @@ export function delUserById(data){
 // 批量删除用户
 export function delUsersByIds(data){
     return request({
-        url: `${BASE_URL}/user/del/batch`,
+        url: `${BASE_URL}/del/batch`,
         method: 'delete',
         data
     })
@@ -38,7 +38,7 @@ export function delUsersByIds(data){
 // 根据用户名返回用户
 export function getUserByName(data){
     return request({
-        url: `${BASE_URL}/user/username/${data}`,
+        url: `${BASE_URL}/username/${data}`,
         method: 'get',
     })
 }
@@ -46,7 +46,7 @@ export function getUserByName(data){
 // 修改密码
 export function editPassword(data){
     return request({
-        url: `${BASE_URL}/user/password/`,
+        url: `${BASE_URL}/password/`,
         method: 'post',
         data
     })

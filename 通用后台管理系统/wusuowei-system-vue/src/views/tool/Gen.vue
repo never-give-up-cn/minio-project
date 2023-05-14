@@ -110,31 +110,31 @@
                 <template slot-scope="scope">
                     <el-button
                             type="text"
-                            size="small"
+                            size="mini"
                             icon="el-icon-view"
                             @click="handlePreview(scope.row)"
                     >预览</el-button>
                     <el-button
                             type="text"
-                            size="small"
+                            size="mini"
                             icon="el-icon-edit"
                             @click="handleEditTable(scope.row)"
                     >编辑</el-button>
                     <el-button
                             type="text"
-                            size="small"
+                            size="mini"
                             icon="el-icon-delete"
                             @click="handleDelete(scope.row)"
                     >删除</el-button>
                     <el-button
                             type="text"
-                            size="small"
+                            size="mini"
                             icon="el-icon-refresh"
                             @click="handleSynchDb(scope.row)"
                     >同步</el-button>
                     <el-button
                             type="text"
-                            size="small"
+                            size="mini"
                             icon="el-icon-download"
                             @click="handleGenTable(scope.row)"
                     >生成代码</el-button>

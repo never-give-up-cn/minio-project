@@ -3,7 +3,7 @@ import Vuex from 'vuex'
 import router  from "@/router";
 import request from "@/utils/request";
 import ElementUI from "element-ui";
-
+import dict from './modules/dict'
 import tagsView from './modules/tags-view'
 Vue.use(Vuex)
 
@@ -15,6 +15,7 @@ export default new Vuex.Store({
     routes:JSON.parse(localStorage.getItem("menus"))
   },
   getters: {
+    dict: state => state.dict.dict,
   },
   mutations: {
     changeAvatarUrl() {
@@ -41,6 +42,7 @@ export default new Vuex.Store({
   actions: {
   },
   modules: {
-    tagsView
+    tagsView,
+    dict,
   }
 })

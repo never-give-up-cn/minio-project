@@ -24,7 +24,7 @@
                     type="primary"
                     plain
                     icon="el-icon-plus"
-                    size="small"
+                    size="mini"
                     @click="handleAdd(null)"
             >新增</el-button>
             <el-popconfirm
@@ -36,7 +36,7 @@
                     title="您确定批量删除这些数据吗？"
                     @confirm="delBatch"
             >
-                <el-button size="small" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>
+                <el-button  style="margin: 0 5px" size="mini" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>
             </el-popconfirm>
         </div>
 
@@ -59,20 +59,17 @@
                     <el-button
                             size="mini"
                             type="text"
-                            icon="el-icon-plus"
                             v-if="!scope.row.path"
                             @click="handleAdd(scope.row.id)"
-                            slot="reference">新增子菜单
+                            slot="reference"><i class="el-icon-plus"></i>新增子菜单
                     </el-button>
                     <el-button
                             size="mini"
                             type="text"
-                            icon="el-icon-edit"
                             @click="handleEdit(scope.row)"
-                            slot="reference">编辑
+                            slot="reference"><i class="el-icon-edit"></i>编辑
                     </el-button>
                     <el-popconfirm
-                            class="ml-10"
                             confirm-button-text='确定'
                             cancel-button-text='我再想想'
                             icon="el-icon-info"
@@ -80,10 +77,9 @@
                             title="您确定删除吗？"
                             @confirm="del(scope.row.id)"
                     >
-                        <el-button size="mini"
+                        <el-button style="margin: 0 10px" size="mini"
                                    type="text"
-                                   icon="el-icon-delete"
-                                   slot="reference">删除
+                                   slot="reference"><i class="el-icon-delete"></i>删除
                         </el-button>
                     </el-popconfirm>
                 </template>

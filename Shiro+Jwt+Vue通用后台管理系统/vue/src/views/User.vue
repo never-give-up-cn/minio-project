@@ -79,7 +79,7 @@
                     <el-input v-model="form.username" autocomplete="off"></el-input>
                 </el-form-item>
                 <el-form-item prop="roleid" label="角色">
-                    <el-select v-model="roleid" multiple placeholder="请选择角色">
+                    <el-select v-model="form.roleid" multiple placeholder="请选择角色">
                         <el-option
                                 v-for="item in roles"
                                 :key="item.id"
@@ -118,7 +118,6 @@
         props: {},
         data() {
             return {
-                roleid: [],
                 dialogFormVisible: false,//新增的对话框
                 multipleSelection: [],//批量删除传递id
                 form: {},//新增的表单
@@ -178,12 +177,11 @@
             handleAdd() {
                 this.dialogFormVisible = true
                 this.form = {}
-                this.roleid = []
             },
             //编辑对话框初始化
             handleEdit(row) {
                 this.form = row
-                this.roleid = row.role.map(k => k.id)
+                this.form.roleid = row.role.map(k => k.id)
                 this.dialogFormVisible = true
             },
             //新增
