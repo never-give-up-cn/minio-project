@@ -55,7 +55,7 @@
                     icon="el-icon-info"
                     icon-color="red"
                     title="您确定批量删除这些数据吗？"
-                    @confirm="delBatch"
+                    @confirm="handleDelete"
             >
                 <el-button  style="margin: 0 5px" size="mini" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>
             </el-popconfirm>
@@ -91,7 +91,7 @@
                             icon="el-icon-info"
                             icon-color="red"
                             title="您确定删除吗？"
-                            @confirm="del(scope.row.id)"
+                            @confirm="handleDelete(scope.row)"
                     >
                         <el-button style="margin: 0 10px" size="mini"
                                    type="text"
@@ -153,9 +153,9 @@
 </template>
 
 <script>
-    import {getRolesPage,saveRole,delRoleById,delRolesByIds,saveRoleAndMenu,getMenusByRoleId} from '@/api/system/role'
+    import {getRolesPage,saveRole,delRoleById,saveRoleAndMenu,getMenusByRoleId} from '@/api/system/role'
     import {getMenus,getAllMenusId} from '@/api/system/menu'
-    import {saveUser} from "@/api/system/user";
+
     export default {
         name: "Role",
         data() {
@@ -173,6 +173,7 @@
                 form: {},
                 dialogFormVisible: false,
                 menuDialogVis: false,
+
                 multipleSelection: [],
                 menuData: [],
                 props: {
@@ -182,7 +183,8 @@
                 checks: [],
                 roleId: 0,
                 roleFlag: '',
-                ids: [],
+                menuids: [],
+                ids:[],//删除传递id
                 rules: {
                     name: [
                         {required: true, message: '请输入角色名称', trigger: 'blur'},
@@ -200,7 +202,7 @@
                     this.tableData = res.data.records
                     this.total = res.data.total
                     getAllMenusId().then(r => {
-                        this.ids = r.data
+                        this.menuids = r.data
                     })
                     this.loading = false
                 })
@@ -239,6 +241,22 @@
                     }
                 })
             },
+            /** 删除按钮操作 */
+            handleDelete(row) {
+                const roleIds =  row?.id || this.ids;
+                if(roleIds.length<=0){
+                    this.$message.warning("请选择删除的角色")
+                    return
+                }
+                delRoleById(roleIds).then(res => {
+                    if (res.code===200) {
+                        this.$message.success("删除成功")
+                        this.load();
+                    } else {
+                        this.$message.error(res.msg)
+                    }
+                })
+            },
             handleAdd() {
                 this.dialogFormVisible = true
                 this.form = {}
@@ -247,42 +265,9 @@
                 this.form = JSON.parse(JSON.stringify(row))
                 this.dialogFormVisible = true
             },
-            del(id) {
-                delRoleById(id).then(res => {
-                    if (res.code === 200) {
-                        this.$message.success("删除成功")
-                        this.load()
-                    } else {
-                        if(res.msg!==''){
-                            this.$message.error(res.msg)
-                        }else{
-                            this.$message.error("删除失败")
-                        }
-                    }
-                })
-            },
-            handleSelectionChange(val) {
-                console.log(val)
-                this.multipleSelection = val
-            },
-            delBatch() {
-                let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
-                if(ids.length===0){
-                    this.$message.warning("请选择删除的角色")
-                    return
-                }
-                delRolesByIds(ids).then(res => {
-                    if (res.code === 200) {
-                        this.$message.success("批量删除成功")
-                        this.load()
-                    } else {
-                        if(res.msg!==''){
-                            this.$message.error(res.msg)
-                        }else{
-                            this.$message.error("删除失败")
-                        }
-                    }
-                })
+
+            handleSelectionChange(selection) {
+                this.ids = selection.map(item => item.id)
             },
             reset() {
                 this.dateRange=''
@@ -321,7 +306,7 @@
                     this.checks = res.data
                     this.$nextTick(() => {
                         setTimeout(() => {
-                            this.ids.forEach(id => {
+                            this.menuids.forEach(id => {
                                 // 可能会报错：Uncaught (in promise) TypeError: Cannot read properties of undefined (reading 'setChecked')
                                 //把选中父节点后默认全选的子节点取消选中
                                 if(this.checks.indexOf(id)<0)

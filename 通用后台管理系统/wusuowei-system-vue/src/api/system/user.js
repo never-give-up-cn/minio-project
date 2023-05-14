@@ -27,14 +27,6 @@ export function delUserById(data){
     })
 }
 
-// 批量删除用户
-export function delUsersByIds(data){
-    return request({
-        url: `${BASE_URL}/del/batch`,
-        method: 'delete',
-        data
-    })
-}
 // 根据用户名返回用户
 export function getUserByName(data){
     return request({

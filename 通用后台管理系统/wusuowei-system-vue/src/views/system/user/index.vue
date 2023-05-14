@@ -155,7 +155,7 @@
 </template>
 
 <script>
-    import {getUsersPage, saveUser, delUserById, delUsersByIds} from '@/api/system/user'
+    import {getUsersPage, saveUser, delUserById} from '@/api/system/user'
     import {getAllRoles} from '@/api/system/role'
 
     export default {
@@ -167,7 +167,6 @@
                 // 遮罩层
                 loading: true,
                 dialogFormVisible: false,//新增的对话框
-                multipleSelection: [],
                 form: {},//新增的表单
                 roles: [],//角色
                 tableData: [],//表格数据
@@ -232,33 +231,6 @@
                         this.load();
                     } else {
                         this.$message.error(res.msg)
-                    }
-                })
-            },
-            del(id) {
-                delUserById(id).then(res => {
-                    console.log(res)
-                    if (res) {
-                        this.$message.success("删除成功")
-                        this.load()
-                    } else {
-                        this.$message.error("删除失败")
-                    }
-                })
-            },
-            //批量删除
-            delBatch() {
-                let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
-                if (ids.length === 0) {
-                    this.$message.warning("请选择删除的用户")
-                    return
-                }
-                delUsersByIds(ids).then(res => {
-                    if (res) {
-                        this.$message.success("批量删除成功")
-                        this.load()
-                    } else {
-                        this.$message.error("批量删除失败")
                     }
                 })
             },

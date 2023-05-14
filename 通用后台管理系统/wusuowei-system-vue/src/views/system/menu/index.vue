@@ -40,9 +40,10 @@
             </el-popconfirm>
         </div>
 
-        <el-table :data="tableData" border v-loading="loading"
-                  stripe row-key="id" default-expand-all @selection-change="handleSelectionChange"
-                  >
+        <el-table ref="multipleTable" :data="tableData" border v-loading="loading"
+                  @select="select"
+                  @select-all="selectAll"
+                  stripe row-key="id" default-expand-all @selection-change="handleSelectionChange" >
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column prop="name" label="名称"></el-table-column>
             <el-table-column prop="path" label="url路径"></el-table-column>
@@ -141,7 +142,7 @@
                     sortNum: 100,
                 },
                 dialogFormVisible: false,
-                multipleSelection: [],
+                ids:[],//删除传递id
                 options: [],
                 rules: {
                     name: [
@@ -164,7 +165,70 @@
         created() {
             this.load()
         },
-        methods: {
+        methods: { // 当用户手动勾选全选 Checkbox 时触发的事件
+            setChildren(children, type) {
+                // 编辑多个子层级
+                children.map(j => {
+                    this.toggleSelection(j, type)
+                    if (j.children) {
+                        this.setChildren(j.children, type)
+                    }
+                })
+            },
+            // 选中父节点时，子节点一起选中取消
+            select(selection, row) {
+                const hasSelect = selection.some(el => {
+                    return row.id === el.id
+                })
+                if (hasSelect) {
+                    if (row.children) {
+                        // 解决子组件没有被勾选到
+                        this.setChildren(row.children, true)
+                    }
+                } else {
+                    if (row.children) {
+                        this.setChildren(row.children, false)
+                    }
+                }
+            },
+            toggleSelection(row, select) {
+                if (row) {
+                    this.$nextTick(() => {
+                        this.$refs.multipleTable &&
+                        this.$refs.multipleTable.toggleRowSelection(row, select)
+                    })
+                }
+            },
+            // 选择全部
+            selectAll(selection) {
+                // tabledata第一层只要有在selection里面就是全选
+                const isSelect = selection.some(el => {
+                    const tableDataIds = this.tableData.map(j => j.id)
+                    return tableDataIds.includes(el.id)
+                })
+                // tableDate第一层只要有不在selection里面就是全不选
+                const isCancel = !this.tableData.every(el => {
+                    const selectIds = selection.map(j => j.id)
+                    return selectIds.includes(el.id)
+                })
+                if (isSelect) {
+                    selection.map(el => {
+                        if (el.children) {
+                            // 解决子组件没有被勾选到
+                            this.setChildren(el.children, true)
+                        }
+                    })
+                }
+                if (isCancel) {
+                    this.tableData.map(el => {
+                        if (el.children) {
+                            // 解决子组件没有被勾选到
+                            this.setChildren(el.children, false)
+                        }
+                    })
+                }
+            },
+
             load() {
                 this.loading = true
                 getMenus(this.pagequery.menuName).then(res => {
@@ -218,17 +282,15 @@
                     }
                 })
             },
-            handleSelectionChange(val) {
-                console.log(val)
-                this.multipleSelection = val
+            handleSelectionChange(selection) {
+                this.ids = selection.map(item => item.id)
             },
             delBatch() {
-                let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
-                if (ids.length === 0) {
+                if (this.ids.length === 0) {
                     this.$message.warning("请选择删除的菜单")
                     return
                 }
-                delMenusByIds(ids).then(res => {
+                delMenusByIds(this.ids).then(res => {
                     if (res.code === 200) {
                         this.$message.success("批量删除成功")
                         this.load()

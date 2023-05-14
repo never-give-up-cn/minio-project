@@ -70,24 +70,13 @@ public class SysRoleController {
     }
 
     @PreAuthorize("hasRole('admin')")
-    @DeleteMapping("/{id}")
-    public R delete(@PathVariable Integer id) {
-        long count = userRoleService.count(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getRoleId, id));
+    @DeleteMapping("/{roleIds}")
+    public R deleteBatch(@PathVariable List<Long> roleIds) {
+        long count = userRoleService.count(new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getRoleId, roleIds));
         if(count>0){
             return R.error("无法删除，该角色还有绑定的用户");
         }
-        roleService.removeById(id);
-        return R.ok();
-    }
-
-    @PreAuthorize("hasRole('admin')")
-    @DeleteMapping("/del/batch")
-    public R deleteBatch(@RequestBody List<Integer> ids) {
-        long count = userRoleService.count(new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getRoleId, ids));
-        if(count>0){
-            return R.error("无法删除，该角色还有绑定的用户");
-        }
-        roleService.removeByIds(ids);
+        roleService.removeByIds(roleIds);
         return R.ok();
     }
 

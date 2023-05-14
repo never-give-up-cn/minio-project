@@ -84,16 +84,8 @@ public class SysUserController {
         return R.ok();
     }
 
-//    @PreAuthorize("hasRole('admin')")
-//    @DeleteMapping("/{userIds}")
-//    public R delete(@PathVariable Integer id) {
-//        userService.removeById(id);
-//        userRoleService.remove(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId,id));
-//        return R.ok();
-//    }
-
     /**
-     * @description 批量删除
+     * @description 删除
      * @param userIds
      * @return {@link R }
      * @author LGY
