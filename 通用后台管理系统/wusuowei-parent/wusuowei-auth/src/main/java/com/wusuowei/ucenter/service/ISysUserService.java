@@ -2,9 +2,9 @@ package com.wusuowei.ucenter.service;
 
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.model.vo.PageUserVo;
 import com.wusuowei.ucenter.model.vo.UserPasswordVo;
+import com.wusuowei.ucenter.model.po.SysUser;
 
 import java.util.List;
 

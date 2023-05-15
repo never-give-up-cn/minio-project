@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.wusuowei.common.config.WuSuoWeiConfig;
 import com.wusuowei.common.constant.CacheConstants;
+import com.wusuowei.common.core.RedisCache;
 import com.wusuowei.common.model.po.ComUser;
 import com.wusuowei.common.model.po.SysLogininfor;
 import com.wusuowei.common.utils.SecurityUserUtil;
@@ -16,7 +17,7 @@ import com.wusuowei.ucenter.service.ISysUserRoleService;
 import com.wusuowei.ucenter.service.ISysUserService;
 import com.wusuowei.ucenter.utils.LoginInfoUtil;
 import com.wusuowei.ucenter.utils.R;
-import com.wusuowei.ucenter.utils.RedisUtil;
+import com.wusuowei.ucenter.utils.RSAUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.security.core.Authentication;
@@ -24,9 +25,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 @RestController
 public class SecurityUserController {
@@ -42,10 +45,9 @@ public class SecurityUserController {
     @Autowired
     private ISysUserRoleService userRoleService;
     @Autowired
-    private RedisUtil redisUtil;
-    @Autowired
     ApplicationContext applicationContext;
-
+    @Autowired
+    private RedisCache redisCache;
     @PostMapping("/login")
     public R login(@RequestHeader("Authorization") String authorization, HttpServletRequest request) throws UnsupportedEncodingException {
         HashMap<String, Object> resmap = new HashMap<>();
@@ -58,11 +60,11 @@ public class SecurityUserController {
             sysMenus = menuService.getUserMenus(comUser.getId());
             resmap.put("user", comUser);
             resmap.put("menus", sysMenus);
-            redisUtil.hset(CacheConstants.ACCESS_TOKEN_KEY, comUser.getId(), access_token, wuSuoWeiConfig.getRefreshTokenexpire());
+            redisCache.setCacheObject(CacheConstants.ACCESS_TOKEN_KEY+comUser.getId(),access_token,wuSuoWeiConfig.getExpire(), TimeUnit.SECONDS);
             SysLogininfor logininfor = LoginInfoUtil.recordSuccessLoginInfo(comUser, request, "登录成功");
-            redisUtil.hdel(CacheConstants.LOGIN_TOKEN_KEY,comUser.getId());
+            redisCache.deleteObject(CacheConstants.LOGIN_TOKEN_KEY+comUser.getId());
             logininfor.setUid(comUser.getId());
-            redisUtil.hset(CacheConstants.LOGIN_TOKEN_KEY,comUser.getId(),logininfor, wuSuoWeiConfig.getExpire()); //在线用户记录
+            redisCache.setCacheObject(CacheConstants.LOGIN_TOKEN_KEY+comUser.getId(),logininfor,wuSuoWeiConfig.getExpire(), TimeUnit.SECONDS);
         } catch (Exception e) {
             LoginInfoUtil.recordErrorLoginInfo(comUser, request, e.getMessage());
             return R.error("登录失败！");
@@ -93,9 +95,20 @@ public class SecurityUserController {
     public R logout(Authentication authentication) {
         String userJson = (String) authentication.getPrincipal();
         SysUser sysUser = JSON.parseObject(userJson, SysUser.class);
-        redisUtil.hdel(CacheConstants.ACCESS_TOKEN_KEY, sysUser.getId());
-        redisUtil.hdel(CacheConstants.LOGIN_TOKEN_KEY,sysUser.getId());
+        redisCache.deleteObject(CacheConstants.ACCESS_TOKEN_KEY+sysUser.getId());
+        redisCache.deleteObject(CacheConstants.LOGIN_TOKEN_KEY+sysUser.getId());
         return R.ok();
+    }
+
+    /**
+     * 登录前生成公钥，用于加密
+     * @return
+     * @throws Exception
+     */
+    @PostMapping("/getPublicKey")
+    public R getPublicKey(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) throws Exception{
+        String publicKey = RSAUtils.generateBase64PublicKey();
+        return  R.ok().setData(publicKey);
     }
 
     /**

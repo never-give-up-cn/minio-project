@@ -2,6 +2,7 @@ package com.wusuowei.system.service.impl;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.wusuowei.common.core.RedisCache;
 import com.wusuowei.common.model.po.ComUser;
 import com.wusuowei.common.utils.SecurityUserUtil;
 import com.wusuowei.system.mapper.SysFileMapper;
@@ -12,31 +13,31 @@ import com.wusuowei.system.model.vo.FileUploadInfo;
 import com.wusuowei.system.service.UploadService;
 import com.wusuowei.system.utils.MinioUtils;
 import com.wusuowei.system.utils.R;
-import com.wusuowei.system.utils.RedisUtil;
 import com.wusuowei.system.utils.RespEnum;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.annotation.Resource;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 @Slf4j
 @Service
 public class UploadServiceImpl implements UploadService {
 
-    @Resource
+    @Autowired
     private SysFileUserMapper sysFileUserMapper;
-    @Resource
+    @Autowired
     private SysFileMapper sysFileMapper;
-    @Resource
+    @Autowired
     private MinioUtils minioUtils;
-    @Resource
-    private RedisUtil redisUtil;
 
+    @Autowired
+    private RedisCache redisCache;
     @Value("${minio.breakpoint-time}")
     private Integer breakpointTime;
 
@@ -51,7 +52,7 @@ public class UploadServiceImpl implements UploadService {
 
         log.info("tip message: 通过 <{}> 查询redis是否存在", md5);
         // 从redis获取文件名称和id
-        FileUploadInfo fileUploadInfo = (FileUploadInfo) redisUtil.get(md5);
+        FileUploadInfo fileUploadInfo = redisCache.getCacheObject(md5);
         if (fileUploadInfo != null) {
             // 正在上传，查询上传后的分片数据
             List<Integer> chunkList = minioUtils.getChunkByFileMD5(fileUploadInfo.getFileName(), fileUploadInfo.getUploadId(), fileUploadInfo.getFileType());
@@ -82,7 +83,7 @@ public class UploadServiceImpl implements UploadService {
     @Override
     public Map<String, Object> initMultiPartUpload(FileUploadInfo fileUploadInfo) {
 
-        FileUploadInfo redisFileUploadInfo = (FileUploadInfo) redisUtil.get(fileUploadInfo.getFileMd5());
+        FileUploadInfo redisFileUploadInfo =  redisCache.getCacheObject(fileUploadInfo.getFileMd5());
         if (redisFileUploadInfo != null) {
             fileUploadInfo = redisFileUploadInfo;
         }
@@ -102,7 +103,7 @@ public class UploadServiceImpl implements UploadService {
             Map<String, Object> map = minioUtils.initMultiPartUpload(fileUploadInfo, fileUploadInfo.getFileName(), fileUploadInfo.getChunkNum(), fileUploadInfo.getContentType(), bucketName);
             String uploadId = (String) map.get("uploadId");
             fileUploadInfo.setUploadId(uploadId);
-            redisUtil.set(fileUploadInfo.getFileMd5(),fileUploadInfo,breakpointTime*60*60*24);
+            redisCache.setCacheObject(fileUploadInfo.getFileMd5(),fileUploadInfo,breakpointTime, TimeUnit.DAYS);
             return map;
         }
     }
@@ -117,7 +118,7 @@ public class UploadServiceImpl implements UploadService {
     @Override
     public String mergeMultipartUpload(FileUploadInfo fileUploadInfo) {
         log.info("tip message: 通过 <{}> 开始合并<分片上传>任务", fileUploadInfo);
-        FileUploadInfo redisFileUploadInfo = (FileUploadInfo) redisUtil.get(fileUploadInfo.getFileMd5());
+        FileUploadInfo redisFileUploadInfo =  redisCache.getCacheObject(fileUploadInfo.getFileMd5());
         if(redisFileUploadInfo!=null){
             fileUploadInfo.setFileName(redisFileUploadInfo.getFileName());
         }
@@ -127,7 +128,7 @@ public class UploadServiceImpl implements UploadService {
         if (result) {
             //存入数据库
             SysFile files = saveFileToDB(fileUploadInfo);
-            redisUtil.del(fileUploadInfo.getFileMd5());
+            redisCache.deleteObject(fileUploadInfo.getFileMd5());
             return files.getUrl();
         }
         return null;

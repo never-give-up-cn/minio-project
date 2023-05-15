@@ -5,7 +5,6 @@ import com.wusuowei.auth.mapper.SysLogininforMapper;
 import com.wusuowei.common.config.WuSuoWeiConfig;
 import com.wusuowei.common.model.po.SysLogininfor;
 import com.wusuowei.ucenter.exception.ServiceException;
-import com.wusuowei.ucenter.utils.RedisUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitHandler;
@@ -20,9 +19,6 @@ public class LoginLogConsumer {
 
     @Autowired
     private SysLogininforMapper sysLogininforMapper;
-
-    @Autowired
-    private RedisUtil redisUtil;
     @Autowired
     private WuSuoWeiConfig wuSuoWeiConfig;
 

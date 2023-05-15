@@ -3,6 +3,7 @@ package com.wusuowei.ucenter.controller;
 
 import cn.hutool.core.collection.CollectionUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.wusuowei.ucenter.utils.R;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.model.po.SysUserRole;
 import com.wusuowei.ucenter.model.vo.PageUserVo;
@@ -10,7 +11,6 @@ import com.wusuowei.ucenter.model.vo.UserPasswordVo;
 import com.wusuowei.ucenter.service.ISysRoleService;
 import com.wusuowei.ucenter.service.ISysUserRoleService;
 import com.wusuowei.ucenter.service.ISysUserService;
-import com.wusuowei.ucenter.utils.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;

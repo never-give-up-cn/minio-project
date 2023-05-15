@@ -1,10 +1,10 @@
 package com.wusuowei.checkcode.controller;
 
+import com.wusuowei.common.core.RedisCache;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.mail.MailException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.annotation.Resource;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
@@ -22,21 +21,17 @@ import java.util.concurrent.TimeUnit;
 @RequestMapping("email")
 public class EmailController {
 
-    @Resource
-    private JavaMailSender javaMailSender;
-
     @Autowired
-    private RedisTemplate redisTemplate;
-
+    private JavaMailSender javaMailSender;
     //读取yml文件中username的值并赋值给form
     @Value("${spring.mail.username}")
     private String from;
-
     @Value("${spring.mail.muban}")
     private String muban;
-
     @Value("${spring.mail.outTime}")
     private String outTime;
+    @Autowired
+    private RedisCache redisCache;
 
     @ApiOperation(value="发送邮箱", notes="生成验证信息")
     @GetMapping("/sendEmail/{emailReceiver}")
@@ -61,7 +56,7 @@ public class EmailController {
         // 发送邮件
         try {
             javaMailSender.send(message);
-            redisTemplate.opsForValue().set(emailReceiver,code,Long.valueOf(outTime), TimeUnit.MINUTES);
+            redisCache.setCacheObject(emailReceiver,code.toString(),Integer.valueOf(outTime), TimeUnit.MINUTES);
             return "发送成功";
         } catch (MailException e) {
             e.printStackTrace();

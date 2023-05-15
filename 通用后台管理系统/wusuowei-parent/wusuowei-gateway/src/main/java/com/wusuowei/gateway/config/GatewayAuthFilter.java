@@ -4,8 +4,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wusuowei.common.config.WuSuoWeiConfig;
 import com.wusuowei.common.constant.CacheConstants;
+import com.wusuowei.common.core.RedisCache;
 import com.wusuowei.gateway.utils.R;
-import com.wusuowei.gateway.utils.RedisUtil;
 import com.wusuowei.gateway.utils.RespEnum;
 import com.wusuowei.gateway.utils.SpringContextUtils;
 import lombok.extern.slf4j.Slf4j;
@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 
 /**
@@ -109,8 +110,8 @@ public class GatewayAuthFilter implements GlobalFilter {
         }
 
         //判断是否多次登录，多个浏览器的情况
-        RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
-        String accessToken = (String) redisUtil.hget(CacheConstants.ACCESS_TOKEN_KEY, uid.toString());
+        RedisCache redisCache = SpringContextUtils.getBean(RedisCache.class);
+        String accessToken = redisCache.getCacheObject(CacheConstants.ACCESS_TOKEN_KEY+uid.toString());
         if(!token.equals(accessToken)){
             return responseError(exchange, RespEnum.MULTIPLE_BROWSER_LOGINS, uid);
         }
@@ -125,7 +126,7 @@ public class GatewayAuthFilter implements GlobalFilter {
                 //生成新token
                 try {
                     newToken = getNewToken(refreshToken);
-                    redisUtil.hset(CacheConstants.ACCESS_TOKEN_KEY, String.valueOf(uid),newToken.getValue(), wuSuoWeiConfig.getRefreshTokenexpire());
+                    redisCache.setCacheObject(CacheConstants.ACCESS_TOKEN_KEY+uid,newToken.getValue(),wuSuoWeiConfig.getRefreshTokenexpire(), TimeUnit.SECONDS);
                 } catch (Exception e) {
                     return responseError(exchange, RespEnum.REFRESH_TOKEN_EXPIRATION, uid);
                 }
@@ -150,8 +151,8 @@ public class GatewayAuthFilter implements GlobalFilter {
      */
     private Mono<Void> responseError(ServerWebExchange exchange, RespEnum respEnum, String uid) {
         if(uid!=null){
-            RedisUtil redisUtil = SpringContextUtils.getBean(RedisUtil.class);
-            redisUtil.hdel(CacheConstants.LOGIN_TOKEN_KEY,uid);
+            RedisCache redisCache = SpringContextUtils.getBean(RedisCache.class);
+            redisCache.deleteObject(CacheConstants.LOGIN_TOKEN_KEY+uid);
         }
         ServerHttpResponse response = exchange.getResponse();
         // 设置响应头

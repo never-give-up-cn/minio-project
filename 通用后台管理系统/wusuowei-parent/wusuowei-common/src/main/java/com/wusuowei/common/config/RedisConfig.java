@@ -1,4 +1,4 @@
-package com.wusuowei.system.config;
+package com.wusuowei.common.config;
 
 import org.springframework.cache.annotation.CachingConfigurerSupport;
 import org.springframework.context.annotation.Bean;

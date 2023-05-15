@@ -7,9 +7,9 @@ import com.wusuowei.system.model.po.SysFile;
 import com.wusuowei.system.model.vo.PageFileVo;
 import com.wusuowei.system.service.ISysFileService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -23,7 +23,7 @@ import java.util.List;
 @Service
 public class SysFileServiceImpl extends ServiceImpl<SysFileMapper, SysFile> implements ISysFileService {
 
-    @Resource
+    @Autowired
     private SysFileMapper sysFileMapper;
 
 

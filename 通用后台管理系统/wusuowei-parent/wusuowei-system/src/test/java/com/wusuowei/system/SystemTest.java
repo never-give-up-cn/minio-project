@@ -4,15 +4,15 @@ import com.wusuowei.system.mapper.SysFileMapper;
 import com.wusuowei.system.model.po.SysFile;
 import com.wusuowei.system.model.vo.PageFileVo;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 @SpringBootTest
 public class SystemTest {
 
-    @Resource
+    @Autowired
     private SysFileMapper sysFileMapper;
 
     @Test

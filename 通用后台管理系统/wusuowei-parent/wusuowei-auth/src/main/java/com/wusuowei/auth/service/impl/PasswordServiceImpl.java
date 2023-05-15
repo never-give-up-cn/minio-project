@@ -11,6 +11,7 @@ import com.wusuowei.ucenter.mapper.SysUserMapper;
 import com.wusuowei.ucenter.model.po.SysRole;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.service.ISysRoleService;
+import com.wusuowei.ucenter.utils.RSAUtils;
 import com.wusuowei.ucenter.utils.RespEnum;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -67,7 +68,8 @@ public class PasswordServiceImpl implements AuthService {
         //比对密码
         String passwordDB = sysUser.getPassword();//正确的密码(加密后)
         String passwordInput = authParamsVo.getPassword();//输入的密码
-        boolean matches = passwordEncoder.matches(passwordInput, passwordDB);
+        String passwordEncrypt = RSAUtils.decryptBase64(passwordInput);//对加密的密码解密
+        boolean matches = passwordEncoder.matches(passwordEncrypt, passwordDB);
         if(!matches){
             throw new RuntimeException("账号或密码错误");
         }

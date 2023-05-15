@@ -1,19 +1,18 @@
 package com.wusuowei.system.controller;
 
 
+import com.wusuowei.common.core.RedisCache;
 import com.wusuowei.system.model.vo.FileUploadInfo;
 import com.wusuowei.system.service.UploadService;
 import com.wusuowei.system.utils.MinioUtils;
 import com.wusuowei.system.utils.R;
-import com.wusuowei.system.utils.RedisUtil;
 import com.wusuowei.system.utils.RespEnum;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import javax.annotation.Resource;
 
 /**
  * minio上传流程
@@ -33,13 +32,11 @@ import javax.annotation.Resource;
 @RequestMapping("upload")
 public class FileMinioController {
 
-    @Resource
+    @Autowired
     private UploadService uploadService;
-
-    @Resource
-    private RedisUtil redisUtil;
-
-    @Resource
+    @Autowired
+    private RedisCache redisCache;
+    @Autowired
     private MinioUtils minioUtils;
 
     /**
@@ -54,7 +51,7 @@ public class FileMinioController {
         if (StringUtils.isBlank(fileMD5)) {
             return R.error();
         }
-        FileUploadInfo fileUploadInfo = (FileUploadInfo) redisUtil.get(fileMD5);
+        FileUploadInfo fileUploadInfo = redisCache.getCacheObject(fileMD5);
         if (fileUploadInfo != null) {
             // 查询上传后的分片数据
             fileUploadInfo.setChunkUploadedList(minioUtils.getChunkByFileMD5(fileUploadInfo.getFileName(), fileUploadInfo.getUploadId(), fileUploadInfo.getFileType()));

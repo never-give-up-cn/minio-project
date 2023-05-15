@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.wusuowei.ucenter.mapper.SysDictMapper;
 import com.wusuowei.ucenter.model.po.SysDict;
 import com.wusuowei.ucenter.model.po.SysMenu;
-import com.wusuowei.ucenter.service.ISysMenuService;
 import com.wusuowei.ucenter.utils.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +27,7 @@ import java.util.stream.Collectors;
 @RequestMapping("/menu")
 public class SysMenuController {
     @Autowired
-    private ISysMenuService ISysMenuService;
+    private com.wusuowei.ucenter.service.ISysMenuService ISysMenuService;
 
     @Autowired
     private SysDictMapper sysDictMapper;

@@ -46,3 +46,11 @@ export const logout = () => {
         url: "/auth/logout"
     })
 }
+export const getPublicKey =()=>{
+    return request({
+        method: "post",
+        url: "/auth/getPublicKey"
+    })
+}
+
+

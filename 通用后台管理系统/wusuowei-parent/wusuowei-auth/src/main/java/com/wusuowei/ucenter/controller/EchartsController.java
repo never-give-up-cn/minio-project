@@ -4,12 +4,12 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.date.Quarter;
 import com.wusuowei.common.constant.CacheConstants;
+import com.wusuowei.common.core.RedisCache;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.service.ISysMenuService;
 import com.wusuowei.ucenter.service.ISysRoleService;
 import com.wusuowei.ucenter.service.ISysUserService;
 import com.wusuowei.ucenter.utils.R;
-import com.wusuowei.ucenter.utils.RedisUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -31,15 +31,12 @@ public class EchartsController {
 
     @Autowired
     private ISysUserService userService;
-    
     @Autowired
     private ISysRoleService roleService;
-    
     @Autowired
     private ISysMenuService ISysMenuService;
-
     @Autowired
-    private RedisUtil redisUtil;
+    private RedisCache redisCache;
 
     @GetMapping("/members")
     public R members() {
@@ -80,7 +77,7 @@ public class EchartsController {
         long utotal = userService.count();
         long rtotal = roleService.count();
         long mtotal = ISysMenuService.count();
-        long ototal = redisUtil.hGetMapSize(CacheConstants.ACCESS_TOKEN_KEY);
+        long ototal = redisCache.keys(CacheConstants.ACCESS_TOKEN_KEY+"*").size();
         HashMap<String, Long> map = new HashMap<>();
         map.put("utotal",utotal);
         map.put("rtotal",rtotal);

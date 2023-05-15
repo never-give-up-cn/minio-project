@@ -67,7 +67,8 @@
                                           v-model="form.checkcode"
                                           style="width: 220px"></el-input>
                                 <el-button style="float: right" :disabled="disabled" @click="getEmailCode">{{
-                                        valiBtn }}
+                                        valiBtn
+                                    }}
                                 </el-button>
                             </el-form-item>
                             <!--                            <el-link id="emailcode" ref="emailLink"-->
@@ -99,15 +100,17 @@
 </template>
 
 <script>
-    import load from '@/utils/loading.js';
-    import {login,getCheckCodeSubmit,getEmailCodeSubmit,getToken} from '@/api/system/login'
+    import {login, getCheckCodeSubmit, getEmailCodeSubmit, getToken,getPublicKey} from '@/api/system/login'
     import Cookies from 'js-cookie'
     import {encrypt, decrypt} from "@/utils/jsencrypt";
+    import JSEncrypt  from '@/utils/jsencryptmin.js'
+
 
     export default {
         name: "Login",
         data() {
             return {
+                publicKey:'',
                 user: {
                     username: "",
                     password: ""
@@ -121,7 +124,7 @@
                     ],
                     //checkcode: [{required: true, message: '验证码不可为空', trigger: 'blur'}],
                     email: [
-                        { required: true, message: '邮箱不能为空', trigger: 'blur' },
+                        {required: true, message: '邮箱不能为空', trigger: 'blur'},
                         {pattern: /^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/, message: '请输入正确的邮箱'}
                     ]
                 },
@@ -164,13 +167,18 @@
                 });
             },
             login() {
-                this.usernamejson.username = JSON.stringify(this.form)
-                getToken(this.usernamejson).then(res=>{
-                    localStorage.setItem("token",res.access_token)
-                    localStorage.setItem("refresh_token",res.refresh_token)
-                    login().then(res=>{
-                        localStorage.setItem("user",JSON.stringify(res.data.user))
-                        localStorage.setItem("menus",JSON.stringify(res.data.menus))
+                var data = JSON.parse(JSON.stringify(this.form))
+                var RSAencrypt = new JSEncrypt();
+                RSAencrypt.setPublicKey(this.publicKey);
+                data.password = RSAencrypt.encrypt(data.password) //开始加密
+                console.log("@",data.password)
+                this.usernamejson.username = JSON.stringify(data)
+                getToken(this.usernamejson).then(res => {
+                    localStorage.setItem("token", res.access_token)
+                    localStorage.setItem("refresh_token", res.refresh_token)
+                    login().then(res => {
+                        localStorage.setItem("user", JSON.stringify(res.data.user))
+                        localStorage.setItem("menus", JSON.stringify(res.data.menus))
                         this.$router.replace("/home")
                         this.$message.success("登录成功")
                         this.$Loading.close()
@@ -230,7 +238,6 @@
                 //   } else {
                 //        this.$message.warning("请求太频繁")
                 //    }
-
             },
             //验证码倒数60秒
             tackBtn() {
@@ -291,6 +298,17 @@
                     return (item.value.toLowerCase().indexOf(queryString.toLowerCase()) === 0);
                 };
             },
+            init(){
+                if(Cookies.get("publicKey")){
+                    this.publicKey = Cookies.get("publicKey")
+                    return
+                }
+                getPublicKey().then(res => {
+                    this.publicKey = res.data //公钥信息
+                    console.log("@@",res)
+                    Cookies.set("publicKey", res.data, { "expires": 30 })
+                });
+            }
         },
         created() {
             //第三方登录，用户点击登录后，跳转到登录页，登录页面对路由进行判断，然后进行登录获取token
@@ -302,8 +320,10 @@
                 this.flag = false
             } else {
                 this.getCheckCode();
+                this.init()
                 this.flag = true
             }
+
         },
     }
 </script>

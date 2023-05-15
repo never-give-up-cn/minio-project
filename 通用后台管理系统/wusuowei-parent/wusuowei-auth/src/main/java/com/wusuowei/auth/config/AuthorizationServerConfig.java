@@ -1,8 +1,8 @@
 package com.wusuowei.auth.config;
 
-import com.wusuowei.auth.security.JwtTokenEnhancer;
 import com.wusuowei.auth.security.exception.MyWebResponseExceptionTranslator;
 import com.wusuowei.auth.service.impl.SecurityUserServiceImpl;
+import com.wusuowei.auth.security.JwtTokenEnhancer;
 import com.wusuowei.common.config.WuSuoWeiConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.context.config.annotation.RefreshScope;

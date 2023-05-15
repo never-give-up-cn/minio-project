@@ -11,10 +11,10 @@ import com.wusuowei.system.service.ISysFileService;
 import com.wusuowei.system.utils.MinioUtils;
 import com.wusuowei.system.utils.R;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -32,11 +32,11 @@ import java.util.stream.Collectors;
 @RequestMapping("file")
 public class SysFileController {
 
-    @Resource
+    @Autowired
     private SysFileMapper fileMapper;
-    @Resource
+    @Autowired
     private MinioUtils minioUtils;
-    @Resource
+    @Autowired
     private ISysFileService sysFileService;
 
 

@@ -23,7 +23,7 @@
         <spring-cloud-alibaba.version>2.2.6.RELEASE</spring-cloud-alibaba.version>
         <spring-boot.version>2.3.7.RELEASE</spring-boot.version>
         <org.projectlombok.version>1.18.26</org.projectlombok.version>
-        <fastjson.version>2.0.25</fastjson.version>
+        <fastjson.version>2.0.31</fastjson.version>
         <mysql-connector-java.version>8.0.30</mysql-connector-java.version>
         <mybatis-plus-boot-starter.version>3.5.2</mybatis-plus-boot-starter.version>
         <knife4j.version>3.0.3</knife4j.version>
