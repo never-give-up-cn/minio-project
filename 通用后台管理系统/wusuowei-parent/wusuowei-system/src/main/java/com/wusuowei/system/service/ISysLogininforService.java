@@ -1,8 +1,10 @@
 package com.wusuowei.system.service;
 
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.wusuowei.common.model.po.SysLogininfor;
+import com.wusuowei.system.model.po.SysLoginLog;
+import com.wusuowei.system.model.vo.PageLogininforVo;
 
 /**
  * <p>
@@ -12,6 +14,10 @@ import com.wusuowei.common.model.po.SysLogininfor;
  * @author LGY
  * @since 2023-05-08
  */
-public interface ISysLogininforService extends IService<SysLogininfor> {
+public interface ISysLogininforService extends IService<SysLoginLog> {
+
+    int deleteAll();
+
+    Page<SysLoginLog> findPage(PageLogininforVo pagequery);
 
 }

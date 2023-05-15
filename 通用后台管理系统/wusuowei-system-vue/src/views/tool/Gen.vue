@@ -288,7 +288,7 @@
             },
             /** 复制代码成功 */
             clipboardSuccess() {
-                this.$modal.msgSuccess("复制成功");
+                this.$message.success("复制成功");
             },
             // 多选框选中数据
             handleSelectionChange(selection) {
@@ -307,11 +307,11 @@
             /** 删除按钮操作 */
             handleDelete(row) {
                 const tableIds = row.tableId || this.ids;
-                this.$modal.confirm('是否确认删除表编号为"' + tableIds + '"的数据项？').then(function() {
+                this.$confirm('是否确认删除表编号为"' + tableIds + '"的数据项？').then(function() {
                     return delTable(tableIds);
                 }).then(() => {
                     this.getList();
-                    this.$modal.msgSuccess("删除成功");
+                    this.$message.success("删除成功");
                 }).catch(() => {});
             }
         }

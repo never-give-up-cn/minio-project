@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.wusuowei.common.mapper.SysOperLogMapper">
+<mapper namespace="com.wusuowei.system.mapper.SysOperLogMapper">
 
     <!-- 通用查询映射结果 -->
-    <resultMap id="BaseResultMap" type="com.wusuowei.common.model.po.SysOperLog">
+    <resultMap id="BaseResultMap" type="com.wusuowei.system.model.po.SysOperLog">
         <id column="id" property="id" />
         <result column="title" property="title" />
         <result column="business_type" property="businessType" />
@@ -28,4 +28,7 @@
         oper_id, title, business_type, method, request_method, operator_type, oper_name, dept_name, oper_url, oper_ip, oper_location, oper_param, json_result, status, error_msg, oper_time, cost_time
     </sql>
 
+    <delete id="deleteAll">
+        delete from sys_oper_log
+    </delete>
 </mapper>

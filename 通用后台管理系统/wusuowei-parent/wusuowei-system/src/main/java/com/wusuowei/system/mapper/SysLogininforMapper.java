@@ -1,7 +1,8 @@
 package com.wusuowei.system.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.wusuowei.common.model.po.SysLogininfor;
+import com.wusuowei.system.model.po.SysLoginLog;
+
 
 /**
  * <p>
@@ -10,6 +11,7 @@ import com.wusuowei.common.model.po.SysLogininfor;
  *
  * @author LGY
  */
-public interface SysLogininforMapper extends BaseMapper<SysLogininfor> {
+public interface SysLogininforMapper extends BaseMapper<SysLoginLog> {
 
+    int deleteAll();
 }

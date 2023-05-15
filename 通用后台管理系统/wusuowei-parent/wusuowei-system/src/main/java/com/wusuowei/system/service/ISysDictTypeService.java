@@ -1,9 +1,11 @@
 package com.wusuowei.system.service;
 
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.wusuowei.system.model.po.SysDictData;
 import com.wusuowei.system.model.po.SysDictType;
+import com.wusuowei.system.model.vo.PageDictVo;
 
 import java.util.List;
 
@@ -92,4 +94,7 @@ public interface ISysDictTypeService extends IService<SysDictType>
      * @return 结果
      */
     public boolean checkDictTypeUnique(SysDictType dictType);
+
+    Page<SysDictType> findPage(PageDictVo pagequery);
+
 }

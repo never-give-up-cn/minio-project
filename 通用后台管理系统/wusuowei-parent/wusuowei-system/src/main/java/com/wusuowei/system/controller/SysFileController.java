@@ -49,13 +49,15 @@ public class SysFileController {
         return R.ok().setData(map);
     }
 
-    @Log(title = "文件模块",businessType = BusinessTypeEnum.UPDATE)
+    @PreAuthorize("hasAnyRole('admin','vip')")
+    @Log(title = "文件管理",businessType = BusinessTypeEnum.UPDATE)
     @PostMapping("/update")
     public R update(@RequestBody SysFile files) {
         return R.ok().setData(fileMapper.updateById(files));
     }
 
     @PreAuthorize("hasRole('admin')")
+    @Log(title = "文件管理",businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping()
     public R delete(@RequestBody FileUploadInfo fileUploadInfo) {
         try {
@@ -68,6 +70,7 @@ public class SysFileController {
     }
 
     @PreAuthorize("hasRole('admin')")
+    @Log(title = "文件管理",businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/del/batch")
     public R deleteBatch(@RequestBody List<FileUploadInfo> fileUploadInfos) {
         // select * from sys_file where id in (id,id,id...)

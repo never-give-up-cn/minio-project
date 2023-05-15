@@ -9,38 +9,51 @@ public enum BusinessTypeEnum {
     /**
      * 其它
      */
-    OTHER(0,"其它"),
+    OTHER,
 
     /**
      * 新增
      */
-    INSERT(1,"新增"),
+    INSERT,
 
     /**
      * 修改
      */
-    UPDATE(2,"修改"),
+    UPDATE,
 
     /**
      * 删除
      */
-    DELETE(3,"删除");
+    DELETE,
 
-    private Integer code;
+    /**
+     * 授权
+     */
+    GRANT,
 
-    private String message;
+    /**
+     * 导出
+     */
+    EXPORT,
 
-    BusinessTypeEnum(Integer code, String message) {
-        this.code = code;
-        this.message = message;
-    }
+    /**
+     * 导入
+     */
+    IMPORT,
 
-    public Integer getCode() {
-        return code;
-    }
+    /**
+     * 强退
+     */
+    FORCE,
 
-    public String getMessage() {
-        return message;
-    }
+    /**
+     * 生成代码
+     */
+    GENCODE,
+
+    /**
+     * 清空数据
+     */
+    CLEAN,
 }
 

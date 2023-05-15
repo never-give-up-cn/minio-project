@@ -5,7 +5,7 @@ const BASE_URL = 'system/dict/data'
 // 查询字典数据列表
 export function listData(query) {
   return request({
-    url: `${BASE_URL}/list`,
+    url: `${BASE_URL}/page`,
     method: 'get',
     params: query
   })

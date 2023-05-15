@@ -27,7 +27,7 @@ public class SysUserRole implements Serializable {
 
 
     @TableField("role_id")
-    private String roleId;
+    private Integer roleId;
 
     @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;

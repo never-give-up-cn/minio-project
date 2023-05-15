@@ -1,4 +1,4 @@
-package com.wusuowei.common.model.po;
+package com.wusuowei.system.model.po;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;

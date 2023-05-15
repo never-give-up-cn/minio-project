@@ -82,6 +82,16 @@
             >
                 <el-button style="margin: 0 5px" size="mini" icon="el-icon-delete" type="danger" plain slot="reference">批量删除</el-button>
             </el-popconfirm>
+            <el-popconfirm
+                    confirm-button-text='确定'
+                    cancel-button-text='我再想想'
+                    icon="el-icon-info"
+                    icon-color="red"
+                    title="您确定清空数据吗？"
+                    @confirm="handleDeleteAll"
+            >
+                <el-button style="margin: 0 5px" size="mini" icon="el-icon-delete" type="danger" plain slot="reference">清空</el-button>
+            </el-popconfirm>
         </div>
 
         <el-table ref="tables" border stripe v-loading="loading" :data="tableData"
@@ -195,6 +205,7 @@
 <script>
     import * as operlogApi from '@/api/system/log/operlog'
     import {delOperlogById} from "@/api/system/log/operlog";
+    import * as loginlogAPI from "@/api/system/log/logininfo";
 
     export default {
         name: "Role",
@@ -242,6 +253,12 @@
                     }
                 })
             },
+            handleDeleteAll(){
+                operlogApi.delAllOperlog().then(res=>{
+                    this.load()
+                    this.$message.success("清空"+res.data+"条操作日志")
+                })
+            },
             /** 详细按钮操作 */
             handleView(row) {
                 this.open = true;
@@ -287,7 +304,6 @@
         created() {
             this.load()
         },
-
     }
 </script>
 

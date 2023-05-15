@@ -2,15 +2,29 @@ import request from '@/utils/request'
 import qs from "qs";
 const BASE_URL = 'auth/user'
 
-// 新增或更新用户
-export function saveUser(data) {
+// 新增
+export function addUser(data) {
     return request({
         url: `${BASE_URL}`,
         method: 'post',
         data
     })
 };
-
+// 修改字典类型
+export function updateUser(data) {
+    return request({
+        url: `${BASE_URL}`,
+        method: 'put',
+        data: data
+    })
+}
+// 查询用户数据详细
+export function getUser(userId) {
+    return request({
+        url: `${BASE_URL}/` + userId,
+        method: 'get'
+    })
+}
 // 获取用户分页
 export function getUsersPage(data) {
     return request({

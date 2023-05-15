@@ -4,10 +4,10 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.wusuowei.ucenter.mapper.SysUserMapper;
 import com.wusuowei.ucenter.mapper.SysUserRoleMapper;
-import com.wusuowei.ucenter.model.vo.PageUserVo;
-import com.wusuowei.ucenter.model.vo.UserPasswordVo;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.model.po.SysUserRole;
+import com.wusuowei.ucenter.model.vo.PageUserVo;
+import com.wusuowei.ucenter.model.vo.UserPasswordVo;
 import com.wusuowei.ucenter.service.ISysUserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,7 +42,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         LambdaQueryWrapper<SysUserRole> wrapper2 = new LambdaQueryWrapper<>();
         SysUser sysUser = sysUserMapper.selectOne(wrapper.eq(SysUser::getUsername, username).eq(SysUser::getPassword, md5Password));
         if(sysUser !=null){
-            List<String> rids = sysUserRoleMapper.selectList(wrapper2.eq(SysUserRole::getUserId, sysUser.getId())).stream()
+            List<Integer> rids = sysUserRoleMapper.selectList(wrapper2.eq(SysUserRole::getUserId, sysUser.getId())).stream()
                     .map(SysUserRole::getRoleId).collect(Collectors.toList());
             sysUser.setRole(roleService.getRoles(String.valueOf(sysUser.getId())));
         }

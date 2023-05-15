@@ -3,14 +3,15 @@ package com.wusuowei.ucenter.controller;
 
 import cn.hutool.core.collection.CollectionUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.wusuowei.ucenter.utils.R;
+import com.wusuowei.common.annotation.Log;
+import com.wusuowei.common.constant.BusinessTypeEnum;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.model.po.SysUserRole;
 import com.wusuowei.ucenter.model.vo.PageUserVo;
 import com.wusuowei.ucenter.model.vo.UserPasswordVo;
-import com.wusuowei.ucenter.service.ISysRoleService;
 import com.wusuowei.ucenter.service.ISysUserRoleService;
 import com.wusuowei.ucenter.service.ISysUserService;
+import com.wusuowei.ucenter.utils.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -38,8 +40,6 @@ public class SysUserController {
     private ISysUserService userService;
     @Autowired
     private ISysUserRoleService userRoleService;
-    @Autowired
-    private ISysRoleService roleService;
 
     @PreAuthorize("hasAnyRole('admin','vip')")
     @GetMapping("/page")
@@ -53,35 +53,64 @@ public class SysUserController {
     }
 
     /**
-     * @description 新增和修改
-     * @param sysUser 使用者
-     * @return {@link R }
-     * @author LGY
-     * @date 2023/03/24 21:10
+     * 查询用户数据详细
      */
-    //@Log(title = "用户模块",businessType = BusinessTypeEnum.INSERT)
+    @GetMapping(value = "/{userId}")
+    public R getInfo(@PathVariable String userId)
+    {
+        SysUser sysUser = userService.getById(userId);
+        LambdaQueryWrapper<SysUserRole> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(SysUserRole::getUserId,userId);
+        List<Integer> roleIds = userRoleService.list(wrapper).stream().map(SysUserRole::getRoleId).collect(Collectors.toList());
+        sysUser.setRoleid(roleIds);
+        return R.ok().setData(sysUser);
+    }
+
     @PreAuthorize("hasAnyRole('admin','vip')")
+    @Log(title = "用户管理", businessType = BusinessTypeEnum.INSERT)
     @Transactional
     @PostMapping
-    public R save(@RequestBody SysUser sysUser) {
+    public R add(@RequestBody SysUser sysUser) {
         // 新增或者更新
         //设置默认密码
         sysUser.setPassword(DigestUtils.md5DigestAsHex("123".getBytes()));
-        userService.saveOrUpdate(sysUser);
+        userService.save(sysUser);
         SysUserRole sysUserRole = new SysUserRole();
 
-        sysUserRole.setUserId(String.valueOf(sysUser.getId()));
+        sysUserRole.setUserId(sysUser.getId());
 
         if(sysUser.getRoleid()!=null){
             //把原来的关系删了
             userRoleService.remove(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, sysUserRole.getUserId()));
             //在进行添加
             for (Integer roleid : sysUser.getRoleid()) {
-                sysUserRole.setRoleId(String.valueOf(roleid));
+                sysUserRole.setRoleId(roleid);
                 userRoleService.save(sysUserRole);
             }
         }
         return R.ok();
+    }
+    /**
+     * 修改保存字典类型
+     */
+    // @PreAuthorize("@ss.hasPermi('system:dict:edit')")
+    @PreAuthorize("hasAnyRole('admin','vip')")
+    @Log(title = "用户管理", businessType = BusinessTypeEnum.UPDATE)
+    @PutMapping
+    public R edit(@RequestBody SysUser sysUser)
+    {
+        SysUserRole sysUserRole = new SysUserRole();
+        sysUserRole.setUserId(sysUser.getId());
+        if(sysUser.getRoleid()!=null){
+            //把原来的关系删了
+            userRoleService.remove(new LambdaQueryWrapper<SysUserRole>().eq(SysUserRole::getUserId, sysUserRole.getUserId()));
+            //在进行添加
+            for (Integer roleid : sysUser.getRoleid()) {
+                sysUserRole.setRoleId(roleid);
+                userRoleService.save(sysUserRole);
+            }
+        }
+        return R.ok().setData(userService.updateById(sysUser));
     }
 
     /**
@@ -92,6 +121,7 @@ public class SysUserController {
      * @date 2023/03/24 21:10
      */
     @PreAuthorize("hasRole('admin')")
+    @Log(title = "用户管理", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{userIds}")
     public R deleteBatch(@PathVariable List<String> userIds) {
         userService.removeBatchByIds(userIds);
@@ -114,6 +144,7 @@ public class SysUserController {
         return R.ok().setData(one);
     }
 
+    @Log(title = "修改密码", businessType = BusinessTypeEnum.UPDATE)
     @PostMapping("/password")
     public R password(@RequestBody UserPasswordVo userPasswordVo) {
         userPasswordVo.setPassword(DigestUtils.md5DigestAsHex(userPasswordVo.getPassword().getBytes()));

@@ -5,8 +5,8 @@ import com.alibaba.fastjson.JSON;
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.listener.EventPubListener;
 import com.wusuowei.common.model.dto.ClientMsg;
+import com.wusuowei.common.model.po.ComOperLog;
 import com.wusuowei.common.model.po.ComUser;
-import com.wusuowei.common.model.po.SysOperLog;
 import com.wusuowei.common.utils.IpUtil;
 import com.wusuowei.common.utils.SecurityUserUtil;
 import lombok.extern.slf4j.Slf4j;
@@ -27,7 +27,6 @@ import java.io.PrintStream;
 import java.lang.reflect.Method;
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -42,8 +41,8 @@ import java.util.stream.Collectors;
 public class SysOperLogAspect {
 
     private final Logger logger = LoggerFactory.getLogger(SysOperLogAspect.class);
-    private final DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-    private ThreadLocal<SysOperLog> threadLocal = new ThreadLocal<>();
+  //  private final DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private ThreadLocal<ComOperLog> threadLocal = new ThreadLocal<>();
 
     @Autowired
     private EventPubListener eventPubListener;
@@ -86,9 +85,9 @@ public class SysOperLogAspect {
 
         ClientMsg clientMsg = IpUtil.getClientMsg(request);
 
-        SysOperLog sysLog = new SysOperLog();
+        ComOperLog sysLog = new ComOperLog();
         sysLog.setTitle(log.title());
-        sysLog.setBusinessType(log.businessType().getCode());
+        sysLog.setBusinessType(log.businessType().ordinal());
         String methodNamePre = joinPoint.getSignature().getDeclaringTypeName();
         String methodName = joinPoint.getSignature().getName();
         sysLog.setMethod(methodNamePre + "." + methodName + "()");
@@ -116,7 +115,7 @@ public class SysOperLogAspect {
     public void doAfter(JoinPoint joinPoint, Object responseBody) {
         LocalDateTime after = LocalDateTime.now();
 
-        SysOperLog sysLog = threadLocal.get();
+        ComOperLog sysLog = threadLocal.get();
         LocalDateTime before = sysLog.getOperTime();
         Duration duration = Duration.between(before, after);
         long millis = duration.toMillis();
@@ -138,7 +137,7 @@ public class SysOperLogAspect {
 
         LocalDateTime after = LocalDateTime.now();
 
-        SysOperLog sysLog = threadLocal.get();
+        ComOperLog sysLog = threadLocal.get();
         LocalDateTime before = sysLog.getOperTime();
         Duration duration = Duration.between(before, after);
         long millis = duration.toMillis();

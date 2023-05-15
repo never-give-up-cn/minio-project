@@ -2,6 +2,8 @@ package com.wusuowei.ucenter.controller;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.wusuowei.common.annotation.Log;
+import com.wusuowei.common.constant.BusinessTypeEnum;
 import com.wusuowei.ucenter.mapper.SysDictMapper;
 import com.wusuowei.ucenter.model.po.SysDict;
 import com.wusuowei.ucenter.model.po.SysMenu;
@@ -49,6 +51,7 @@ public class SysMenuController {
 
     // 新增或者更新
     @PreAuthorize("hasAnyRole('admin','vip')")
+    @Log(title = "菜单管理", businessType = BusinessTypeEnum.INSERT)
     @PostMapping
     public R save(@RequestBody SysMenu sysMenu) {
         ISysMenuService.saveOrUpdate(sysMenu);
@@ -56,6 +59,7 @@ public class SysMenuController {
     }
 
     @PreAuthorize("hasRole('admin')")
+    @Log(title = "菜单管理", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{id}")
     public R delete(@PathVariable Integer id) {
         ISysMenuService.removeById(id);
@@ -63,6 +67,7 @@ public class SysMenuController {
     }
 
     @PreAuthorize("hasRole('admin')")
+    @Log(title = "菜单管理", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/del/batch")
     public R deleteBatch(@RequestBody List<Integer> ids) {
         ISysMenuService.removeByIds(ids);

@@ -2,6 +2,8 @@ package com.wusuowei.ucenter.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.wusuowei.common.annotation.Log;
+import com.wusuowei.common.constant.BusinessTypeEnum;
 import com.wusuowei.ucenter.model.po.SysRole;
 import com.wusuowei.ucenter.model.po.SysUserRole;
 import com.wusuowei.ucenter.model.vo.PageRoleVo;
@@ -63,6 +65,7 @@ public class SysRoleController {
     }
 
     @PreAuthorize("hasAnyRole('admin','vip')")
+    @Log(title = "角色管理", businessType = BusinessTypeEnum.INSERT)
     @PostMapping
     public R save(@RequestBody SysRole role) {
         roleService.saveOrUpdate(role);
@@ -70,6 +73,7 @@ public class SysRoleController {
     }
 
     @PreAuthorize("hasRole('admin')")
+    @Log(title = "角色管理", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{roleIds}")
     public R deleteBatch(@PathVariable List<Long> roleIds) {
         long count = userRoleService.count(new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getRoleId, roleIds));
@@ -87,6 +91,7 @@ public class SysRoleController {
      * @return
      */
     @PreAuthorize("hasRole('admin')")
+    @Log(title = "角色管理", businessType = BusinessTypeEnum.INSERT)
     @PostMapping("/roleMenu/{roleId}")
     public R roleMenu(@PathVariable Integer roleId, @RequestBody List<Integer> menuIds) {
         roleService.setRoleMenu(roleId, menuIds);

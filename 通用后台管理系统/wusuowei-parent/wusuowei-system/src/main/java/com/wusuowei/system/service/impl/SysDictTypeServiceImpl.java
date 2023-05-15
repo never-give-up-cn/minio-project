@@ -1,5 +1,7 @@
 package com.wusuowei.system.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.wusuowei.common.utils.StringUtils;
 import com.wusuowei.system.exception.ServiceException;
@@ -7,6 +9,7 @@ import com.wusuowei.system.mapper.SysDictDataMapper;
 import com.wusuowei.system.mapper.SysDictTypeMapper;
 import com.wusuowei.system.model.po.SysDictData;
 import com.wusuowei.system.model.po.SysDictType;
+import com.wusuowei.system.model.vo.PageDictVo;
 import com.wusuowei.system.service.ISysDictTypeService;
 import com.wusuowei.system.utils.DictUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -208,5 +211,25 @@ public class SysDictTypeServiceImpl extends ServiceImpl<SysDictTypeMapper, SysDi
             return false;
         }
         return true;
+    }
+
+    @Override
+    public Page<SysDictType> findPage(PageDictVo pagequery) {
+        LambdaQueryWrapper<SysDictType> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.orderByAsc(SysDictType::getId);
+        //系统模块
+        queryWrapper.like(org.apache.commons.lang.StringUtils.isNotBlank(pagequery.getDictName()),SysDictType::getDictName,pagequery.getDictName());
+        //操作人员
+        queryWrapper.like(org.apache.commons.lang.StringUtils.isNotBlank(pagequery.getDictType()),SysDictType::getDictType,pagequery.getDictType());
+        queryWrapper.eq(org.apache.commons.lang.StringUtils.isNotBlank(pagequery.getStatus()),SysDictType::getStatus,pagequery.getStatus());
+        //操作类型
+        queryWrapper.eq(org.apache.commons.lang.StringUtils.isNotBlank(pagequery.getStatus()),SysDictType::getStatus,pagequery.getStatus());
+        //状态
+        queryWrapper.eq(org.apache.commons.lang.StringUtils.isNotBlank(pagequery.getStatus()),SysDictType::getStatus,pagequery.getStatus());
+        //时间
+        queryWrapper.ge(org.apache.commons.lang.StringUtils.isNotBlank(pagequery.getStartTime()),SysDictType::getCreateTime,pagequery.getStartTime());
+        queryWrapper.le(org.apache.commons.lang.StringUtils.isNotBlank(pagequery.getEndTime()),SysDictType::getCreateTime,pagequery.getEndTime());
+
+        return dictTypeMapper.selectPage(new Page<>(pagequery.getPageNum(), pagequery.getPageSize()), queryWrapper);
     }
 }

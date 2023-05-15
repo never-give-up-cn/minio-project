@@ -1,7 +1,7 @@
-package com.wusuowei.common.mapper;
+package com.wusuowei.system.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.wusuowei.common.model.po.SysOperLog;
+import com.wusuowei.system.model.po.SysOperLog;
 
 /**
  * <p>
@@ -12,4 +12,5 @@ import com.wusuowei.common.model.po.SysOperLog;
  */
 public interface SysOperLogMapper extends BaseMapper<SysOperLog> {
 
+    int deleteAll();
 }

@@ -3,7 +3,7 @@
 <mapper namespace="com.wusuowei.system.mapper.SysLogininforMapper">
 
     <!-- 通用查询映射结果 -->
-    <resultMap id="BaseResultMap" type="com.wusuowei.common.model.po.SysLogininfor">
+    <resultMap id="BaseResultMap" type="com.wusuowei.system.model.po.SysLoginLog">
         <id column="id" property="id" />
         <result column="user_name" property="userName" />
         <result column="ipaddr" property="ipaddr" />
@@ -20,4 +20,7 @@
         id, user_name, ipaddr, login_location, browser, os, status, msg, login_time
     </sql>
 
+    <delete id="deleteAll">
+        delete from sys_login_log
+    </delete>
 </mapper>

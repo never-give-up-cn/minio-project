@@ -1,6 +1,7 @@
 package com.wusuowei.ucenter.utils;
 
 import org.apache.commons.codec.binary.Base64;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
 import javax.crypto.Cipher;
 import java.security.*;
@@ -55,7 +56,7 @@ public class RSAUtils {
 
     private static byte[] decrypt(byte[] byteArray) {
         try {
-            Provider provider = new org.bouncycastle.jce.provider.BouncyCastleProvider();
+            Provider provider = new BouncyCastleProvider();
             Security.addProvider(provider);
             //Cipher: 提供加密和解密功能的实例
             //transformation: "algorithm/mode/padding"

@@ -43,17 +43,17 @@
                     size="mini"
                     @click="handleAdd"
             >新增</el-button>
-            <el-popconfirm
-                    class="ml-5"
-                    confirm-button-text='确定'
-                    cancel-button-text='我再想想'
-                    icon="el-icon-info"
-                    icon-color="red"
-                    title="您确定批量删除这些数据吗？"
-                    @confirm="delBatch"
-            >
-                <el-button style="margin: 0 5px"size="mini" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>
-            </el-popconfirm>
+<!--            <el-popconfirm-->
+<!--                    class="ml-5"-->
+<!--                    confirm-button-text='确定'-->
+<!--                    cancel-button-text='我再想想'-->
+<!--                    icon="el-icon-info"-->
+<!--                    icon-color="red"-->
+<!--                    title="您确定批量删除这些数据吗？"-->
+<!--                    @confirm="delBatch"-->
+<!--            >-->
+<!--                <el-button style="margin: 0 5px"size="mini" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>-->
+<!--            </el-popconfirm>-->
             <el-button
                     style="margin: 0 5px"
                     type="warning"
@@ -343,14 +343,14 @@
                         if (this.form.dictCode != undefined) {
                             updateData(this.form).then(response => {
                                 this.$store.dispatch('dict/removeDict', this.queryParams.dictType);
-                                this.$modal.msgSuccess("修改成功");
+                                this.$message.success("修改成功");
                                 this.open = false;
                                 this.getList();
                             });
                         } else {
                             addData(this.form).then(response => {
                                 this.$store.dispatch('dict/removeDict', this.queryParams.dictType);
-                                this.$modal.msgSuccess("新增成功");
+                                this.$message.success("新增成功");
                                 this.open = false;
                                 this.getList();
                             });
@@ -361,11 +361,11 @@
             /** 删除按钮操作 */
             handleDelete(row) {
                 const dictCodes = row.dictCode || this.ids;
-                this.$modal.confirm('是否确认删除字典编码为"' + dictCodes + '"的数据项？').then(function () {
+                this.$confirm('是否确认删除字典编码为"' + dictCodes + '"的数据项？').then(function () {
                     return delData(dictCodes);
                 }).then(() => {
                     this.getList();
-                    this.$modal.msgSuccess("删除成功");
+                    this.$message.success("删除成功");
                     this.$store.dispatch('dict/removeDict', this.queryParams.dictType);
                 }).catch(() => {
                 });

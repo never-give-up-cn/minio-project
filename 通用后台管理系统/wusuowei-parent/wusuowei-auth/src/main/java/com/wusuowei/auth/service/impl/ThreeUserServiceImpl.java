@@ -56,7 +56,7 @@ public class ThreeUserServiceImpl implements ThreeUserService {
         //设置默认角色
         SysUserRole sysUserRole = new SysUserRole();
         sysUserRole.setUserId(sysUser.getId().toString());
-        sysUserRole.setRoleId("2");
+        sysUserRole.setRoleId(2);
         userRoleService.save(sysUserRole);
 
         return sysUser;

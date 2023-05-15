@@ -111,9 +111,9 @@ public class GatewayAuthFilter implements GlobalFilter {
 
         //判断是否多次登录，多个浏览器的情况
         RedisCache redisCache = SpringContextUtils.getBean(RedisCache.class);
-        String accessToken = redisCache.getCacheObject(CacheConstants.ACCESS_TOKEN_KEY+uid.toString());
+        String accessToken = redisCache.getCacheObject(CacheConstants.ACCESS_TOKEN_KEY+uid);
         if(!token.equals(accessToken)){
-            return responseError(exchange, RespEnum.MULTIPLE_BROWSER_LOGINS, uid);
+            return responseError(exchange, RespEnum.TOKEN_EXPIRATION, uid);
         }
         boolean expired = oAuth2AccessToken.isExpired();
 

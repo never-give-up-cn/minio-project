@@ -1,12 +1,11 @@
 package com.wusuowei.ucenter.utils;
 
 import com.wusuowei.auth.config.rabbitmq.RabbitmqConfig;
-import com.wusuowei.common.model.po.SysLogininfor;
 import com.wusuowei.common.model.dto.ClientMsg;
+import com.wusuowei.common.model.po.ComLoginLog;
 import com.wusuowei.common.model.po.ComUser;
 import com.wusuowei.common.utils.IpUtil;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
-
 import javax.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 
@@ -18,10 +17,10 @@ import java.time.LocalDateTime;
  */
 public class LoginInfoUtil {
 
-    public static SysLogininfor recordSuccessLoginInfo(ComUser comUser, HttpServletRequest request, String message) {
+    public static ComLoginLog recordSuccessLoginInfo(ComUser comUser, HttpServletRequest request, String message) {
         RabbitTemplate rabbitTemplate = SpringContextUtils.getBean(RabbitTemplate.class);
         ClientMsg clientMsg = IpUtil.getClientMsg(request);
-        SysLogininfor logininfor = new SysLogininfor();
+        ComLoginLog logininfor = new ComLoginLog();
         logininfor.setUserName(comUser.getUsername());
         logininfor.setIpaddr(clientMsg.getIp());
         logininfor.setLoginLocation(clientMsg.getAddress());
@@ -35,10 +34,10 @@ public class LoginInfoUtil {
         return logininfor;
     }
 
-    public static SysLogininfor recordErrorLoginInfo(ComUser comUser, HttpServletRequest request, String message) {
+    public static ComLoginLog recordErrorLoginInfo(ComUser comUser, HttpServletRequest request, String message) {
         RabbitTemplate rabbitTemplate = SpringContextUtils.getBean(RabbitTemplate.class);
         ClientMsg clientMsg = IpUtil.getClientMsg(request);
-        SysLogininfor logininfor = new SysLogininfor();
+        ComLoginLog logininfor = new ComLoginLog();
         logininfor.setUserName(comUser.getUsername());
         logininfor.setIpaddr(clientMsg.getIp());
         logininfor.setLoginLocation(clientMsg.getAddress());

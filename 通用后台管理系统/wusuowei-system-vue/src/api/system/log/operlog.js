@@ -37,6 +37,14 @@ export function delOperlogsByIds(data) {
         data
     })
 }
+// 清空操作日志
+export function delAllOperlog() {
+    return request({
+        url: `${BASE_URL}/operLog/del/all`,
+        method: 'delete',
+    })
+}
+
 
 
 

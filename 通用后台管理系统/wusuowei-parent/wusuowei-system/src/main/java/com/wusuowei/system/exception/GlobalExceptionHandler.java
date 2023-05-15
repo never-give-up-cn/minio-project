@@ -32,6 +32,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(ServiceException.class)
     public R handle(ServiceException se){
+
         return R.error(se.getCode(), se.getMessage());
     }
 

@@ -2,11 +2,13 @@ package com.wusuowei.auth.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.config.WuSuoWeiConfig;
+import com.wusuowei.common.constant.BusinessTypeEnum;
 import com.wusuowei.common.constant.CacheConstants;
 import com.wusuowei.common.core.RedisCache;
+import com.wusuowei.common.model.po.ComLoginLog;
 import com.wusuowei.common.model.po.ComUser;
-import com.wusuowei.common.model.po.SysLogininfor;
 import com.wusuowei.common.utils.SecurityUserUtil;
 import com.wusuowei.ucenter.model.po.SysMenu;
 import com.wusuowei.ucenter.model.po.SysUser;
@@ -48,6 +50,7 @@ public class SecurityUserController {
     ApplicationContext applicationContext;
     @Autowired
     private RedisCache redisCache;
+
     @PostMapping("/login")
     public R login(@RequestHeader("Authorization") String authorization, HttpServletRequest request) throws UnsupportedEncodingException {
         HashMap<String, Object> resmap = new HashMap<>();
@@ -60,11 +63,11 @@ public class SecurityUserController {
             sysMenus = menuService.getUserMenus(comUser.getId());
             resmap.put("user", comUser);
             resmap.put("menus", sysMenus);
-            redisCache.setCacheObject(CacheConstants.ACCESS_TOKEN_KEY+comUser.getId(),access_token,wuSuoWeiConfig.getExpire(), TimeUnit.SECONDS);
-            SysLogininfor logininfor = LoginInfoUtil.recordSuccessLoginInfo(comUser, request, "登录成功");
+            redisCache.setCacheObject(CacheConstants.ACCESS_TOKEN_KEY+comUser.getId(),access_token,wuSuoWeiConfig.getRefreshTokenexpire(), TimeUnit.SECONDS);
+            ComLoginLog logininfor = LoginInfoUtil.recordSuccessLoginInfo(comUser, request, "登录成功");
             redisCache.deleteObject(CacheConstants.LOGIN_TOKEN_KEY+comUser.getId());
             logininfor.setUid(comUser.getId());
-            redisCache.setCacheObject(CacheConstants.LOGIN_TOKEN_KEY+comUser.getId(),logininfor,wuSuoWeiConfig.getExpire(), TimeUnit.SECONDS);
+            redisCache.setCacheObject(CacheConstants.LOGIN_TOKEN_KEY+comUser.getId(),logininfor,wuSuoWeiConfig.getRefreshTokenexpire(), TimeUnit.SECONDS);
         } catch (Exception e) {
             LoginInfoUtil.recordErrorLoginInfo(comUser, request, e.getMessage());
             return R.error("登录失败！");
@@ -72,7 +75,7 @@ public class SecurityUserController {
         return R.ok("登录成功！").setData(resmap);
     }
 
-
+    @Log(title = "用户注册", businessType = BusinessTypeEnum.INSERT)
     @PostMapping("/register")
     public R register(@RequestBody UserVo userVo) {
         String md5Password = passwordEncoder.encode(userVo.getPassword());
@@ -85,7 +88,7 @@ public class SecurityUserController {
         //设置默认角色
         SysUserRole sysUserRole = new SysUserRole();
         sysUserRole.setUserId(sysUser.getId());
-        sysUserRole.setRoleId("2");
+        sysUserRole.setRoleId(2);
         userRoleService.save(sysUserRole);
 
         return R.ok();

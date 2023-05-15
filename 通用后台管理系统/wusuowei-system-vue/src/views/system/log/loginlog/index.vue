@@ -57,18 +57,26 @@
 
         <div style="margin: 10px 0">
             <el-popconfirm
-                    class="ml-5"
                     confirm-button-text='确定'
                     cancel-button-text='我再想想'
                     icon="el-icon-info"
                     icon-color="red"
                     title="您确定批量删除这些数据吗？"
-                    @confirm="delBatch"
+                    @confirm="handleDelete"
             >
-                <el-button style="margin: 0 5px" size="mini" icon="el-icon-delete" type="danger" plain slot="reference">删除</el-button>
+                <el-button style="margin: 0 5px" size="mini" icon="el-icon-delete" type="danger" plain slot="reference">批量删除</el-button>
+            </el-popconfirm>
+            <el-popconfirm
+                    confirm-button-text='确定'
+                    cancel-button-text='我再想想'
+                    icon="el-icon-info"
+                    icon-color="red"
+                    title="您确定清空数据吗？"
+                    @confirm="handleDeleteAll"
+            >
+                <el-button style="margin: 0 5px" size="mini" icon="el-icon-delete" type="danger" plain slot="reference">清空</el-button>
             </el-popconfirm>
         </div>
-
         <el-table ref="tables" border stripe  v-loading="loading" :data="tableData" @selection-change="handleSelectionChange">
             <el-table-column type="selection" width="55" align="center" />
             <el-table-column label="访问编号" align="center" prop="id" />
@@ -108,6 +116,7 @@
 
 <script>
     import * as loginlogAPI from '@/api/system/log/logininfo'
+    import {delOperlogById} from "@/api/system/log/operlog";
     export default {
         name: "Role",
         data() {
@@ -123,8 +132,7 @@
                     pageSize: 5,
                     name:''
                 },
-                multipleSelection: [],
-
+                ids: [],
             }
         },
         methods: {
@@ -136,10 +144,30 @@
                     this.loading = false
                 })
             },
-
-            handleSelectionChange(val) {
-                console.log(val)
-                this.multipleSelection = val
+            /** 删除按钮操作 */
+            handleDelete(row) {
+                const loginlogIds =  row?.id || this.ids;
+                if(loginlogIds.length<=0){
+                    this.$message.warning("请选择删除的日志")
+                    return
+                }
+                loginlogAPI.delLoginlogById(loginlogIds).then(res => {
+                    if (res.code===200) {
+                        this.$message.success("删除成功")
+                        this.load();
+                    } else {
+                        this.$message.error(res.msg)
+                    }
+                })
+            },
+            handleDeleteAll(){
+                loginlogAPI.delAllLoginlogs().then(res=>{
+                    this.load()
+                    this.$message.success("清空"+res.data+"条登录日志")
+                })
+            },
+            handleSelectionChange(selection) {
+                this.ids = selection.map(item => item.id)
             },
             delBatch() {
                 let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
@@ -201,8 +229,6 @@
 
     }
 </script>
-
-
 <style>
 
 </style>

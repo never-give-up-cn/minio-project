@@ -1,7 +1,5 @@
 package com.wusuowei.system.controller;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
 import com.wusuowei.common.utils.SecurityUserUtil;
@@ -9,9 +7,8 @@ import com.wusuowei.system.model.po.SysDictType;
 import com.wusuowei.system.model.vo.PageDictVo;
 import com.wusuowei.system.service.ISysDictTypeService;
 import com.wusuowei.system.utils.R;
-import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.validation.annotation.Validated;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,26 +26,11 @@ public class SysDictTypeController
     private ISysDictTypeService dictTypeService;
 
    // @PreAuthorize("@ss.hasPermi('system:dict:list')")
-    @GetMapping("/list")
+    @GetMapping("/page")
     public R list(PageDictVo pagequery)
     {
-        LambdaQueryWrapper<SysDictType> queryWrapper = new LambdaQueryWrapper<>();
 
-        queryWrapper.orderByAsc(SysDictType::getId);
-        //系统模块
-        queryWrapper.like(StringUtils.isNotBlank(pagequery.getDictName()),SysDictType::getDictName,pagequery.getDictName());
-        //操作人员
-        queryWrapper.like(StringUtils.isNotBlank(pagequery.getDictType()),SysDictType::getDictType,pagequery.getDictType());
-        queryWrapper.eq(StringUtils.isNotBlank(pagequery.getStatus()),SysDictType::getStatus,pagequery.getStatus());
-        //操作类型
-        queryWrapper.eq(StringUtils.isNotBlank(pagequery.getStatus()),SysDictType::getStatus,pagequery.getStatus());
-        //状态
-        queryWrapper.eq(StringUtils.isNotBlank(pagequery.getStatus()),SysDictType::getStatus,pagequery.getStatus());
-        //时间
-        queryWrapper.ge(StringUtils.isNotBlank(pagequery.getStartTime()),SysDictType::getCreateTime,pagequery.getStartTime());
-        queryWrapper.le(StringUtils.isNotBlank(pagequery.getEndTime()),SysDictType::getCreateTime,pagequery.getEndTime());
-
-        return R.ok().setData(dictTypeService.page(new Page<>(pagequery.getPageNum(), pagequery.getPageSize()), queryWrapper));
+        return R.ok().setData(dictTypeService.findPage(pagequery));
     }
 
 //    @Log(title = "字典类型", businessType = BusinessType.EXPORT)
@@ -75,9 +57,10 @@ public class SysDictTypeController
      * 新增字典类型
      */
    // @PreAuthorize("@ss.hasPermi('system:dict:add')")
+    @PreAuthorize("hasAnyRole('admin','vip')")
     @Log(title = "字典类型", businessType = BusinessTypeEnum.INSERT)
     @PostMapping
-    public R add(@Validated @RequestBody SysDictType dict)
+    public R add(@RequestBody SysDictType dict)
     {
         if (!dictTypeService.checkDictTypeUnique(dict))
         {
@@ -91,9 +74,10 @@ public class SysDictTypeController
      * 修改字典类型
      */
    // @PreAuthorize("@ss.hasPermi('system:dict:edit')")
+    @PreAuthorize("hasAnyRole('admin','vip')")
     @Log(title = "字典类型", businessType = BusinessTypeEnum.UPDATE)
     @PutMapping
-    public R edit(@Validated @RequestBody SysDictType dict)
+    public R edit(@RequestBody SysDictType dict)
     {
         if (!dictTypeService.checkDictTypeUnique(dict))
         {
@@ -107,6 +91,7 @@ public class SysDictTypeController
      * 删除字典类型
      */
   //  @PreAuthorize("@ss.hasPermi('system:dict:remove')")
+    @PreAuthorize("hasRole('admin')")
     @Log(title = "字典类型", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{dictIds}")
     public R remove(@PathVariable Long[] dictIds)

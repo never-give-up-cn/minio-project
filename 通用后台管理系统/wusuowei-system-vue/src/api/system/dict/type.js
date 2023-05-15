@@ -5,7 +5,7 @@ const BASE_URL = 'system/dict/type'
 // 查询字典类型列表
 export function listType(query) {
   return request({
-    url: `${BASE_URL}/list`,
+    url: `${BASE_URL}/page`,
     method: 'get',
     params: query
   })

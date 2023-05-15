@@ -9,7 +9,7 @@ import com.wusuowei.system.service.ISysDictDataService;
 import com.wusuowei.system.service.ISysDictTypeService;
 import com.wusuowei.system.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.validation.annotation.Validated;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -33,7 +33,7 @@ public class SysDictDataController
     private ISysDictTypeService dictTypeService;
 
     //@PreAuthorize("@ss.hasPermi('system:dict:list')")
-    @GetMapping("/list")
+    @GetMapping("/page")
     public R list(SysDictData dictData)
     {
         List<SysDictData> list = dictDataService.selectDictDataList(dictData);
@@ -81,9 +81,10 @@ public class SysDictDataController
      * 新增字典类型
      */
    // @PreAuthorize("@ss.hasPermi('system:dict:add')")
+    @PreAuthorize("hasAnyRole('admin','vip')")
     @Log(title = "字典数据", businessType = BusinessTypeEnum.INSERT)
     @PostMapping
-    public R add(@Validated @RequestBody SysDictData dict)
+    public R add(@RequestBody SysDictData dict)
     {
         dict.setCreateBy(SecurityUserUtil.getSecurityUser().getUsername());
         return R.ok().setData(dictDataService.insertDictData(dict));
@@ -93,9 +94,10 @@ public class SysDictDataController
      * 修改保存字典类型
      */
    // @PreAuthorize("@ss.hasPermi('system:dict:edit')")
+    @PreAuthorize("hasAnyRole('admin','vip')")
     @Log(title = "字典数据", businessType = BusinessTypeEnum.UPDATE)
     @PutMapping
-    public R edit(@Validated @RequestBody SysDictData dict)
+    public R edit(@RequestBody SysDictData dict)
     {
         dict.setUpdateBy(SecurityUserUtil.getSecurityUser().getUsername());
         return R.ok().setData(dictDataService.updateDictData(dict));
@@ -105,6 +107,7 @@ public class SysDictDataController
      * 删除字典类型
      */
   //  @PreAuthorize("@ss.hasPermi('system:dict:remove')")
+    @PreAuthorize("hasRole('admin')")
     @Log(title = "字典类型", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{dictCodes}")
     public R remove(@PathVariable Long[] dictCodes)

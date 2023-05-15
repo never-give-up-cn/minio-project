@@ -171,7 +171,6 @@
                 var RSAencrypt = new JSEncrypt();
                 RSAencrypt.setPublicKey(this.publicKey);
                 data.password = RSAencrypt.encrypt(data.password) //开始加密
-                console.log("@",data.password)
                 this.usernamejson.username = JSON.stringify(data)
                 getToken(this.usernamejson).then(res => {
                     localStorage.setItem("token", res.access_token)
@@ -299,14 +298,13 @@
                 };
             },
             init(){
-                if(Cookies.get("publicKey")){
-                    this.publicKey = Cookies.get("publicKey")
-                    return
-                }
+                // if(Cookies.get("publicKey")){
+                //     this.publicKey = Cookies.get("publicKey")
+                //     return
+                // }
                 getPublicKey().then(res => {
                     this.publicKey = res.data //公钥信息
-                    console.log("@@",res)
-                    Cookies.set("publicKey", res.data, { "expires": 30 })
+                   // Cookies.set("publicKey", res.data, { "expires": 30 })
                 });
             }
         },

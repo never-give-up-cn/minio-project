@@ -28,5 +28,13 @@ export function delLoginlogsByIds(data) {
     })
 }
 
+// 清空登录日志
+export function delAllLoginlogs() {
+    return request({
+        url: `${BASE_URL}/logininfor/del/all`,
+        method: 'delete',
+    })
+}
+
 
 

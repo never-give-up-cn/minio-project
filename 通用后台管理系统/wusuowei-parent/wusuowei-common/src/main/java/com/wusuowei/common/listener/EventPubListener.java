@@ -1,5 +1,6 @@
 package com.wusuowei.common.listener;
-import com.wusuowei.common.model.po.SysOperLog;
+
+import com.wusuowei.common.model.po.ComOperLog;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
@@ -14,7 +15,7 @@ public class EventPubListener {
     private ApplicationContext applicationContext;
 
     // 事件发布方法
-    public void pushListener(SysOperLog sysLogEvent) {
+    public void pushListener(ComOperLog sysLogEvent) {
         applicationContext.publishEvent(sysLogEvent);
     }
 }

@@ -1,11 +1,7 @@
 package com.wusuowei.common.model.po;
 
-import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -18,26 +14,20 @@ import java.time.LocalDateTime;
  * @author LGY
  */
 @Data
-@TableName("sys_logininfor")
-//@ApiModel(value="SysLogininfor", description="系统访问记录")
-public class SysLogininfor implements Serializable {
+public class ComLoginLog implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
    // @ApiModelProperty(value = "访问ID")
-    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
  //   @ApiModelProperty(value = "用户账号")
-    @TableField("user_name")
     private String userName;
 
    // @ApiModelProperty(value = "登录IP地址")
-    @TableField("ipaddr")
     private String ipaddr;
 
   //  @ApiModelProperty(value = "登录地点")
-    @TableField("login_location")
     private String loginLocation;
 
  //   @ApiModelProperty(value = "浏览器类型")
