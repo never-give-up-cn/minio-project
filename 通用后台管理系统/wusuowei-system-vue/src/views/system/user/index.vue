@@ -66,7 +66,7 @@
         <el-table v-loading="loading" @selection-change="handleSelectionChange" :data="tableData" border stripe
         >
             <el-table-column type="selection" width="55"></el-table-column>
-            <el-table-column prop="id" label="用户编号" width="80"></el-table-column>
+            <el-table-column prop="id" label="用户编号" width="80" :show-overflow-tooltip="true"></el-table-column>
             <el-table-column prop="username" label="用户名" width="100" :show-overflow-tooltip="true"></el-table-column>
             <el-table-column prop="nickname" label="用户昵称" width="120" :show-overflow-tooltip="true"></el-table-column>
             <el-table-column prop="role"
@@ -280,25 +280,6 @@
                     }
                 });
             },
-            save() {
-                //单个删除
-                this.$refs['userForm'].validate((valid) => {
-                    if (valid) {
-                        saveUser(this.form).then(res => {
-                            if (res) {
-                                this.$message.success("保存成功")
-                                this.dialogFormVisible = false
-                                this.load()
-                            } else {
-                                this.$message.error("保存失败")
-                            }
-                        })
-                    } else {
-                        this.$message.error("请填写完整用户信息")
-                        return false;
-                    }
-                });
-            },
             //编辑对话框初始化
             handleAdd() {
                 this.title='添加用户'
@@ -324,7 +305,6 @@
                 this.pagequery.endTime = picker[1]
             },
         },
-
         created() {
             this.load()
         },

@@ -10,7 +10,7 @@ export function addUser(data) {
         data
     })
 };
-// 修改字典类型
+// 修改
 export function updateUser(data) {
     return request({
         url: `${BASE_URL}`,

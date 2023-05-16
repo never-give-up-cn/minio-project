@@ -1,7 +1,7 @@
 package com.wusuowei.ucenter.exception;
 
 
-import com.wusuowei.ucenter.utils.RespEnum;
+import com.wusuowei.common.utils.RespEnum;
 import lombok.Getter;
 
 /**

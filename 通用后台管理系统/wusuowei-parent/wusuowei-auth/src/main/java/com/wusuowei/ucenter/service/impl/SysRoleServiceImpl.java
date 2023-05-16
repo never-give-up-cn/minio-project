@@ -30,15 +30,14 @@ import java.util.List;
 public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> implements ISysRoleService {
 
     @Resource
-    private SysRoleMenuMapper sysRoleMenuMapper;
+    private SysRoleMenuMapper roleMenuMapper;
 
     @Resource
-    private ISysMenuService ISysMenuService;
+    private ISysMenuService menuService;
 
 
     @Override
     public List<SysRole> getRoles(String uid) {
-
         QueryWrapper<SysRole> wrapper = new QueryWrapper<SysRole>().inSql("id", "SELECT role_id FROM sys_user_role WHERE user_id=" + uid);
         List<SysRole> list = this.list(wrapper);
         return list;
@@ -49,31 +48,31 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
     public void setRoleMenu(Integer roleId, List<Integer> menuIds) {
 
         // 先删除当前角色id所有的绑定关系
-        sysRoleMenuMapper.deleteByRoleId(roleId);
+        roleMenuMapper.deleteByRoleId(roleId);
 
         // 再把前端传过来的菜单id数组绑定到当前的这个角色id上去
         List<Integer> menuIdsCopy = CollUtil.newArrayList(menuIds);
         for (Integer menuId : menuIds) {
-            SysMenu sysMenu = ISysMenuService.getById(menuId);
+            SysMenu sysMenu = menuService.getById(menuId);
             if (sysMenu.getPid() != null && !menuIdsCopy.contains(sysMenu.getPid())) { // 二级菜单 并且传过来的menuId数组里面没有它的父级id
                 // 那么我们就得补上这个父级id
                 SysRoleMenu roleMenu = new SysRoleMenu();
                 roleMenu.setRoleId(roleId);
                 roleMenu.setMenuId(sysMenu.getPid());
-                sysRoleMenuMapper.insert(roleMenu);
+                roleMenuMapper.insert(roleMenu);
                 menuIdsCopy.add(sysMenu.getPid());
             }
             SysRoleMenu sysRoleMenu = new SysRoleMenu();
             sysRoleMenu.setRoleId(roleId);
             sysRoleMenu.setMenuId(menuId);
-            sysRoleMenuMapper.insert(sysRoleMenu);
+            roleMenuMapper.insert(sysRoleMenu);
         }
     }
 
     @Override
     public List<Integer> getRoleMenu(Integer roleId) {
 
-        return sysRoleMenuMapper.selectByRoleId(roleId);
+        return roleMenuMapper.selectByRoleId(roleId);
     }
 
 

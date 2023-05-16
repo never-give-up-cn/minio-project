@@ -1,21 +1,35 @@
 import request from '@/utils/request'
 import qs from "qs";
 
-const BASE_URL = 'auth'
+const BASE_URL = 'auth/role'
 
-// 新增或更新角色
-export function saveRole(data) {
+// 查询角色数据详细
+export function getRole(roleId) {
     return request({
-        url: `${BASE_URL}/role`,
+        url: `${BASE_URL}/` + roleId,
+        method: 'get'
+    })
+}
+// 新增
+export function addRole(data) {
+    return request({
+        url: `${BASE_URL}`,
         method: 'post',
         data
     })
 };
-
-// 获取角色分页
+// 修改
+export function updateRole(data) {
+    return request({
+        url: `${BASE_URL}`,
+        method: 'put',
+        data: data
+    })
+}
+// 获取全部角色
 export function getAllRoles() {
     return request({
-        url: `${BASE_URL}/role`,
+        url: `${BASE_URL}`,
         method: 'get',
     })
 };
@@ -23,14 +37,14 @@ export function getAllRoles() {
 // 获取角色分页
 export function getRolesPage(data) {
     return request({
-        url: `${BASE_URL}/role/page?`+qs.stringify(data),
+        url: `${BASE_URL}/page?`+qs.stringify(data),
         method: 'get',
     })
 };
 
 export function delRoleById(data) {
     return request({
-        url: `${BASE_URL}/role/` + data,
+        url: `${BASE_URL}/` + data,
         method: 'delete',
     })
 }
@@ -38,7 +52,7 @@ export function delRoleById(data) {
 // 批量删除角色
 export function delRolesByIds(data) {
     return request({
-        url: `${BASE_URL}/role/del/batch`,
+        url: `${BASE_URL}/del/batch`,
         method: 'delete',
         data
     })
@@ -48,7 +62,7 @@ export function delRolesByIds(data) {
 // 绑定角色和菜单关系
 export function saveRoleAndMenu(roleId, menusIds) {
     return request({
-        url: `${BASE_URL}/role/roleMenu/${roleId}`,
+        url: `${BASE_URL}/roleMenu/${roleId}`,
         method: 'post',
         data:menusIds
     })
@@ -57,7 +71,7 @@ export function saveRoleAndMenu(roleId, menusIds) {
 // 根据角色获取菜单
 export function getMenusByRoleId(data) {
     return request({
-        url: `${BASE_URL}/role/roleMenu/${data}`,
+        url: `${BASE_URL}/roleMenu/${data}`,
         method: 'get',
     })
 }

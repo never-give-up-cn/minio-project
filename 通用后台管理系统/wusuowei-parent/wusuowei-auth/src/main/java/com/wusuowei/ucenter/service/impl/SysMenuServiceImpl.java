@@ -5,7 +5,9 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.wusuowei.ucenter.mapper.SysMenuMapper;
+import com.wusuowei.ucenter.mapper.SysRoleMenuMapper;
 import com.wusuowei.ucenter.model.po.SysMenu;
+import com.wusuowei.ucenter.model.po.SysRoleMenu;
 import com.wusuowei.ucenter.service.ISysMenuService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +29,9 @@ import java.util.stream.Collectors;
 public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> implements ISysMenuService {
 
     @Autowired
-    private SysMenuMapper sysMenuMapper;
+    private SysMenuMapper menuMapper;
+    @Autowired
+    private SysRoleMenuMapper roleMenuMapper;
 
     /**
      * @description 模糊查找菜单
@@ -59,7 +63,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
 
     @Override
     public List<SysMenu> getPermissionByUid(String uid) {
-        return sysMenuMapper.getPermissionByUid(uid);
+        return menuMapper.getPermissionByUid(uid);
     }
 
     /**
@@ -71,7 +75,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
      */
     @Override
     public List<SysMenu> getUserMenus(String id) {
-        List<SysMenu> userSysMenus = sysMenuMapper.getUserMenus(id);
+        List<SysMenu> userSysMenus = menuMapper.getUserMenus(id);
         List<SysMenu> collect = userSysMenus.stream().filter(item -> {
             return item.getPid() == null;
         }).map(menu -> {
@@ -115,4 +119,19 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
                 }).collect(Collectors.toList());
         return collect;
     }
+
+    @Override
+    public boolean hasChildByMenuId(Integer menuId) {
+        LambdaQueryWrapper<SysMenu> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(SysMenu::getPid,menuId);
+        return menuMapper.exists(wrapper);
+    }
+
+    @Override
+    public boolean checkMenuExistRole(Integer menuId) {
+        LambdaQueryWrapper<SysRoleMenu> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(SysRoleMenu::getMenuId,menuId);
+        return roleMenuMapper.exists(wrapper);
+    }
+
 }

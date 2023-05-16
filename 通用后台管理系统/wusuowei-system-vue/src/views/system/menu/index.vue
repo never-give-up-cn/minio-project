@@ -25,28 +25,25 @@
                     plain
                     icon="el-icon-plus"
                     size="mini"
-                    @click="handleAdd(null)"
-            >新增</el-button>
-            <el-popconfirm
+                    @click="handleAdd(undefined)"
+            >新增
+            </el-button>
+            <el-button
                     class="ml-5"
-                    confirm-button-text='确定'
-                    cancel-button-text='我再想想'
-                    icon="el-icon-info"
-                    icon-color="red"
-                    title="您确定批量删除这些数据吗？"
-                    @confirm="delBatch"
-            >
-                <el-button  style="margin: 0 5px" size="mini" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>
-            </el-popconfirm>
+                    type="info"
+                    plain
+                    icon="el-icon-sort"
+                    size="mini"
+                    @click="toggleExpandAll"
+            >展开/折叠
+            </el-button>
         </div>
 
         <el-table ref="multipleTable" :data="tableData" border v-loading="loading"
-                  @select="select"
-                  @select-all="selectAll"
-                  stripe row-key="id" default-expand-all @selection-change="handleSelectionChange" >
-            <el-table-column type="selection" width="55"></el-table-column>
+                  v-if="refreshTable"
+                  stripe row-key="id" :default-expand-all="isExpandAll">
             <el-table-column prop="name" label="名称"></el-table-column>
-            <el-table-column prop="path" label="url路径"></el-table-column>
+            <el-table-column prop="path" label="路由路径"></el-table-column>
             <el-table-column prop="pagePath" width="200" label="文件路径"></el-table-column>
             <el-table-column label="图标" class-name="fontSize18" align="center" label-class-name="fontSize12">
                 <template slot-scope="scope">
@@ -76,7 +73,7 @@
                             icon="el-icon-info"
                             icon-color="red"
                             title="您确定删除吗？"
-                            @confirm="del(scope.row.id)"
+                            @confirm="handleDelete(scope.row)"
                     >
                         <el-button style="margin: 0 10px" size="mini"
                                    type="text"
@@ -87,7 +84,7 @@
             </el-table-column>
         </el-table>
 
-        <el-dialog title="菜单信息" :visible.sync="dialogFormVisible" width="30%">
+        <el-dialog :title="title" :visible.sync="dialogFormVisible" width="30%">
             <el-form label-width="80px" size="small" :rules="rules" :model="form" ref="menuForm">
                 <el-form-item prop="name" label="名称">
                     <el-input v-model="form.name" autocomplete="off" placeholder="测试"></el-input>
@@ -117,7 +114,7 @@
             </el-form>
             <div slot="footer" class="dialog-footer">
                 <el-button size="small" @click="dialogFormVisible = false">取 消</el-button>
-                <el-button size="small" type="primary" @click="save">确 定</el-button>
+                <el-button size="small" type="primary" @click="submitForm">确 定</el-button>
             </div>
         </el-dialog>
     </div>
@@ -125,35 +122,37 @@
 
 <script>
 
-    import {getMenus, saveMenu, getMenusIcon, delMenuById, delMenusByIds} from '@/api/system/menu'
-    import {saveUser} from "@/api/system/user";
+    import {getMenus, addMenu, updateMenu, getMenusIcon, delMenuById, delMenusByIds, getMenu} from '@/api/system/menu'
 
     export default {
         name: "Menu",
         data() {
             return {
+                // 是否展开，默认全部展开
+                isExpandAll: false,
+                // 重新渲染表格状态
+                refreshTable: true,
                 // 遮罩层
                 loading: true,
                 tableData: [],
                 total: 0,
-                pagequery: {
-                },
+                title: '',
+                pagequery: {},
                 form: {
                     sortNum: 100,
                 },
                 dialogFormVisible: false,
-                ids:[],//删除传递id
                 options: [],
                 rules: {
                     name: [
                         {required: true, message: '请输入菜单名称', trigger: 'blur'},
                     ],
                     path: [
-                        // {required: true, message: '请输入路径', trigger: 'blur'},
+                         {required: true, message: '请输入路径', trigger: 'blur'},
                         {pattern: /^\/.*$/, message: '请以斜杠开头'}
                     ],
                     pagePath: [
-                        { required: true, message: '请输入文件路径', trigger: 'blur' },
+                        {required: true, message: '请输入文件路径', trigger: 'blur'},
                         {pattern: /^\/.*$/, message: '请以斜杠开头'}
                     ],
                     permission: [
@@ -166,69 +165,6 @@
             this.load()
         },
         methods: { // 当用户手动勾选全选 Checkbox 时触发的事件
-            setChildren(children, type) {
-                // 编辑多个子层级
-                children.map(j => {
-                    this.toggleSelection(j, type)
-                    if (j.children) {
-                        this.setChildren(j.children, type)
-                    }
-                })
-            },
-            // 选中父节点时，子节点一起选中取消
-            select(selection, row) {
-                const hasSelect = selection.some(el => {
-                    return row.id === el.id
-                })
-                if (hasSelect) {
-                    if (row.children) {
-                        // 解决子组件没有被勾选到
-                        this.setChildren(row.children, true)
-                    }
-                } else {
-                    if (row.children) {
-                        this.setChildren(row.children, false)
-                    }
-                }
-            },
-            toggleSelection(row, select) {
-                if (row) {
-                    this.$nextTick(() => {
-                        this.$refs.multipleTable &&
-                        this.$refs.multipleTable.toggleRowSelection(row, select)
-                    })
-                }
-            },
-            // 选择全部
-            selectAll(selection) {
-                // tabledata第一层只要有在selection里面就是全选
-                const isSelect = selection.some(el => {
-                    const tableDataIds = this.tableData.map(j => j.id)
-                    return tableDataIds.includes(el.id)
-                })
-                // tableDate第一层只要有不在selection里面就是全不选
-                const isCancel = !this.tableData.every(el => {
-                    const selectIds = selection.map(j => j.id)
-                    return selectIds.includes(el.id)
-                })
-                if (isSelect) {
-                    selection.map(el => {
-                        if (el.children) {
-                            // 解决子组件没有被勾选到
-                            this.setChildren(el.children, true)
-                        }
-                    })
-                }
-                if (isCancel) {
-                    this.tableData.map(el => {
-                        if (el.children) {
-                            // 解决子组件没有被勾选到
-                            this.setChildren(el.children, false)
-                        }
-                    })
-                }
-            },
-
             load() {
                 this.loading = true
                 getMenus(this.pagequery.menuName).then(res => {
@@ -241,69 +177,73 @@
                 })
 
             },
-            save() {
-                this.$refs['menuForm'].validate((valid) => {
+            /** 提交按钮 */
+            submitForm: function () {
+                this.$refs["menuForm"].validate(valid => {
                     if (valid) {
-                        saveMenu(this.form).then(res => {
-                            if (res.code === 200) {
-                                this.$message.success("保存成功")
-                                this.dialogFormVisible = false
-                                this.load()
-                            } else {
-                                this.$message.error("保存失败")
-                            }
-                        })
-                    } else {
-                        this.$message.error("请填写完整菜单信息")
-                        return false;
+                        if (this.form.id != undefined) {
+                            updateMenu(this.form).then(response => {
+                                this.$message.success("修改成功");
+                                this.dialogFormVisible = false;
+                                this.load();
+                            });
+                        } else {
+                            addMenu(this.form).then(response => {
+                                this.$message.success("新增成功");
+                                this.dialogFormVisible = false;
+                                this.load();
+                            });
+                        }
                     }
                 });
-
             },
-            handleAdd(pid) {
-                this.dialogFormVisible = true
-                this.form = {
-                    sortNum: 100
+            /** 删除按钮操作 */
+            handleDelete(row) {
+                console.log("@@", this.ids)
+                const menuIds = row?.id || this.ids;
+                if (menuIds.length <= 0) {
+                    this.$message.warning("请选择删除的菜单")
+                    return
                 }
-                this.form.pid = pid
-
-            },
-            handleEdit(row) {
-                this.form = JSON.parse(JSON.stringify(row))
-                this.dialogFormVisible = true
-            },
-            del(id) {
-                delMenuById(id).then(res => {
+                delMenuById(menuIds).then(res => {
                     if (res.code === 200) {
                         this.$message.success("删除成功")
-                        this.load()
+                        this.load();
+                    } else if (res.code === 1010 || res.code === 1011) {
+                        this.$message.warning(res.msg)
                     } else {
                         this.$message.error("删除失败")
                     }
                 })
             },
-            handleSelectionChange(selection) {
-                this.ids = selection.map(item => item.id)
-            },
-            delBatch() {
-                if (this.ids.length === 0) {
-                    this.$message.warning("请选择删除的菜单")
-                    return
+            handleAdd(pid) {
+                this.title = '添加菜单'
+                this.dialogFormVisible = true
+                this.form = {
+                    sortNum: 100
                 }
-                delMenusByIds(this.ids).then(res => {
-                    if (res.code === 200) {
-                        this.$message.success("批量删除成功")
-                        this.load()
-                    } else {
-                        this.$message.error("批量删除失败")
-                    }
-                })
+                this.form.pid = pid
+            },
+            //修改
+            handleEdit(row) {
+                const menuId = row.id
+                getMenu(menuId).then(response => {
+                    this.form = response.data
+                    this.title = '修改菜单'
+                });
+                this.dialogFormVisible = true
             },
             reset() {
-                this.pagequery = {
-
-                }
+                this.pagequery = {}
                 this.load()
+            },
+            /** 展开/折叠操作 */
+            toggleExpandAll() {
+                this.refreshTable = false;
+                this.isExpandAll = !this.isExpandAll;
+                this.$nextTick(() => {
+                    this.refreshTable = true;
+                });
             },
             /** 搜索按钮操作 */
             handleQuery() {

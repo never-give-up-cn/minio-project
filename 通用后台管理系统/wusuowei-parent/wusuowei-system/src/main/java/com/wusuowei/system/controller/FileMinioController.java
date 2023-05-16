@@ -2,11 +2,11 @@ package com.wusuowei.system.controller;
 
 
 import com.wusuowei.common.core.RedisCache;
+import com.wusuowei.common.utils.R;
+import com.wusuowei.common.utils.RespEnum;
 import com.wusuowei.system.model.vo.FileUploadInfo;
 import com.wusuowei.system.service.UploadService;
 import com.wusuowei.system.utils.MinioUtils;
-import com.wusuowei.system.utils.R;
-import com.wusuowei.system.utils.RespEnum;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;

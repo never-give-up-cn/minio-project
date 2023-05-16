@@ -3,13 +3,13 @@ package com.wusuowei.system.controller;
 
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
+import com.wusuowei.common.utils.R;
 import com.wusuowei.system.mapper.SysFileMapper;
 import com.wusuowei.system.model.po.SysFile;
 import com.wusuowei.system.model.vo.FileUploadInfo;
 import com.wusuowei.system.model.vo.PageFileVo;
 import com.wusuowei.system.service.ISysFileService;
 import com.wusuowei.system.utils.MinioUtils;
-import com.wusuowei.system.utils.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;

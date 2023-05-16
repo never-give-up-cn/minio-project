@@ -2,12 +2,12 @@ package com.wusuowei.system.controller;
 
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
+import com.wusuowei.common.utils.R;
 import com.wusuowei.common.utils.SecurityUserUtil;
 import com.wusuowei.common.utils.StringUtils;
 import com.wusuowei.system.model.po.SysDictData;
 import com.wusuowei.system.service.ISysDictDataService;
 import com.wusuowei.system.service.ISysDictTypeService;
-import com.wusuowei.system.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;

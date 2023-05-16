@@ -75,15 +75,6 @@
             </el-popconfirm>
             <el-button
                     style="margin: 0 5px"
-                    type="warning"
-                    plain
-                    icon="el-icon-download"
-                    size="mini"
-                    @click="handleExport"
-            >导出
-            </el-button>
-            <el-button
-                    style="margin: 0 5px"
                     type="danger"
                     plain
                     icon="el-icon-refresh"
@@ -140,6 +131,17 @@
                 </template>
             </el-table-column>
         </el-table>
+        <div style="padding: 10px 0">
+            <el-pagination
+                    @size-change="handleSizeChange"
+                    @current-change="handleCurrentChange"
+                    :current-page="queryParams.pageNum"
+                    :page-sizes="[2, 5, 10, 20]"
+                    :page-size="queryParams.pageSize"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="total">
+            </el-pagination>
+        </div>
 
 
         <!-- 添加或修改参数配置对话框 -->
@@ -326,11 +328,13 @@
                     }
                 })
             },
-            /** 导出按钮操作 */
-            handleExport() {
-                this.download('system/dict/type/export', {
-                    ...this.queryParams
-                }, `type_${new Date().getTime()}.xlsx`)
+            handleSizeChange(pageSize) {
+                this.queryParams.pageSize = pageSize
+                this.getList()
+            },
+            handleCurrentChange(pageNum) {
+                this.queryParams.pageNum = pageNum
+                this.getList()
             },
             /** 刷新缓存按钮操作 */
             handleRefreshCache() {

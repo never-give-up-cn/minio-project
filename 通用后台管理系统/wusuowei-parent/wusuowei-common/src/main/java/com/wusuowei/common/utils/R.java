@@ -1,4 +1,4 @@
-package com.wusuowei.system.utils;
+package com.wusuowei.common.utils;
 
 import com.alibaba.fastjson.JSON;
 

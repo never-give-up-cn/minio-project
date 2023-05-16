@@ -42,34 +42,21 @@
                     icon="el-icon-plus"
                     size="mini"
                     @click="handleAdd"
-            >新增</el-button>
-<!--            <el-popconfirm-->
-<!--                    class="ml-5"-->
-<!--                    confirm-button-text='确定'-->
-<!--                    cancel-button-text='我再想想'-->
-<!--                    icon="el-icon-info"-->
-<!--                    icon-color="red"-->
-<!--                    title="您确定批量删除这些数据吗？"-->
-<!--                    @confirm="delBatch"-->
-<!--            >-->
-<!--                <el-button style="margin: 0 5px"size="mini" type="danger" icon="el-icon-delete" plain slot="reference">批量删除</el-button>-->
-<!--            </el-popconfirm>-->
-            <el-button
-                    style="margin: 0 5px"
-                    type="warning"
-                    plain
-                    icon="el-icon-download"
-                    size="mini"
-                    @click="handleExport"
-            >导出</el-button>
-            <el-button
-                    type="warning"
-                    plain
-                    icon="el-icon-close"
-                    size="mini"
-                    @click="handleClose"
-            >关闭
+            >新增
             </el-button>
+            <el-popconfirm
+                    class="ml-5"
+                    confirm-button-text='确定'
+                    cancel-button-text='我再想想'
+                    icon="el-icon-info"
+                    icon-color="red"
+                    title="您确定批量删除这些数据吗？"
+                    @confirm="handleDelete"
+            >
+                <el-button style="margin: 0 5px" size="mini" type="danger" icon="el-icon-delete" plain slot="reference">
+                    批量删除
+                </el-button>
+            </el-popconfirm>
         </div>
 
         <el-table v-loading="loading" :data="dataList" @selection-change="handleSelectionChange">
@@ -77,7 +64,9 @@
             <el-table-column label="字典编码" align="center" prop="dictCode"/>
             <el-table-column label="字典标签" align="center" prop="dictLabel">
                 <template slot-scope="scope">
-                    <span v-if="scope.row.listClass == '' || scope.row.listClass == 'default'">{{ scope.row.dictLabel }}</span>
+                    <span v-if="scope.row.listClass == '' || scope.row.listClass == 'default'">{{
+                            scope.row.dictLabel
+                        }}</span>
                     <el-tag v-else :type="scope.row.listClass == 'primary' ? '' : scope.row.listClass">
                         {{ scope.row.dictLabel }}
                     </el-tag>
@@ -93,7 +82,7 @@
             <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true"/>
             <el-table-column label="创建时间" align="center" prop="createTime" width="180">
                 <template slot-scope="scope">
-                    <span>{{scope.row.createTime }}</span>
+                    <span>{{ scope.row.createTime }}</span>
                 </template>
             </el-table-column>
             <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -169,7 +158,7 @@
 
 <script>
     import {listData, getData, delData, addData, updateData} from "@/api/system/dict/data";
-    import {optionselect as getDictOptionselect, getType} from "@/api/system/dict/type";
+    import {optionselect as getDictOptionselect, getType, delType} from "@/api/system/dict/type";
 
     export default {
         name: "Data",
@@ -295,17 +284,12 @@
                     status: "0",
                     remark: undefined
                 };
-               // this.resetForm("form");
+                // this.resetForm("form");
             },
             /** 搜索按钮操作 */
             handleQuery() {
                 this.queryParams.pageNum = 1;
                 this.getList();
-            },
-            /** 返回按钮操作 */
-            handleClose() {
-                const obj = {path: "/system/dict"};
-                this.$tab.closeOpenPage(obj);
             },
             /** 重置按钮操作 */
             resetQuery() {
@@ -360,22 +344,14 @@
             },
             /** 删除按钮操作 */
             handleDelete(row) {
-                const dictCodes = row.dictCode || this.ids;
-                this.$confirm('是否确认删除字典编码为"' + dictCodes + '"的数据项？').then(function () {
-                    return delData(dictCodes);
-                }).then(() => {
+                const dictCodes = row?.id || this.ids;
+                delData(dictCodes).then(() => {
                     this.getList();
                     this.$message.success("删除成功");
                     this.$store.dispatch('dict/removeDict', this.queryParams.dictType);
                 }).catch(() => {
                 });
             },
-            /** 导出按钮操作 */
-            handleExport() {
-                this.download('system/dict/data/export', {
-                    ...this.queryParams
-                }, `data_${new Date().getTime()}.xlsx`)
-            }
         }
     };
 </script>

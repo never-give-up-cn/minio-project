@@ -1,8 +1,8 @@
 package com.wusuowei.ucenter.exception;
 
 
-import com.wusuowei.ucenter.utils.R;
-import com.wusuowei.ucenter.utils.RespEnum;
+import com.wusuowei.common.utils.R;
+import com.wusuowei.common.utils.RespEnum;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;

@@ -113,7 +113,7 @@
             </el-pagination>
         </div>
 
-        <el-dialog title="角色信息" :visible.sync="dialogFormVisible" width="30%">
+        <el-dialog :title="title" :visible.sync="dialogFormVisible" width="30%">
             <el-form :model="form" label-width="80px" size="small" :rules="rules" ref="roleForm">
                 <el-form-item prop="name" label="名称">
                     <el-input v-model="form.name" autocomplete="off"></el-input>
@@ -127,7 +127,7 @@
             </el-form>
             <div slot="footer" class="dialog-footer">
                 <el-button size="small" @click="dialogFormVisible = false">取 消</el-button>
-                <el-button size="small" type="primary" @click="save">确 定</el-button>
+                <el-button size="small" type="primary" @click="submitForm">确 定</el-button>
             </div>
         </el-dialog>
 
@@ -141,7 +141,7 @@
                     :default-expanded-keys="expends"
                     :default-checked-keys="checks">
          <span class="custom-tree-node" slot-scope="{ node, data }">
-            <span><i :class="data.icon"></i> {{ data.name }}</span>
+            <span><i style="margin: 0 0" :class="data.icon"></i> {{ data.name }}</span>
          </span>
             </el-tree>
             <div slot="footer" class="dialog-footer">
@@ -153,7 +153,15 @@
 </template>
 
 <script>
-    import {getRolesPage,saveRole,delRoleById,saveRoleAndMenu,getMenusByRoleId} from '@/api/system/role'
+    import {
+        getRolesPage,
+        delRoleById,
+        saveRoleAndMenu,
+        getMenusByRoleId,
+        getRole,
+        updateRole,
+        addRole
+    } from '@/api/system/role'
     import {getMenus,getAllMenusId} from '@/api/system/menu'
 
     export default {
@@ -162,19 +170,17 @@
             return {
                 dateRange:'',
                 // 遮罩层
+                title:'',
                 loading: true,
                 tableData: [],
                 total: 0,
                 pagequery: {  //分页查询条件
                     pageNum: 1,
                     pageSize: 5,
-                    name:''
                 },
                 form: {},
                 dialogFormVisible: false,
                 menuDialogVis: false,
-
-                multipleSelection: [],
                 menuData: [],
                 props: {
                     label: 'name',
@@ -201,27 +207,26 @@
                 getRolesPage(this.pagequery).then(res => {
                     this.tableData = res.data.records
                     this.total = res.data.total
-                    getAllMenusId().then(r => {
-                        this.menuids = r.data
-                    })
                     this.loading = false
                 })
             },
-            save() {
-                this.$refs['roleForm'].validate((valid) => {
+            /** 提交按钮 */
+            submitForm: function () {
+                this.$refs["roleForm"].validate(valid => {
                     if (valid) {
-                        saveRole(this.form).then(res => {
-                            if (res.code === 200) {
-                                this.$message.success("保存成功")
-                                this.dialogFormVisible = false
-                                this.load()
-                            } else {
-                                this.$message.error("保存失败")
-                            }
-                        })
-                    } else {
-                        this.$message.error("请填写完整角色信息")
-                        return false;
+                        if (this.form.id != undefined) {
+                            updateRole(this.form).then(response => {
+                                this.$message.success("修改成功");
+                                this.dialogFormVisible = false;
+                                this.load();
+                            });
+                        } else {
+                            addRole(this.form).then(response => {
+                                this.$message.success("新增成功");
+                                this.dialogFormVisible = false;
+                                this.load();
+                            });
+                        }
                     }
                 });
             },
@@ -258,14 +263,19 @@
                 })
             },
             handleAdd() {
+                this.title='添加角色'
                 this.dialogFormVisible = true
                 this.form = {}
             },
+            //修改
             handleEdit(row) {
-                this.form = JSON.parse(JSON.stringify(row))
+                const roleId = row.id
+                getRole(roleId).then(response => {
+                    this.form = response.data
+                    this.title = '修改角色'
+                });
                 this.dialogFormVisible = true
             },
-
             handleSelectionChange(selection) {
                 this.ids = selection.map(item => item.id)
             },
@@ -281,7 +291,6 @@
                 this.load()
             },
             handleSizeChange(pageSize) {
-                console.log(pageSize)
                 this.pagequery.pageSize = pageSize
                 this.load()
             },
@@ -330,6 +339,9 @@
             },
         },
         created() {
+            getAllMenusId().then(r => {
+                this.menuids = r.data
+            })
             this.load()
         },
 

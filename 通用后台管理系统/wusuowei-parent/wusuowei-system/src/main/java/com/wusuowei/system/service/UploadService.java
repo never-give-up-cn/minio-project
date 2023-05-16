@@ -1,8 +1,8 @@
 package com.wusuowei.system.service;
 
 
+import com.wusuowei.common.utils.R;
 import com.wusuowei.system.model.vo.FileUploadInfo;
-import com.wusuowei.system.utils.R;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Map;

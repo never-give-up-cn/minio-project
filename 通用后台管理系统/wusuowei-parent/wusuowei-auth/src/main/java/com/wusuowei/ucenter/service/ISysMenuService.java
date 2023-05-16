@@ -24,4 +24,8 @@ public interface ISysMenuService extends IService<SysMenu> {
     Object findMenus(String name);
 
     List<SysMenu> getPermissionByUid(String uid);
+
+    boolean hasChildByMenuId(Integer menuIds);
+
+    boolean checkMenuExistRole(Integer menuIds);
 }

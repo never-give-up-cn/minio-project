@@ -1,7 +1,7 @@
 package com.wusuowei.ucenter.exception;
 
 import com.alibaba.fastjson.JSON;
-import com.wusuowei.ucenter.utils.R;
+import com.wusuowei.common.utils.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.BadCredentialsException;
