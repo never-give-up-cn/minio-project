@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.wusuowei.ucenter.model.po.SysMenu;
 
 import java.util.List;
-import java.util.Set;
 
 /**
  * <p>
@@ -17,13 +16,13 @@ import java.util.Set;
  */
 public interface ISysMenuService extends IService<SysMenu> {
 
-    List<SysMenu> getPermission(Set<Integer> rids);
+    List<String> getPermission(String uid);
 
     List<SysMenu> getUserMenus(String id);
 
     Object findMenus(String name);
 
-    List<SysMenu> getPermissionByUid(String uid);
+    List<SysMenu> getMenusByUid(String uid);
 
     boolean hasChildByMenuId(Integer menuIds);
 

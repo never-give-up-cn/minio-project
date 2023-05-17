@@ -5,9 +5,9 @@ import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
 import com.wusuowei.common.constant.CacheConstants;
 import com.wusuowei.common.core.RedisCache;
+import com.wusuowei.common.model.po.ComLoginLog;
 import com.wusuowei.common.utils.R;
 import com.wusuowei.common.utils.StringUtils;
-import com.wusuowei.system.model.po.SysLoginLog;
 import com.wusuowei.system.model.vo.PageOnlineVo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,16 +34,17 @@ public class SysOnlineController {
     @Autowired
     private RedisCache redisCache;
 
+    @PreAuthorize("hasAuthority('monitor:online:list')")
     @GetMapping("/page")
     public R findPage(PageOnlineVo pagequery) {
         Collection<String> keys = redisCache.keys(CacheConstants.LOGIN_TOKEN_KEY + "*");
-        List<SysLoginLog> userOnlineList = new ArrayList<SysLoginLog>();
+        List<ComLoginLog> userOnlineList = new ArrayList<ComLoginLog>();
         for (String key : keys) {
-            SysLoginLog logininfor = redisCache.getCacheObject(key);
+            ComLoginLog logininfor = redisCache.getCacheObject(key);
             userOnlineList.add(logininfor);
         }
         Collections.reverse(userOnlineList);
-        List<SysLoginLog> collect = userOnlineList.stream().filter(item -> {
+        List<ComLoginLog> collect = userOnlineList.stream().filter(item -> {
             boolean f1 = true, f2 = true;
             if (StringUtils.isNotBlank(pagequery.getLocaltion())) {
                 f1 = pagequery.getLocaltion().equals(item.getLoginLocation());
@@ -53,14 +54,14 @@ public class SysOnlineController {
             }
             return f1 & f2;
         }).collect(Collectors.toList());
-        List<SysLoginLog> list = CollectionUtil.sub(collect, (pagequery.getPageNum() - 1) * pagequery.getPageSize(), pagequery.getPageNum() * pagequery.getPageSize());
+        List<ComLoginLog> list = CollectionUtil.sub(collect, (pagequery.getPageNum() - 1) * pagequery.getPageSize(), pagequery.getPageNum() * pagequery.getPageSize());
         Map<String, Object> map = new HashMap<>();
         map.put("total", userOnlineList.size());
         map.put("records", list);
         return R.ok().setData(map);
     }
 
-    @PreAuthorize("hasRole('admin')")
+    @PreAuthorize("hasAuthority('monitor:online:quit')")
     @Log(title = "在线用户", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{uid}")
     public R delete(@PathVariable String uid) {

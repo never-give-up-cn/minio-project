@@ -25,7 +25,7 @@
                     plain
                     icon="el-icon-plus"
                     size="mini"
-                    @click="handleAdd(undefined)"
+                    @click="handleAdd"
             >新增
             </el-button>
             <el-button
@@ -43,29 +43,28 @@
                   v-if="refreshTable"
                   stripe row-key="id" :default-expand-all="isExpandAll">
             <el-table-column prop="name" label="名称"></el-table-column>
-            <el-table-column prop="path" label="路由路径"></el-table-column>
-            <el-table-column prop="pagePath" width="200" label="文件路径"></el-table-column>
             <el-table-column label="图标" class-name="fontSize18" align="center" label-class-name="fontSize12">
                 <template slot-scope="scope">
                     <span :class="scope.row.icon"/>
                 </template>
             </el-table-column>
-            <el-table-column prop="description" label="描述" :show-overflow-tooltip="true"></el-table-column>
-            <el-table-column prop="sortNum" label="顺序"></el-table-column>
+            <el-table-column prop="sortNum" label="排序"></el-table-column>
+            <el-table-column prop="permission"  width="200" label="权限标识" :show-overflow-tooltip="true"></el-table-column>
+            <el-table-column prop="path" label="路由路径"></el-table-column>
+            <el-table-column prop="pagePath" label="文件路径"></el-table-column>
             <el-table-column fixed="right" label="操作" width="300" align="center">
                 <template slot-scope="scope">
                     <el-button
                             size="mini"
                             type="text"
-                            v-if="!scope.row.path"
-                            @click="handleAdd(scope.row.id)"
-                            slot="reference"><i class="el-icon-plus"></i>新增子菜单
+                            @click="handleEdit(scope.row)"
+                            slot="reference"><i class="el-icon-edit"></i>修改
                     </el-button>
                     <el-button
                             size="mini"
                             type="text"
-                            @click="handleEdit(scope.row)"
-                            slot="reference"><i class="el-icon-edit"></i>编辑
+                            @click="handleAdd(scope.row)"
+                            slot="reference"><i class="el-icon-plus"></i>新增
                     </el-button>
                     <el-popconfirm
                             confirm-button-text='确定'
@@ -83,38 +82,89 @@
                 </template>
             </el-table-column>
         </el-table>
+        <!-- 添加或修改菜单对话框 -->
+        <el-dialog :title="title" :visible.sync="dialogFormVisible" width="680px" append-to-body>
+            <el-form ref="menuForm" :model="form" :rules="rules" label-width="100px">
+                <el-form-item label="上级菜单" prop="parentId">
+                    <treeselect
+                            v-model="form.pid"
+                            :options="menus"
+                            :normalizer="normalizer"
+                            :show-count="true"
+                            placeholder="选择上级菜单"
+                    />
+                </el-form-item>
+                <el-row>
+                    <el-col :span="24">
 
-        <el-dialog :title="title" :visible.sync="dialogFormVisible" width="30%">
-            <el-form label-width="80px" size="small" :rules="rules" :model="form" ref="menuForm">
-                <el-form-item prop="name" label="名称">
-                    <el-input v-model="form.name" autocomplete="off" placeholder="测试"></el-input>
-                </el-form-item>
-                <el-form-item prop="path" label="url路径">
-                    <el-input v-model="form.path" autocomplete="off" placeholder="/test"></el-input>
-                </el-form-item>
-                <el-form-item prop="pagePath" label="文件路径">
-                    <el-input v-model="form.pagePath" autocomplete="off" placeholder="Test"></el-input>
-                </el-form-item>
-                <el-form-item prop="icon" label="图标">
-                    <el-select clearable v-model="form.icon" placeholder="请选择" style="width: 100%">
-                        <el-option v-for="item in options" :key="item.id" :label="item.name" :value="item.value">
-                            <i :class="item.value" style="margin: 0px"/> {{ item.name }}
-                        </el-option>
-                    </el-select>
-                </el-form-item>
-                <el-form-item prop="permission" label="权限标识">
-                    <el-input placeholder="例如：user:add" v-model="form.permission" autocomplete="off"></el-input>
-                </el-form-item>
-                <el-form-item label="顺序">
-                    <el-input-number v-model="form.sortNum" :min="1" :max="999" label="描述文字"></el-input-number>
-                </el-form-item>
-                <el-form-item label="描述">
-                    <el-input v-model="form.description" autocomplete="off"></el-input>
-                </el-form-item>
+                    </el-col>
+                    <el-col :span="24">
+                        <el-form-item label="菜单类型" prop="menuType">
+                            <el-radio-group v-model="form.menuType">
+                                <el-radio label="M">目录</el-radio>
+                                <el-radio label="C">菜单</el-radio>
+                                <el-radio label="F">按钮</el-radio>
+                            </el-radio-group>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="24" v-if="form.menuType != 'F'">
+                        <el-form-item prop="icon" label="图标">
+                            <el-select clearable v-model="form.icon" placeholder="请选择" style="width: 100%">
+                                <el-option v-for="item in options" :key="item.id" :label="item.name"
+                                           :value="item.value">
+                                    <i :class="item.value" style="margin: 0px"/> {{ item.name }}
+                                </el-option>
+                            </el-select>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                        <el-form-item label="菜单名称" prop="menuName">
+                            <el-input v-model="form.name" placeholder="请输入菜单名称"/>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                        <el-form-item label="显示排序" prop="orderNum">
+                            <el-input-number v-model="form.sortNum" controls-position="right" :min="0"/>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="12" v-if="form.menuType != 'F'">
+                        <el-form-item prop="path">
+              <span slot="label">
+                <el-tooltip content="访问的路由地址，如：`user`，如外网地址需内链访问则以`http(s)://`开头" placement="top">
+                <i class="el-icon-question"></i>
+                </el-tooltip>
+                路由地址
+              </span>
+                            <el-input v-model="form.path" placeholder="请输入路由地址"/>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="12" v-if="form.menuType == 'C'">
+                        <el-form-item prop="pagePath">
+              <span slot="label">
+                <el-tooltip content="访问的组件路径，如：`system/user/index`，默认在`views`目录下" placement="top">
+                <i class="el-icon-question"></i>
+                </el-tooltip>
+                组件路径
+              </span>
+                            <el-input v-model="form.pagePath" placeholder="请输入组件路径"/>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="12" v-if="form.menuType != 'M'">
+                        <el-form-item prop="permission">
+                            <el-input v-model="form.permission" placeholder="请输入权限标识" maxlength="100"/>
+                            <span slot="label">
+                <el-tooltip content="控制器中定义的权限字符，如：@PreAuthorize(hasPermission(system:user:edit)" placement="top">
+                <i class="el-icon-question"></i>
+                </el-tooltip>
+                权限字符
+              </span>
+                        </el-form-item>
+                    </el-col>
+                </el-row>
             </el-form>
             <div slot="footer" class="dialog-footer">
-                <el-button size="small" @click="dialogFormVisible = false">取 消</el-button>
-                <el-button size="small" type="primary" @click="submitForm">确 定</el-button>
+                <el-button type="primary" @click="submitForm">确 定</el-button>
+                <el-button @click="dialogFormVisible = false">取 消</el-button>
             </div>
         </el-dialog>
     </div>
@@ -122,10 +172,13 @@
 
 <script>
 
-    import {getMenus, addMenu, updateMenu, getMenusIcon, delMenuById, delMenusByIds, getMenu} from '@/api/system/menu'
+    import {getMenus, addMenu, updateMenu, getMenusIcon, delMenuById, getMenu} from '@/api/system/menu'
+    import Treeselect from "@riophae/vue-treeselect";
+    import "@riophae/vue-treeselect/dist/vue-treeselect.css";
 
     export default {
         name: "Menu",
+        components: {Treeselect},
         data() {
             return {
                 // 是否展开，默认全部展开
@@ -137,8 +190,10 @@
                 tableData: [],
                 total: 0,
                 title: '',
+                menus: [],
                 pagequery: {},
                 form: {
+                    menuType: 'M',
                     sortNum: 100,
                 },
                 dialogFormVisible: false,
@@ -148,7 +203,7 @@
                         {required: true, message: '请输入菜单名称', trigger: 'blur'},
                     ],
                     path: [
-                         {required: true, message: '请输入路径', trigger: 'blur'},
+                        {required: true, message: '请输入路径', trigger: 'blur'},
                         {pattern: /^\/.*$/, message: '请以斜杠开头'}
                     ],
                     pagePath: [
@@ -165,10 +220,22 @@
             this.load()
         },
         methods: { // 当用户手动勾选全选 Checkbox 时触发的事件
+            /** 转换菜单数据结构 */
+            normalizer(node) {
+                if (node.children && !node.children.length) {
+                    delete node.children;
+                }
+                return {
+                    id: node.id,
+                    label: node.name,
+                    children: node.children
+                };
+            },
             load() {
                 this.loading = true
                 getMenus(this.pagequery.menuName).then(res => {
                     this.tableData = res.data
+                    this.menus = res.data
                     // 请求图标的数据
                     getMenusIcon().then(res => {
                         this.options = res.data
@@ -199,7 +266,6 @@
             },
             /** 删除按钮操作 */
             handleDelete(row) {
-                console.log("@@", this.ids)
                 const menuIds = row?.id || this.ids;
                 if (menuIds.length <= 0) {
                     this.$message.warning("请选择删除的菜单")
@@ -216,13 +282,14 @@
                     }
                 })
             },
-            handleAdd(pid) {
+            handleAdd(row) {
+                this.form = {
+                    menuType: 'M',
+                    sortNum: 1
+                }
                 this.title = '添加菜单'
                 this.dialogFormVisible = true
-                this.form = {
-                    sortNum: 100
-                }
-                this.form.pid = pid
+                this.form.pid = row?.id
             },
             //修改
             handleEdit(row) {

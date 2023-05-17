@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import store from "@/store"
+
 Vue.use(VueRouter)
 
 // 解决ElementUI导航栏中的vue-router在3.0版本以上重复点菜单报错问题
@@ -52,17 +53,27 @@ function inWhiteList(toPath) {
     const path = whiteList.find((value) => {
         // 使用正则匹配
         //const reg = new RegExp('^' + value)
-       // return reg.test(toPath)
+        // return reg.test(toPath)
         return value === toPath
     })
     return !!path
 }
+
 // 拼装动态路由
-const manageRoute = {
+export const manageRoute = {
     path: '/', name: 'Manage', component: () => import('../views/Manage.vue'), redirect: "/home", children: [
         {path: 'person', name: '个人信息', component: () => import('../views/Person.vue')},
         {path: 'password', name: '修改密码', component: () => import('../views/Password.vue')},
-        {path: '/dict-data', name: 'Dict-data', component: () => import("@/views/system/dict/data.vue"), children: [{path: 'index/:dictId(\\d+)', component: () => import('@/views/system/dict/data'), name: '字典详情',}]},
+        {
+            path: '/dict-data',
+            name: 'Dict-data',
+            component: () => import("@/views/system/dict/data.vue"),
+            children: [{
+                path: 'index/:dictId(\\d+)',
+                component: () => import('@/views/system/dict/data'),
+                name: '字典详情',
+            }]
+        },
     ]
 }
 export const setRoutes = () => {
@@ -81,13 +92,13 @@ export const setRoutes = () => {
 // 刷新重置我就再set一次路由
 //setRoutes()
 //递归生成路由菜单
-function getRouterMenus(menus){
-    if(menus.length<=0){
+function getRouterMenus(menus) {
+    if (menus.length <= 0) {
         return
     }
     menus.forEach(item => {
         item.pagePath = item.pagePath.replace("/", "")
-        if (item.path) {  // 当且仅当path不为空的时候才去设置路由
+        if (item.menuType==='C') {  // 当且仅当path不为空的时候才去设置路由
             let itemMenu = {
                 path: item.path.replace("/", ""),
                 name: item.name,
@@ -110,6 +121,7 @@ function getRouterMenus(menus){
         }
     })
 }
+
 router.beforeEach((to, from, next) => {
     let hasRoutes = store.state.hasRoutes;
     const token = localStorage.getItem("token")

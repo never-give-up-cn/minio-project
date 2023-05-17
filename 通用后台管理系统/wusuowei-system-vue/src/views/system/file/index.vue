@@ -19,7 +19,7 @@
                             style="width: 240px"
                     >
                         <el-option
-                                v-for="filetype in fileTypes"
+                                v-for="filetype in dict.type.sys_file_type"
                                 :key="filetype.value"
                                 :label="filetype.label"
                                 :value="filetype.value"
@@ -70,10 +70,10 @@
 
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column prop="id" label="ID" width="80"></el-table-column>
-            <el-table-column prop="fileName" width="250" label="文件名称" :show-overflow-tooltip="true"></el-table-column>
-            <el-table-column prop="fileType" label="文件类型">
+            <el-table-column prop="fileName" width="160" label="文件名称" :show-overflow-tooltip="true"></el-table-column>
+            <el-table-column prop="fileType" align="center" label="文件类型">
                 <template slot-scope="scope">
-                    {{ scope.row.fileName | transformType }}
+                    <dict-tag :options="dict.type.sys_file_type" :value="scope.row.fileType"/>
                 </template>
             </el-table-column>
             <el-table-column prop="fileSize" label="文件大小(mb)">
@@ -145,6 +145,7 @@
     export default {
         name: "File",
         components: {FileUpload},
+        dicts:['sys_file_type'],
         data() {
             return {
                 dateRange: '',

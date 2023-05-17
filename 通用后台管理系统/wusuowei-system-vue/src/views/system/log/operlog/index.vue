@@ -101,10 +101,7 @@
             <el-table-column label="系统模块" align="center" prop="title" :show-overflow-tooltip="true"/>
             <el-table-column label="操作类型" align="center" prop="businessType">
                 <template slot-scope="scope">
-                    <el-tag type="info" v-if="scope.row.businessType==0">其他</el-tag>
-                    <el-tag v-else-if="scope.row.businessType==1">新增</el-tag>
-                    <el-tag v-else-if="scope.row.businessType==2">修改</el-tag>
-                    <el-tag type="danger" v-else-if="scope.row.businessType==3">批量删除</el-tag>
+                    <dict-tag :options="dict.type.sys_oper_type" :value="scope.row.businessType"/>
                 </template>
             </el-table-column>
             <el-table-column label="操作人员" align="center" prop="operName" width="110" :show-overflow-tooltip="true"
@@ -158,7 +155,7 @@
             <el-form ref="form" :model="form" label-width="100px" size="mini">
                 <el-row>
                     <el-col :span="12">
-                        <el-form-item label="操作模块：">{{ form.title }} / {{ typeFormat(form.businessType) }}</el-form-item>
+                        <el-form-item label="操作模块：">{{ form.title }}</el-form-item>
                         <el-form-item
                                 label="登录信息："
                         >{{ form.operName }} / {{ form.operIp }} / {{ form.operLocation }}
@@ -209,6 +206,7 @@
 
     export default {
         name: "Role",
+        dicts:['sys_oper_type'],
         data() {
             return {
                 // 遮罩层
@@ -292,14 +290,6 @@
             handleQuery() {
                 this.load();
             },
-            typeFormat(businessType){
-                switch (businessType){
-                    case 0:return "其他"
-                    case 1:return "新增"
-                    case 2:return "修改"
-                    case 3:return "删除"
-                }
-            }
         },
         created() {
             this.load()

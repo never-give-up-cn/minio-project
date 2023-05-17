@@ -35,27 +35,25 @@ public class SysMenuController {
     @Autowired
     private SysDictMapper sysDictMapper;
 
-//    @GetMapping("/{id}")
-//    public R findOne(@PathVariable Integer id) {
-//        return R.ok().setData(menuService.getById(id));
-//    }
-
+    @PreAuthorize("hasAuthority('system:menu:query')")
     @GetMapping(value = "/{menuId}")
     public R getInfo(@PathVariable String menuId) {
         return R.ok().setData(menuService.getById(menuId));
     }
 
+    @PreAuthorize("hasAuthority('system:menu:list')")
     @GetMapping
     public R findAll(@RequestParam(defaultValue = "") String name) {
         return R.ok().setData(menuService.findMenus(name));
     }
 
+    @PreAuthorize("hasAuthority('system:menu:list')")
     @GetMapping("/ids")
     public R findAllIds() {
         return R.ok().setData(menuService.list().stream().map(SysMenu::getId).collect(Collectors.toList()));
     }
 
-    @PreAuthorize("hasAnyRole('admin','vip')")
+    @PreAuthorize("hasAuthority('system:menu:add')")
     @Log(title = "菜单管理`", businessType = BusinessTypeEnum.INSERT)
     @PostMapping
     public R add(@RequestBody SysMenu menu) {
@@ -63,7 +61,7 @@ public class SysMenuController {
         return R.ok();
     }
 
-    @PreAuthorize("hasAnyRole('admin','vip')")
+    @PreAuthorize("hasAuthority('system:menu:edit')")
     @Log(title = "菜单管理", businessType = BusinessTypeEnum.UPDATE)
     @PutMapping
     public R edit(@RequestBody SysMenu menu) {
@@ -71,7 +69,7 @@ public class SysMenuController {
         return R.ok();
     }
 
-    @PreAuthorize("hasRole('admin')")
+    @PreAuthorize("hasAuthority('system:menu:remove')")
     @Log(title = "菜单管理", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{menuId}")
     public R deleteBatch(@PathVariable Integer menuId) {
@@ -84,6 +82,7 @@ public class SysMenuController {
         menuService.removeById(menuId);
         return R.ok();
     }
+
 
     @GetMapping("/icons")
     public R getIcons() {

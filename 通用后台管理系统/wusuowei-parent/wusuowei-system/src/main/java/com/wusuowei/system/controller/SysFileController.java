@@ -40,6 +40,7 @@ public class SysFileController {
     private ISysFileService sysFileService;
 
 
+    @PreAuthorize("hasAuthority('system:file:list')")
     @GetMapping("/page")
     public R findPage(PageFileVo pagequery) {
         List<SysFile> page = sysFileService.findPage(pagequery);
@@ -49,14 +50,14 @@ public class SysFileController {
         return R.ok().setData(map);
     }
 
-    @PreAuthorize("hasAnyRole('admin','vip')")
+    @PreAuthorize("hasAuthority('system:file:edit')")
     @Log(title = "文件管理",businessType = BusinessTypeEnum.UPDATE)
     @PostMapping("/update")
     public R update(@RequestBody SysFile files) {
         return R.ok().setData(fileMapper.updateById(files));
     }
 
-    @PreAuthorize("hasRole('admin')")
+    @PreAuthorize("hasAuthority('system:file:remove')")
     @Log(title = "文件管理",businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping()
     public R delete(@RequestBody FileUploadInfo fileUploadInfo) {
@@ -69,7 +70,7 @@ public class SysFileController {
         return R.ok();
     }
 
-    @PreAuthorize("hasRole('admin')")
+    @PreAuthorize("hasAuthority('system:file:remove')")
     @Log(title = "文件管理",businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/del/batch")
     public R deleteBatch(@RequestBody List<FileUploadInfo> fileUploadInfos) {

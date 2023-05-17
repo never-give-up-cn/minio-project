@@ -41,7 +41,8 @@ public class SysUserController {
     @Autowired
     private ISysUserRoleService userRoleService;
 
-    @PreAuthorize("hasAnyRole('admin','vip')")
+
+    @PreAuthorize("hasAuthority('system:user:list')")
     @GetMapping("/page")
     public Map<String, Object> findPage(PageUserVo pagequery) {
         List<SysUser> all = userService.findPage(pagequery);
@@ -55,6 +56,7 @@ public class SysUserController {
     /**
      * 查询用户数据详细
      */
+    @PreAuthorize("hasAuthority('system:user:query')")
     @GetMapping(value = "/{userId}")
     public R getInfo(@PathVariable String userId)
     {
@@ -66,7 +68,7 @@ public class SysUserController {
         return R.ok().setData(sysUser);
     }
 
-    @PreAuthorize("hasAnyRole('admin','vip')")
+    @PreAuthorize("hasAuthority('system:user:add')")
     @Log(title = "用户管理", businessType = BusinessTypeEnum.INSERT)
     @Transactional
     @PostMapping
@@ -90,11 +92,8 @@ public class SysUserController {
         }
         return R.ok();
     }
-    /**
-     * 修改保存字典类型
-     */
-    // @PreAuthorize("@ss.hasPermi('system:dict:edit')")
-    @PreAuthorize("hasAnyRole('admin','vip')")
+
+    @PreAuthorize("hasAuthority('system:user:edit')")
     @Log(title = "用户管理", businessType = BusinessTypeEnum.UPDATE)
     @PutMapping
     public R edit(@RequestBody SysUser sysUser)
@@ -120,7 +119,7 @@ public class SysUserController {
      * @author LGY
      * @date 2023/03/24 21:10
      */
-    @PreAuthorize("hasRole('admin')")
+    @PreAuthorize("hasAuthority('system:user:remove')")
     @Log(title = "用户管理", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{userIds}")
     public R deleteBatch(@PathVariable List<String> userIds) {

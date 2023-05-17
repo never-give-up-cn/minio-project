@@ -82,6 +82,7 @@ public class FileMinioController {
      * @param fileUploadInfo 文件信息
      * @return ResponseResult<Object>
      */
+    @PreAuthorize("hasAuthority('system:file:add')")
     @PostMapping("/multipart/init")
     public R initMultiPartUpload(@RequestBody FileUploadInfo fileUploadInfo) {
         log.info("REST: 通过 <{}> 初始化上传任务", fileUploadInfo);
@@ -94,6 +95,7 @@ public class FileMinioController {
      * @param fileUploadInfo  文件信息
      * @return ResponseResult<Object>
      */
+    @PreAuthorize("hasAuthority('system:file:add')")
     @PostMapping("/multipart/merge")
     public R completeMultiPartUpload(@RequestBody FileUploadInfo fileUploadInfo) {
         log.info("REST: 通过 {} 合并上传任务", fileUploadInfo);

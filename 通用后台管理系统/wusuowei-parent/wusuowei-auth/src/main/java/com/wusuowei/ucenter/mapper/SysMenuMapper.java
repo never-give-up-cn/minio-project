@@ -20,8 +20,8 @@ public interface SysMenuMapper extends BaseMapper<SysMenu> {
     List<SysMenu> getUserMenus(String id);
 
     @Select("SELECT * FROM sys_menu WHERE id in(SELECT menu_id from sys_role_menu WHERE role_id IN (SELECT role_id FROM sys_user_role WHERE user_id = #{uid}))")
-    List<SysMenu> getPermissionByUid(String id);
+    List<SysMenu> getMenusByUid(String id);
 
-    @Select("SELECT * FROM `sys_menu` WHERE id in (SELECT menu_id FROM sys_role_menu WHERE role_id in (SELECT role_id FROM sys_user_role WHERE user_id=1)) and  ISNULL(permission)=0 and LENGTH(trim(permission))>0;\n")
-    List<SysMenu> getMenusByRoleIds(String userId);
+    @Select("SELECT permission FROM sys_menu WHERE id IN (SELECT menu_id FROM sys_role_menu WHERE role_id in (SELECT role_id FROM sys_user_role WHERE user_id = #{uid}))")
+    List<String> getPermission(String uid);
 }

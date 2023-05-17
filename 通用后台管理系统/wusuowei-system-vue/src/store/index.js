@@ -5,6 +5,7 @@ import request from "@/utils/request";
 import ElementUI from "element-ui";
 import dict from './modules/dict'
 import tagsView from './modules/tags-view'
+import getters from "@/store/getters";
 Vue.use(Vuex)
 
 export default new Vuex.Store({
@@ -13,9 +14,6 @@ export default new Vuex.Store({
     uploadHeaders: localStorage.getItem("token"),
     avatarUrl: localStorage.getItem("user") === null ? "" : JSON.parse(localStorage.getItem("user" || "[]")).avatarUrl,
     routes:JSON.parse(localStorage.getItem("menus"))
-  },
-  getters: {
-    dict: state => state.dict.dict,
   },
   mutations: {
     changeAvatarUrl() {
@@ -44,5 +42,6 @@ export default new Vuex.Store({
   modules: {
     tagsView,
     dict,
-  }
+  },
+  getters
 })

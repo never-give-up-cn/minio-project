@@ -27,7 +27,7 @@ public class SysOperLogController {
     @Autowired
     private ISysOperLogService sysOperLogService;
 
-    @PreAuthorize("hasRole('admin')")
+    @PreAuthorize("hasAuthority('system:operlog:remove')")
     @Log(title = "操作日志", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{operlogIds}")
     public R deleteBatch(@PathVariable List<String> operlogIds) {
@@ -35,7 +35,7 @@ public class SysOperLogController {
         return R.ok();
     }
 
-    @PreAuthorize("hasRole('admin')")
+    @PreAuthorize("hasAuthority('system:operlog:remove')")
     @Log(title = "操作日志", businessType = BusinessTypeEnum.CLEAN)
     @DeleteMapping("/del/all")
     public R deleteAll() {
@@ -43,6 +43,7 @@ public class SysOperLogController {
     }
 
 
+    @PreAuthorize("hasAuthority('system:operlog:list')")
     @GetMapping("/page")
     public R findPage(PageOperLogVo pagequery) {
         return R.ok().setData(sysOperLogService.findPage(pagequery));

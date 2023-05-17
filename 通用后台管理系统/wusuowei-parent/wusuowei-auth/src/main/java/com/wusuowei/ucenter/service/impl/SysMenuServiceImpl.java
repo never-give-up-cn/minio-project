@@ -14,7 +14,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -62,8 +61,8 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     }
 
     @Override
-    public List<SysMenu> getPermissionByUid(String uid) {
-        return menuMapper.getPermissionByUid(uid);
+    public List<SysMenu> getMenusByUid(String uid) {
+        return menuMapper.getMenusByUid(uid);
     }
 
     /**
@@ -87,19 +86,18 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
 
 
     @Override
-    public List<SysMenu> getPermission(Set<Integer> rids) {
+    public List<String> getPermission(String uid) {
 
-        LambdaQueryWrapper<SysMenu> wrapper = new LambdaQueryWrapper<SysMenu>().inSql(SysMenu::getId, "SELECT menu_id FROM sys_role_menu WHERE role_id in (1,2)");
-        List<SysMenu> list = this.list(wrapper);
-        return list;
+        return menuMapper.getPermission(uid);
     }
 
-    //前端渲染用
+    //前端路由渲染用
     private List<SysMenu> getChildren(SysMenu sysMenu, List<SysMenu> userSysMenus) {
         List<SysMenu> collect = userSysMenus.stream()
                 .filter(item -> {
-                    return item.getPid() != null && item.getPid().equals(sysMenu.getId());
+                    return item.getPid() != null && item.getPid().equals(sysMenu.getId()) && item.getMenuType()!='F';
                 }).map(children -> {
+                    children.setPath((sysMenu.getPath()==null? "" : sysMenu.getPath())+(children.getPath()==null?"":children.getPath()));
                     children.setPagePath((sysMenu.getPagePath()==null? "" : sysMenu.getPagePath())+(children.getPagePath()==null?"":children.getPagePath()));
                     children.setChildren(getChildren(children, userSysMenus));
                     return children;
@@ -113,7 +111,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
                 .filter(item -> {
                     return item.getPid() != null && item.getPid().equals(sysMenu.getId());
                 }).map(children -> {
-                 //   children.setPagePath((sysMenu.getPagePath()==null? "" : sysMenu.getPagePath())+(children.getPagePath()==null?"":children.getPagePath()));
+                   // children.setPagePath((sysMenu.getPagePath()==null? "" : sysMenu.getPagePath())+(children.getPagePath()==null?"":children.getPagePath()));
                     children.setChildren(getChildren2(children, userSysMenus));
                     return children;
                 }).collect(Collectors.toList());

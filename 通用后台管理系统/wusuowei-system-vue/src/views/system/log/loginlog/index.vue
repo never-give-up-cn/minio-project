@@ -28,7 +28,7 @@
                             style="width: 240px"
                     >
                         <el-option
-                                v-for="dict in dicts"
+                                v-for="dict in dict.type.sys_login_status"
                                 :key="dict.value"
                                 :label="dict.label"
                                 :value="dict.value"
@@ -86,9 +86,12 @@
             <el-table-column label="浏览器" align="center" prop="browser" :show-overflow-tooltip="true" />
             <el-table-column label="操作系统" align="center" prop="os" />
             <el-table-column label="登录状态" align="center" prop="status">
+<!--                <template slot-scope="scope">-->
+<!--                    <el-tag type="success" v-if="scope.row.status==0">成功</el-tag>-->
+<!--                    <el-tag type="danger" v-else-if="scope.row.status==1">失败</el-tag>-->
+<!--                </template>-->
                 <template slot-scope="scope">
-                    <el-tag type="success" v-if="scope.row.status==0">成功</el-tag>
-                    <el-tag type="danger" v-else-if="scope.row.status==1">失败</el-tag>
+                    <dict-tag :options="dict.type.sys_login_status" :value="scope.row.status"/>
                 </template>
             </el-table-column>
             <el-table-column label="操作信息" align="center" prop="msg" :show-overflow-tooltip="true" />
@@ -119,6 +122,7 @@
     import {delOperlogById} from "@/api/system/log/operlog";
     export default {
         name: "Role",
+        dicts:['sys_login_status'],
         data() {
             return {
                 // 遮罩层
@@ -214,14 +218,6 @@
             handleQuery() {
                 this.load();
             },
-            typeFormat(businessType){
-                switch (businessType){
-                    case 0:return "其他"
-                    case 1:return "新增"
-                    case 2:return "修改"
-                    case 3:return "删除"
-                }
-            }
         },
         created() {
             this.load()

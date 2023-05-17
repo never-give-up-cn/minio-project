@@ -16,11 +16,12 @@
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
         <result column="is_delete" property="isDelete" />
+        <result column="menu_type" property="menuType" />
     </resultMap>
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, name, path, icon, description, permission, pid, page_path, sort_num, create_time, update_time, is_delete
+        id, name, path, icon, description, permission, pid, page_path, sort_num, create_time, update_time, is_delete, menu_type
     </sql>
 
 </mapper>

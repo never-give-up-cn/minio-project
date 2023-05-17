@@ -4,6 +4,7 @@ import router from './router'
 import store from './store'
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
+import directive from '@/directive'
 import request from "@/utils/request";
 import './assets/gloable.css';
 import Loading from "@/utils/loading.js";
@@ -24,6 +25,7 @@ Vue.prototype.$Loading = Loading;
 Vue.config.productionTip = false
 Vue.prototype.request = request
 Vue.use(ElementUI,{size:"medium"});
+Vue.use(directive)
 new Vue({
   router,
   store,

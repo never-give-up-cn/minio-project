@@ -25,7 +25,7 @@ export function updateMenu(data) {
     })
 }
 
-// 获取菜单分页
+// 获取菜单
 export function getMenus(data) {
     return request({
         url: `${BASE_URL}`,

@@ -38,18 +38,21 @@ public class SysRoleController {
     @Autowired
     private ISysUserRoleService userRoleService;
 
+    @PreAuthorize("hasAuthority('system:role:query')")
     @GetMapping(value = "/{roleId}")
     public R getInfo(@PathVariable String roleId)
     {
         return R.ok().setData(roleService.getById(roleId));
     }
 
+    @PreAuthorize("hasAuthority('system:role:list')")
     @GetMapping
     public R findAll(Authentication authentication) {
         System.out.println(authentication);
         return R.ok().setData(roleService.list());
     }
 
+    @PreAuthorize("hasAuthority('system:role:list')")
     @GetMapping("/page")
     public R findPage(PageRoleVo pagequery) {
         LambdaQueryWrapper<SysRole> queryWrapper = new LambdaQueryWrapper<>();
@@ -65,7 +68,7 @@ public class SysRoleController {
     }
 
 
-    @PreAuthorize("hasAnyRole('admin','vip')")
+    @PreAuthorize("hasAuthority('system:role:add')")
     @Log(title = "角色管理", businessType = BusinessTypeEnum.INSERT)
     @PostMapping
     public R add(@RequestBody SysRole role) {
@@ -73,7 +76,7 @@ public class SysRoleController {
         return R.ok();
     }
 
-    @PreAuthorize("hasAnyRole('admin','vip')")
+    @PreAuthorize("hasAuthority('system:role:edit')")
     @Log(title = "角色管理", businessType = BusinessTypeEnum.UPDATE)
     @PutMapping
     public R edit(@RequestBody SysRole role) {
@@ -81,7 +84,7 @@ public class SysRoleController {
         return R.ok();
     }
 
-    @PreAuthorize("hasRole('admin')")
+    @PreAuthorize("hasAuthority('system:role:remove')")
     @Log(title = "角色管理", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{roleIds}")
     public R deleteBatch(@PathVariable List<Integer> roleIds) {
@@ -107,6 +110,7 @@ public class SysRoleController {
         return R.ok();
     }
 
+    @PreAuthorize("hasRole('admin')")
     @GetMapping("/roleMenu/{roleId}")
     public R getRoleMenu(@PathVariable Integer roleId) {
         return R.ok().setData(roleService.getRoleMenu(roleId));

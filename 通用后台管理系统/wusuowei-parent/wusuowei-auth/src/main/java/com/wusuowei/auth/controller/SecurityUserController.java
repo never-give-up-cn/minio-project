@@ -28,7 +28,6 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -52,7 +51,7 @@ public class SecurityUserController {
     private RedisCache redisCache;
 
     @PostMapping("/login")
-    public R login(@RequestHeader("Authorization") String authorization, HttpServletRequest request) throws UnsupportedEncodingException {
+    public R login(@RequestHeader("Authorization") String authorization, HttpServletRequest request){
         HashMap<String, Object> resmap = new HashMap<>();
         String[] split = authorization.split("\\s+");
         String access_token = split[1];
@@ -63,8 +62,12 @@ public class SecurityUserController {
             sysMenus = menuService.getUserMenus(comUser.getId());
             resmap.put("user", comUser);
             resmap.put("menus", sysMenus);
+            resmap.put("permissions", menuService.getPermission(comUser.getId()));
+            //记录token，使token有状态，实现了踢人下线
             redisCache.setCacheObject(CacheConstants.ACCESS_TOKEN_KEY+comUser.getId(),access_token,wuSuoWeiConfig.getRefreshTokenexpire(), TimeUnit.SECONDS);
+            //记录登录日志
             ComLoginLog logininfor = LoginInfoUtil.recordSuccessLoginInfo(comUser, request, "登录成功");
+            //记录在线人数
             redisCache.deleteObject(CacheConstants.LOGIN_TOKEN_KEY+comUser.getId());
             logininfor.setUid(comUser.getId());
             redisCache.setCacheObject(CacheConstants.LOGIN_TOKEN_KEY+comUser.getId(),logininfor,wuSuoWeiConfig.getRefreshTokenexpire(), TimeUnit.SECONDS);

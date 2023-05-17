@@ -33,6 +33,14 @@ public class SysMenu implements Serializable {
 
     private String permission;
 
+    private Integer pid;
+
+    private String pagePath;
+
+    private Integer sortNum;
+
+    private Character menuType;
+    //菜单类型（M目录 C菜单 F按钮）
     @TableLogic(value = "0",delval = "1")
     @TableField("is_delete")
     private Boolean isDelete;
@@ -44,12 +52,10 @@ public class SysMenu implements Serializable {
     private LocalDateTime updateTime;
 
 
+
     @TableField(exist = false)
     private List<SysMenu> children;
 
-    private Integer pid;
 
-    private String pagePath;
-    private Integer sortNum;
 
 }

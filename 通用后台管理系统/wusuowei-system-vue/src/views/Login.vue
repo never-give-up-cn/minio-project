@@ -178,6 +178,7 @@
                     login().then(res => {
                         localStorage.setItem("user", JSON.stringify(res.data.user))
                         localStorage.setItem("menus", JSON.stringify(res.data.menus))
+                        localStorage.setItem("permissions", JSON.stringify(res.data.permissions))
                         this.$router.replace("/home")
                         this.$message.success("登录成功")
                         this.$Loading.close()

@@ -7,7 +7,6 @@ import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.auth.service.AuthService;
 import com.wusuowei.ucenter.mapper.SysMenuMapper;
 import com.wusuowei.ucenter.mapper.SysRoleMapper;
-import com.wusuowei.ucenter.model.po.SysMenu;
 import com.wusuowei.ucenter.model.po.SysRole;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -21,7 +20,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -75,22 +73,8 @@ public class SecurityUserServiceImpl implements UserDetailsService {
     public UserDetails getUserPrincipal(AuthParamsVo user) {
 
         String password = user.getPassword();
-        //查询用户权限
-        List<SysMenu> sysMenus = sysMenuMapper.getPermissionByUid(user.getId());
-        List<String> permissions = new ArrayList<>();
-        if (sysMenus.size() <= 0) {
-            //用户权限,如果不加则报Cannot pass a null GrantedAuthority collection
-            permissions.add("p1");
-        } else {
-            sysMenus.forEach(menu -> {
-                permissions.add("ROLE_" + menu.getPermission());
-            });
-        }
-        //将用户权限放在XcUserExt中
-        //user.setPermissions(permissions);
-        //为了安全在令牌中不放密码
-        //user.setPassword(null);
-        //将user对象转json
+
+        user.setPassword(null);
         String userString = JSON.toJSONString(user);
 
         //这里会将
@@ -112,10 +96,10 @@ public class SecurityUserServiceImpl implements UserDetailsService {
             String roleCodeStrs = roleList.stream().map(r -> "ROLE_" + r.getRoleKey()).collect(Collectors.joining(","));
             authority.append(roleCodeStrs);
         }
-        List<SysMenu> sysSysMenuList = sysMenuMapper.getMenusByRoleIds(userId);
-        if (sysSysMenuList.size() > 0) {
+        List<String> permission = sysMenuMapper.getPermission(userId);
+        if (permission.size() > 0) {
             authority.append(",");
-            String menuCodeStrs = sysSysMenuList.stream().map(SysMenu::getPermission).collect(Collectors.joining(","));
+            String menuCodeStrs = permission.stream().collect(Collectors.joining(","));
             authority.append(menuCodeStrs);
         }
         return authority.toString();

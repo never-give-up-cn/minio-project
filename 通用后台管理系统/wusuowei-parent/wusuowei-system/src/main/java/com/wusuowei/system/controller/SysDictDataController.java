@@ -32,7 +32,7 @@ public class SysDictDataController
     @Autowired
     private ISysDictTypeService dictTypeService;
 
-    //@PreAuthorize("@ss.hasPermi('system:dict:list')")
+    @PreAuthorize("hasAuthority('system:dict:list')")
     @GetMapping("/page")
     public R list(SysDictData dictData)
     {
@@ -43,20 +43,10 @@ public class SysDictDataController
         return R.ok().setData(map);
     }
 
-   // @Log(title = "字典数据", businessType = BusinessType.EXPORT)
-//    @PreAuthorize("@ss.hasPermi('system:dict:export')")
-//    @PostMapping("/export")
-//    public void export(HttpServletResponse response, SysDictData dictData)
-//    {
-//        List<SysDictData> list = dictDataService.selectDictDataList(dictData);
-//        ExcelUtil<SysDictData> util = new ExcelUtil<SysDictData>(SysDictData.class);
-//        util.exportExcel(response, list, "字典数据");
-//    }
-
     /**
      * 查询字典数据详细
      */
-    //@PreAuthorize("@ss.hasPermi('system:dict:query')")
+    @PreAuthorize("hasAuthority('system:dict:query')")
     @GetMapping(value = "/{dictCode}")
     public R getInfo(@PathVariable Long dictCode)
     {
@@ -66,6 +56,7 @@ public class SysDictDataController
     /**
      * 根据字典类型查询字典数据信息
      */
+    @PreAuthorize("hasAuthority('system:dict:query')")
     @GetMapping(value = "/type/{dictType}")
     public R dictType(@PathVariable String dictType)
     {
@@ -80,8 +71,7 @@ public class SysDictDataController
     /**
      * 新增字典类型
      */
-   // @PreAuthorize("@ss.hasPermi('system:dict:add')")
-    @PreAuthorize("hasAnyRole('admin','vip')")
+    @PreAuthorize("hasAuthority('system:dict:add')")
     @Log(title = "字典数据", businessType = BusinessTypeEnum.INSERT)
     @PostMapping
     public R add(@RequestBody SysDictData dict)
@@ -93,8 +83,7 @@ public class SysDictDataController
     /**
      * 修改保存字典类型
      */
-   // @PreAuthorize("@ss.hasPermi('system:dict:edit')")
-    @PreAuthorize("hasAnyRole('admin','vip')")
+    @PreAuthorize("hasAuthority('system:dict:edit')")
     @Log(title = "字典数据", businessType = BusinessTypeEnum.UPDATE)
     @PutMapping
     public R edit(@RequestBody SysDictData dict)
@@ -106,8 +95,7 @@ public class SysDictDataController
     /**
      * 删除字典类型
      */
-  //  @PreAuthorize("@ss.hasPermi('system:dict:remove')")
-    @PreAuthorize("hasRole('admin')")
+    @PreAuthorize("hasAuthority('system:dict:remove')")
     @Log(title = "字典类型", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{dictCodes}")
     public R remove(@PathVariable Long[] dictCodes)
