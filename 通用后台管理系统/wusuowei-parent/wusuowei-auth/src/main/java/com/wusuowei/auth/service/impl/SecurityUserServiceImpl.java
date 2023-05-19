@@ -74,7 +74,7 @@ public class SecurityUserServiceImpl implements UserDetailsService {
 
         String password = user.getPassword();
 
-        user.setPassword(null);
+        //user.setPassword(null);
         String userString = JSON.toJSONString(user);
 
         //这里会将

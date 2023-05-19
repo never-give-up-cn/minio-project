@@ -1,7 +1,7 @@
 package com.wusuowei.generator.common.exception;
 
+import com.wusuowei.common.utils.StringUtils;
 import com.wusuowei.generator.common.utils.MessageUtils;
-import com.wusuowei.generator.common.utils.StringUtils;
 
 /**
  * 基础异常
