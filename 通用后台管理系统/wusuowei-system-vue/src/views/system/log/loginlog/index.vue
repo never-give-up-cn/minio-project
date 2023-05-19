@@ -28,7 +28,7 @@
                             style="width: 240px"
                     >
                         <el-option
-                                v-for="dict in dict.type.sys_login_status"
+                                v-for="dict in dict.type.sys_common_status"
                                 :key="dict.value"
                                 :label="dict.label"
                                 :value="dict.value"
@@ -122,7 +122,7 @@
     import {delOperlogById} from "@/api/system/log/operlog";
     export default {
         name: "Role",
-        dicts:['sys_login_status'],
+        dicts:['sys_common_status'],
         data() {
             return {
                 // 遮罩层
@@ -133,7 +133,7 @@
                 total: 0,
                 pagequery: {  //分页查询条件
                     pageNum: 1,
-                    pageSize: 5,
+                    pageSize: 10,
                     name:''
                 },
                 ids: [],
@@ -195,7 +195,7 @@
             reset() {
                 this.pagequery = {  //分页查询条件
                     pageNum: 1,
-                    pageSize: 5,
+                    pageSize: 10,
                 }
                 this.dateRange = ''
                 this.load()

@@ -73,7 +73,7 @@
 </template>
 
 <script>
-    import * as onlineAPI from '@/api/system/monitor/online'
+    import * as onlineAPI from '@/api/monitor/online'
     export default {
         name: "Role",
         data() {

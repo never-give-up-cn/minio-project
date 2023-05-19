@@ -37,8 +37,9 @@ export function getAllRoles() {
 // 获取角色分页
 export function getRolesPage(data) {
     return request({
-        url: `${BASE_URL}/page?`+qs.stringify(data),
+        url: `${BASE_URL}/page`,
         method: 'get',
+        params:data
     })
 };
 

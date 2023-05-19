@@ -1,5 +1,6 @@
 package com.wusuowei.generator.common.utils;
 
+import com.wusuowei.common.utils.SpringUtils;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
 

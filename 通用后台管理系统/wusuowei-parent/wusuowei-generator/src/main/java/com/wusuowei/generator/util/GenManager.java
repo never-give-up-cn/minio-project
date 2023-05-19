@@ -3,7 +3,7 @@ package com.wusuowei.generator.util;
 import com.wusuowei.generator.common.core.text.Convert;
 import com.wusuowei.generator.common.properties.GenConfig;
 import com.wusuowei.generator.mapper.GenTableMapper;
-import com.wusuowei.generator.model.GenTable;
+import com.wusuowei.generator.model.po.GenTable;
 import com.wusuowei.generator.service.IGenTableService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.IOUtils;

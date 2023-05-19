@@ -210,11 +210,9 @@
                 })
             },
             handleSelectionChange(val) {
-                console.log(val)
                 this.multipleSelection = val
             },
             delBatch() {
-                // let ids = this.multipleSelection.map(v => v.id)  // [{}, {}, {}] => [1,2,3]
                 if (this.multipleSelection.length === 0) {
                     this.$message.warning("请选择删除的文件")
                     return
@@ -233,9 +231,6 @@
                 this.pagequery = {
                     pageNum: 1,
                     pageSize: 5,
-                    username: "",
-                    email: "",
-                    address: "",
                 }
                 this.load()
             },

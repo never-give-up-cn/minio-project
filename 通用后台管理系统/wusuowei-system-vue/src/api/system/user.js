@@ -28,8 +28,9 @@ export function getUser(userId) {
 // 获取用户分页
 export function getUsersPage(data) {
     return request({
-        url: `${BASE_URL}/page?`+qs.stringify(data),
+        url: `${BASE_URL}/page`,
         method: 'get',
+        params:data
     })
 };
 

@@ -83,8 +83,6 @@ public class PasswordServiceImpl implements AuthService {
             comRoles.add(comRole);
         });
 
-        //sysUser.setRole(roleService.getRoles(sysUser.getId()));
-
         UserExt userExt = new UserExt();
         BeanUtils.copyProperties(sysUser,userExt);
         userExt.setRolesExt(comRoles);

@@ -2,7 +2,7 @@ package com.wusuowei.generator.mapper;
 
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.wusuowei.generator.model.GenTableColumn;
+import com.wusuowei.generator.model.po.GenTableColumn;
 
 import java.util.List;
 

@@ -28,7 +28,7 @@
                             style="width: 240px"
                     >
                         <el-option
-                                v-for="dict in dictType"
+                                v-for="dict in dict.type.sys_oper_type"
                                 :key="dict.value"
                                 :label="dict.label"
                                 :value="dict.value"
@@ -43,7 +43,7 @@
                             style="width: 240px"
                     >
                         <el-option
-                                v-for="dict in dicts"
+                                v-for="dict in dict.type.sys_common_status"
                                 :key="dict.value"
                                 :label="dict.label"
                                 :value="dict.value"
@@ -206,21 +206,19 @@
 
     export default {
         name: "Role",
-        dicts:['sys_oper_type'],
+        dicts:['sys_oper_type','sys_common_status'],
         data() {
             return {
                 // 遮罩层
                 loading: true,
                 dateRange: '',
-                dictType: [{value: '1', label: '新增'}, {value: '2', label: '修改'}, {value: '3', label: '删除'}, {value: '0', label: '其他'}],
-                dicts: [{value: '0', label: '成功'}, {value: '1', label: '失败'}],
                 // 是否显示弹出层
                 open: false,
                 tableData: [],
                 total: 0,
                 pagequery: {  //分页查询条件
                     pageNum: 1,
-                    pageSize: 5,
+                    pageSize: 10,
                 },
                 form: {},
                 ids:[],
@@ -268,7 +266,7 @@
             reset() {
                 this.pagequery = {  //分页查询条件
                     pageNum: 1,
-                    pageSize: 5,
+                    pageSize: 10,
                 }
                 this.dateRange = ''
                 this.load()

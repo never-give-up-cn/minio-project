@@ -24,6 +24,7 @@
                         value-format="yyyy-MM-dd"
                         type="daterange"
                         range-separator="-"
+                        @change="dateFormat"
                         start-placeholder="开始日期"
                         end-placeholder="结束日期"
                 ></el-date-picker>
@@ -34,47 +35,49 @@
             </el-form-item>
         </el-form>
 
-        <el-row :gutter="10" class="mb8">
-            <el-col :span="1.5">
-                <el-button
-                        type="primary"
-                        plain
-                        icon="el-icon-download"
-                        size="mini"
-                        @click="handleGenTable"
-                >生成</el-button>
-            </el-col>
-            <el-col :span="1.5">
-                <el-button
-                        type="info"
-                        plain
-                        icon="el-icon-upload"
-                        size="mini"
-                        @click="openImportTable"
-                >导入</el-button>
-            </el-col>
-            <el-col :span="1.5">
-                <el-button
-                        type="success"
-                        plain
-                        icon="el-icon-edit"
-                        size="mini"
-                        :disabled="single"
-                        @click="handleEditTable"
-                >修改</el-button>
-            </el-col>
-            <el-col :span="1.5">
-                <el-button
-                        type="danger"
-                        plain
-                        icon="el-icon-delete"
-                        size="mini"
-                        :disabled="multiple"
-                        @click="handleDelete"
-                >删除</el-button>
-            </el-col>
-            <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
-        </el-row>
+        <div style="margin: 10px 0">
+            <el-row :gutter="10" class="mb8">
+                <el-col :span="1.5">
+                    <el-button
+                            type="primary"
+                            plain
+                            icon="el-icon-download"
+                            size="mini"
+                            @click="handleGenTable"
+                    >生成</el-button>
+                </el-col>
+                <el-col :span="1.5">
+                    <el-button
+                            type="info"
+                            plain
+                            icon="el-icon-upload"
+                            size="mini"
+                            @click="openImportTable"
+                    >导入</el-button>
+                </el-col>
+                <el-col :span="1.5">
+                    <el-button
+                            type="success"
+                            plain
+                            icon="el-icon-edit"
+                            size="mini"
+                            :disabled="single"
+                            @click="handleEditTable"
+                    >修改</el-button>
+                </el-col>
+                <el-col :span="1.5">
+                    <el-button
+                            type="danger"
+                            plain
+                            icon="el-icon-delete"
+                            size="mini"
+                            :disabled="multiple"
+                            @click="handleDelete"
+                    >删除</el-button>
+                </el-col>
+            </el-row>
+        </div>
+
 
         <el-table v-loading="loading" :data="tableList" @selection-change="handleSelectionChange">
             <el-table-column type="selection" align="center" width="55"></el-table-column>
@@ -141,13 +144,6 @@
                 </template>
             </el-table-column>
         </el-table>
-        <pagination
-                v-show="total>0"
-                :total="total"
-                :page.sync="queryParams.pageNum"
-                :limit.sync="queryParams.pageSize"
-                @pagination="getList"
-        />
         <!-- 预览界面 -->
         <el-dialog :title="preview.title" :visible.sync="preview.open" width="80%" top="5vh" append-to-body class="scrollbar">
             <el-tabs v-model="preview.activeName">
@@ -167,8 +163,16 @@
 </template>
 
 <script>
-    import * as genAPI from "@/api/tool/gen"
     import importTable from "../../components/tool/gen/importTable.vue"
+    import {listTable, previewTable} from "@/api/tool/gen";
+    import hljs from 'highlight.js';
+    import "highlight.js/styles/base16/github.css";	//样式
+    hljs.registerLanguage("java", require("highlight.js/lib/languages/java"));
+    hljs.registerLanguage("xml", require("highlight.js/lib/languages/xml"));
+    hljs.registerLanguage("html", require("highlight.js/lib/languages/xml"));
+    hljs.registerLanguage("vue", require("highlight.js/lib/languages/xml"));
+    hljs.registerLanguage("javascript", require("highlight.js/lib/languages/javascript"));
+    hljs.registerLanguage("sql", require("highlight.js/lib/languages/sql"));
     export default {
         name: "Gen",
         components: { importTable },
@@ -225,7 +229,7 @@
             /** 查询表集合 */
             getList() {
                 this.loading = true;
-                listTable(this.addDateRange(this.queryParams, this.dateRange)).then(res => {
+                listTable(this.queryParams).then(res => {
                         this.tableList = res.data.records;
                         this.total = res.data.total;
                         this.loading = false;
@@ -273,6 +277,7 @@
             },
             /** 预览按钮 */
             handlePreview(row) {
+                console.log("22")
                 previewTable(row.tableId).then(response => {
                     this.preview.data = response.data;
                     this.preview.open = true;
@@ -313,7 +318,12 @@
                     this.getList();
                     this.$message.success("删除成功");
                 }).catch(() => {});
-            }
+            },
+            //获取时间区间方法
+            dateFormat(picker) {
+                this.pagequery.startTime = picker[0]
+                this.pagequery.endTime = picker[1]
+            },
         }
     };
 </script>

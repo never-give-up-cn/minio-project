@@ -42,6 +42,6 @@
         <if test="startTime!=null and startTime!='' and endTime!=null and endTime!=''">
            and f.create_time &gt;= #{startTime} and f.create_time &lt;= #{endTime}
         </if>
-        ORDER BY f.id ASC LIMIT ${pageNum-1},#{pageSize}
+        ORDER BY f.id ASC
     </select>
 </mapper>

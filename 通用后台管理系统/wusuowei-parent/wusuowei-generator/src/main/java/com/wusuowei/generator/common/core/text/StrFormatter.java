@@ -1,7 +1,6 @@
 package com.wusuowei.generator.common.core.text;
 
-
-import com.wusuowei.generator.common.utils.StringUtils;
+import com.wusuowei.common.utils.StringUtils;
 
 /**
  * 字符串格式化

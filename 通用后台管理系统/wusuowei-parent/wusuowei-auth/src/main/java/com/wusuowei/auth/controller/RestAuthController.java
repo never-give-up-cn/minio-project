@@ -1,10 +1,7 @@
 package com.wusuowei.auth.controller;
 
 import com.wusuowei.auth.service.impl.ThreeUserServiceImpl;
-import com.wusuowei.ucenter.mapper.SysUserMapper;
 import com.wusuowei.ucenter.model.po.SysUser;
-import com.wusuowei.ucenter.service.ISysMenuService;
-import com.wusuowei.ucenter.service.impl.SysUserServiceImpl;
 import com.xkcoding.justauth.AuthRequestFactory;
 import me.zhyd.oauth.model.AuthCallback;
 import me.zhyd.oauth.model.AuthResponse;
@@ -32,15 +29,10 @@ import java.util.List;
 public class RestAuthController {
 
     @Autowired
-    SysUserMapper sysUserMapper;
-    @Autowired
     AuthRequestFactory factory;
     @Autowired
-    SysUserServiceImpl userService;
-    @Autowired
     ThreeUserServiceImpl threeUserService;
-    @Autowired
-    ISysMenuService ISysMenuService;
+
 
     @GetMapping
     public List<String> list() {

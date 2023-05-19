@@ -31,13 +31,6 @@
         <el-table-column prop="createTime" label="创建时间"></el-table-column>
         <el-table-column prop="updateTime" label="更新时间"></el-table-column>
       </el-table>
-      <pagination
-        v-show="total>0"
-        :total="total"
-        :page.sync="queryParams.pageNum"
-        :limit.sync="queryParams.pageSize"
-        @pagination="getList"
-      />
     </el-row>
     <div slot="footer" class="dialog-footer">
       <el-button type="primary" @click="handleImportTable">确 定</el-button>
@@ -85,8 +78,8 @@ export default {
     getList() {
       listDbTable(this.queryParams).then(res => {
         if (res.code === 200) {
-          this.dbTableList = res.rows;
-          this.total = res.total;
+          this.dbTableList = res.data.records;
+          this.total = res.data.total;
         }
       });
     },
@@ -104,11 +97,11 @@ export default {
     handleImportTable() {
       const tableNames = this.tables.join(",");
       if (tableNames == "") {
-        this.$modal.msgError("请选择要导入的表");
+        this.$message.error("请选择要导入的表");
         return;
       }
       importTable({ tables: tableNames }).then(res => {
-        this.$modal.msgSuccess(res.msg);
+        this.$message.success(res.msg);
         if (res.code === 200) {
           this.visible = false;
           this.$emit("ok");

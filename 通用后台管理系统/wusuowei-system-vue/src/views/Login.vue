@@ -35,11 +35,11 @@
                             </el-button>
                         </el-form-item>
                         <span>
-                <a href="http://localhost:8160/auth/oauth/login/wechat_open">
+                <a href="http://localhost:7000/auth/oauth/login/wechat_open">
                     <img src="../assets/img/weixin.png" width="40" height="40"/></a>
                 <a style="margin-left: 10px" href="javascript:void(0);">
                     <img src="../assets/img/QQ.png" width="40" height="40"/></a>
-                <a style="margin-left: 10px" href="http://localhost:8160/auth/oauth/login/gitee"><img
+                <a style="margin-left: 10px" href="http://localhost:7000/auth/oauth/login/gitee"><img
                         src="../assets/img/gitee.png" width="40" height="40"/></a>
                 <el-link id="sign" style="position: relative;left: 150px;bottom:10px" type="primary"
                          v-on:click="$router.push('/register')">立即注册</el-link>
@@ -71,22 +71,18 @@
                                     }}
                                 </el-button>
                             </el-form-item>
-                            <!--                            <el-link id="emailcode" ref="emailLink"-->
-                            <!--                                     style="flex: 1;margin-left: 10px;width: 70px;height: 40px"-->
-                            <!--                                     type="primary">获取邮箱验证码-->
-                            <!--                            </el-link>-->
                         </div>
                         <el-form-item style="text-align: center">
                             <el-button style="width: 100%" type="primary" v-on:click="onSubmit('loginForm')">登录
                             </el-button>
                         </el-form-item>
                         <span>
-                <a href="http://localhost:8160/auth/oauth/login/wechat_open"><img src="../assets/img/weixin.png"
+                <a href="http://localhost:7000/auth/oauth/login/wechat_open"><img src="../assets/img/weixin.png"
                                                                                   width="40"
                                                                                   height="40"/></a>
                 <a style="margin-left: 10px" href="javascript:void(0);"><img src="../assets/img/QQ.png" width="40"
                                                                              height="40"/></a>
-                <a style="margin-left: 10px" href="http://localhost:8160/auth/oauth/login/gitee"><img
+                <a style="margin-left: 10px" href="http://localhost:7000/auth/oauth/login/gitee"><img
                         src="../assets/img/gitee.png" width="40" height="40"/></a>
                 <el-link id="sign" style="position: relative;left: 150px;bottom:10px" type="primary"
                          v-on:click="$router.push('/register')">立即注册</el-link>
@@ -192,6 +188,7 @@
                             Cookies.remove("password")
                             //Cookies.set("token", res.access_token, {expires: 1});//设置30天
                         }
+                        this.$Loading.close()
                     })
                 }).catch(err => {
                     this.$Loading.close()

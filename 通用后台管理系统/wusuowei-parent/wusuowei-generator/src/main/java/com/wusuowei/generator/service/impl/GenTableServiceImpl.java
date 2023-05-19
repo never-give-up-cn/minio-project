@@ -3,16 +3,17 @@ package com.wusuowei.generator.service.impl;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.wusuowei.common.utils.StringUtils;
 import com.wusuowei.generator.common.constant.Constants;
 import com.wusuowei.generator.common.constant.GenConstants;
 import com.wusuowei.generator.common.core.text.CharsetKit;
 import com.wusuowei.generator.common.exception.CustomException;
 import com.wusuowei.generator.common.utils.FileUtils;
-import com.wusuowei.generator.common.utils.StringUtils;
 import com.wusuowei.generator.mapper.GenTableColumnMapper;
 import com.wusuowei.generator.mapper.GenTableMapper;
-import com.wusuowei.generator.model.GenTable;
-import com.wusuowei.generator.model.GenTableColumn;
+import com.wusuowei.generator.model.po.GenTable;
+import com.wusuowei.generator.model.po.GenTableColumn;
+import com.wusuowei.generator.model.vo.PageGenTableVo;
 import com.wusuowei.generator.service.IGenTableService;
 import com.wusuowei.generator.util.GenUtils;
 import com.wusuowei.generator.util.VelocityInitializer;
@@ -86,13 +87,13 @@ public class GenTableServiceImpl extends ServiceImpl<GenTableMapper, GenTable> i
     /**
      * 查询据库列表
      * 
-     * @param genTable 业务信息
+     * @param queryParams 业务信息
      * @return 数据库表集合
      */
     @Override
-    public List<GenTable> selectDbTableList(GenTable genTable)
+    public List<GenTable> selectDbTableList(PageGenTableVo queryParams)
     {
-        return genTableMapper.selectDbTableList(genTable);
+        return genTableMapper.selectDbTableList(queryParams);
     }
 
     /**

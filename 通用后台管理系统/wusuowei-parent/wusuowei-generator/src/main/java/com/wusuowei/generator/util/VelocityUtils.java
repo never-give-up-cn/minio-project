@@ -1,11 +1,11 @@
 package com.wusuowei.generator.util;
 
 import com.alibaba.fastjson.JSONObject;
+import com.wusuowei.common.utils.StringUtils;
 import com.wusuowei.generator.common.constant.GenConstants;
 import com.wusuowei.generator.common.utils.DateUtils;
-import com.wusuowei.generator.common.utils.StringUtils;
-import com.wusuowei.generator.model.GenTable;
-import com.wusuowei.generator.model.GenTableColumn;
+import com.wusuowei.generator.model.po.GenTable;
+import com.wusuowei.generator.model.po.GenTableColumn;
 import org.apache.velocity.VelocityContext;
 
 import java.util.ArrayList;

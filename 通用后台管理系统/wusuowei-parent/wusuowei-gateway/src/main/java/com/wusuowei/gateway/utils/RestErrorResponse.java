@@ -1,4 +1,4 @@
-package com.wusuowei.gateway.config;
+package com.wusuowei.gateway.utils;
 
 import java.io.Serializable;
 

@@ -1,7 +1,7 @@
 package com.wusuowei.generator.common.core.text;
 
 
-import com.wusuowei.generator.common.utils.StringUtils;
+import com.wusuowei.common.utils.StringUtils;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;

@@ -2,7 +2,7 @@ package com.wusuowei.generator.service;
 
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.wusuowei.generator.model.GenTableColumn;
+import com.wusuowei.generator.model.po.GenTableColumn;
 
 import java.util.List;
 

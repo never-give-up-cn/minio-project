@@ -2,7 +2,8 @@ package com.wusuowei.generator.service;
 
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.wusuowei.generator.model.GenTable;
+import com.wusuowei.generator.model.po.GenTable;
+import com.wusuowei.generator.model.vo.PageGenTableVo;
 
 import java.util.List;
 import java.util.Map;
@@ -25,10 +26,10 @@ public interface IGenTableService extends IService<GenTable>
     /**
      * 查询据库列表
      * 
-     * @param genTable 业务信息
+     * @param queryParams 业务信息
      * @return 数据库表集合
      */
-    public List<GenTable> selectDbTableList(GenTable genTable);
+    public List<GenTable> selectDbTableList(PageGenTableVo queryParams);
 
     /**
      * 查询据库列表

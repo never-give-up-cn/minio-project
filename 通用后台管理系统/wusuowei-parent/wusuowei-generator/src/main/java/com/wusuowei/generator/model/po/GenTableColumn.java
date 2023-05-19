@@ -1,7 +1,7 @@
-package com.wusuowei.generator.model;
+package com.wusuowei.generator.model.po;
 
 import com.baomidou.mybatisplus.annotation.*;
-import com.wusuowei.generator.common.utils.StringUtils;
+import com.wusuowei.common.utils.StringUtils;
 import lombok.Data;
 
 import java.time.LocalDateTime;

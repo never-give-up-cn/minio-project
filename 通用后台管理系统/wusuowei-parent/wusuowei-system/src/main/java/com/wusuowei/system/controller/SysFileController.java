@@ -1,6 +1,7 @@
 package com.wusuowei.system.controller;
 
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
 import com.wusuowei.common.utils.R;
@@ -45,7 +46,8 @@ public class SysFileController {
     public R findPage(PageFileVo pagequery) {
         List<SysFile> page = sysFileService.findPage(pagequery);
         HashMap<String, Object> map = new HashMap<>();
-        map.put("records",page);
+        List<SysFile> records = CollectionUtil.sub(page, (pagequery.getPageNum() - 1) * pagequery.getPageSize(), pagequery.getPageNum() * pagequery.getPageSize());
+        map.put("records",records);
         map.put("total",page.size());
         return R.ok().setData(map);
     }

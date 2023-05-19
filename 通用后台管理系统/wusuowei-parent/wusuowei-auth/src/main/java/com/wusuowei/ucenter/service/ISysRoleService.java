@@ -21,4 +21,5 @@ public interface ISysRoleService extends IService<SysRole> {
     void setRoleMenu(Integer roleId, List<Integer> menuIds);
 
     List<Integer> getRoleMenu(Integer roleId);
+
 }

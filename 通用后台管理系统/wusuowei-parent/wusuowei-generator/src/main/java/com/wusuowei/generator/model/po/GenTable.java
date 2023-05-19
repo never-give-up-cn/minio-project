@@ -1,4 +1,4 @@
-package com.wusuowei.generator.model;
+package com.wusuowei.generator.model.po;
 
 
 import com.baomidou.mybatisplus.annotation.*;

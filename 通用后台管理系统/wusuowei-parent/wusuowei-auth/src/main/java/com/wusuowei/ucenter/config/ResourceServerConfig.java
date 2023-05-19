@@ -55,7 +55,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
 
                 .and()
                 .authorizeRequests()
-                .antMatchers("/register","/check","/getPublicKey").permitAll() //不进行认证的url
+                .antMatchers("/register","/check","/getPublicKey","/oauth/**").permitAll() //不进行认证的url
                 .anyRequest().authenticated();//所有请求都必须认证才能访问，必须登录
     }
 

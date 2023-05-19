@@ -3,7 +3,7 @@
         <el-form label-width="80px" size="small">
             <el-upload
                     class="avatar-uploader"
-                    action="http://localhost:9090/system/upload/headImage"
+                    action="http://localhost:7000/system/upload/headImage"
                     :show-file-list="false"
                     :on-success="handleAvatarSuccess"
                     :headers="uploadHeaders"
@@ -36,12 +36,12 @@
 </template>
 
 <script>
-    import {getUserByName,saveUser} from '@/api/system/user'
+    import {getUserByName,updateUser} from '@/api/system/user'
     export default {
         name: "Person",
         data() {
             return {
-                uploadHeaders: {"token": this.$store.state.uploadHeaders},
+                uploadHeaders: {"bearer ": this.$store.state.uploadHeaders},
                 form: {},
                 user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {}
             }
@@ -57,7 +57,7 @@
                 return (await getUserByName(this.user.username)).data
             },
             save() {
-                saveUser(this.form).then(res => {
+                updateUser(this.form).then(res => {
                     if (res.code === 200) {
                         this.$message.success("保存成功")
                         // 更新浏览器存储的用户信息
@@ -75,7 +75,8 @@
                 console.log(res.data)
             },
             beforeUpload(){
-                this.uploadHeaders ={"token": localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : {}}
+
+                this.uploadHeaders ={"Authorization":"bearer " + (localStorage.getItem("token") ? localStorage.getItem("token") : '')}
             },
         }
     }

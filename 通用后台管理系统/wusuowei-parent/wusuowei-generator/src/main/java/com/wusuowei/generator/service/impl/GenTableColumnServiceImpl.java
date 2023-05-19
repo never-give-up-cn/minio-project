@@ -3,7 +3,7 @@ package com.wusuowei.generator.service.impl;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;;
 import com.wusuowei.generator.common.core.text.Convert;
 import com.wusuowei.generator.mapper.GenTableColumnMapper;
-import com.wusuowei.generator.model.GenTableColumn;
+import com.wusuowei.generator.model.po.GenTableColumn;
 import com.wusuowei.generator.service.IGenTableColumnService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

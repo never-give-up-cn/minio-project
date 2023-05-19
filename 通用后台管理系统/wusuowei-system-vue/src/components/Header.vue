@@ -73,7 +73,7 @@
                 this.breadMenu.forEach(item => {
                     matchedArr.unshift(item)
                 })
-              //  console.log("当前所有的嵌套路由", matchedArr)
+               // console.log("当前所有的嵌套路由", matchedArr)
                 return matchedArr;
             },
         },
@@ -89,7 +89,8 @@
 
                     flag = this.getBreadMenu(item.children)
 
-                    if (flag && (item.path === '' || item.path === null)) {
+                    if (flag && (item.menuType === 'M')) {
+                        item.path = ''
                         this.breadMenu.push(item)
                         flag = true
                         return flag

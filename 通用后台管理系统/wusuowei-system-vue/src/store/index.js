@@ -11,7 +11,7 @@ Vue.use(Vuex)
 export default new Vuex.Store({
   state: {
     hasRoutes:false,
-    uploadHeaders: localStorage.getItem("token"),
+    uploadHeaders:"bearer "+ localStorage.getItem("token"),
     avatarUrl: localStorage.getItem("user") === null ? "" : JSON.parse(localStorage.getItem("user" || "[]")).avatarUrl,
     routes:JSON.parse(localStorage.getItem("menus"))
   },
