@@ -163,6 +163,7 @@
         addRole
     } from '@/api/system/role'
     import {getMenus,getAllMenusId} from '@/api/system/menu'
+    import {logout} from "@/api/login";
 
     export default {
         name: "Role",
@@ -234,11 +235,14 @@
                 saveRoleAndMenu(this.roleId,this.$refs.tree.getCheckedKeys()).then(res => {
                     let localRoleId = JSON.parse(localStorage.getItem("user")).role.map(k => k.id);
                     if (res.code === 200) {
-                        this.$message.success("绑定成功")
+
                         this.menuDialogVis = false
                         // 操作管理员角色后需要重新登录
                         if (localRoleId.indexOf(this.roleId) >= 0) {
-                            this.$store.commit("logout")
+                            this.$message.success("绑定成功，请重新登录")
+                            logout()
+                        }else{
+                            this.$message.success("绑定成功")
                         }
 
                     } else {
@@ -312,6 +316,9 @@
                 })
 
                 getMenusByRoleId(this.roleId).then(res => {
+                    if(res.code!==200){
+                        return
+                    }
                     this.checks = res.data
                     this.$nextTick(() => {
                         setTimeout(() => {
@@ -323,10 +330,9 @@
                             })
                             //设置延时，因为只有弹框渲染出来，才能通过this.$refs.tree取到组件
                         }, 3)
-
+                        this.menuDialogVis = true
                     })
                 })
-                this.menuDialogVis = true
             },
             /** 搜索按钮操作 */
             handleQuery() {

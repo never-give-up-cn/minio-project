@@ -17,8 +17,9 @@
         </div>
         <el-dropdown @command="handleCommand" class="right">
             <div style="display: inline-block">
-                <img :src="user.avatarUrl" alt="" @click="toPerson"
-                     style="width: 40px; border-radius: 50%; position: relative; top: 10px; right: 5px;cursor: pointer">
+
+                <img  alt="" @click="toPerson"
+                     style="width: 40px; border-radius: 50%; position: relative; top: 10px; right: 5px;cursor: pointer" size="large" :src="user.avatarUrl"   >
                 <span style="cursor: pointer">{{ user.nickname }}<i class="el-icon-arrow-down"
                                                                     style="margin-left: 5px;"></i></span>
             </div>
@@ -38,7 +39,7 @@
 </template>
 
 <script>
-    import {logout} from '@/api/system/login'
+    import {logout} from '@/api/login'
     import ElementUI from "element-ui";
     import router from "@/router";
 
@@ -103,18 +104,7 @@
             },
             handleCommand(command) {
                 if (command === "signOut") {
-                    //this.$store.commit("logout")
-                    logout().then(res => {
-                        if (res.code === 200) {
-                            ElementUI.Message({
-                                message: "退出成功",
-                                type: 'info'
-                            });
-                            //清空缓存
-                            localStorage.clear()
-                            router.replace("/login")
-                        }
-                    })
+                    logout()
                 } else if (command === "toPerson") {
                     this.$router.replace('/person')
                 } else if (command === "toEditPassword") {
@@ -136,6 +126,9 @@
             },
         },
         created() {
+            if(this.user.avatarUrl===''||this.user.avatarUrl===undefined){
+                this.user.avatarUrl = "https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png"
+            }
         }
     };
 </script>

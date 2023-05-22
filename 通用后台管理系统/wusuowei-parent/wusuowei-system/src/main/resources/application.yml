@@ -1,5 +1,5 @@
 server:
-  port: 9090
+  port: 6000
   servlet:
     context-path: /system
 spring:
@@ -16,7 +16,7 @@ jwt:
 
 
 minio:
-  endpoint: http://localhost:9000
+  endpoint: http://47.96.133.5:9000
   accesskey: minioadmin
   secretkey: minioadmin
   expiry: 1  #分片对象过期时间 单位（天）

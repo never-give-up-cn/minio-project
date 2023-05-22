@@ -35,13 +35,13 @@
                             </el-button>
                         </el-form-item>
                         <span>
-                <a href="http://localhost:7000/auth/oauth/login/wechat_open">
-                    <img src="../assets/img/weixin.png" width="40" height="40"/></a>
-                <a style="margin-left: 10px" href="javascript:void(0);">
-                    <img src="../assets/img/QQ.png" width="40" height="40"/></a>
-                <a style="margin-left: 10px" href="http://localhost:7000/auth/oauth/login/gitee"><img
-                        src="../assets/img/gitee.png" width="40" height="40"/></a>
-                <el-link id="sign" style="position: relative;left: 150px;bottom:10px" type="primary"
+<!--                <a href="http://localhost:8160/auth/oauth/login/wechat_open">-->
+<!--                    <img src="../assets/img/weixin.png" width="40" height="40"/></a>-->
+<!--                            &lt;!&ndash;                <a style="margin-left: 10px" href="javascript:void(0);">&ndash;&gt;-->
+<!--                            &lt;!&ndash;                    <img src="../assets/img/QQ.png" width="40" height="40"/></a>&ndash;&gt;-->
+<!--                <a style="margin-left: 10px" href="http://localhost:8160/auth/oauth/login/gitee"><img-->
+<!--                        src="../assets/img/gitee.png" width="40" height="40"/></a>-->
+                <el-link id="sign" style="position: relative;left: 290px;bottom:10px" type="primary"
                          v-on:click="$router.push('/register')">立即注册</el-link>
             </span>
                     </div>
@@ -77,14 +77,15 @@
                             </el-button>
                         </el-form-item>
                         <span>
-                <a href="http://localhost:7000/auth/oauth/login/wechat_open"><img src="../assets/img/weixin.png"
-                                                                                  width="40"
-                                                                                  height="40"/></a>
-                <a style="margin-left: 10px" href="javascript:void(0);"><img src="../assets/img/QQ.png" width="40"
-                                                                             height="40"/></a>
-                <a style="margin-left: 10px" href="http://localhost:7000/auth/oauth/login/gitee"><img
-                        src="../assets/img/gitee.png" width="40" height="40"/></a>
-                <el-link id="sign" style="position: relative;left: 150px;bottom:10px" type="primary"
+<!--                <a href="http://localhost:8160/auth/oauth/login/wechat_open"><img src="../assets/img/weixin.png"-->
+<!--                                                                                  width="40"-->
+<!--                                                                                  height="40"/></a>-->
+<!--                                            <a style="margin-left: 10px" href="javascript:void(0);"><img-->
+<!--                                                    src="../assets/img/QQ.png" width="40"-->
+<!--                                                    height="40"/></a>-->
+<!--                <a style="margin-left: 10px" href="http://localhost:8160/auth/oauth/login/gitee"><img-->
+<!--                        src="../assets/img/gitee.png" width="40" height="40"/></a>-->
+                <el-link id="sign" style="position: relative;left: 290px;bottom:10px" type="primary"
                          v-on:click="$router.push('/register')">立即注册</el-link>
             </span>
                     </div>
@@ -96,34 +97,32 @@
 </template>
 
 <script>
-    import {login, getCheckCodeSubmit, getEmailCodeSubmit, getToken,getPublicKey} from '@/api/system/login'
+    import {login, getCheckCodeSubmit, getEmailCodeSubmit, getToken, getPublicKey} from '@/api/login'
     import Cookies from 'js-cookie'
     import {encrypt, decrypt} from "@/utils/jsencrypt";
-    import JSEncrypt  from '@/utils/jsencryptmin.js'
+    import JSEncrypt from '@/utils/jsencryptmin.js'
 
 
     export default {
         name: "Login",
         data() {
             return {
-                publicKey:'',
-                user: {
-                    username: "",
-                    password: ""
-                },
-                rules: {
+                publicKey: '',
+                roles: {},
+                firstRoles: {
                     username: [
                         {required: true, message: '请输入用户名', trigger: 'blur'},
                     ],
                     password: [
                         {required: true, message: '请输入密码', trigger: 'blur'},
                     ],
-                    //checkcode: [{required: true, message: '验证码不可为空', trigger: 'blur'}],
-                    email: [
-                        {required: true, message: '邮箱不能为空', trigger: 'blur'},
-                        {pattern: /^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/, message: '请输入正确的邮箱'}
-                    ]
+                    // checkcode: [{required: true, message: '验证码不可为空', trigger: 'blur'}],
+                    // email: [
+                    //     {required: true, message: '邮箱不能为空', trigger: 'change'},
+                    //     {pattern: /^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/, message: '请输入正确的邮箱'}
+                    // ]
                 },
+                emailPattern: /^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)+$/,
                 //请求后端的表单数据
                 usernamejson: {
                     username: '',
@@ -133,7 +132,7 @@
                 },
                 //请求后端的表单数据
                 form: {
-                    email: '2553229176@qq.com',
+                    email: '',
                     username: Cookies.get('username') ? Cookies.get('username') : '',
                     password: Cookies.get('password') ? decrypt(Cookies.get('password')) : '',
                     checkcode: '',
@@ -154,7 +153,15 @@
             onSubmit() {
                 this.$refs['loginForm'].validate((valid) => {
                     if (valid) {  // 表单校验合法
-                        //发送请求
+                        if (this.showLoginType === 2) {
+                            if (!/^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/.test(this.form.email)) {
+                                this.$message.error("请输入正确的邮箱")
+                                return
+                            } else if (this.form.checkcode === '') {
+                                this.$message.error("请输入验证码")
+                                return
+                            }
+                        }
                         this.$Loading("登录中...")
                         this.login()
                     } else {
@@ -163,11 +170,11 @@
                 });
             },
             login() {
-                var data = JSON.parse(JSON.stringify(this.form))
-                var RSAencrypt = new JSEncrypt();
-                RSAencrypt.setPublicKey(this.publicKey);
-                data.password = RSAencrypt.encrypt(data.password) //开始加密
-                this.usernamejson.username = JSON.stringify(data)
+                //  var data = JSON.parse(JSON.stringify(this.form))
+                //  var RSAencrypt = new JSEncrypt();
+                // RSAencrypt.setPublicKey(this.publicKey);
+                //  data.password = RSAencrypt.encrypt(data.password) //开始加密
+                this.usernamejson.username = JSON.stringify(this.form)
                 getToken(this.usernamejson).then(res => {
                     localStorage.setItem("token", res.access_token)
                     localStorage.setItem("refresh_token", res.refresh_token)
@@ -175,6 +182,7 @@
                         localStorage.setItem("user", JSON.stringify(res.data.user))
                         localStorage.setItem("menus", JSON.stringify(res.data.menus))
                         localStorage.setItem("permissions", JSON.stringify(res.data.permissions))
+                        this.$Loading.close()
                         this.$router.replace("/home")
                         this.$message.success("登录成功")
                         this.$Loading.close()
@@ -188,7 +196,6 @@
                             Cookies.remove("password")
                             //Cookies.set("token", res.access_token, {expires: 1});//设置30天
                         }
-                        this.$Loading.close()
                     })
                 }).catch(err => {
                     this.$Loading.close()
@@ -255,9 +262,13 @@
             handleClick(tab) {
                 if (tab.name === 'first') {
                     this.form.authType = 'password'
+                    this.rules = this.firstRoles
                     this.showLoginType = 1
                 } else if (tab.name === 'second') {
+                    this.form.email = ""
+                    console.log(this.form)
                     this.form.authType = 'email'
+                    this.rules = {}
                     this.showLoginType = 2
                 }
 
@@ -295,16 +306,16 @@
                     return (item.value.toLowerCase().indexOf(queryString.toLowerCase()) === 0);
                 };
             },
-            init(){
-                // if(Cookies.get("publicKey")){
-                //     this.publicKey = Cookies.get("publicKey")
-                //     return
-                // }
-                getPublicKey().then(res => {
-                    this.publicKey = res.data //公钥信息
-                   // Cookies.set("publicKey", res.data, { "expires": 30 })
-                });
-            }
+            // init(){
+            //     // if(Cookies.get("publicKey")){
+            //     //     this.publicKey = Cookies.get("publicKey")
+            //     //     return
+            //     // }
+            //     getPublicKey().then(res => {
+            //         this.publicKey = res.data //公钥信息
+            //        // Cookies.set("publicKey", res.data, { "expires": 30 })
+            //     });
+            // }
         },
         created() {
             //第三方登录，用户点击登录后，跳转到登录页，登录页面对路由进行判断，然后进行登录获取token
@@ -315,8 +326,8 @@
                 this.login()
                 this.flag = false
             } else {
-                this.getCheckCode();
-                this.init()
+                this.rules = this.firstRoles
+                this.getCheckCode();//this.init()
                 this.flag = true
             }
 

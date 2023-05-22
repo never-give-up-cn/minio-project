@@ -1,0 +1,74 @@
+server:
+  port: 8160
+spring:
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  rabbitmq:
+    virtual-host: /
+    host: 47.96.133.5  #127.0.0.1
+    port: 5672
+    username: guest  #rabbitmq
+    password: guest  #rabbitmq
+    listener:
+      simple:
+        default-requeue-rejected: false
+        acknowledge-mode: auto  # 确认模式为手动确认-需要在代码中手动ACK
+        retry:
+          enabled: true           # 开启消费者出现异常情况下，进行重试消费，默认false
+          max-attempts: 3         # 最大重试次数，默认为3
+          initial-interval: 2s  # 重试间隔时间，默认1000(单位毫秒)
+  mail:
+    # 配置 SMTP 服务器地址
+    host: smtp.qq.com
+    # 发送者邮箱
+    username: 2553229176@qq.com
+    # 配置密码，注意不是真正的密码，而是刚刚申请到的授权码
+    password: vrujrclkctudecej
+    # 端口号465或587
+    port: 587
+    # 默认的邮件编码为UTF-8
+    default-encoding: UTF-8
+    # 配置SSL 加密工厂
+    properties:
+      mail:
+        smtp:
+          socketFactoryClass: javax.net.ssl.SSLSocketFactory
+        #表示开启 DEBUG 模式，这样，邮件发送过程的日志会在控制台打印出来，方便排查错误
+        debug: true
+    muban: 您的验证码为：%s，以上验证密码%s分钟有效，请勿泄露给他人。
+    outTime: 5
+
+justauth:
+  enabled: true
+  type:
+    WECHAT_OPEN:
+      client-id: wxed9954c01bb89b47
+      client-secret: a7482517235173ddb4083788de60b90e
+      redirect-uri: http://localhost:8160/auth/oauth/wechat_open/callback
+feign:
+  client:
+    config:
+      default: # default全局的配置
+        loggerLevel: BASIC # 日志级别，BASIC就是基本的请求和响应信息
+  hystrix:
+    enabled: true
+  circuitbreaker:
+    enabled: true
+  httpclient:
+    enabled: true # 开启feign对HttpClient的支持
+    max-connections: 200 # 最大的连接数
+    max-connections-per-route: 50 # 每个路径的最大连接数
+
+mq:
+  login:
+    queue: logininfoqueue
+    exchange: logininfoexchange
+    routing-key: loginkey
+minio:
+  endpoint: http://47.96.133.5:9000
+  accesskey: minioadmin
+  secretkey: minioadmin
+  expiry: 1  #分片对象过期时间 单位（天）
+  breakpoint-time: 1 #断点续传有效时间，在redis存储任务的时间 单位（天）

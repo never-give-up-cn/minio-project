@@ -29,6 +29,8 @@
     </div>
 </template>
 <script>
+    import {register} from "@/api/login";
+
     export default {
         name: "Login",
         data() {
@@ -55,20 +57,20 @@
             };
             return {
                 form: {
-                    username: '',
-                    password: '',
-                    checkPass: '',
+                    username: 'wusuowei',
+                    password: '123',
+                    checkPass: '123',
                 },
-// 表单验证， 需要在el-form-item- 元素中增加prop属性
+                // 表单验证， 需要在el-form-item- 元素中增加prop属性
                 rules: {
                     username: [
                         {required: true, message: '用户名不可为空', trigger: 'blur'},
                         {min: 3, max: 20, message: '长度在 3 到 20 个字符', trigger: 'blur'},
-                        {validator: checkUsername, trigger: 'blur'}
+                        // {validator: checkUsername, trigger: 'blur'}
                     ],
                     password: [
                         {required: true, message: '密码不可为空', trigger: 'blur'},
-                        {min: 6, max: 20, message: '长度在 6 到 20 个字符', trigger: 'blur'},
+                        {min: 3, max: 20, message: '长度在 6 到 20 个字符', trigger: 'blur'},
                     ],
                     checkPass: [
                         {validator: validatePass, trigger: 'blur'},
@@ -84,14 +86,13 @@
                 console.log("Handle Close，空函数");
             },
             onSubmit(formName) {
+
                 //为表单绑定验证功能
                 this.$refs [formName].validate((valid) => {
                     if (valid) {
-                        this.request.post('/auth/register', {
-                            username: this.form.username,
-                            password: this.form.password
-                        })
+                       register(this.form)
                             .then(res => {
+                                console.log("111")
                                 if(res.code===200){
                                     //使用vue-router 路由到指定页面，该方式称之为编程式导航
                                     this.$router.push("/login");
@@ -101,8 +102,6 @@
                                     this.$message.error(this.form.username+"已被注册")
                                 }
                             })
-
-
                     } else {
                         this.dialogVisible = true;
                         return false;

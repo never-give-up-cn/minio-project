@@ -1,16 +1,20 @@
 const { defineConfig } = require('@vue/cli-service')
 module.exports = defineConfig({
+  publicPath: '/',
+  outputDir:'dist',
+  assetsDir:'static',
+
   transpileDependencies: true,
-  // devServer: {
-  //   proxy: {
-  //     '/api': {
-  //       target: 'http://localhost:9090',
-  //       changeOrigin: true,
-  //       pathRewrite: {
-  //         '^/api': '/'
-  //       }
-  //     }
-  //   }
-  // }
+  devServer: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:7000',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/api': '/'
+        }
+      }
+    }
+  }
 
 })

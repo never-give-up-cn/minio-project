@@ -20,19 +20,6 @@ export default new Vuex.Store({
       let user = JSON.parse(localStorage.getItem("user"))
       this.state.avatarUrl = user.avatarUrl
     },
-    logout() {
-      request.post("/auth/logout").then(res=>{
-        if(res.code===200){
-          ElementUI.Message({
-            message: "退出成功",
-            type: 'info'
-          });
-          //清空缓存
-          localStorage.clear()
-        }
-      })
-      router.replace("/login")
-    },
     SET_ROUTES_STATE:(state,hasRoutes)=>{
       state.hasRoutes=hasRoutes
     },

@@ -281,7 +281,7 @@
             },
             lookonline(url) {
                 console.log(url)
-                window.open('http://127.0.0.1:8012/onlinePreview?url=' + encodeURIComponent(Base64.encode(url)));
+                window.open('http://47.96.133.5:8012/onlinePreview?url=' + encodeURIComponent(Base64.encode(url)));
             },
             /** 搜索按钮操作 */
             handleQuery() {

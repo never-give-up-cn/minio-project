@@ -1,5 +1,6 @@
 import request from "@/utils/request";
 import qs from "qs";
+import router from '../router'
 
 //登录(只有这种方式，securityoauth默认可以接收到参数)
 export const login = () => {
@@ -14,7 +15,7 @@ export const getToken = usernamejson => {
     localStorage.clear()
     return request({
         method: "post",
-        url: "/auth/oauth/token?" + qs.stringify(usernamejson),
+        url: "/oauth/token?" + qs.stringify(usernamejson),
     })
 }
 
@@ -43,7 +44,18 @@ export const getEmailCodeSubmit = (emailReceiver) => {
 export const logout = () => {
     return request({
         method: "post",
-        url: "/auth/logout"
+        url: "/auth/logOut"
+    }).then(()=>{
+        localStorage.clear()
+        router.replace("/login")
+    })
+}
+
+export const register = (data) =>{
+    return request({
+        method: "post",
+        url: "/auth/register",
+        data
     })
 }
 export const getPublicKey =()=>{

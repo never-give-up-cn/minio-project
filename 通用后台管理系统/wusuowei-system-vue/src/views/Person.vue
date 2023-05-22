@@ -41,7 +41,7 @@
         name: "Person",
         data() {
             return {
-                uploadHeaders: {"bearer ": this.$store.state.uploadHeaders},
+                uploadHeaders:{"Authorization":"bearer " + (localStorage.getItem("token") ? localStorage.getItem("token") : '')},
                 form: {},
                 user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {}
             }
@@ -75,7 +75,6 @@
                 console.log(res.data)
             },
             beforeUpload(){
-
                 this.uploadHeaders ={"Authorization":"bearer " + (localStorage.getItem("token") ? localStorage.getItem("token") : '')}
             },
         }

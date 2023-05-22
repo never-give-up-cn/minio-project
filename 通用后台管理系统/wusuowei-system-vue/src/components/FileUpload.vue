@@ -75,7 +75,7 @@
 </template>
 
 <script>
-    import {checkUpload, initUpload, mergeUpload, uploadFileInfo} from "@/api/upload";
+    import {checkUpload, initUpload, mergeUpload, uploadFileInfo} from "@/api/system/upload";
 
     import {fileSuffixTypeUtil} from "@/utils/FileUtil"
 

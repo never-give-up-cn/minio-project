@@ -1,6 +1,6 @@
 <template>
-
-    <el-menu :default-openeds="opens"
+<!--:default-openeds="opens"-->
+    <el-menu
              style="height: 100%;overflow: hidden;"
              background-color="#001528"
              text-color="#fff"

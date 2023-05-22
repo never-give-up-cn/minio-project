@@ -1,6 +1,5 @@
 package com.wusuowei.common.model.po;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -23,7 +22,7 @@ public class ComUser implements Serializable {
 
     private String username;
 
-    @JsonIgnore
+    //@JsonIgnore
     private String password;
 
     private String nickname;

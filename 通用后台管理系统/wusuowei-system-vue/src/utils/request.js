@@ -3,7 +3,7 @@ import router from "@/router";
 import ElementUI from "element-ui";
 import {MessageBox} from 'element-ui'
 const request = axios.create({
-    baseURL: `http://localhost:7000`,
+    baseURL: `/api`,
     timeout: 30000,
 })
 
@@ -74,16 +74,15 @@ request.interceptors.response.use(
         return res;
     },
     error => {
-        console.log(error)
         let res = JSON.parse(error.request.response)
         console.log('err' + error) // for debug
         ElementUI.Message({
             message: res.msg,
             type: 'error'
         });
-        // if(res.code===401){
-        //     router.replace("/login")
-        // }
+        if(res.code===401){
+            router.replace("/login")
+        }
         return Promise.reject(error)
     }
 )

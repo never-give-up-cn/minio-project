@@ -20,6 +20,7 @@
 
 <script>
     import {editPassword} from '@/api/system/user'
+    import {logout} from "@/api/login";
 
     export default {
         name: "Password",
@@ -57,8 +58,8 @@
                         this.form.id = JSON.parse(localStorage.getItem("user")).id
                         editPassword(this.form).then(res => {
                             if (res.code === 200) {
-                                this.$message.success("修改成功")
-                                this.$store.commit("logout")
+                                this.$message.success("修改成功，请重新登录")
+                                logout()
                             } else {
                                 this.$message.error(res.msg)
                             }

@@ -5,10 +5,10 @@ server:
 spring:
   rabbitmq:
     virtual-host: /
-    host: 127.0.0.1
+    host: 127.0.0.1  #127.0.0.1
     port: 5672
-    username: rabbitmq
-    password: rabbitmq
+    username: guest  #rabbitmq
+    password: guest  #rabbitmq
     listener:
       simple:
         default-requeue-rejected: false
