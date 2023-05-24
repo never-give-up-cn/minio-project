@@ -30,7 +30,7 @@ public class SysLoginLogController {
     @PreAuthorize("hasAuthority('system:loginlog:remove')")
     @Log(title = "登录日志", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/del/batch")
-    public R deleteBatch(@RequestBody List<Integer> ids) {
+    public R deleteBatch(@PathVariable List<Integer> ids) {
         sysLogininforService.removeByIds(ids);
         return R.ok();
     }
@@ -42,7 +42,7 @@ public class SysLoginLogController {
         return R.ok().setData(sysLogininforService.deleteAll());
     }
 
-    @PreAuthorize("hasAuthority('system:loginlog:list')")
+    @PreAuthorize("hasAnyAuthority('system:loginlog:list','system:loginlog:query')")
     @GetMapping("/page")
     public R findPage(PageLogininforVo pagequery) {
         return R.ok().setData(sysLogininforService.findPage(pagequery));

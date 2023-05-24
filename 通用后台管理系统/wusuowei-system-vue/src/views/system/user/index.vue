@@ -233,8 +233,6 @@
                     if (res.code === 200) {
                         this.$message.success("删除成功")
                         this.load();
-                    } else {
-                        this.$message.error(res.msg)
                     }
                 })
             },
@@ -265,16 +263,20 @@
                 this.$refs["userForm"].validate(valid => {
                     if (valid) {
                         if (this.form.id != undefined) {
-                            updateUser(this.form).then(response => {
-                                this.$message.success("修改成功");
-                                this.dialogFormVisible = false;
-                                this.load();
+                            updateUser(this.form).then(res => {
+                                if(res.code===200){
+                                    this.$message.success("修改成功");
+                                    this.dialogFormVisible = false;
+                                    this.load();
+                                }
                             });
                         } else {
-                            addUser(this.form).then(response => {
-                                this.$message.success("新增成功");
-                                this.dialogFormVisible = false;
-                                this.load();
+                            addUser(this.form).then(res => {
+                                if(res.code===200){
+                                    this.$message.success("新增成功");
+                                    this.dialogFormVisible = false;
+                                    this.load();
+                                }
                             });
                         }
                     }

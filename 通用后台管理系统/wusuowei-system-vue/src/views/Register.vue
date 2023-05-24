@@ -57,9 +57,9 @@
             };
             return {
                 form: {
-                    username: 'wusuowei',
-                    password: '123',
-                    checkPass: '123',
+                    username: '',
+                    password: '',
+                    checkPass: '',
                 },
                 // 表单验证， 需要在el-form-item- 元素中增加prop属性
                 rules: {

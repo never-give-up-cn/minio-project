@@ -244,15 +244,15 @@
                     if (res.code===200) {
                         this.$message.success("删除成功")
                         this.load();
-                    } else {
-                        this.$message.error(res.msg)
                     }
                 })
             },
             handleDeleteAll(){
                 operlogApi.delAllOperlog().then(res=>{
-                    this.load()
-                    this.$message.success("清空"+res.data+"条操作日志")
+                    if(res.code===200){
+                        this.load()
+                        this.$message.success("清空"+res.data+"条操作日志")
+                    }
                 })
             },
             /** 详细按钮操作 */

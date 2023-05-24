@@ -43,7 +43,7 @@ public class SysOperLogController {
     }
 
 
-    @PreAuthorize("hasAuthority('system:operlog:list')")
+    @PreAuthorize("hasAnyAuthority('system:operlog:list','system:operlog:query')")
     @GetMapping("/page")
     public R findPage(PageOperLogVo pagequery) {
         return R.ok().setData(sysOperLogService.findPage(pagequery));

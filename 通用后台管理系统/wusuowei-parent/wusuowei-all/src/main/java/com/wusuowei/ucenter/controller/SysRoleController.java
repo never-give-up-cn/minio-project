@@ -6,8 +6,10 @@ import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
 import com.wusuowei.common.utils.R;
 import com.wusuowei.ucenter.model.po.SysRole;
+import com.wusuowei.ucenter.model.po.SysRoleMenu;
 import com.wusuowei.ucenter.model.po.SysUserRole;
 import com.wusuowei.ucenter.model.vo.PageRoleVo;
+import com.wusuowei.ucenter.service.ISysRoleMenuService;
 import com.wusuowei.ucenter.service.ISysRoleService;
 import com.wusuowei.ucenter.service.ISysUserRoleService;
 import lombok.extern.slf4j.Slf4j;
@@ -37,6 +39,8 @@ public class SysRoleController {
 
     @Autowired
     private ISysUserRoleService userRoleService;
+    @Autowired
+    private ISysRoleMenuService roleMenuService;
 
     @PreAuthorize("hasAuthority('system:role:query')")
     @GetMapping(value = "/{roleId}")
@@ -106,6 +110,8 @@ public class SysRoleController {
     @Log(title = "角色管理", businessType = BusinessTypeEnum.INSERT)
     @PostMapping("/roleMenu/{roleId}")
     public R roleMenu(@PathVariable Integer roleId, @RequestBody List<Integer> menuIds) {
+        LambdaQueryWrapper<SysRoleMenu> wrapper = new LambdaQueryWrapper<SysRoleMenu>().eq(SysRoleMenu::getRoleId, roleId);
+        roleMenuService.remove(wrapper);
         roleService.setRoleMenu(roleId, menuIds);
         return R.ok();
     }

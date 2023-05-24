@@ -166,8 +166,10 @@
             },
             handleDeleteAll(){
                 loginlogAPI.delAllLoginlogs().then(res=>{
-                    this.load()
-                    this.$message.success("清空"+res.data+"条登录日志")
+                    if(res.code===200){
+                        this.load()
+                        this.$message.success("清空"+res.data+"条登录日志")
+                    }
                 })
             },
             handleSelectionChange(selection) {

@@ -216,26 +216,29 @@
                 this.$refs["roleForm"].validate(valid => {
                     if (valid) {
                         if (this.form.id != undefined) {
-                            updateRole(this.form).then(response => {
-                                this.$message.success("修改成功");
-                                this.dialogFormVisible = false;
-                                this.load();
+                            updateRole(this.form).then(res => {
+                                if(res.code===200) {
+                                    this.$message.success("修改成功");
+                                    this.dialogFormVisible = false;
+                                    this.load();
+                                }
                             });
                         } else {
-                            addRole(this.form).then(response => {
-                                this.$message.success("新增成功");
-                                this.dialogFormVisible = false;
-                                this.load();
+                            addRole(this.form).then(res => {
+                                if(res.code===200) {
+                                    this.$message.success("新增成功");
+                                    this.dialogFormVisible = false;
+                                    this.load();
+                                }
                             });
                         }
                     }
                 });
             },
             saveRoleMenu() {
-                saveRoleAndMenu(this.roleId,this.$refs.tree.getCheckedKeys()).then(res => {
+                saveRoleAndMenu(this.roleId,this.$refs.tree.getCheckedKeys().concat(this.$refs.tree.getHalfCheckedKeys())).then(res => {
                     let localRoleId = JSON.parse(localStorage.getItem("user")).role.map(k => k.id);
                     if (res.code === 200) {
-
                         this.menuDialogVis = false
                         // 操作管理员角色后需要重新登录
                         if (localRoleId.indexOf(this.roleId) >= 0) {
@@ -261,8 +264,6 @@
                     if (res.code===200) {
                         this.$message.success("删除成功")
                         this.load();
-                    } else {
-                        this.$message.error(res.msg)
                     }
                 })
             },

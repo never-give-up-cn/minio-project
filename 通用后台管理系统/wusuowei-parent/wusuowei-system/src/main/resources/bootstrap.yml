@@ -3,12 +3,12 @@ spring:
     name: system
   cloud:
     nacos:
-      server-addr: 47.96.133.5:8848
+      server-addr: 127.0.0.1:8848
       discovery:
         namespace: ${spring.profiles.active}
         group: wusuowei
       config:
-        server-addr: 47.96.133.5:8848
+        server-addr: 127.0.0.1:8848
         namespace: ${spring.profiles.active}
         group: wusuowei
         file-extension: yaml

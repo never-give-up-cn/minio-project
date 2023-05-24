@@ -5,7 +5,7 @@ import com.wusuowei.auth.model.dto.UserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.auth.service.AuthService;
 import com.wusuowei.common.utils.RespEnum;
-import com.wusuowei.ucenter.exception.ServiceException;
+import com.wusuowei.config.exception.ServiceException;
 import com.wusuowei.ucenter.mapper.SysUserMapper;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.service.ISysRoleService;

@@ -16,7 +16,7 @@ jwt:
 
 
 minio:
-  endpoint: http://47.96.133.5:9000
+  endpoint: http://127.0.0.1:9000
   accesskey: minioadmin
   secretkey: minioadmin
   expiry: 1  #分片对象过期时间 单位（天）

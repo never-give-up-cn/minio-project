@@ -1,5 +1,5 @@
 <template>
-    <iframe src="https://blog.csdn.net/weixin_51603038?type=blog" width="100%" height="98%"></iframe>
+    <iframe src="https://blog.csdn.net/weixin_51603038" width="100%" height="98%"></iframe>
 </template>
 
 <script>

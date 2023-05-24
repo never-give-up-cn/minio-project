@@ -34,7 +34,7 @@ public class SysOnlineController {
     @Autowired
     private RedisCache redisCache;
 
-    @PreAuthorize("hasAuthority('monitor:online:list')")
+    @PreAuthorize("hasAnyAuthority('monitor:online:list','monitor:online:query')")
     @GetMapping("/page")
     public R findPage(PageOnlineVo pagequery) {
         Collection<String> keys = redisCache.keys(CacheConstants.LOGIN_TOKEN_KEY + "*");

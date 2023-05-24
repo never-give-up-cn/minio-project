@@ -249,16 +249,20 @@
                 this.$refs["menuForm"].validate(valid => {
                     if (valid) {
                         if (this.form.id != undefined) {
-                            updateMenu(this.form).then(response => {
-                                this.$message.success("修改成功");
-                                this.dialogFormVisible = false;
-                                this.load();
+                            updateMenu(this.form).then(res => {
+                                if(res.code===200) {
+                                    this.$message.success("修改成功");
+                                    this.dialogFormVisible = false;
+                                    this.load();
+                                }
                             });
                         } else {
-                            addMenu(this.form).then(response => {
-                                this.$message.success("新增成功");
-                                this.dialogFormVisible = false;
-                                this.load();
+                            addMenu(this.form).then(res => {
+                                if(res.code===200) {
+                                    this.$message.success("新增成功");
+                                    this.dialogFormVisible = false;
+                                    this.load();
+                                }
                             });
                         }
                     }
@@ -277,8 +281,6 @@
                         this.load();
                     } else if (res.code === 1010 || res.code === 1011) {
                         this.$message.warning(res.msg)
-                    } else {
-                        this.$message.error("删除失败")
                     }
                 })
             },

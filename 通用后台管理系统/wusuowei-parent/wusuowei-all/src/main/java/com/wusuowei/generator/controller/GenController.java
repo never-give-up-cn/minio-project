@@ -8,9 +8,12 @@ import com.wusuowei.generator.model.po.GenTable;
 import com.wusuowei.generator.model.vo.PageGenTableVo;
 import com.wusuowei.generator.service.IGenTableColumnService;
 import com.wusuowei.generator.service.IGenTableService;
+import org.apache.commons.io.IOUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -47,6 +50,7 @@ public class GenController
     /**
      * 查询代码生成列表
      */
+    @PreAuthorize("hasAnyAuthority('tool:gen:list','tool:gen:query')")
     @GetMapping("/list")
     public R genList(GenTable genTable)
     {
@@ -60,7 +64,7 @@ public class GenController
     /**
      * 导入表结构（保存）
      */
-    //@PreAuthorize("@ss.hasPermi('tool:gen:import')")
+    @PreAuthorize("hasAuthority('tool:gen:import')")
     @Log(title = "代码生成", businessType = BusinessTypeEnum.IMPORT)
     @PostMapping("/importTable")
     public R importTableSave(String tables)
@@ -75,11 +79,60 @@ public class GenController
     /**
      * 预览代码
      */
-    //@PreAuthorize("@ss.hasPermi('tool:gen:preview')")
+    @PreAuthorize("hasAuthority('tool:gen:preview')")
     @GetMapping("/preview/{tableId}")
     public R preview(@PathVariable("tableId") Long tableId) throws IOException
     {
         Map<String, String> dataMap = genTableService.previewCode(tableId);
         return R.ok().setData(dataMap);
+    }
+
+    /**
+     * 删除代码生成
+     */
+    @PreAuthorize("hasAuthority('tool:gen:remove')")
+    @Log(title = "代码生成", businessType = BusinessTypeEnum.DELETE)
+    @DeleteMapping("/{tableIds}")
+    public R remove(@PathVariable Long[] tableIds)
+    {
+        genTableService.deleteGenTableByIds(tableIds);
+        return R.ok();
+    }
+    /**
+     * 批量生成代码
+     */
+    @PreAuthorize("hasAuthority('tool:gen:code')")
+    @Log(title = "代码生成", businessType = BusinessTypeEnum.GENCODE)
+    @GetMapping("/batchGenCode")
+    public void batchGenCode(HttpServletResponse response, String tables) throws IOException
+    {
+        String[] tableNames = Convert.toStrArray(tables);
+        byte[] data = genTableService.downloadCode(tableNames);
+        genCode(response, data);
+    }
+    /**
+     * 生成代码（下载方式）
+     */
+    @PreAuthorize("hasAuthority('tool:gen:code')")
+    @Log(title = "代码生成", businessType = BusinessTypeEnum.GENCODE)
+    @GetMapping("/download/{tableName}")
+    public void download(HttpServletResponse response, @PathVariable("tableName") String tableName) throws IOException
+    {
+        byte[] data = genTableService.downloadCode(tableName);
+        genCode(response, data);
+    }
+
+    /**
+     * 生成zip文件
+     */
+    private void genCode(HttpServletResponse response, byte[] data) throws IOException
+    {
+        response.reset();
+        response.addHeader("Access-Control-Allow-Origin", "*");
+        response.addHeader("Access-Control-Expose-Headers", "Content-Disposition");
+        response.setHeader("Content-Disposition", "attachment; filename=\"ruoyi.zip\"");
+        response.addHeader("Content-Length", "" + data.length);
+        response.setContentType("application/octet-stream; charset=UTF-8");
+        IOUtils.write(data, response.getOutputStream());
     }
 }

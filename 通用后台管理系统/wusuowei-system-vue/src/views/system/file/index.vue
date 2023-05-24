@@ -204,8 +204,6 @@
                     if (res.code === 200) {
                         this.$message.success("删除成功")
                         this.load()
-                    } else {
-                        this.$message.error("删除失败")
                     }
                 })
             },
@@ -221,8 +219,6 @@
                     if (res.code === 200) {
                         this.$message.success("批量删除成功")
                         this.load()
-                    } else {
-                        this.$message.error("批量删除失败")
                     }
                 })
             },

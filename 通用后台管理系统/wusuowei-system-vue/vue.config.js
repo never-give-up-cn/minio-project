@@ -8,7 +8,7 @@ module.exports = defineConfig({
   devServer: {
     proxy: {
       '/api': {
-        target: 'http://localhost:7000',
+        target: 'http://localhost:8160',
         changeOrigin: true,
         pathRewrite: {
           '^/api': '/'

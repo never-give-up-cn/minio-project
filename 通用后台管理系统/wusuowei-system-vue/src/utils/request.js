@@ -52,14 +52,24 @@ request.interceptors.response.use(
             console.log("token续期成功")
         }
 
-        if (res.code === 401||res.code===403) {
+        if (res.code===403) {
             ElementUI.Message({
                 message: res.msg,
                 type: 'error'
             });
         }
 
-        if (res.code === 4001) {
+        if (res.code === 401||res.code===4001) {
+            ElementUI.Message({
+                message: res.msg,
+                type: 'error'
+            });
+        }
+        return res;
+    },
+    error => {
+        let res = JSON.parse(error.request.response)
+        if(res.code===401){
             MessageBox.confirm((res.msg===''?'登录状态已过期':res.msg)+'，您可以继续留在该页面，或者重新登录', '系统提示', { confirmButtonText: '重新登录', cancelButtonText: '取消', type: 'warning' }).then(() => {
                 localStorage.clear()
                 router.replace("/login")
@@ -69,19 +79,11 @@ request.interceptors.response.use(
                     type: 'error'
                 });
             });
-
-        }
-        return res;
-    },
-    error => {
-        let res = JSON.parse(error.request.response)
-        console.log('err' + error) // for debug
-        ElementUI.Message({
-            message: res.msg,
-            type: 'error'
-        });
-        if(res.code===401){
-            router.replace("/login")
+        }else{
+            ElementUI.Message({
+                message: res.msg,
+                type: 'error'
+            });
         }
         return Promise.reject(error)
     }

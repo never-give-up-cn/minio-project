@@ -126,7 +126,7 @@
             },
         },
         created() {
-            if(this.user.avatarUrl===''||this.user.avatarUrl===undefined){
+            if(this.user.avatarUrl===''||this.user.avatarUrl===null){
                 this.user.avatarUrl = "https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png"
             }
         }

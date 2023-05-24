@@ -1,6 +1,7 @@
 package com.wusuowei.config;
 
-import com.wusuowei.ucenter.exception.CustomAuthenticationEntryPoint;
+import com.wusuowei.config.exception.CustomAuthenticationEntryPoint;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -8,8 +9,6 @@ import org.springframework.security.oauth2.config.annotation.web.configuration.E
 import org.springframework.security.oauth2.config.annotation.web.configuration.ResourceServerConfigurerAdapter;
 import org.springframework.security.oauth2.config.annotation.web.configurers.ResourceServerSecurityConfigurer;
 import org.springframework.security.oauth2.provider.token.TokenStore;
-
-import javax.annotation.Resource;
 
 @Configuration
 // 标识为资源服务器, 所有发往当前服务的请求，都会去请求头里找token，找不到或验证不通过不允许访问
@@ -21,8 +20,9 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
     //配置当前资源服务器的ID
     private static final String RESOURCE_ID = "wusuowei";
 
-    @Resource
+    @Autowired
     private TokenStore tokenStore;
+
 
     /**当前资源服务器的一些配置, 如资源服务器ID **/
     @Override
@@ -44,20 +44,10 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
                 .and()
                 .csrf().disable()
 
-               // .logout().logoutUrl("/auth/logOut")
-
-//                .and()
-//                .formLogin() /* 配置表单登录 */
-//                .loginPage("/login") /* 设置登录页面(vue登录页面地址地址) */
-//                .loginProcessingUrl("/login") /* 表单提交地址 */
-//                 .successHandler(successHandler)  /* 设置成功处理器 */
-//                 failureHandler(failureHandler)/* 设置失败处理器*/
-
-             //   .and()
                 .authorizeRequests()
                 .antMatchers("/auth/register","/auth/check","/auth/getPublicKey","/oauth/token","/auth/oauth/**","/checkcode/**").permitAll() //不进行认证的url
                 .anyRequest().authenticated();//所有请求都必须认证才能访问，必须登录
+        //http.addFilterAfter(new GatewayAuthFilter(), HeaderWriterFilter.class);
     }
-
 
 }

@@ -9,7 +9,6 @@ import request from "@/utils/request";
 import './assets/gloable.css';
 import Loading from "@/utils/loading.js";
 import  "./assets/fonts/iconfont.css";
-
 import { getDicts } from "@/api/system/dict/data";
 // 字典标签组件
 import DictTag from '@/components/DictTag'

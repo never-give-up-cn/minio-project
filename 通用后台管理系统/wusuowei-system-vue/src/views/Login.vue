@@ -133,8 +133,8 @@
                 //请求后端的表单数据
                 form: {
                     email: '',
-                    username: Cookies.get('username') ? Cookies.get('username') : '',
-                    password: Cookies.get('password') ? decrypt(Cookies.get('password')) : '',
+                    username: Cookies.get('username') ? Cookies.get('username') : 'vip',
+                    password: Cookies.get('password') ? decrypt(Cookies.get('password')) : 'vip',
                     checkcode: '',
                     checkcodekey: '',
                     authType: 'password'
@@ -208,12 +208,11 @@
             //获取邮箱验证码
             getEmailCode() {
                 this.$refs['loginForm'].validateField('email', (err) => {
-                    if (err) {
-                        //this.$message.warning("请输入邮箱")
+                    if (this.form.email===''|| this.form.email===null) {
+                        this.$message.warning("请输入邮箱")
                         return;
                     } else {
                         // console.log('已通过')
-                        console.log(this.form.email)
                         getEmailCodeSubmit(this.form.email).then(res => {
                             console.log(res)
                         })
@@ -245,7 +244,7 @@
             },
             //验证码倒数60秒
             tackBtn() {
-                let time = 60;
+                let time = 300;
                 let timer = setInterval(() => {
                     if (time == 0) {
                         clearInterval(timer);

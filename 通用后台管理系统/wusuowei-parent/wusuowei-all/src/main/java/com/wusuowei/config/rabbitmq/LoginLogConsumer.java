@@ -1,7 +1,7 @@
 package com.wusuowei.config.rabbitmq;
 
 import com.wusuowei.common.model.po.ComLoginLog;
-import com.wusuowei.ucenter.exception.ServiceException;
+import com.wusuowei.config.exception.ServiceException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitHandler;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;

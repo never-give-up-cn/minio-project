@@ -3,7 +3,7 @@
         <el-form label-width="80px" size="small">
             <el-upload
                     class="avatar-uploader"
-                    action="http://localhost:7000/system/upload/headImage"
+                    action="http://47.96.133.5/api/system/upload/headImage"
                     :show-file-list="false"
                     :on-success="handleAvatarSuccess"
                     :headers="uploadHeaders"
@@ -48,7 +48,6 @@
         },
         created() {
             this.getUser().then(res => {
-                console.log(res)
                 this.form = res
             })
         },

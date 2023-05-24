@@ -323,8 +323,6 @@
                     if (res.code === 200) {
                         this.$message.success("删除成功")
                         this.getList();
-                    } else {
-                        this.$message.error(res.msg)
                     }
                 })
             },
@@ -338,9 +336,11 @@
             },
             /** 刷新缓存按钮操作 */
             handleRefreshCache() {
-                refreshCache().then(() => {
-                    this.$message.success("刷新成功");
-                    this.$store.dispatch('dict/cleanDict');
+                refreshCache().then(res => {
+                    if(res.code===200){
+                        this.$message.success("刷新成功");
+                        this.$store.dispatch('dict/cleanDict');
+                    }
                 });
             },
         },

@@ -74,3 +74,9 @@ export function synchDb(tableName) {
     method: 'get'
   })
 }
+export function downzip(url, name) {
+  return request({
+    method: 'get',
+    url: url,
+  })
+}

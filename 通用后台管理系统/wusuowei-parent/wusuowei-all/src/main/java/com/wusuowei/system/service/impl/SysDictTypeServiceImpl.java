@@ -11,7 +11,7 @@ import com.wusuowei.system.model.po.SysDictType;
 import com.wusuowei.system.model.vo.PageDictVo;
 import com.wusuowei.system.service.ISysDictTypeService;
 import com.wusuowei.system.utils.DictUtils;
-import com.wusuowei.ucenter.exception.ServiceException;
+import com.wusuowei.config.exception.ServiceException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

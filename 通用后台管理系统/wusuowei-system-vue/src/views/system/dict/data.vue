@@ -349,8 +349,7 @@
                     this.getList();
                     this.$message.success("删除成功");
                     this.$store.dispatch('dict/removeDict', this.queryParams.dictType);
-                }).catch(() => {
-                });
+                })
             },
         }
     };
