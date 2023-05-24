@@ -5,9 +5,47 @@ spring:
     multipart:
       max-file-size: 100MB
       max-request-size: 100MB
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/wusuowei?serverTimezone=Asia/Shanghai&userUnicode=true&useSSL=false
+    username: root
+    password: mysql
+    hikari:
+      pool-name: DateHikariCP
+      minimum-idle: 5
+      idle-timeout: 1800000
+      maximum-pool-size: 10
+      auto-commit: true
+      max-lifetime: 1800000
+      connection-timeout: 3000
+      connection-test-query: SELECT 1
+  redis:
+    # Redis服务器地址
+    host: 127.0.0.1
+    # Redis服务器端口号
+    port: 6379
+    # 使用的数据库索引，默认是0
+    database: 0
+    # 连接超时时间
+    timeout: 1800000
+    # 设置密码
+    #password: "123456"
+    lettuce:
+      pool:
+        # 最大阻塞等待时间，负数表示没有限制
+        max-wait: -1
+        # 连接池中的最大空闲连接
+        max-idle: 5
+        # 连接池中的最小空闲连接
+        min-idle: 0
+        # 连接池中最大连接数，负数表示没有限制
+        max-active: 20
   rabbitmq:
     virtual-host: /
-    host: 47.96.133.5  #127.0.0.1
+    host: 127.0.0.1  #127.0.0.1
     port: 5672
     username: guest  #rabbitmq
     password: guest  #rabbitmq
@@ -47,27 +85,17 @@ justauth:
       client-id: wxed9954c01bb89b47
       client-secret: a7482517235173ddb4083788de60b90e
       redirect-uri: http://localhost:8160/auth/oauth/wechat_open/callback
-feign:
-  client:
-    config:
-      default: # default全局的配置
-        loggerLevel: BASIC # 日志级别，BASIC就是基本的请求和响应信息
-  hystrix:
-    enabled: true
-  circuitbreaker:
-    enabled: true
-  httpclient:
-    enabled: true # 开启feign对HttpClient的支持
-    max-connections: 200 # 最大的连接数
-    max-connections-per-route: 50 # 每个路径的最大连接数
-
+jwt:
+  expire: 1800 #秒
+  secret: jwt+shiro
+  refreshtoken-expire: 3600 #秒
 mq:
   login:
     queue: logininfoqueue
     exchange: logininfoexchange
     routing-key: loginkey
 minio:
-  endpoint: http://47.96.133.5:9000
+  endpoint: http://127.0.0.1:9000
   accesskey: minioadmin
   secretkey: minioadmin
   expiry: 1  #分片对象过期时间 单位（天）

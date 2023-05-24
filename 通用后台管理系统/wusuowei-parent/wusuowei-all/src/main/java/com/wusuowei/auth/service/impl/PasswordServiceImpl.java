@@ -1,7 +1,6 @@
 package com.wusuowei.auth.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.wusuowei.auth.feignclient.CheckCodeClient;
 import com.wusuowei.auth.model.dto.UserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.auth.service.AuthService;
@@ -9,7 +8,7 @@ import com.wusuowei.checkcode.service.impl.PicCheckCodeServiceImpl;
 import com.wusuowei.common.model.po.ComRole;
 import com.wusuowei.common.utils.RespEnum;
 import com.wusuowei.common.utils.StringUtils;
-import com.wusuowei.ucenter.exception.ServiceException;
+import com.wusuowei.config.exception.ServiceException;
 import com.wusuowei.ucenter.mapper.SysUserMapper;
 import com.wusuowei.ucenter.model.po.SysRole;
 import com.wusuowei.ucenter.model.po.SysUser;
@@ -37,9 +36,6 @@ public class PasswordServiceImpl implements AuthService {
 
     @Autowired
     SysUserMapper sysUserMapper;
-
-    @Autowired
-    CheckCodeClient checkCodeClient;
 
     @Autowired
     ISysRoleService roleService;

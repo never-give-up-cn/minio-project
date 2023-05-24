@@ -1,13 +1,12 @@
 package com.wusuowei.auth.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.wusuowei.auth.feignclient.CheckCodeClient;
 import com.wusuowei.auth.model.dto.UserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.auth.service.AuthService;
 import com.wusuowei.checkcode.service.impl.PicCheckCodeServiceImpl;
 import com.wusuowei.common.utils.RespEnum;
-import com.wusuowei.ucenter.exception.ServiceException;
+import com.wusuowei.config.exception.ServiceException;
 import com.wusuowei.ucenter.mapper.SysUserMapper;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.service.ISysRoleService;
@@ -31,8 +30,6 @@ public class EmailServiceImpl implements AuthService {
     @Autowired
     SysUserMapper sysUserMapper;
 
-    @Autowired
-    CheckCodeClient checkCodeClient;
 
     @Autowired
     ISysRoleService roleService;
@@ -58,7 +55,7 @@ public class EmailServiceImpl implements AuthService {
         //邮箱
         String email = authParamsVo.getEmail();
         //从数据库查询用户信息
-        SysUser sysUser = sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>().eq(SysUser::getEmail, email));
+        SysUser sysUser = sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>().eq(SysUser::getUsername, email));
         if (sysUser == null) {
             throw new ServiceException(RespEnum.USER_NOT_EXISTS);
         }
