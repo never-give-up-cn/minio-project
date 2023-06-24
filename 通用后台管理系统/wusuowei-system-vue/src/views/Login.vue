@@ -35,12 +35,12 @@
                             </el-button>
                         </el-form-item>
                         <span>
-<!--                <a href="http://localhost:8160/auth/oauth/login/wechat_open">-->
-<!--                    <img src="../assets/img/weixin.png" width="40" height="40"/></a>-->
-<!--                            &lt;!&ndash;                <a style="margin-left: 10px" href="javascript:void(0);">&ndash;&gt;-->
-<!--                            &lt;!&ndash;                    <img src="../assets/img/QQ.png" width="40" height="40"/></a>&ndash;&gt;-->
-<!--                <a style="margin-left: 10px" href="http://localhost:8160/auth/oauth/login/gitee"><img-->
-<!--                        src="../assets/img/gitee.png" width="40" height="40"/></a>-->
+                <a href="http://localhost:8160/auth/oauth/login/wechat_open">
+                    <img src="../assets/img/weixin.png" width="40" height="40"/></a>
+                            <!--                <a style="margin-left: 10px" href="javascript:void(0);">-->
+                            <!--                    <img src="../assets/img/QQ.png" width="40" height="40"/></a>-->
+                <a style="margin-left: 10px" href="http://localhost:8160/auth/oauth/login/gitee"><img
+                        src="../assets/img/gitee.png" width="40" height="40"/></a>
                 <el-link id="sign" style="position: relative;left: 290px;bottom:10px" type="primary"
                          v-on:click="$router.push('/register')">立即注册</el-link>
             </span>

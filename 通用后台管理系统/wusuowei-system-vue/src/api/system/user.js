@@ -18,6 +18,15 @@ export function updateUser(data) {
         data: data
     })
 }
+
+// 修改个人信息
+export function updatePersonUser(data) {
+    return request({
+        url: `${BASE_URL}/updateUser`,
+        method: 'put',
+        data: data
+    })
+}
 // 查询用户数据详细
 export function getUser(userId) {
     return request({

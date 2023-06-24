@@ -69,11 +69,11 @@ public class RestAuthController {
         SysUser sysUser = threeUserService.addUser(response.getData());
         if (sysUser == null) {
             //重定向到一个错误页面
-            return "redirect:http://47.96.133.5/login/?error="+"登录失败";
+            return "redirect:http://127.0.0.1:8080/login/?error="+"登录失败";
         } else {
             String unionId = sysUser.getUnionid();
             //重定向到登录页面，自动登录
-            return "redirect:http://47.96.133.5/login?unionId=" + unionId + "&authType="+type;
+            return "redirect:http://127.0.0.1:8080/login?unionId=" + unionId + "&authType="+type;
         }
     }
 

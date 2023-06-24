@@ -15,7 +15,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  * @description Web应用程序配置
  * @author LGY
  * @date 2023/03/14 20:09
- * @version 1.0.0
+ * @version 1.0.03
  */
 @Configuration
 public class WebAppConfigurer implements WebMvcConfigurer {

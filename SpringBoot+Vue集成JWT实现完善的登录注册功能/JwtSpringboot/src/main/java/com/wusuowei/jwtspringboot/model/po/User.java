@@ -15,7 +15,7 @@ import java.io.Serializable;
  * @author lgy
  */
 @Data
-@TableName("user")
+@TableName("sys_user")
 public class User implements Serializable {
 
     private static final long serialVersionUID = 1L;

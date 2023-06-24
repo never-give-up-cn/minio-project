@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding" defaultCharsetForPropertiesFiles="UTF-8">
+    <file url="file://$PROJECT_DIR$/Minio分片断点上传进度条/MinioUploadFile/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Minio分片断点上传进度条/MinioUploadFile/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Minio分片断点上传进度条/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Minio分片断点上传进度条/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Shiro+Jwt+Vue各种文件上传预览下载/shiro_jwt_vue/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Shiro+Jwt+Vue各种文件上传预览下载/shiro_jwt_vue/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Shiro+Jwt+Vue通用后台管理系统/Shiro_Jwt/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Shiro+Jwt+Vue通用后台管理系统/Shiro_Jwt/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Shiro+Jwt/Shiro_Jwt/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Shiro+Jwt/Shiro_Jwt/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue+SecurityOauth2实现单点登录和第三方登录/oauth-parent/oauth-client/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue+SecurityOauth2实现单点登录和第三方登录/oauth-parent/oauth-server/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue+SecurityOauth2实现单点登录和第三方登录/oauth-server/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue+SecurityOauth2实现单点登录和第三方登录/test/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue+SecurityOauth2实现单点登录和第三方登录/test/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue+Shiro图书管理系统/libraryspringboot/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue+Shiro图书管理系统/libraryspringboot/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue后台管理系统/springboot/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue多图片上传和展示/ImageUpload/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue多图片上传和展示/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue实现简单的登录与注册/LoginAndRegister/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue集成JWT实现完善的登录注册功能/JwtSpringboot/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue集成JWT实现完善的登录注册功能/JwtSpringboot/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue集成JWT实现完善的登录注册功能/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBoot+Vue集成JWT实现完善的登录注册功能/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/图片上传/ImageUpload/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/整合Security/security/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/springboot-aop/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/springboot-aop/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-all/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-all/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-system/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-system/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../../JavaPackage/apache-maven-3.8.1/conf/repository/org/springframework/boot/spring-boot-starter-parent/2.3.1.RELEASE/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../../JavaPackage/apache-maven-3.8.1/conf/repository/org/springframework/boot/spring-boot-starter-parent/2.6.11/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

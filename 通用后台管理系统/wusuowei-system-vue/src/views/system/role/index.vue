@@ -239,6 +239,7 @@
                 saveRoleAndMenu(this.roleId,this.$refs.tree.getCheckedKeys().concat(this.$refs.tree.getHalfCheckedKeys())).then(res => {
                     let localRoleId = JSON.parse(localStorage.getItem("user")).role.map(k => k.id);
                     if (res.code === 200) {
+                        console.log("22")
                         this.menuDialogVis = false
                         // 操作管理员角色后需要重新登录
                         if (localRoleId.indexOf(this.roleId) >= 0) {

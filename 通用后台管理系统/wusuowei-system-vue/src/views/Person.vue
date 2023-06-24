@@ -3,7 +3,7 @@
         <el-form label-width="80px" size="small">
             <el-upload
                     class="avatar-uploader"
-                    action="http://47.96.133.5/api/system/upload/headImage"
+                    action="http://127.0.0.1:7000/system/upload/headImage"
                     :show-file-list="false"
                     :on-success="handleAvatarSuccess"
                     :headers="uploadHeaders"
@@ -36,7 +36,7 @@
 </template>
 
 <script>
-    import {getUserByName,updateUser} from '@/api/system/user'
+    import {getUserByName, updatePersonUser, updateUser} from '@/api/system/user'
     export default {
         name: "Person",
         data() {
@@ -56,7 +56,7 @@
                 return (await getUserByName(this.user.username)).data
             },
             save() {
-                updateUser(this.form).then(res => {
+                updatePersonUser(this.form).then(res => {
                     if (res.code === 200) {
                         this.$message.success("保存成功")
                         // 更新浏览器存储的用户信息
@@ -64,8 +64,6 @@
                             localStorage.setItem("user", JSON.stringify(res))
                             this.$store.commit("changeAvatarUrl")
                         })
-                    } else {
-                        this.$message.error("保存失败")
                     }
                 })
             },

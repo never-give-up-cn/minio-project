@@ -99,8 +99,10 @@
             },
             handleSignOut(row){
                 onlineAPI.delOnlineById(row.uid).then(res=>{
-                    this.$message.success("id为"+row.uid+"的用户强退成功")
-                    this.load()
+                    if(res.code===200){
+                        this.$message.success("id为"+row.uid+"的用户强退成功")
+                        this.load()
+                    }
                 })
             },
             handleSelectionChange(val) {

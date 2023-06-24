@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4063127 */
-  src: url('iconfont.woff2?t=1684745367406') format('woff2'),
-       url('iconfont.woff?t=1684745367406') format('woff'),
-       url('iconfont.ttf?t=1684745367406') format('truetype');
+  src: url('iconfont.woff2?t=1687261974826') format('woff2'),
+       url('iconfont.woff?t=1687261974826') format('woff'),
+       url('iconfont.ttf?t=1687261974826') format('truetype');
 }
 
 .iconfont {
@@ -12,6 +12,10 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   margin: 6px;
+}
+
+.icon-wenshidu:before {
+  content: "\e7d5";
 }
 
 .icon-7:before {

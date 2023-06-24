@@ -117,6 +117,15 @@ public class SysUserController {
         return R.ok().setData(userService.updateById(sysUser));
     }
 
+    @PreAuthorize("hasAuthority('system:user:ordinary')")
+    @Log(title = "修改个人信息", businessType = BusinessTypeEnum.UPDATE)
+    @PutMapping("/updateUser")
+    public R updateUser(@RequestBody SysUser sysUser)
+    {
+        SysUserRole sysUserRole = new SysUserRole();
+        sysUserRole.setUserId(sysUser.getId());
+        return R.ok().setData(userService.updateById(sysUser));
+    }
     /**
      * @description 删除
      * @param userIds

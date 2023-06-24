@@ -7,12 +7,12 @@ import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.auth.service.AuthService;
 import com.wusuowei.common.model.po.ComRole;
 import com.wusuowei.common.utils.RespEnum;
+import com.wusuowei.common.utils.StringUtils;
 import com.wusuowei.ucenter.exception.ServiceException;
 import com.wusuowei.ucenter.mapper.SysUserMapper;
 import com.wusuowei.ucenter.model.po.SysRole;
 import com.wusuowei.ucenter.model.po.SysUser;
 import com.wusuowei.ucenter.service.ISysRoleService;
-import com.wusuowei.ucenter.utils.RSAUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -46,16 +46,16 @@ public class PasswordServiceImpl implements AuthService {
     @Override
     public UserExt execute(AuthParamsVo authParamsVo) {
         //得到验证码
-//        String checkcode = authParamsVo.getCheckcode();
-//        String checkcodekey = authParamsVo.getCheckcodekey();
-//        if(StringUtils.isBlank(checkcodekey) || StringUtils.isBlank(checkcode)){
-//            throw new ServiceException(RespEnum.CODE_IS_EMPTY);
-//        }
-//        //校验验证码,请求验证码服务进行校验
-//        Boolean result = checkCodeClient.verify(checkcodekey, checkcode);
-//        if(result==null || !result){
-//            throw new ServiceException(RespEnum.CODE_ERROR);
-//        }
+        String checkcode = authParamsVo.getCheckcode();
+        String checkcodekey = authParamsVo.getCheckcodekey();
+        if(StringUtils.isBlank(checkcodekey) || StringUtils.isBlank(checkcode)){
+            throw new ServiceException(RespEnum.CODE_IS_EMPTY);
+        }
+        //校验验证码,请求验证码服务进行校验
+        Boolean result = checkCodeClient.verify(checkcodekey, checkcode);
+        if(result==null || !result){
+            throw new ServiceException(RespEnum.CODE_ERROR);
+        }
 
         //账号
         String username = authParamsVo.getUsername();
@@ -68,8 +68,8 @@ public class PasswordServiceImpl implements AuthService {
         //比对密码
         String passwordDB = sysUser.getPassword();//正确的密码(加密后)
         String passwordInput = authParamsVo.getPassword();//输入的密码
-        String passwordEncrypt = RSAUtils.decryptBase64(passwordInput);//对加密的密码解密
-        boolean matches = passwordEncoder.matches(passwordEncrypt, passwordDB);
+       // String passwordEncrypt = RSAUtils.decryptBase64(passwordInput);//对加密的密码解密
+        boolean matches = passwordEncoder.matches(passwordInput, passwordDB);
         if(!matches){
             throw new RuntimeException("账号或密码错误");
         }
