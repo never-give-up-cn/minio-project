@@ -7,6 +7,7 @@ import 'element-ui/lib/theme-chalk/index.css';
 import directive from '@/directive'
 import request from "@/utils/request";
 import './assets/gloable.css';
+import '@/assets/ruoyi.scss' // ruoyi css
 import Loading from "@/utils/loading.js";
 import  "./assets/fonts/iconfont.css";
 import { getDicts } from "@/api/system/dict/data";

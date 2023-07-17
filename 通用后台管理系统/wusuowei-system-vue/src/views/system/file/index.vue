@@ -72,7 +72,7 @@
             <el-table-column prop="id" label="ID" width="80"></el-table-column>
             <el-table-column prop="fileName" width="160" label="文件名称" :show-overflow-tooltip="true"></el-table-column>
             <el-table-column prop="fileType" align="center" label="文件类型">
-                <template slot-scope="scope">
+                <template v-slot="scope">
                     <dict-tag :options="dict.type.sys_file_type" :value="scope.row.fileType"/>
                 </template>
             </el-table-column>

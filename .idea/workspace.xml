@@ -5,42 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="df2bd361-bc4e-4614-8e8b-1cd73343dc37" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/SpringBoot+Vue集成JWT实现完善的登录注册功能/JwtSpringboot/src/main/java/com/wusuowei/jwtspringboot/model/po/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/SpringBoot+Vue集成JWT实现完善的登录注册功能/JwtSpringboot/src/main/java/com/wusuowei/jwtspringboot/model/po/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/SpringBoot+Vue集成JWT实现完善的登录注册功能/JwtSpringboot/src/main/resources/user.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-all/src/main/java/com/wusuowei/auth/controller/RestAuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-all/src/main/java/com/wusuowei/auth/controller/RestAuthController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-all/src/main/java/com/wusuowei/config/WebAppConfigurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-all/src/main/java/com/wusuowei/config/WebAppConfigurer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-all/src/main/java/com/wusuowei/ucenter/controller/SysUserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-all/src/main/java/com/wusuowei/ucenter/controller/SysUserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-all/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-all/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-auth/src/main/java/com/wusuowei/auth/service/impl/PasswordServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-auth/src/main/java/com/wusuowei/auth/service/impl/PasswordServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-auth/src/main/java/com/wusuowei/ucenter/controller/SysUserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-auth/src/main/java/com/wusuowei/ucenter/controller/SysUserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-gateway/src/main/resources/security-whitelist.properties" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-gateway/src/main/resources/security-whitelist.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-system/src/main/java/com/wusuowei/system/config/WebAppConfigurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-system/src/main/java/com/wusuowei/system/config/WebAppConfigurer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/css/833.a60f9781.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/160.e981ef7d.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/160.e981ef7d.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/42.cda53b24.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/42.cda53b24.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/546.757bf055.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/546.757bf055.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/833.4ddd9389.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/833.4ddd9389.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/904.a828a117.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/904.a828a117.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/app.65b6630e.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/dist/static/js/app.65b6630e.js.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/api/system/user.js" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/api/system/user.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/assets/fonts/iconfont.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/assets/fonts/iconfont.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/assets/fonts/iconfont.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/assets/fonts/iconfont.ttf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/assets/fonts/iconfont.woff" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/assets/fonts/iconfont.woff2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/SpringBoot+Vue多图片上传和展示/ImageUpload/src/main/java/com/wusuowei/lgy/config/MyWebConfigurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/SpringBoot+Vue多图片上传和展示/ImageUpload/src/main/java/com/wusuowei/lgy/config/MyWebConfigurer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/main.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/views/Login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/views/Login.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/views/Person.vue" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/views/Person.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/views/monitor/Online.vue" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/views/monitor/Online.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/views/system/file/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/views/system/file/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/views/system/role/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/通用后台管理系统/wusuowei-system-vue/src/views/system/role/index.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,8 +54,8 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="jar://$PROJECT_DIR$/../../JavaPackage/apache-maven-3.8.1/conf/repository/org/apache/shiro/shiro-web/1.3.2/shiro-web-1.3.2.jar!/org/apache/shiro/web/filter/PathMatchingFilter.class" root0="FORCE_HIGHLIGHTING" />
-    <setting file="jar://$PROJECT_DIR$/../../JavaPackage/apache-maven-3.8.1/conf/repository/org/apache/shiro/shiro-web/1.3.2/shiro-web-1.3.2.jar!/org/apache/shiro/web/filter/AccessControlFilter.class" root0="FORCE_HIGHLIGHTING" />
     <setting file="jar://$PROJECT_DIR$/../../JavaPackage/apache-maven-3.8.1/conf/repository/org/apache/shiro/shiro-web/1.3.2/shiro-web-1.3.2.jar!/org/apache/shiro/web/servlet/AdviceFilter.class" root0="FORCE_HIGHLIGHTING" />
+    <setting file="jar://$PROJECT_DIR$/../../JavaPackage/apache-maven-3.8.1/conf/repository/org/apache/shiro/shiro-web/1.3.2/shiro-web-1.3.2.jar!/org/apache/shiro/web/filter/AccessControlFilter.class" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="JRebelWorkspace">
     <option name="jrebelEnabledAutocompile" value="true" />
@@ -125,7 +95,7 @@
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="com.intellij.openapi.externalSystem.service.settings.ExternalSystemGroupConfigurable" value="SELECTIVE" />
     <property name="jdk.selected.JAVA_MODULE" value="1.8" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/springboot-aop/src/main" />
+    <property name="last_opened_file_path" value="$USER_HOME$/Downloads/RuoYi-Vue-master/ruoyi-ui" />
     <property name="nodejs_package_manager_path" value="npm" />
     <property name="project.structure.last.edited" value="Modules" />
     <property name="project.structure.proportion" value="0.15" />
@@ -157,11 +127,11 @@
       <recent name="E:\Java\springboot-vue\通用后台管理系统\wusuowei-parent\wusuowei-all\src\main\resources" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\Java\springboot-vue\SpringBoot+Vue集成JWT实现完善的登录注册功能\JwtSpringboot\src\main\resources" />
       <recent name="E:\Java\springboot-vue\Minio分片断点上传进度条\MinioUploadFile\src\main\resources" />
       <recent name="E:\Java\springboot-vue\Shiro+Jwt+Vue通用后台管理系统\Shiro_Jwt\src\main\resources" />
       <recent name="E:\Java\springboot-vue\Shiro+Jwt+Vue各种文件上传预览下载\shiro_jwt_vue\src\main\resources" />
       <recent name="E:\Java\springboot-vue\SpringBoot+Vue+SecurityOauth2实现单点登录和第三方登录\oauth-parent" />
-      <recent name="E:\Java\springboot-vue\SpringBoot+Vue后台管理系统\springboot\src\main\resources\mapper" />
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="com.wusuowei" />
@@ -182,7 +152,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.JwtSpringbootApplication">
+  <component name="RunManager" selected="Spring Boot.WusuoweiAllApplication">
     <configuration name="SpringbootAopApplicationTests.contextLoads" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="springboot-aop" />
       <extension name="coverage">
@@ -199,15 +169,18 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="AopBeforeAdviceExampleApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
-      <module name="springboot-aop" />
+    <configuration name="SystemTest.testPage" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="wusuowei-system" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.example.springbootaop.*" />
+          <option name="PATTERN" value="com.wusuowei.system.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.springbootaop.AopBeforeAdviceExampleApplication" />
+      <option name="PACKAGE_NAME" value="com.wusuowei.system" />
+      <option name="MAIN_CLASS_NAME" value="com.wusuowei.system.SystemTest" />
+      <option name="METHOD_NAME" value="testPage" />
+      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -313,6 +286,7 @@
     </configuration>
     <list>
       <item itemvalue="JUnit.SpringbootAopApplicationTests.contextLoads" />
+      <item itemvalue="JUnit.SystemTest.testPage" />
       <item itemvalue="npm.serve" />
       <item itemvalue="Spring Boot.GeneratorApplication" />
       <item itemvalue="Spring Boot.ImageUploadApplication" />
@@ -321,18 +295,17 @@
       <item itemvalue="Spring Boot.OauthServerApplication" />
       <item itemvalue="Spring Boot.SecurityApplication" />
       <item itemvalue="Spring Boot.SpringbootApplication" />
-      <item itemvalue="Spring Boot.WusuoweiAllApplication" />
       <item itemvalue="Spring Boot.SpringbootAopApplication" />
-      <item itemvalue="Spring Boot.AopBeforeAdviceExampleApplication" />
       <item itemvalue="Spring Boot.JwtSpringbootApplication" />
+      <item itemvalue="Spring Boot.WusuoweiAllApplication" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Spring Boot.WusuoweiAllApplication" />
+        <item itemvalue="JUnit.SystemTest.testPage" />
         <item itemvalue="Spring Boot.JwtSpringbootApplication" />
         <item itemvalue="Spring Boot.SpringbootAopApplication" />
         <item itemvalue="JUnit.SpringbootAopApplicationTests.contextLoads" />
-        <item itemvalue="Spring Boot.AopBeforeAdviceExampleApplication" />
-        <item itemvalue="Spring Boot.WusuoweiAllApplication" />
       </list>
     </recent_temporary>
   </component>
@@ -625,14 +598,24 @@
       <workItem from="1687328705775" duration="2527000" />
       <workItem from="1687346734598" duration="2476000" />
       <workItem from="1687399063118" duration="8179000" />
-      <workItem from="1687585095288" duration="316000" />
-    </task>
-    <task id="LOCAL-00074" summary="动态路由实现">
-      <created>1682055939403</created>
-      <option name="number" value="00074" />
-      <option name="presentableId" value="LOCAL-00074" />
-      <option name="project" value="LOCAL" />
-      <updated>1682055939403</updated>
+      <workItem from="1687585095288" duration="373000" />
+      <workItem from="1687825125815" duration="772000" />
+      <workItem from="1687826344978" duration="21000" />
+      <workItem from="1687850323251" duration="53000" />
+      <workItem from="1687915422103" duration="674000" />
+      <workItem from="1688706498654" duration="128000" />
+      <workItem from="1688707376040" duration="376000" />
+      <workItem from="1688972581269" duration="714000" />
+      <workItem from="1688974774010" duration="739000" />
+      <workItem from="1689131496496" duration="716000" />
+      <workItem from="1689132902661" duration="609000" />
+      <workItem from="1689135804700" duration="1228000" />
+      <workItem from="1689137784452" duration="2176000" />
+      <workItem from="1689142746585" duration="314000" />
+      <workItem from="1689144560598" duration="48000" />
+      <workItem from="1689167539128" duration="1213000" />
+      <workItem from="1689512321539" duration="30000" />
+      <workItem from="1689578166009" duration="4612000" />
     </task>
     <task id="LOCAL-00075" summary="完结撒花">
       <created>1682056326589</created>
@@ -970,7 +953,14 @@
       <option name="project" value="LOCAL" />
       <updated>1684936807143</updated>
     </task>
-    <option name="localTasksCounter" value="123" />
+    <task id="LOCAL-00123" summary="完善">
+      <created>1687585444040</created>
+      <option name="number" value="00123" />
+      <option name="presentableId" value="LOCAL-00123" />
+      <option name="project" value="LOCAL" />
+      <updated>1687585444051</updated>
+    </task>
+    <option name="localTasksCounter" value="124" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -995,7 +985,6 @@
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
     <option name="CHECK_NEW_TODO" value="false" />
-    <MESSAGE value="minio断点续传，分片上传，直接上传，进度条上传" />
     <MESSAGE value="选中文件查询上次上传的进度，前端选中文件判断是否已存在，上传前再请求一次后端判断是否上传成功，不是再真正上传" />
     <MESSAGE value="前端change图片列表时增加图片格式判断，不是图片移除这个文件" />
     <MESSAGE value="文件上传成功存入数据库，下次上传判断数据库中是否存在" />
@@ -1020,7 +1009,8 @@
     <MESSAGE value="代码生成模块的预览功能" />
     <MESSAGE value="token续期完善" />
     <MESSAGE value="项目通过宝塔部署到服务器运行" />
-    <option name="LAST_COMMIT_MESSAGE" value="项目通过宝塔部署到服务器运行" />
+    <MESSAGE value="完善" />
+    <option name="LAST_COMMIT_MESSAGE" value="完善" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -1139,6 +1129,11 @@
           <url>file://$PROJECT_DIR$/通用后台管理系统/wusuowei-parent/wusuowei-all/src/main/java/com/wusuowei/generator/controller/GenController.java</url>
           <line>97</line>
           <option name="timeStamp" value="283" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/SpringBoot+Vue多图片上传和展示/ImageUpload/src/main/java/com/wusuowei/lgy/controller/FileController.java</url>
+          <line>30</line>
+          <option name="timeStamp" value="285" />
         </line-breakpoint>
         <breakpoint type="java-exception">
           <properties class="java.lang.IllegalArgumentException" package="java.lang" />

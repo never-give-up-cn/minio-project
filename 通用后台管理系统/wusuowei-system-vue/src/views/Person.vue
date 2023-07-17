@@ -3,7 +3,7 @@
         <el-form label-width="80px" size="small">
             <el-upload
                     class="avatar-uploader"
-                    action="http://127.0.0.1:7000/system/upload/headImage"
+                    action="http://127.0.0.1:8160/system/upload/headImage"
                     :show-file-list="false"
                     :on-success="handleAvatarSuccess"
                     :headers="uploadHeaders"
