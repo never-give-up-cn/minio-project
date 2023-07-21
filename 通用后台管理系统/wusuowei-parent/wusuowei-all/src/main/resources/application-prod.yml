@@ -1,0 +1,61 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/wusuowei?serverTimezone=Asia/Shanghai&userUnicode=true&useSSL=false
+    username: wusuowei
+    password: 123456
+    hikari:
+      pool-name: DateHikariCP
+      minimum-idle: 5
+      idle-timeout: 1800000
+      maximum-pool-size: 10
+      auto-commit: true
+      max-lifetime: 1800000
+      connection-timeout: 3000
+      connection-test-query: SELECT 1
+  redis:
+    # Redis服务器地址
+    host: 127.0.0.1
+    # Redis服务器端口号
+    port: 6379
+    # 使用的数据库索引，默认是0
+    database: 0
+    # 连接超时时间
+    timeout: 1800000
+    # 设置密码
+    #password: "123456"
+    lettuce:
+      pool:
+        # 最大阻塞等待时间，负数表示没有限制
+        max-wait: -1
+        # 连接池中的最大空闲连接
+        max-idle: 5
+        # 连接池中的最小空闲连接
+        min-idle: 0
+        # 连接池中最大连接数，负数表示没有限制
+        max-active: 20
+  rabbitmq:
+    virtual-host: /
+    host: 127.0.0.1  #127.0.0.1
+    port: 5672
+    username: guest  #rabbitmq
+    password: guest  #rabbitmq
+    listener:
+      simple:
+        default-requeue-rejected: false
+        acknowledge-mode: auto  # 确认模式为手动确认-需要在代码中手动ACK
+        retry:
+          enabled: true           # 开启消费者出现异常情况下，进行重试消费，默认false
+          max-attempts: 3         # 最大重试次数，默认为3
+          initial-interval: 2s  # 重试间隔时间，默认1000(单位毫秒)
+mq:
+  login:
+    queue: logininfoqueue
+    exchange: logininfoexchange
+    routing-key: loginkey
+minio:
+  endpoint: http://127.0.0.1:9000
+  accesskey: minioadmin
+  secretkey: minioadmin
+  expiry: 1  #分片对象过期时间 单位（天）
+  breakpoint-time: 1 #断点续传有效时间，在redis存储任务的时间 单位（天）

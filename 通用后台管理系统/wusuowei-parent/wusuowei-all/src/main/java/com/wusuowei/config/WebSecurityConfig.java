@@ -27,6 +27,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 //    @Autowired
 //    private GatewayAuthFilter gatewayAuthFilter;
 
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -56,6 +57,13 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 //                .accessDeniedHandler(new MyAccessDeniedHandler())
 //                .authenticationEntryPoint(new MyAuthenticationEntryPoint());
 
+        http.authorizeRequests()
+                //无需认证的为static下的静态资源，以及/index请求
+                .antMatchers("/static/**","/index").permitAll()
+                //其它所有请求都需要进行验证
+                .anyRequest().authenticated();
     }
+
+
 
 }

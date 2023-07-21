@@ -1,0 +1,45 @@
+2023/07/19 09:25:17 [error] 5540#22464: *1 CreateFile() "E:\Java\springboot-vue\通用后台管理系统\nginx-1.24.0/html/favicon.ico" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", host: "localhost", referrer: "http://localhost/"
+2023/07/19 09:27:55 [notice] 25232#12488: signal process started
+2023/07/19 09:28:02 [crit] 20328#12892: *4 GetFileAttributesEx() "E:\Java\springboot-vue\通用后台管理系统
+ginx-1.24.0\html\dist" failed (123: The filename, directory name, or volume label syntax is incorrect), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost"
+2023/07/19 09:28:03 [crit] 20328#12892: *5 GetFileAttributesEx() "E:\Java\springboot-vue\通用后台管理系统
+ginx-1.24.0\html\dist" failed (123: The filename, directory name, or volume label syntax is incorrect), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost"
+2023/07/19 09:28:04 [crit] 20328#12892: *6 GetFileAttributesEx() "E:\Java\springboot-vue\通用后台管理系统
+ginx-1.24.0\html\dist" failed (123: The filename, directory name, or volume label syntax is incorrect), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost"
+2023/07/19 09:28:04 [crit] 20328#12892: *7 GetFileAttributesEx() "E:\Java\springboot-vue\通用后台管理系统
+ginx-1.24.0\html\dist" failed (123: The filename, directory name, or volume label syntax is incorrect), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost"
+2023/07/19 09:28:04 [crit] 20328#12892: *8 GetFileAttributesEx() "E:\Java\springboot-vue\通用后台管理系统
+ginx-1.24.0\html\dist" failed (123: The filename, directory name, or volume label syntax is incorrect), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost"
+2023/07/19 09:28:05 [crit] 20328#12892: *9 GetFileAttributesEx() "E:\Java\springboot-vue\通用后台管理系统
+ginx-1.24.0\html\dist" failed (123: The filename, directory name, or volume label syntax is incorrect), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost"
+2023/07/19 09:28:05 [crit] 20328#12892: *10 GetFileAttributesEx() "E:\Java\springboot-vue\通用后台管理系统
+ginx-1.24.0\html\dist" failed (123: The filename, directory name, or volume label syntax is incorrect), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost"
+2023/07/19 09:28:05 [crit] 20328#12892: *11 GetFileAttributesEx() "E:\Java\springboot-vue\通用后台管理系统
+ginx-1.24.0\html\dist" failed (123: The filename, directory name, or volume label syntax is incorrect), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost"
+2023/07/19 09:28:05 [crit] 20328#12892: *12 GetFileAttributesEx() "E:\Java\springboot-vue\通用后台管理系统
+ginx-1.24.0\html\dist" failed (123: The filename, directory name, or volume label syntax is incorrect), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost"
+2023/07/19 09:28:06 [crit] 20328#12892: *13 GetFileAttributesEx() "E:\Java\springboot-vue\通用后台管理系统
+ginx-1.24.0\html\dist" failed (123: The filename, directory name, or volume label syntax is incorrect), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost"
+2023/07/19 09:28:32 [notice] 12416#22580: signal process started
+2023/07/19 09:28:35 [crit] 20328#12892: *14 GetFileAttributesEx() "E:\Java\springboot-vue\通用后台管理系统
+ginx-1.24.0\html\dist" failed (123: The filename, directory name, or volume label syntax is incorrect), client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", host: "localhost"
+2023/07/19 09:28:36 [error] 22020#11288: *17 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:28:37 [error] 22020#11288: *17 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:28:37 [error] 22020#11288: *17 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:28:43 [error] 22020#11288: *17 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:28:43 [error] 22020#11288: *17 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:28:51 [error] 22020#11288: *17 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:28:51 [error] 22020#11288: *17 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:28:52 [error] 22020#11288: *17 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:28:52 [error] 22020#11288: *17 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:28:56 [error] 22020#11288: *17 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:28:56 [error] 22020#11288: *17 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:29:09 [notice] 17080#25820: signal process started
+2023/07/19 09:29:12 [error] 22020#11288: *18 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:29:13 [error] 22020#11288: *19 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:29:13 [error] 22020#11288: *20 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:30:28 [notice] 20424#17748: signal process started
+2023/07/19 09:30:33 [error] 20804#16908: *25 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:30:41 [error] 20804#16908: *25 CreateFile() "E:/Java/springboot-vue/通用后台管理系统/nginx-1.24.0/html/dist/login" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /login HTTP/1.1", host: "localhost"
+2023/07/19 09:32:23 [notice] 17024#19088: signal process started
+2023/07/19 09:33:19 [notice] 20592#9768: signal process started
