@@ -8,12 +8,18 @@ import com.auth0.jwt.exceptions.JWTDecodeException;
 import com.auth0.jwt.exceptions.TokenExpiredException;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.wusuowei.shiro_jwt_vue.model.po.User;
+import com.wusuowei.shiro_jwt_vue.service.UserService;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import javax.annotation.PostConstruct;
+import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import java.io.UnsupportedEncodingException;
 import java.util.Date;
 import java.util.HashMap;
@@ -50,10 +56,19 @@ public class JWTUtil {
     private RedisUtil redisUtil2;
 
     private static RedisUtil redisUtil;
+    private static UserService userService;
+    @Autowired
+    public void setApplicationContext(UserService userService) {
+        this.userService = userService;
+    }
 
     @PostConstruct
     public void init(){
         JWTUtil.redisUtil = redisUtil2;
+    }
+
+    public UserService getUserService(){
+        return userService;
     }
 
     public static String createToken(User user) throws UnsupportedEncodingException {
@@ -125,4 +140,22 @@ public class JWTUtil {
         }
     }
 
+    /**
+     * 获取当前登录的用户信息
+     *
+     * @return user对象
+     */
+    public static User getCurrentUser() {
+        try {
+            HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
+            String token = request.getHeader("token");
+            if (StringUtils.isNotBlank(token)) {
+                String userId = getUserId(token);
+                return userService.getById(Integer.valueOf(userId));
+            }
+        } catch (Exception e) {
+            return null;
+        }
+        return null;
+    }
 }

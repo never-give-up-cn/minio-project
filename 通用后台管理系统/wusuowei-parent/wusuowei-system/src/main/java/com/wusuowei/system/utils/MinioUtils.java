@@ -2,14 +2,18 @@ package com.wusuowei.system.utils;
 
 
 import cn.hutool.core.text.CharSequenceUtil;
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import com.google.common.collect.HashMultimap;
+import com.wusuowei.common.model.po.ComUser;
 import com.wusuowei.common.utils.R;
 import com.wusuowei.common.utils.RespEnum;
+import com.wusuowei.common.utils.SecurityUserUtil;
+
 import com.wusuowei.system.config.CustomMinioClient;
+import com.wusuowei.system.model.constant.UploadConstant;
 import com.wusuowei.system.model.vo.FileUploadInfo;
 import io.minio.*;
-import io.minio.errors.*;
 import io.minio.http.Method;
 import io.minio.messages.Part;
 import lombok.extern.slf4j.Slf4j;
@@ -21,8 +25,6 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.annotation.PostConstruct;
 import java.io.IOException;
 import java.io.InputStream;
-import java.security.InvalidKeyException;
-import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -72,13 +74,13 @@ public class MinioUtils {
                     GetPresignedObjectUrlArgs.builder()
                             .method(Method.PUT)
                             .bucket(bucketName)
-                            .object(objectName)
+                            .object(SecurityUserUtil.getSecurityUser().getUsername() + "/" + objectName)
                             .expiry(expiry, TimeUnit.DAYS)
                             .build());
             log.info("tip message: 单个文件上传、成功");
             partList.add(url);
-            resMap.put("uploadId", "SingleFileUpload");
-            resMap.put("urlList", partList);
+            resMap.put(UploadConstant.UPLOADID, "SingleFileUpload");
+            resMap.put(UploadConstant.URLLIST, partList);
             return resMap;
         } catch (Exception e) {
             log.error("error message: 单个文件上传失败、原因:", e);
@@ -206,7 +208,8 @@ public class MinioUtils {
      * @return
      */
     public String getFliePath(String bucketName, String fileName) {
-        return StrUtil.format("{}/{}/{}", endpoint, bucketName, fileName);//文件访问路径
+        ComUser user = SecurityUserUtil.getSecurityUser();
+        return StrUtil.format("{}/{}/{}/{}", endpoint, bucketName,user.getUsername(), fileName);//文件访问路径
     }
 
     /**
@@ -302,23 +305,7 @@ public class MinioUtils {
         String url = null;
         try {
             url = customMinioClient.getPresignedObjectUrl(build);
-        } catch (ErrorResponseException e) {
-            e.printStackTrace();
-        } catch (InsufficientDataException e) {
-            e.printStackTrace();
-        } catch (InternalException e) {
-            e.printStackTrace();
-        } catch (InvalidKeyException e) {
-            e.printStackTrace();
-        } catch (InvalidResponseException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
-        } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
-        } catch (XmlParserException e) {
-            e.printStackTrace();
-        } catch (ServerException e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
         return url;
@@ -418,12 +405,12 @@ public class MinioUtils {
     /**
      * 下载一个文件
      */
-//    public InputStream download(String bucket, String objectName) throws Exception {
-//        InputStream stream = customMinioClient.getObject(
-//                GetObjectArgs.builder().bucket(bucket).object(objectName).build());
-//        return stream;
-//    }
-//}
+    public InputStream download(String bucket, String objectName) throws Exception {
+        InputStream stream = customMinioClient.getObject(
+                GetObjectArgs.builder().bucket(bucket).object(objectName).build());
+        return stream;
+    }
+
 //
 //    /**
 //     * 删除一个桶

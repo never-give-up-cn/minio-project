@@ -34,6 +34,12 @@
     <!--SpringCloud,BOM,依赖清单导入，所有依赖管理的坐标-->
     <dependencyManagement>
         <dependencies>
+            <!--工具类-->
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-all</artifactId>
+                <version>${hutool-version}</version>
+            </dependency>
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>

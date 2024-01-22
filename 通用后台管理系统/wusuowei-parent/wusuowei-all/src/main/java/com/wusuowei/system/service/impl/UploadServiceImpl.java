@@ -87,6 +87,7 @@ public class UploadServiceImpl implements UploadService {
         if (redisFileUploadInfo != null) {
             fileUploadInfo = redisFileUploadInfo;
         }
+
         log.info("tip message: 通过 <{}> 开始初始化<分片上传>任务", fileUploadInfo);
         // 获取桶
         String bucketName = minioUtils.getBucketName(fileUploadInfo.getFileType());
@@ -94,8 +95,9 @@ public class UploadServiceImpl implements UploadService {
         // 单文件上传
         if (fileUploadInfo.getChunkNum() == 1) {
             log.info("tip message: 当前分片数量 <{}> 进行单文件上传", fileUploadInfo.getChunkNum());
-            saveFileToDB(fileUploadInfo);
-            return minioUtils.getUploadObjectUrl(fileUploadInfo.getFileName(), bucketName);
+            SysFile sysFile = saveFileToDB(fileUploadInfo);
+            String fileName = sysFile.getUrl().substring(sysFile.getUrl().lastIndexOf("/") + 1);
+            return minioUtils.getUploadObjectUrl(fileName, bucketName);
         }
         // 分片上传
         else {
@@ -148,7 +150,8 @@ public class UploadServiceImpl implements UploadService {
     private SysFile saveFileToDB(FileUploadInfo fileUploadInfo) {
         ComUser user = SecurityUserUtil.getSecurityUser();
 
-        String url = this.getFliePath(fileUploadInfo.getFileType().toLowerCase(), fileUploadInfo.getFileName());
+        String suffix = fileUploadInfo.getFileName().substring(fileUploadInfo.getFileName().lastIndexOf("."));
+        String url = this.getFliePath(fileUploadInfo.getFileType().toLowerCase(), fileUploadInfo.getFileMd5() + suffix);
         //存入sys_file数据库
         SysFile files = new SysFile();
         BeanUtils.copyProperties(fileUploadInfo, files);

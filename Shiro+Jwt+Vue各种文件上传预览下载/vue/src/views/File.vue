@@ -43,7 +43,7 @@
             </el-table-column>
             <el-table-column label="下载">
                 <template slot-scope="scope">
-                    <el-button type="primary" @click="download(scope.row.url,scope.row.fileType)">下载</el-button>
+                    <el-button type="primary" @click="download(scope.row)">下载</el-button>
                 </template>
             </el-table-column>
             <el-table-column width="80" label="启用">
@@ -203,40 +203,32 @@
             },
 
             // 下载文件
-            download(url) {
-                const filename = url.substring(url.lastIndexOf('/') + 1)
-                // 创建一个可写流
-                var fileStream = streamSaver.createWriteStream(filename);
-                // 下载文件
-                fetch(url).then((response) => {
-                    // 获取响应流
-                    var reader = response.body.getReader();
-                    // 创建可读流
-                    var stream = new ReadableStream({
-                        start: function (controller) {
-                            // 读取响应流
-                            return pump();
+            download(row) {
+              axios.get(row.url,
+                  {responseType: 'blob'}
+              ).then((res)=>{
+                console.log('文件下载成功');
+                const blob = new Blob([res.data]);
+                const fileName = row.fileName;
 
-                            function pump() {
-                                return reader.read().then((result) => {
-                                    // 如果已经读取完毕，则关闭流
-                                    if (result.done) {
-                                        controller.close();
-                                        return;
-                                    }
-                                    // 发送数据块
-                                    controller.enqueue(result.value);
-                                    // 更新下载进度
-                                    // this.progress = Math.round((fileStream.bytesWritten / response.headers.get('Content-Length')) * 100);
-                                    // 继续读取
-                                    return pump();
-                                });
-                            }
-                        }
-                    });
-                    // 将可读流写入可写流
-                    stream.pipeTo(fileStream);
-                });
+                //对于<a>标签，只有 Firefox 和 Chrome（内核） 支持 download 属性
+                //IE10以上支持blob，但是依然不支持download
+                if ('download' in document.createElement('a')) {
+                  //支持a标签download的浏览器
+                  const link = document.createElement('a');//创建a标签
+                  link.download = fileName;//a标签添加属性
+                  link.style.display = 'none';
+                  link.href = URL.createObjectURL(blob);
+                  document.body.appendChild(link);
+                  link.click();//执行下载
+                  URL.revokeObjectURL(link.href); //释放url
+                  document.body.removeChild(link);//释放标签
+                } else {
+                  navigator.msSaveBlob(blob, fileName);
+                }
+              }).catch((res)=>{
+                console.log('文件下载失败');
+              });
             },
             lookonline(url) {
                 console.log(url)

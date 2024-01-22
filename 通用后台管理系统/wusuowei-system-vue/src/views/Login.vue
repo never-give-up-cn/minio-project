@@ -133,8 +133,8 @@
                 //请求后端的表单数据
                 form: {
                     email: '',
-                    username: Cookies.get('username') ? Cookies.get('username') : 'vip',
-                    password: Cookies.get('password') ? decrypt(Cookies.get('password')) : 'vip',
+                    username: Cookies.get('username') ? Cookies.get('username') : 'admin',
+                    password: Cookies.get('password') ? decrypt(Cookies.get('password')) : 'admin',
                     checkcode: '',
                     checkcodekey: '',
                     authType: 'password'

@@ -9,6 +9,7 @@ import com.wusuowei.shiro_jwt_vue.model.po.Files;
 import com.wusuowei.shiro_jwt_vue.model.vo.FileUploadInfo;
 import com.wusuowei.shiro_jwt_vue.utils.MinioUtils;
 import com.wusuowei.shiro_jwt_vue.utils.R;
+import lombok.extern.java.Log;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresAuthentication;
@@ -16,9 +17,13 @@ import org.apache.shiro.authz.annotation.RequiresRoles;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.URLEncoder;
 import java.util.List;
 import java.util.stream.Collectors;
-
+import com.wusuowei.shiro_jwt_vue.utils.JWTUtil;
 /**
  * <p>
  *  前端控制器
@@ -98,32 +103,34 @@ public class FileController {
         return R.ok().setData(fileMapper.selectById(id));
     }
 
-    @RequiresRoles(value = {"admin", "vip"}, logical = Logical.OR)
+
+
+    @RequiresRoles("admin")
     @PostMapping()
-    public R delete(@RequestBody FileUploadInfo fileUploadInfo) {
+    public R delete(@RequestBody Files sysFile) {
         try {
-            minioUtils.deleteObject(fileUploadInfo.getFileType(), fileUploadInfo.getFileName());
+            String fileNanme = JWTUtil.getCurrentUser().getUsername() + sysFile.getUrl().substring(sysFile.getUrl().lastIndexOf("/"));
+            minioUtils.deleteObject(sysFile.getFileType(), fileNanme);
         } catch (Exception e) {
             return R.error("文件删除失败");
         }
-        fileMapper.deleteById(fileUploadInfo.getId());
+        fileMapper.deleteById(sysFile.getId());
         return R.ok();
     }
 
-    @RequiresRoles(value = {"admin", "vip"}, logical = Logical.OR)
+    @RequiresRoles("admin")
     @PostMapping("/del/batch")
-    public R deleteBatch(@RequestBody List<FileUploadInfo> fileUploadInfos) {
-        // select * from sys_file where id in (id,id,id...)
-        List<Integer> collect = fileUploadInfos.stream().map(FileUploadInfo::getId).collect(Collectors.toList());
-        for (FileUploadInfo fileUploadInfo : fileUploadInfos) {
+    public R deleteBatch(@RequestBody List<Files> sysFiles) {
+        List<Integer> collect = sysFiles.stream().map(Files::getId).collect(Collectors.toList());
+        for (Files sysFile : sysFiles) {
             try {
-                minioUtils.deleteObject(fileUploadInfo.getFileType(), fileUploadInfo.getFileName());
+                String fileNanme = JWTUtil.getCurrentUser().getUsername() + sysFile.getUrl().substring(sysFile.getUrl().lastIndexOf("/"));
+                minioUtils.deleteObject(sysFile.getFileType(), fileNanme);
             } catch (Exception e) {
-                return R.error("文件删除失败");
+                log.error("文件删除失败{}",e.getMessage());
             }
         }
         fileMapper.deleteBatchIds(collect);
         return R.ok();
     }
-
 }

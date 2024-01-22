@@ -47,3 +47,8 @@ jwt:
 file:
   upload:
     path: E:\Java\springboot-vue\image\shiro_jwt_file\
+
+logging:
+  level:
+    com.wusuowei.shiro_jwt: debug
+    org.springframework: warn

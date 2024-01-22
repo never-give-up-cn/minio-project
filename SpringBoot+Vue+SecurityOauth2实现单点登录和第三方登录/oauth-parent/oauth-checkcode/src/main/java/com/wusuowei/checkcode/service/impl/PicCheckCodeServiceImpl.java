@@ -6,9 +6,9 @@ import com.wusuowei.checkcode.model.CheckCodeResultDto;
 import com.wusuowei.checkcode.service.AbstractCheckCodeService;
 import com.wusuowei.checkcode.service.CheckCodeService;
 import com.wusuowei.checkcode.utils.EncryptUtil;
+import io.netty.handler.codec.base64.Base64Encoder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import sun.misc.BASE64Encoder;
 
 import javax.annotation.Resource;
 import javax.imageio.ImageIO;
@@ -75,7 +75,7 @@ public class PicCheckCodeServiceImpl extends AbstractCheckCodeService implements
         String imgBase64Encoder = null;
         try {
             // 对字节数组Base64编码
-            BASE64Encoder base64Encoder = new BASE64Encoder();
+            Base64Encoder base64Encoder = new Base64Encoder();
             ImageIO.write(image, "png", outputStream);
             imgBase64Encoder = "data:image/png;base64," + EncryptUtil.encodeBase64(outputStream.toByteArray());
         } catch (IOException e) {

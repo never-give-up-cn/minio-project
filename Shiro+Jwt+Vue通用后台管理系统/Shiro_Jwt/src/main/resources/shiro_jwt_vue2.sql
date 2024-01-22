@@ -92,7 +92,7 @@ INSERT INTO `sys_menu` VALUES (5, '用户管理', '/sysUser', 'el-icon-sysUser',
 INSERT INTO `sys_menu` VALUES (6, '角色管理', '/role', 'el-icon-s-custom', NULL, 'role', 4, 'Role', 302, NULL, '2023-04-20 10:53:11', 0);
 INSERT INTO `sys_menu` VALUES (7, '菜单管理', '/sysMenu', 'el-icon-sysMenu', NULL, NULL, 4, 'Menu', 303, NULL, NULL, 0);
 INSERT INTO `sys_menu` VALUES (10, '主页', '/home', 'el-icon-house', '主页', NULL, NULL, 'Home', 0, NULL, '2023-04-20 09:45:07', 0);
-
+INSERT INTO `sys_menu` VALUES (94,'个人博客','/mycsdn','el-icon-coffee',NULL,'mycsdn',NULL,'MyCSDN',5,'2023-05-22 16:54:28','2023-05-22 16:54:33',0);
 -- ----------------------------
 -- Table structure for sys_role
 -- ----------------------------
@@ -168,16 +168,16 @@ CREATE TABLE `sys_user`  (
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 'admin', '202cb962ac59075b964b07152d234b70', '无所谓^_^', '2673152463@qq.com', '2673152463', '浙江省', 'http://localhost:9090/files/2023/04/22/20230422123301000000166.jpg', 0, '2022-01-22 21:10:27', '2023-04-22 00:33:05');
-INSERT INTO `sys_user` VALUES (16, 'vip', '202cb962ac59075b964b07152d234b70', '小黑子', '2', '2', '2', 'http://localhost:9090/files/2023/04/22/20230422123303000000698.png', 0, '2022-02-26 22:10:14', '2023-04-22 12:20:29');
-INSERT INTO `sys_user` VALUES (17, 'sysUser', '202cb962ac59075b964b07152d234b70', '我是三三哦豁', '3', '2673152463', '3', 'https://profile.csdnimg.cn/B/7/0/1_weixin_51603038', 0, '2022-02-26 22:10:18', '2023-04-22 12:16:05');
+INSERT INTO `sys_user` VALUES (1, 'admin', '202cb962ac59075b964b07152d234b70', '无所谓^_^', '2673152463@qq.com', '2673152463', '浙江省', 'https://img1.baidu.com/it/u=3219808000,2380220408&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500', 0, '2022-01-22 21:10:27', '2023-04-22 00:11:30');
+INSERT INTO `sys_user` VALUES (16, 'jjj', '202cb962ac59075b964b07152d234b70', '小黑子', '2', '2', '2', NULL, 0, '2022-02-26 22:10:14', NULL);
+INSERT INTO `sys_user` VALUES (17, '333', '202cb962ac59075b964b07152d234b70', '我是三三哦豁', '3', '2673152463', '3', 'https://img1.baidu.com/it/u=3219808000,2380220408&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500', 0, '2022-02-26 22:10:18', '2023-04-21 23:30:49');
 INSERT INTO `sys_user` VALUES (18, 'nzz', '202cb962ac59075b964b07152d234b70', '哪吒', '2', '2', '2', '', 0, '2022-03-29 16:59:44', '2023-04-21 23:16:50');
 INSERT INTO `sys_user` VALUES (25, 'sir', '202cb962ac59075b964b07152d234b70', '安琪拉', NULL, NULL, NULL, NULL, 0, '2022-06-08 17:00:47', '2023-04-21 23:16:50');
 INSERT INTO `sys_user` VALUES (26, 'err', '202cb962ac59075b964b07152d234b70', '妲己', '11', '1', '1', NULL, 0, '2022-07-08 17:20:01', '2023-04-21 23:10:29');
-INSERT INTO `sys_user` VALUES (28, 'ddd', '202cb962ac59075b964b07152d234b70', 'ddd', '', '', '', 'http://localhost:9090/file/7de0e50f915547539db12023cf997276.jpg', 0, '2022-11-09 10:41:07', '2023-04-21 23:10:29');
+INSERT INTO `sys_user` VALUES (28, 'ddd', '202cb962ac59075b964b07152d234b70', 'ddd', '', '', '', 'https://img1.baidu.com/it/u=3219808000,2380220408&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500', 0, '2022-11-09 10:41:07', '2023-04-21 23:10:29');
 INSERT INTO `sys_user` VALUES (29, 'ffff', '202cb962ac59075b964b07152d234b70', 'ffff', NULL, NULL, NULL, NULL, 0, '2022-12-10 11:53:31', '2023-04-21 23:10:29');
-INSERT INTO `sys_user` VALUES (36, 'aaa', '47bce5c74f589f4867dbd57e9ca9f808', NULL, NULL, NULL, NULL, 'http://localhost:9090/files/20230409082108000000936.jpg', 0, '2023-04-21 22:45:25', '2023-04-21 23:10:16');
-INSERT INTO `sys_user` VALUES (37, 'fff', '343d9040a671c45832ee5381860e2996', NULL, NULL, NULL, NULL, 'http://localhost:9090/files/20230409082108000000936.jpg', 0, '2023-04-21 23:02:56', '2023-04-21 23:17:24');
+INSERT INTO `sys_user` VALUES (36, 'aaa', '47bce5c74f589f4867dbd57e9ca9f808', NULL, NULL, NULL, NULL, 'https://img1.baidu.com/it/u=3219808000,2380220408&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500', 0, '2023-04-21 22:45:25', '2023-04-21 23:10:16');
+INSERT INTO `sys_user` VALUES (37, 'fff', '343d9040a671c45832ee5381860e2996', NULL, NULL, NULL, NULL, 'https://img1.baidu.com/it/u=3219808000,2380220408&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500', 0, '2023-04-21 23:02:56', '2023-04-21 23:17:24');
 
 -- ----------------------------
 -- Table structure for sys_user_role

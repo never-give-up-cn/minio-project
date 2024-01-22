@@ -3,7 +3,7 @@ server:
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/shiro_jwt_vue_file?serverTimezone=Asia/Shanghai&userUnicode=true&useSSL=false
+    url: jdbc:mysql://localhost:3306/minio_upload_file?serverTimezone=Asia/Shanghai&userUnicode=true&useSSL=false
     username: root
     password: mysql
   redis:
@@ -41,3 +41,8 @@ minio:
   secretkey: minioadmin
   expiry: 1  #分片对象过期时间 单位（天）
   breakpoint-time: 1 #断点续传有效时间，在redis存储任务的时间 单位（天）
+
+logging:
+  level:
+    com.wusuowei.miniouploadfile: debug
+    org.springframework: warn

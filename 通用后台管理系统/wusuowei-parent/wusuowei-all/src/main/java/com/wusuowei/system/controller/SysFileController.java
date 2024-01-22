@@ -2,6 +2,7 @@ package com.wusuowei.system.controller;
 
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.io.FileUtil;
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
 import com.wusuowei.common.utils.R;
@@ -11,11 +12,20 @@ import com.wusuowei.system.model.vo.FileUploadInfo;
 import com.wusuowei.system.model.vo.PageFileVo;
 import com.wusuowei.system.service.ISysFileService;
 import com.wusuowei.system.utils.MinioUtils;
+import com.wusuowei.system.utils.SecurityUserUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.URLEncoder;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -62,31 +72,33 @@ public class SysFileController {
     @PreAuthorize("hasAuthority('system:file:remove')")
     @Log(title = "文件管理",businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping()
-    public R delete(@RequestBody FileUploadInfo fileUploadInfo) {
+    public R delete(@RequestBody SysFile sysFile) {
         try {
-            minioUtils.deleteObject(fileUploadInfo.getFileType(), fileUploadInfo.getFileName());
+            String fileNanme = SecurityUserUtil.getSecurityUser().getUsername() + sysFile.getUrl().substring(sysFile.getUrl().lastIndexOf("/"));
+            minioUtils.deleteObject(sysFile.getFileType(), fileNanme);
         } catch (Exception e) {
             return R.error("文件删除失败");
         }
-        fileMapper.deleteById(fileUploadInfo.getId());
+        fileMapper.deleteById(sysFile.getId());
         return R.ok();
     }
 
     @PreAuthorize("hasAuthority('system:file:remove')")
     @Log(title = "文件管理",businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/del/batch")
-    public R deleteBatch(@RequestBody List<FileUploadInfo> fileUploadInfos) {
-        // select * from sys_file where id in (id,id,id...)
-        List<Integer> collect = fileUploadInfos.stream().map(FileUploadInfo::getId).collect(Collectors.toList());
-        for (FileUploadInfo fileUploadInfo : fileUploadInfos) {
+    public R deleteBatch(@RequestBody List<SysFile> sysFiles) {
+        List<Integer> collect = sysFiles.stream().map(SysFile::getId).collect(Collectors.toList());
+        for (SysFile sysFile : sysFiles) {
             try {
-                minioUtils.deleteObject(fileUploadInfo.getFileType(), fileUploadInfo.getFileName());
+                String fileNanme = SecurityUserUtil.getSecurityUser().getUsername() + sysFile.getUrl().substring(sysFile.getUrl().lastIndexOf("/"));
+                minioUtils.deleteObject(sysFile.getFileType(), fileNanme);
             } catch (Exception e) {
-                return R.error("文件删除失败");
+                log.error("文件删除失败{}",e.getMessage());
             }
         }
         fileMapper.deleteBatchIds(collect);
         return R.ok();
     }
+
 
 }

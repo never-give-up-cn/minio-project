@@ -23,13 +23,17 @@ SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `files`;
 CREATE TABLE `files`  (
   `id` int(0) NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '文件名称',
-  `type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '文件类型',
-  `size` bigint(0) NULL DEFAULT NULL COMMENT '文件大小(kb)',
-  `url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '下载链接',
-  `md5` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '文件md5',
+  `upload_id` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分片上传uploadId',
+  `file_md5` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '文件md5',
+  `url` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '下载链接',
+  `file_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '文件名称',
+  `bucket_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '桶名',
+  `file_type` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '文件类型',
+  `file_size` bigint(0) NULL DEFAULT NULL COMMENT '文件大小(byte)',
+  `chunk_size` bigint(0) NULL DEFAULT NULL COMMENT '每个分片的大小（byte）',
+  `chunk_num` int(0) NULL DEFAULT NULL COMMENT '分片数量',
   `is_delete` tinyint(1) NULL DEFAULT 0 COMMENT '是否删除',
-  `enable` tinyint(1) NULL DEFAULT 1 COMMENT '是否禁用链接',
+  `enable` tinyint(1) NULL DEFAULT 1 COMMENT '是否禁用链接(0 禁用 1启用)',
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
@@ -59,9 +63,9 @@ CREATE TABLE `sys_dict`  (
 -- ----------------------------
 -- Records of sys_dict
 -- ----------------------------
-INSERT INTO `sys_dict` VALUES ('sysUser', 'el-icon-sysUser', 'icon');
+INSERT INTO `sys_dict` VALUES ('sysUser', 'el-icon-user', 'icon');
 INSERT INTO `sys_dict` VALUES ('house', 'el-icon-house', 'icon');
-INSERT INTO `sys_dict` VALUES ('sysMenu', 'el-icon-sysMenu', 'icon');
+INSERT INTO `sys_dict` VALUES ('sysMenu', 'el-icon-s-operation', 'icon');
 INSERT INTO `sys_dict` VALUES ('s-custom', 'el-icon-s-custom', 'icon');
 INSERT INTO `sys_dict` VALUES ('s-grid', 'el-icon-s-grid', 'icon');
 INSERT INTO `sys_dict` VALUES ('document', 'el-icon-document', 'icon');
@@ -98,7 +102,7 @@ INSERT INTO `sys_menu` VALUES (6, '角色管理', '/role', 'el-icon-s-custom', N
 INSERT INTO `sys_menu` VALUES (7, '菜单管理', '/sysMenu', 'el-icon-sysMenu', NULL, NULL, 4, 'Menu', 303, NULL, NULL, 0);
 INSERT INTO `sys_menu` VALUES (10, '主页', '/home', 'el-icon-house', '主页', NULL, NULL, 'Home', 0, NULL, '2023-04-20 09:45:07', 0);
 INSERT INTO `sys_menu` VALUES (47, '文件管理', '/allfile', 'el-icon-files', NULL, 'file', 4, 'File', 304, '2023-04-21 17:02:22', '2023-04-21 17:05:54', 0);
-
+INSERT INTO `sys_menu` VALUES (94,'个人博客','/mycsdn','el-icon-coffee',NULL,'mycsdn',NULL,'MyCSDN',5,'2023-05-22 16:54:28','2023-05-22 16:54:33',0);
 -- ----------------------------
 -- Table structure for sys_role
 -- ----------------------------
@@ -173,16 +177,16 @@ CREATE TABLE `sys_user`  (
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 'admin', '202cb962ac59075b964b07152d234b70', '无所谓^_^', '2673152463@qq.com', '2673152463', '浙江省', 'http://localhost:9090/files/20230421052553000000051.jpg', 0, '2022-01-22 21:10:27', '2023-04-22 00:11:30');
+INSERT INTO `sys_user` VALUES (1, 'admin', '202cb962ac59075b964b07152d234b70', '无所谓^_^', '2673152463@qq.com', '2673152463', '浙江省', 'https://img1.baidu.com/it/u=3219808000,2380220408&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500', 0, '2022-01-22 21:10:27', '2023-04-22 00:11:30');
 INSERT INTO `sys_user` VALUES (16, 'jjj', '202cb962ac59075b964b07152d234b70', '小黑子', '2', '2', '2', NULL, 0, '2022-02-26 22:10:14', NULL);
-INSERT INTO `sys_user` VALUES (17, '333', '202cb962ac59075b964b07152d234b70', '我是三三哦豁', '3', '2673152463', '3', 'http://localhost:9090/files/20230409082108000000936.jpg', 0, '2022-02-26 22:10:18', '2023-04-21 23:30:49');
+INSERT INTO `sys_user` VALUES (17, '333', '202cb962ac59075b964b07152d234b70', '我是三三哦豁', '3', '2673152463', '3', 'https://img1.baidu.com/it/u=3219808000,2380220408&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500', 0, '2022-02-26 22:10:18', '2023-04-21 23:30:49');
 INSERT INTO `sys_user` VALUES (18, 'nzz', '202cb962ac59075b964b07152d234b70', '哪吒', '2', '2', '2', '', 0, '2022-03-29 16:59:44', '2023-04-21 23:16:50');
 INSERT INTO `sys_user` VALUES (25, 'sir', '202cb962ac59075b964b07152d234b70', '安琪拉', NULL, NULL, NULL, NULL, 0, '2022-06-08 17:00:47', '2023-04-21 23:16:50');
 INSERT INTO `sys_user` VALUES (26, 'err', '202cb962ac59075b964b07152d234b70', '妲己', '11', '1', '1', NULL, 0, '2022-07-08 17:20:01', '2023-04-21 23:10:29');
-INSERT INTO `sys_user` VALUES (28, 'ddd', '202cb962ac59075b964b07152d234b70', 'ddd', '', '', '', 'http://localhost:9090/file/7de0e50f915547539db12023cf997276.jpg', 0, '2022-11-09 10:41:07', '2023-04-21 23:10:29');
+INSERT INTO `sys_user` VALUES (28, 'ddd', '202cb962ac59075b964b07152d234b70', 'ddd', '', '', '', 'https://img1.baidu.com/it/u=3219808000,2380220408&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500', 0, '2022-11-09 10:41:07', '2023-04-21 23:10:29');
 INSERT INTO `sys_user` VALUES (29, 'ffff', '202cb962ac59075b964b07152d234b70', 'ffff', NULL, NULL, NULL, NULL, 0, '2022-12-10 11:53:31', '2023-04-21 23:10:29');
-INSERT INTO `sys_user` VALUES (36, 'aaa', '47bce5c74f589f4867dbd57e9ca9f808', NULL, NULL, NULL, NULL, 'http://localhost:9090/files/20230409082108000000936.jpg', 0, '2023-04-21 22:45:25', '2023-04-21 23:10:16');
-INSERT INTO `sys_user` VALUES (37, 'fff', '343d9040a671c45832ee5381860e2996', NULL, NULL, NULL, NULL, 'http://localhost:9090/files/20230409082108000000936.jpg', 0, '2023-04-21 23:02:56', '2023-04-21 23:17:24');
+INSERT INTO `sys_user` VALUES (36, 'aaa', '47bce5c74f589f4867dbd57e9ca9f808', NULL, NULL, NULL, NULL, 'https://img1.baidu.com/it/u=3219808000,2380220408&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500', 0, '2023-04-21 22:45:25', '2023-04-21 23:10:16');
+INSERT INTO `sys_user` VALUES (37, 'fff', '343d9040a671c45832ee5381860e2996', NULL, NULL, NULL, NULL, 'https://img1.baidu.com/it/u=3219808000,2380220408&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500', 0, '2023-04-21 23:02:56', '2023-04-21 23:17:24');
 
 -- ----------------------------
 -- Table structure for sys_user_role

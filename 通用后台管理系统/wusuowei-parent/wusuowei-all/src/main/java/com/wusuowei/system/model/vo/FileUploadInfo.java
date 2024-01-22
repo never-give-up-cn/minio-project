@@ -33,7 +33,7 @@ public class FileUploadInfo {
     private Long chunkSize;
 
     // 桶名称
-    //private String bucketName;
+    private String bucketName;
 
     //md5
     private String fileMd5;

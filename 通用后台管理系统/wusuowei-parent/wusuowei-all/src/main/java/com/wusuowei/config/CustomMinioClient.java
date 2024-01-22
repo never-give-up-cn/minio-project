@@ -11,7 +11,6 @@ import io.minio.errors.InsufficientDataException;
 import io.minio.errors.InvalidResponseException;
 import io.minio.errors.XmlParserException;
 import io.minio.messages.Part;
-import jdk.nashorn.internal.runtime.regexp.joni.exception.InternalException;
 
 import java.io.IOException;
 import java.rmi.ServerException;
@@ -39,7 +38,7 @@ public class CustomMinioClient extends MinioClient {
      * @param extraQueryParams Multimap<String, String>
      * @return String
      */
-    public String initMultiPartUpload(String bucket, String region, String object, Multimap<String, String> headers, Multimap<String, String> extraQueryParams) throws IOException, InvalidKeyException, NoSuchAlgorithmException, InsufficientDataException, ServerException, InternalException, XmlParserException, InvalidResponseException, ErrorResponseException, io.minio.errors.ServerException, InsufficientDataException, ErrorResponseException, XmlParserException, InvalidResponseException, io.minio.errors.InternalException {
+    public String initMultiPartUpload(String bucket, String region, String object, Multimap<String, String> headers, Multimap<String, String> extraQueryParams) throws Exception {
         CreateMultipartUploadResponse response = this.createMultipartUpload(bucket, region, object, headers, extraQueryParams);
         return response.result().uploadId();
     }
@@ -56,7 +55,7 @@ public class CustomMinioClient extends MinioClient {
      * @param extraQueryParams Multimap<String, String>
      * @return ObjectWriteResponse
      */
-    public ObjectWriteResponse mergeMultipartUpload(String bucketName, String region, String objectName, String uploadId, Part[] parts, Multimap<String, String> extraHeaders, Multimap<String, String> extraQueryParams) throws IOException, NoSuchAlgorithmException, InsufficientDataException, ServerException, InternalException, XmlParserException, InvalidResponseException, ErrorResponseException, ServerException, InvalidKeyException, io.minio.errors.ServerException, io.minio.errors.InternalException {
+    public ObjectWriteResponse mergeMultipartUpload(String bucketName, String region, String objectName, String uploadId, Part[] parts, Multimap<String, String> extraHeaders, Multimap<String, String> extraQueryParams) throws Exception {
         return this.completeMultipartUpload(bucketName, region, objectName, uploadId, parts, extraHeaders, extraQueryParams);
     }
 
@@ -73,7 +72,7 @@ public class CustomMinioClient extends MinioClient {
      * @param extraQueryParams Multimap<String, String>
      * @return ListPartsResponse
      */
-    public ListPartsResponse listMultipart(String bucketName, String region, String objectName, Integer maxParts, Integer partNumberMarker, String uploadId, Multimap<String, String> extraHeaders, Multimap<String, String> extraQueryParams) throws NoSuchAlgorithmException, InsufficientDataException, IOException, InvalidKeyException, ServerException, XmlParserException, ErrorResponseException, InternalException, InvalidResponseException, io.minio.errors.ServerException, io.minio.errors.InternalException {
+    public ListPartsResponse listMultipart(String bucketName, String region, String objectName, Integer maxParts, Integer partNumberMarker, String uploadId, Multimap<String, String> extraHeaders, Multimap<String, String> extraQueryParams) throws Exception {
         return this.listParts(bucketName, region, objectName, maxParts, partNumberMarker, uploadId, extraHeaders, extraQueryParams);
     }
 

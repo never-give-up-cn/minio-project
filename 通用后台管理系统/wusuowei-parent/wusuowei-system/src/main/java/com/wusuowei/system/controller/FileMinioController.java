@@ -29,7 +29,7 @@ import org.springframework.web.multipart.MultipartFile;
 @Slf4j
 @PreAuthorize("isAuthenticated()")
 @RestController
-@RequestMapping("upload")
+@RequestMapping("system/upload")
 public class FileMinioController {
 
     @Autowired

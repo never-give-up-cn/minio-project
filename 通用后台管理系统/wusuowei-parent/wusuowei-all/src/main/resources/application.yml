@@ -46,3 +46,8 @@ jwt:
   expire: 259200 #秒
   secret: jwt+shiro
   refreshtoken-expire: 259200 #秒
+
+logging:
+  level:
+    com.com.wusuowei.miniouploadfile: debug
+    org.springframework: warn
