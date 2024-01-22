@@ -9,3 +9,8 @@ server:
 file:
   upload:
     path: E:\Java\springboot-vue\image\imageupload_file\
+
+logging:
+  level:
+    com.wusuowei.lgy: debug
+    org.springframework: warn

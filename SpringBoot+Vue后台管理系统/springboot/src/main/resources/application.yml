@@ -29,3 +29,8 @@ mybatis-plus:
 file:
   upload:
     path: E:\Java\springboot-vue\image\springboot_vue_file\
+
+logging:
+  level:
+    com.wusuowei.springboot: debug
+    org.springframework: warn
