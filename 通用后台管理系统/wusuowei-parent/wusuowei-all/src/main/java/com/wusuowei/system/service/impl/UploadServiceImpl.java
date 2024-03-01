@@ -13,7 +13,7 @@ import com.wusuowei.system.model.po.SysFile;
 import com.wusuowei.system.model.po.SysFileUser;
 import com.wusuowei.system.model.vo.FileUploadInfo;
 import com.wusuowei.system.service.UploadService;
-import com.wusuowei.system.utils.MinioUtils;
+import com.wusuowei.utils.MinioUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;

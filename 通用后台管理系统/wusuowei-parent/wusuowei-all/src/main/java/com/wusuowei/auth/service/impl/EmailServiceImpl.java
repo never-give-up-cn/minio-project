@@ -7,9 +7,10 @@ import com.wusuowei.auth.service.AuthService;
 import com.wusuowei.checkcode.service.impl.PicCheckCodeServiceImpl;
 import com.wusuowei.common.utils.RespEnum;
 import com.wusuowei.config.exception.ServiceException;
-import com.wusuowei.ucenter.mapper.SysUserMapper;
-import com.wusuowei.ucenter.model.po.SysUser;
-import com.wusuowei.ucenter.service.ISysRoleService;
+
+import com.wusuowei.system.mapper.SysUserMapper;
+import com.wusuowei.system.model.po.SysUser;
+import com.wusuowei.system.service.ISysRoleService;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;

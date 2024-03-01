@@ -2,30 +2,20 @@ package com.wusuowei.system.controller;
 
 
 import cn.hutool.core.collection.CollectionUtil;
-import cn.hutool.core.io.FileUtil;
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
 import com.wusuowei.common.utils.R;
+import com.wusuowei.common.utils.SecurityUserUtil;
 import com.wusuowei.system.mapper.SysFileMapper;
 import com.wusuowei.system.model.po.SysFile;
-import com.wusuowei.system.model.vo.FileUploadInfo;
 import com.wusuowei.system.model.vo.PageFileVo;
 import com.wusuowei.system.service.ISysFileService;
-import com.wusuowei.system.utils.MinioUtils;
-import com.wusuowei.system.utils.SecurityUserUtil;
+import com.wusuowei.utils.MinioUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.URLEncoder;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;

@@ -1,7 +1,8 @@
 package com.wusuowei.auth.security;
 
+
 import com.alibaba.fastjson.JSON;
-import com.wusuowei.ucenter.model.po.SysUser;
+import com.wusuowei.system.model.po.SysUser;
 import org.springframework.security.oauth2.common.DefaultOAuth2AccessToken;
 import org.springframework.security.oauth2.common.OAuth2AccessToken;
 import org.springframework.security.oauth2.provider.OAuth2Authentication;

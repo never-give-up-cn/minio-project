@@ -1,6 +1,6 @@
 package com.wusuowei.auth.service;
 
-import com.wusuowei.ucenter.model.po.SysUser;
+import com.wusuowei.system.model.po.SysUser;
 import me.zhyd.oauth.model.AuthUser;
 
 

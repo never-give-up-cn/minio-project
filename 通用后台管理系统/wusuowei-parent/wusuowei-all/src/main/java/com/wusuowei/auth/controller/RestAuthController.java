@@ -1,7 +1,7 @@
 package com.wusuowei.auth.controller;
 
 import com.wusuowei.auth.service.impl.ThreeUserServiceImpl;
-import com.wusuowei.ucenter.model.po.SysUser;
+import com.wusuowei.system.model.po.SysUser;
 import com.xkcoding.justauth.AuthRequestFactory;
 import me.zhyd.oauth.model.AuthCallback;
 import me.zhyd.oauth.model.AuthResponse;

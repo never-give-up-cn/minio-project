@@ -1,6 +1,7 @@
 package com.wusuowei.auth.security;
 
-import com.wusuowei.ucenter.model.po.SysUser;
+
+import com.wusuowei.system.model.po.SysUser;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.oauth2.provider.token.DefaultAccessTokenConverter;

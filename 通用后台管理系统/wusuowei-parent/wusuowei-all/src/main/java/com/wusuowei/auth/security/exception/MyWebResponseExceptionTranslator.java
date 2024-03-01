@@ -2,7 +2,7 @@ package com.wusuowei.auth.security.exception;
 
 import com.alibaba.fastjson.JSON;
 import com.wusuowei.common.model.po.ComUser;
-import com.wusuowei.ucenter.utils.LoginInfoUtil;
+import com.wusuowei.utils.LoginInfoUtil;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.AuthenticationException;

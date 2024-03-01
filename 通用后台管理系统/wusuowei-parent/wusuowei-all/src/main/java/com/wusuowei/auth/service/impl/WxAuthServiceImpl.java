@@ -1,14 +1,15 @@
 package com.wusuowei.auth.service.impl;
 
+
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.wusuowei.auth.model.dto.UserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
 import com.wusuowei.auth.service.AuthService;
 import com.wusuowei.common.utils.RespEnum;
 import com.wusuowei.config.exception.ServiceException;
-import com.wusuowei.ucenter.mapper.SysUserMapper;
-import com.wusuowei.ucenter.model.po.SysUser;
-import com.wusuowei.ucenter.service.ISysRoleService;
+import com.wusuowei.system.mapper.SysUserMapper;
+import com.wusuowei.system.model.po.SysUser;
+import com.wusuowei.system.service.ISysRoleService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

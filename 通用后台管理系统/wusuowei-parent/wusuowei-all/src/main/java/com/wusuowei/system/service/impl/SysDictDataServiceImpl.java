@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.wusuowei.system.mapper.SysDictDataMapper;
 import com.wusuowei.system.model.po.SysDictData;
 import com.wusuowei.system.service.ISysDictDataService;
-import com.wusuowei.system.utils.DictUtils;
+import com.wusuowei.utils.DictUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

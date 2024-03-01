@@ -6,7 +6,7 @@ import com.wusuowei.common.constant.CacheConstants;
 import com.wusuowei.common.core.RedisCache;
 import com.wusuowei.common.utils.R;
 import com.wusuowei.common.utils.RespEnum;
-import com.wusuowei.ucenter.utils.SpringContextUtils;
+import com.wusuowei.common.utils.SpringContextUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.cloud.context.config.annotation.RefreshScope;

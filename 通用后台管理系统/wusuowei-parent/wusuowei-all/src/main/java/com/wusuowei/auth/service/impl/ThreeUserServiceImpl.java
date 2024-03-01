@@ -3,10 +3,10 @@ package com.wusuowei.auth.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.wusuowei.auth.service.ThreeUserService;
-import com.wusuowei.ucenter.mapper.SysUserMapper;
-import com.wusuowei.ucenter.model.po.SysUser;
-import com.wusuowei.ucenter.model.po.SysUserRole;
-import com.wusuowei.ucenter.service.ISysUserRoleService;
+import com.wusuowei.system.mapper.SysUserMapper;
+import com.wusuowei.system.model.po.SysUser;
+import com.wusuowei.system.model.po.SysUserRole;
+import com.wusuowei.system.service.ISysUserRoleService;
 import me.zhyd.oauth.model.AuthUser;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -7,12 +7,7 @@
     <packaging>pom</packaging>
     <version>0.0.1-SNAPSHOT</version>
     <modules>
-        <module>wusuowei-system</module>
-        <module>wusuowei-auth</module>
-        <module>wusuowei-checkcode</module>
-        <module>wusuowei-gateway</module>
         <module>wusuowei-common</module>
-        <module>wusuowei-generator</module>
         <module>wusuowei-all</module>
     </modules>
     <name>wusuowei-parent</name>

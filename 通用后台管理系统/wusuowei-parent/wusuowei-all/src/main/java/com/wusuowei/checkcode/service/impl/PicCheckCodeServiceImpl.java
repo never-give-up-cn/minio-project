@@ -6,7 +6,7 @@ import com.wusuowei.checkcode.model.CheckCodeParamsDto;
 import com.wusuowei.checkcode.model.CheckCodeResultDto;
 import com.wusuowei.checkcode.service.AbstractCheckCodeService;
 import com.wusuowei.checkcode.service.CheckCodeService;
-import com.wusuowei.checkcode.utils.EncryptUtil;
+import com.wusuowei.common.utils.EncryptUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

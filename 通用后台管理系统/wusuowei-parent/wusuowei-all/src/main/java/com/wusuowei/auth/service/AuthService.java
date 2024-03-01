@@ -3,7 +3,8 @@ package com.wusuowei.auth.service;
 
 import com.wusuowei.auth.model.dto.UserExt;
 import com.wusuowei.auth.model.vo.AuthParamsVo;
-import com.wusuowei.ucenter.model.po.SysUser;
+import com.wusuowei.system.model.po.SysUser;
+
 
 /**
  * @description 身份认证接口

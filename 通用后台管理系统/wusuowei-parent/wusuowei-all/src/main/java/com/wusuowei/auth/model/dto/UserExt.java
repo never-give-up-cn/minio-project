@@ -1,7 +1,8 @@
 package com.wusuowei.auth.model.dto;
 
 import com.wusuowei.common.model.po.ComRole;
-import com.wusuowei.ucenter.model.po.SysUser;
+
+import com.wusuowei.system.model.po.SysUser;
 import lombok.Data;
 
 import java.util.ArrayList;
