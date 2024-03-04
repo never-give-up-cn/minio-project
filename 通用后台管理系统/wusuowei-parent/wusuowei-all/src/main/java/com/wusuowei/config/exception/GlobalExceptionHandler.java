@@ -1,7 +1,7 @@
 package com.wusuowei.config.exception;
 
 
-import com.wusuowei.common.utils.R;
+import com.wusuowei.common.domain.R;
 import com.wusuowei.common.utils.RespEnum;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.AccessDeniedException;

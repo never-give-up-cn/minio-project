@@ -1,7 +1,9 @@
-package com.wusuowei.common.utils;
+package com.wusuowei.common.domain;
 
 
 import com.alibaba.fastjson2.JSON;
+import com.wusuowei.common.constant.Constants;
+import com.wusuowei.common.utils.RespEnum;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -13,7 +15,11 @@ import java.util.Map;
  */
 public class R extends HashMap<String, Object> {
     private static final long serialVersionUID = 1L;
+    /** 成功 */
+    public static final int SUCCESS = Constants.SUCCESS;
 
+    /** 失败 */
+    public static final int FAIL = Constants.FAIL;
     public R setData(Object data) {
         put("data",data);
         return this;

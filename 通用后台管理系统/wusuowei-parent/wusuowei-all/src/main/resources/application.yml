@@ -1,5 +1,7 @@
 server:
   port: 8160
+  tomcat:
+    relaxedQueryChars: <,>, [,],^,`,{,|,}
 spring:
   profiles:
     active: dev
@@ -49,5 +51,5 @@ jwt:
 
 logging:
   level:
-    com.com.wusuowei.miniouploadfile: debug
+    com.wusuowei: debug
     org.springframework: warn

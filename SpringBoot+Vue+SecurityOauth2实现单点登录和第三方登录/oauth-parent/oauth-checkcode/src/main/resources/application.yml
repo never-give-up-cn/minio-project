@@ -43,3 +43,7 @@ spring:
 server:
   servlet:
     context-path: /checkcode
+logging:
+  level:
+    com.wusuowei.checkcode: debug
+    org.springframework: warn

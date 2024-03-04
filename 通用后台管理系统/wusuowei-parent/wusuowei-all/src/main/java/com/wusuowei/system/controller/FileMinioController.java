@@ -2,7 +2,7 @@ package com.wusuowei.system.controller;
 
 
 import com.wusuowei.common.core.RedisCache;
-import com.wusuowei.common.utils.R;
+import com.wusuowei.common.domain.R;
 import com.wusuowei.common.utils.RespEnum;
 import com.wusuowei.system.model.vo.FileUploadInfo;
 import com.wusuowei.system.service.UploadService;

@@ -1,7 +1,7 @@
 package com.wusuowei.system.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.wusuowei.common.utils.R;
+import com.wusuowei.common.domain.R;
 import com.wusuowei.system.model.po.SysDht11;
 import com.wusuowei.system.service.ISysDht11Service;
 import io.swagger.annotations.Api;

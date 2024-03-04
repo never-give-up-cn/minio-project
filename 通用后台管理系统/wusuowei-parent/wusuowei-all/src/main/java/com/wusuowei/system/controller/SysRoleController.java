@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
-import com.wusuowei.common.utils.R;
+import com.wusuowei.common.domain.R;
 import com.wusuowei.system.model.po.SysRole;
 import com.wusuowei.system.model.po.SysRoleMenu;
 import com.wusuowei.system.model.po.SysUserRole;

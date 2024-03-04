@@ -2,7 +2,7 @@ package com.wusuowei.system.controller;
 
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
-import com.wusuowei.common.utils.R;
+import com.wusuowei.common.domain.R;
 import com.wusuowei.common.utils.SecurityUserUtil;
 import com.wusuowei.common.utils.StringUtils;
 import com.wusuowei.system.model.po.SysDictData;

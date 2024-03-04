@@ -5,9 +5,9 @@ import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.date.Quarter;
 import com.wusuowei.common.constant.CacheConstants;
 import com.wusuowei.common.core.RedisCache;
-import com.wusuowei.common.utils.R;
 
 
+import com.wusuowei.common.domain.R;
 import com.wusuowei.system.model.po.SysUser;
 import com.wusuowei.system.service.ISysMenuService;
 import com.wusuowei.system.service.ISysRoleService;

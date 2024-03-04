@@ -3,8 +3,8 @@ package com.wusuowei.system.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.wusuowei.common.core.RedisCache;
+import com.wusuowei.common.domain.R;
 import com.wusuowei.common.model.po.ComUser;
-import com.wusuowei.common.utils.R;
 import com.wusuowei.common.utils.RespEnum;
 import com.wusuowei.common.utils.SecurityUserUtil;
 import com.wusuowei.system.mapper.SysFileMapper;

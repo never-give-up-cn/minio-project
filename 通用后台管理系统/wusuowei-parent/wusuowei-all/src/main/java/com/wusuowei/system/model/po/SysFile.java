@@ -1,6 +1,7 @@
 package com.wusuowei.system.model.po;
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.wusuowei.common.web.domain.BaseEntity;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -15,7 +16,7 @@ import java.time.LocalDateTime;
  */
 @Data
 @TableName("sys_file")
-public class SysFile implements Serializable {
+public class SysFile extends BaseEntity implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -55,12 +56,6 @@ public class SysFile implements Serializable {
 
     @TableField("enable")
     private Boolean enable;
-
-    @TableField(value = "create_time", fill = FieldFill.INSERT)
-    private LocalDateTime createTime;
-
-    @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
-    private LocalDateTime updateTime;
 
 
     @TableField(exist = false)

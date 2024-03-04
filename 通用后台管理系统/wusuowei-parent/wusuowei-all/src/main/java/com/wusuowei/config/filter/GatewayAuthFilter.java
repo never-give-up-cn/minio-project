@@ -4,7 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wusuowei.common.constant.CacheConstants;
 import com.wusuowei.common.core.RedisCache;
-import com.wusuowei.common.utils.R;
+import com.wusuowei.common.domain.R;
 import com.wusuowei.common.utils.RespEnum;
 import com.wusuowei.common.utils.SpringContextUtils;
 import lombok.extern.slf4j.Slf4j;

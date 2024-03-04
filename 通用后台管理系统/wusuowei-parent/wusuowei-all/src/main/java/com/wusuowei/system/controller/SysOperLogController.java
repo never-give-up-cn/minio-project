@@ -2,7 +2,7 @@ package com.wusuowei.system.controller;
 
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
-import com.wusuowei.common.utils.R;
+import com.wusuowei.common.domain.R;
 import com.wusuowei.system.model.vo.PageOperLogVo;
 import com.wusuowei.system.service.ISysOperLogService;
 import lombok.extern.slf4j.Slf4j;

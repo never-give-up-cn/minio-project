@@ -15,6 +15,5 @@ import java.util.List;
  * @since 2023-04-27
  */
 public interface ISysFileService extends IService<SysFile> {
-
-    List<SysFile> findPage(PageFileVo pagequery);
+    public List<SysFile> selectSysFileList(SysFile sysFile);
 }

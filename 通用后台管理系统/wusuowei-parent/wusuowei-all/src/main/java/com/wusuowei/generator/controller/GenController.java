@@ -2,7 +2,7 @@ package com.wusuowei.generator.controller;
 
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
-import com.wusuowei.common.utils.R;
+import com.wusuowei.common.domain.R;
 import com.wusuowei.generator.common.core.text.Convert;
 import com.wusuowei.generator.model.po.GenTable;
 import com.wusuowei.generator.model.vo.PageGenTableVo;

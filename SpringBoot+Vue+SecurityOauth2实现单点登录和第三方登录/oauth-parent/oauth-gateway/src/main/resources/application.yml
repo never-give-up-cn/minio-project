@@ -35,3 +35,9 @@ spring:
           uri: lb://product
           predicates:
             - Path=/product/**
+
+
+logging:
+  level:
+    com.wusuowei.gateway: debug
+    org.springframework: warn

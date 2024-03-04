@@ -4,7 +4,7 @@ package com.wusuowei.system.controller;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.wusuowei.common.annotation.Log;
 import com.wusuowei.common.constant.BusinessTypeEnum;
-import com.wusuowei.common.utils.R;
+import com.wusuowei.common.domain.R;
 import com.wusuowei.common.utils.RespEnum;
 
 import com.wusuowei.system.mapper.SysDictMapper;
