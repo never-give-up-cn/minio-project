@@ -2,6 +2,7 @@ package com.wusuowei.generator.model.po;
 
 import com.baomidou.mybatisplus.annotation.*;
 import com.wusuowei.common.utils.StringUtils;
+import com.wusuowei.common.web.domain.BaseEntity;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -15,7 +16,7 @@ import java.util.Map;
  */
 @Data
 @TableName("gen_table_column")
-public class GenTableColumn
+public class GenTableColumn extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
     @TableField(exist = false)
@@ -98,16 +99,12 @@ public class GenTableColumn
     private String createBy;
 
    // @ApiModelProperty(value = "创建时间")
-    @TableField(value = "create_time", fill = FieldFill.INSERT)
-    private LocalDateTime createTime;
 
   //  @ApiModelProperty(value = "更新者")
     @TableField("update_by")
     private String updateBy;
 
   //  @ApiModelProperty(value = "更新时间")
-    @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
-    private LocalDateTime updateTime;
 
 
 

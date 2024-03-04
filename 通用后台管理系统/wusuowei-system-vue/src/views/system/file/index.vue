@@ -108,7 +108,17 @@
           ></filter-header>
         </template>
       </el-table-column>
-      <el-table-column width="80" label="启用">
+      <el-table-column prop="enable" width="80" label="启用">
+        <template slot="header" slot-scope="scope">
+          <filter-header
+              @handleQuery="handleQuery"
+              :paramsPlusTemp.sync="paramsPlusTemp"
+              :column="scope.column"
+              :customArrList="dict.type.sys_file_status"
+              field-name="type"
+              filter-type="checkbox"
+          ></filter-header>
+        </template>
         <template slot-scope="scope">
           <el-switch v-model="scope.row.enable" active-color="#13ce66" inactive-color="#ccc"
                      @change="changeEnable(scope.row)"></el-switch>
@@ -172,7 +182,7 @@ import {copyText} from "@/utils";
 export default {
   name: "File",
   components: {FileUpload},
-  dicts: ['sys_file_type'],
+  dicts: ['sys_file_type','sys_file_status'],
   data() {
     return {
       // 查询参数
@@ -235,7 +245,7 @@ export default {
       this.loading = true;
       this.queryParams.paramsPlus = this.paramsPlusTemp && this.paramsPlusTemp.length === 0 ? null : JSON.stringify(this.paramsPlusTemp)
       getFilesPage(this.queryParams).then((res) => {
-        console.log("resp:", res);
+        //console.log("resp:", res);
         this.total = res.total
         this.tableData = res.rows
         this.loading = false;

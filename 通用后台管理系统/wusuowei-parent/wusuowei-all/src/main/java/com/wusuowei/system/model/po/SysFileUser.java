@@ -2,6 +2,7 @@ package com.wusuowei.system.model.po;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.wusuowei.common.web.domain.BaseEntity;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -15,7 +16,7 @@ import java.io.Serializable;
  */
 @Data
 @TableName("sys_file_user")
-public class SysFileUser implements Serializable {
+public class SysFileUser extends BaseEntity implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

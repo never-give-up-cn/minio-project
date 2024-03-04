@@ -48,11 +48,8 @@ public class EchartsController {
         int q3 = 0; // 第三季度
         int q4 = 0; // 第四季度
         for (SysUser sysUser : list) {
-            LocalDateTime localDateTime = sysUser.getCreateTime();
-            Date createTime = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
-            System.out.println(createTime);
+            Date createTime = sysUser.getCreateTime();
 
-            //Date createTime = sysUser.getCreateTime();
             Quarter quarter = DateUtil.quarterEnum(createTime);
             switch (quarter) {
                 case Q1:

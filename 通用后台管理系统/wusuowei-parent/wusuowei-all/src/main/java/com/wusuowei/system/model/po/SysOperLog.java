@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.wusuowei.common.web.domain.BaseEntity;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -18,7 +19,7 @@ import java.time.LocalDateTime;
  */
 @Data
 @TableName("sys_oper_log")
-public class SysOperLog implements Serializable {
+public class SysOperLog extends BaseEntity implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

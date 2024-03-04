@@ -8,7 +8,6 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
-@MapperScan(basePackages={"com.wusuowei.**.mapper"})
 @SpringBootApplication
 public class WusuoweiAllApplication {
 

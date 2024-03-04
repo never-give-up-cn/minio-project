@@ -2,6 +2,7 @@ package com.wusuowei.generator.model.po;
 
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.wusuowei.common.web.domain.BaseEntity;
 import com.wusuowei.generator.common.constant.GenConstants;
 import lombok.Data;
 import org.apache.commons.lang3.ArrayUtils;
@@ -19,7 +20,7 @@ import java.util.Map;
  */
 @Data
 @TableName("gen_table")
-public class GenTable
+public class GenTable extends BaseEntity
 {
 
     private static final long serialVersionUID = 1L;
@@ -81,15 +82,8 @@ public class GenTable
     @TableField("create_by")
     private String createBy;
 
-    @TableField(value = "create_time", fill = FieldFill.INSERT)
-    private LocalDateTime createTime;
-
     @TableField("update_by")
     private String updateBy;
-
-    @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
-    private LocalDateTime updateTime;
-
     @TableField("remark")
     private String remark;
 

@@ -3,6 +3,7 @@ package com.wusuowei.system.model.po;
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.wusuowei.common.web.domain.BaseEntity;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -18,7 +19,7 @@ import java.time.LocalDateTime;
 @Data
 @TableName("sys_user_role")
 
-public class SysUserRole implements Serializable {
+public class SysUserRole extends BaseEntity implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -28,12 +29,6 @@ public class SysUserRole implements Serializable {
 
     @TableField("role_id")
     private Integer roleId;
-
-    @TableField(value = "create_time", fill = FieldFill.INSERT)
-    private LocalDateTime createTime;
-
-    @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
-    private LocalDateTime updateTime;
 
 
 }

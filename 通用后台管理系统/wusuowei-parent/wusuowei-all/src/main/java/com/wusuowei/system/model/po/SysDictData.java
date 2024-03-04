@@ -1,6 +1,7 @@
 package com.wusuowei.system.model.po;
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.wusuowei.common.web.domain.BaseEntity;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -16,7 +17,7 @@ import java.time.LocalDateTime;
 @Data
 @TableName("sys_dict_data")
 //@ApiModel(value="SysDictData", description="字典数据表")
-public class SysDictData implements Serializable {
+public class SysDictData extends BaseEntity implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -60,17 +61,11 @@ public class SysDictData implements Serializable {
     @TableField("create_by")
     private String createBy;
 
-    //@ApiModelProperty(value = "创建时间")
-    @TableField(value = "create_time", fill = FieldFill.INSERT)
-    private LocalDateTime createTime;
 
     //@ApiModelProperty(value = "更新者")
     @TableField("update_by")
     private String updateBy;
 
-    //@ApiModelProperty(value = "更新时间")
-    @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
-    private LocalDateTime updateTime;
 
     //@ApiModelProperty(value = "备注")
     @TableField("remark")

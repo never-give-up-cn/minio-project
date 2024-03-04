@@ -15,9 +15,8 @@ import com.wusuowei.common.web.page.ConditionDomain;
  * @author zsincere
  * @date 2023-09-16
  */
-@JsonIgnoreProperties(value = {"params", "searchValue", "remark","createBy","createTime","updateBy","updateTime"})
 @TableName(autoResultMap = true, excludeProperty={"params", "searchValue", "remark"})
-public class SysHeaderFilter extends ConditionDomain
+public class SysHeaderFilter  extends ConditionDomain
 {
     private static final long serialVersionUID = 1L;
 

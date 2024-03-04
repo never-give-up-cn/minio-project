@@ -1,6 +1,7 @@
 package com.wusuowei.system.model.po;
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.wusuowei.common.web.domain.BaseEntity;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -16,7 +17,7 @@ import java.util.List;
  */
 @Data
 @TableName("sys_menu")
-public class SysMenu implements Serializable {
+public class SysMenu extends BaseEntity implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -44,14 +45,6 @@ public class SysMenu implements Serializable {
     @TableLogic(value = "0",delval = "1")
     @TableField("is_delete")
     private Boolean isDelete;
-
-    @TableField(value = "create_time", fill = FieldFill.INSERT)
-    private LocalDateTime createTime;
-
-    @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
-    private LocalDateTime updateTime;
-
-
 
     @TableField(exist = false)
     private List<SysMenu> children;

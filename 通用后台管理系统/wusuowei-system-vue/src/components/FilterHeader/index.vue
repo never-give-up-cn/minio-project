@@ -449,6 +449,9 @@ export default {
       this.conditionDomain.orderType = 'ASC';
     },
     clearCurrentField() {
+      if(this.paramsPlusTemp === undefined || this.paramsPlusTemp.length === 0){
+        return;
+      }
       let index = this.paramsPlusTemp.findIndex((item) => {
         return item.fieldName === this.column.property
       })
