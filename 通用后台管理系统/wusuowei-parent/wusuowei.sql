@@ -1,20 +1,20 @@
 /*
  Navicat Premium Data Transfer
 
- Source Server         : local
+ Source Server         : localhost
  Source Server Type    : MySQL
- Source Server Version : 80028
+ Source Server Version : 80030
  Source Host           : localhost:3306
  Source Schema         : wusuowei
 
  Target Server Type    : MySQL
- Target Server Version : 80028
+ Target Server Version : 80030
  File Encoding         : 65001
 
- Date: 17/07/2023 20:41:26
+ Date: 10/03/2024 20:12:26
 */
 
-SET NAMES utf8;
+SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- ----------------------------
@@ -23,27 +23,27 @@ SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `gen_table`;
 CREATE TABLE `gen_table`  (
   `table_id` bigint(0) NOT NULL AUTO_INCREMENT COMMENT '编号',
-  `table_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表名称',
-  `table_comment` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表描述',
-  `sub_table_name` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联子表的表名',
-  `sub_table_fk_name` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '子表关联的外键名',
-  `class_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '实体类名称',
-  `tpl_category` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'crud' COMMENT '使用的模板（crud单表操作 tree树表操作）',
-  `package_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '生成包路径',
-  `module_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '生成模块名',
-  `business_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '生成业务名',
-  `function_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '生成功能名',
-  `function_author` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '生成功能作者',
-  `gen_type` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '生成代码方式（0zip压缩包 1自定义路径）',
-  `gen_path` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '/' COMMENT '生成路径（不填默认项目路径）',
-  `options` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '其它生成选项',
-  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `table_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '表名称',
+  `table_comment` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '表描述',
+  `sub_table_name` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '关联子表的表名',
+  `sub_table_fk_name` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '子表关联的外键名',
+  `class_name` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '实体类名称',
+  `tpl_category` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT 'crud' COMMENT '使用的模板（crud单表操作 tree树表操作）',
+  `package_name` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '生成包路径',
+  `module_name` varchar(30) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '生成模块名',
+  `business_name` varchar(30) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '生成业务名',
+  `function_name` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '生成功能名',
+  `function_author` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '生成功能作者',
+  `gen_type` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '0' COMMENT '生成代码方式（0zip压缩包 1自定义路径）',
+  `gen_path` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '/' COMMENT '生成路径（不填默认项目路径）',
+  `options` varchar(1000) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '其它生成选项',
+  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`table_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '代码生成业务表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = '代码生成业务表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of gen_table
@@ -56,29 +56,29 @@ INSERT INTO `gen_table` VALUES (9, 'sys_dict_data', '字典数据表', NULL, NUL
 DROP TABLE IF EXISTS `gen_table_column`;
 CREATE TABLE `gen_table_column`  (
   `column_id` bigint(0) NOT NULL AUTO_INCREMENT COMMENT '编号',
-  `table_id` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '归属表编号',
-  `column_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列名称',
-  `column_comment` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列描述',
-  `column_type` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列类型',
-  `java_type` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'JAVA类型',
-  `java_field` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'JAVA字段名',
-  `is_pk` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否主键（1是）',
-  `is_increment` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否自增（1是）',
-  `is_required` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否必填（1是）',
-  `is_insert` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否为插入字段（1是）',
-  `is_edit` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否编辑字段（1是）',
-  `is_list` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否列表字段（1是）',
-  `is_query` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否查询字段（1是）',
-  `query_type` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'EQ' COMMENT '查询方式（等于、不等于、大于、小于、范围）',
-  `html_type` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
-  `dict_type` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典类型',
+  `table_id` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '归属表编号',
+  `column_name` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '列名称',
+  `column_comment` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '列描述',
+  `column_type` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '列类型',
+  `java_type` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT 'JAVA类型',
+  `java_field` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT 'JAVA字段名',
+  `is_pk` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '是否主键（1是）',
+  `is_increment` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '是否自增（1是）',
+  `is_required` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '是否必填（1是）',
+  `is_insert` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '是否为插入字段（1是）',
+  `is_edit` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '是否编辑字段（1是）',
+  `is_list` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '是否列表字段（1是）',
+  `is_query` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '是否查询字段（1是）',
+  `query_type` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT 'EQ' COMMENT '查询方式（等于、不等于、大于、小于、范围）',
+  `html_type` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
+  `dict_type` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '字典类型',
   `sort` int(0) NULL DEFAULT NULL COMMENT '排序',
-  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`column_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 53 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '代码生成业务表字段' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 54 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = '代码生成业务表字段' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of gen_table_column
@@ -108,7 +108,7 @@ CREATE TABLE `sys_dht11`  (
   `humi` double NULL DEFAULT NULL,
   `create_time` datetime(0) NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 701 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 702 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_dht11
@@ -173,17 +173,19 @@ INSERT INTO `sys_dht11` VALUES (698, 33, 82, '2023-06-21 16:19:20');
 INSERT INTO `sys_dht11` VALUES (699, 33, 50, '2023-06-21 16:19:40');
 INSERT INTO `sys_dht11` VALUES (700, 32, 41, '2023-06-21 16:20:00');
 INSERT INTO `sys_dht11` VALUES (701, 31, 38, '2023-06-21 16:20:20');
+INSERT INTO `sys_dht11` VALUES (702, 29, 37, '2024-03-10 15:37:34');
+INSERT INTO `sys_dht11` VALUES (703, 29, 37, '2024-03-10 15:37:37');
 
 -- ----------------------------
 -- Table structure for sys_dict
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_dict`;
 CREATE TABLE `sys_dict`  (
-  `name` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '名称',
-  `value` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '内容',
-  `type` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'icon' COMMENT '类型',
+  `name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL COMMENT '名称',
+  `value` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL COMMENT '内容',
+  `type` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL DEFAULT 'icon' COMMENT '类型',
   PRIMARY KEY (`name`, `value`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_dict
@@ -245,20 +247,20 @@ DROP TABLE IF EXISTS `sys_dict_data`;
 CREATE TABLE `sys_dict_data`  (
   `dict_code` bigint(0) NOT NULL AUTO_INCREMENT COMMENT '字典编码',
   `dict_sort` int(0) NULL DEFAULT 0 COMMENT '字典排序',
-  `dict_label` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典标签',
-  `dict_value` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典键值',
-  `dict_type` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典类型',
-  `css_class` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '样式属性（其他样式扩展）',
-  `list_class` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表格回显样式',
-  `is_default` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'N' COMMENT '是否默认（Y是 N否）',
-  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
-  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `dict_label` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '字典标签',
+  `dict_value` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '字典键值',
+  `dict_type` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '字典类型',
+  `css_class` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '样式属性（其他样式扩展）',
+  `list_class` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '表格回显样式',
+  `is_default` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT 'N' COMMENT '是否默认（Y是 N否）',
+  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
+  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`dict_code`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 111 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '字典数据表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 111 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = '字典数据表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_dict_data
@@ -308,22 +310,22 @@ INSERT INTO `sys_dict_data` VALUES (109, 8, '其他', 'other', 'sys_file_type', 
 DROP TABLE IF EXISTS `sys_dict_type`;
 CREATE TABLE `sys_dict_type`  (
   `id` bigint(0) NOT NULL AUTO_INCREMENT COMMENT '字典主键',
-  `dict_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典名称',
-  `dict_type` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典类型',
-  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
-  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `dict_name` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '字典名称',
+  `dict_type` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '字典类型',
+  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
+  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
-  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
-  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  `remark` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `dict_type`(`dict_type`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 102 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '字典类型表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 102 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = '字典类型表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_dict_type
 -- ----------------------------
-INSERT INTO `sys_dict_type` VALUES (1, '用户性别', 'sys_user_sex', '0', 'admin', '2023-05-14 13:03:56', 'admin', '2023-05-16 18:50:28', '用户性别列表');
+INSERT INTO `sys_dict_type` VALUES (1, '用户性别', 'sys_user_sex', '0', 'admin', '2023-05-14 13:03:56', 'admin', '2024-03-10 15:44:08', '用户性别列表');
 INSERT INTO `sys_dict_type` VALUES (2, '菜单状态', 'sys_show_hide', '0', 'admin', '2023-05-14 13:03:56', '', NULL, '菜单状态列表');
 INSERT INTO `sys_dict_type` VALUES (3, '系统开关', 'sys_normal_disable', '0', 'admin', '2023-05-14 13:03:56', '', NULL, '系统开关列表');
 INSERT INTO `sys_dict_type` VALUES (4, '任务状态', 'sys_job_status', '0', 'admin', '2023-05-14 13:03:56', '', NULL, '任务状态列表');
@@ -341,12 +343,12 @@ INSERT INTO `sys_dict_type` VALUES (11, '文件类型', 'sys_file_type', '0', 'a
 DROP TABLE IF EXISTS `sys_file`;
 CREATE TABLE `sys_file`  (
   `id` int(0) NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `upload_id` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '分片上传uploadId',
-  `file_md5` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '文件md5',
-  `url` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '下载链接',
-  `file_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '文件名称',
-  `bucket_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '桶名',
-  `file_type` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '文件类型',
+  `upload_id` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '分片上传uploadId',
+  `file_md5` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '文件md5',
+  `url` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '下载链接',
+  `file_name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '文件名称',
+  `bucket_name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '桶名',
+  `file_type` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '文件类型',
   `file_size` bigint(0) NULL DEFAULT NULL COMMENT '文件大小(byte)',
   `chunk_size` bigint(0) NULL DEFAULT NULL COMMENT '每个分片的大小（byte）',
   `chunk_num` int(0) NULL DEFAULT NULL COMMENT '分片数量',
@@ -354,66 +356,13 @@ CREATE TABLE `sys_file`  (
   `enable` tinyint(1) NULL DEFAULT 1 COMMENT '是否禁用链接(0 禁用 1启用)',
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
+  `create_by` varchar(64) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '创建人',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 304 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '文件表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 305 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = '文件表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_file
 -- ----------------------------
-INSERT INTO `sys_file` VALUES (285, NULL, 'eb81db8974a4924ba39ccc049c078516', 'http://localhost:9000/image/lgy.jpg', 'lgy.jpg', 'image', 'image', 35951, 10485760, 1, 1, 1, '2023-05-15 16:48:27', NULL);
-INSERT INTO `sys_file` VALUES (286, NULL, '73df72b0b0df23d7ec1c9192e97ce9b9', 'http://localhost:9000/image/LGY.png', 'LGY.png', 'image', 'image', 483200, 10485760, 1, 1, 1, '2023-05-15 16:48:27', NULL);
-INSERT INTO `sys_file` VALUES (287, NULL, 'c423db31f1ec6d8ba9d77069da8db9e9', 'http://localhost:9000/video/mda-kftzirm42cij244h.avi', 'mda-kftzirm42cij244h.avi', 'video', 'video', 753156, 10485760, 1, 1, 1, '2023-05-15 16:48:27', NULL);
-INSERT INTO `sys_file` VALUES (288, 'e022ee49-2e7f-4e09-86f8-ae18879c55fb', 'd2549e49792fd8a318ac53a6cad19f5e', 'http://localhost:9000/video/share_ee75f3c80f365477f4825173824fbde4.mp4', 'share_ee75f3c80f365477f4825173824fbde4.mp4', 'video', 'video', 21858927, 10485760, 3, 1, 1, '2023-05-15 16:48:28', '2023-05-15 16:48:38');
-INSERT INTO `sys_file` VALUES (289, NULL, 'eb81db8974a4924ba39ccc049c078516', 'http://localhost:9000/image/lgy.jpg', 'lgy.jpg', 'image', 'image', 35951, 10485760, 1, 1, 1, '2023-05-15 16:52:44', '2023-05-15 21:12:12');
-INSERT INTO `sys_file` VALUES (290, NULL, '73df72b0b0df23d7ec1c9192e97ce9b9', 'http://localhost:9000/image/LGY.png', 'LGY.png', 'image', 'image', 483200, 10485760, 1, 0, 1, '2023-05-15 16:52:44', '2023-05-15 21:10:46');
-INSERT INTO `sys_file` VALUES (291, 'c34a463c-b67c-4883-be88-76a528099457', 'd2549e49792fd8a318ac53a6cad19f5e', 'http://localhost:9000/video/share_ee75f3c80f365477f4825173824fbde4.mp4', 'share_ee75f3c80f365477f4825173824fbde4.mp4', 'video', 'video', 21858927, 10485760, 3, 1, 1, '2023-05-15 16:52:45', '2023-05-15 20:51:53');
-INSERT INTO `sys_file` VALUES (292, NULL, 'f4c4f3f7003e92470b520820cd536cac', 'http://localhost:9000/image/test.png', 'test.png', 'image', 'image', 1307775, 10485760, 1, 0, 1, '2023-05-15 16:52:45', '2023-05-15 21:07:34');
-INSERT INTO `sys_file` VALUES (293, NULL, 'bd85d565191f88bf5e799756c21f4b0f', 'http://localhost:9000/word/202013140李光耀.docx', '202013140李光耀.docx', 'word', 'word', 411485, 10485760, 1, 1, 1, '2023-05-18 08:51:36', NULL);
-INSERT INTO `sys_file` VALUES (294, NULL, '9a800fdd4c9d5b5117f59568636477b4', 'http://localhost:9000/word/附件2：参赛题库.docx', '附件2：参赛题库.docx', 'word', 'word', 138148, 10485760, 1, 1, 1, '2023-05-18 08:53:02', NULL);
-INSERT INTO `sys_file` VALUES (295, NULL, 'e7aa824040cf0377cfe459a584c1d65b', 'http://localhost:9000/word/第7章 项目总结.docx', '第7章 项目总结.docx', 'word', 'word', 2917387, 10485760, 1, 1, 1, '2023-05-18 08:53:19', NULL);
-INSERT INTO `sys_file` VALUES (296, NULL, 'e545a12e3ea738bdfc1e149012e00b13', 'http://localhost:9000/excel/20-21-1期末考试预排表 -按星期 20.11.26.xlsx', '20-21-1期末考试预排表 -按星期 20.11.26.xlsx', 'excel', 'excel', 16628, 10485760, 1, 1, 1, '2023-05-18 08:55:59', NULL);
-INSERT INTO `sys_file` VALUES (297, NULL, 'e7aa824040cf0377cfe459a584c1d65b', 'http://localhost:9000/word/第7章 项目总结.docx', '第7章 项目总结.docx', 'word', 'word', 2917387, 10485760, 1, 1, 1, '2023-05-18 09:15:17', NULL);
-INSERT INTO `sys_file` VALUES (298, NULL, '9a800fdd4c9d5b5117f59568636477b4', 'http://localhost:9000/word/附件2：参赛题库.docx', '附件2：参赛题库.docx', 'word', 'word', 138148, 10485760, 1, 1, 1, '2023-05-18 09:17:03', NULL);
-INSERT INTO `sys_file` VALUES (299, NULL, 'e7aa824040cf0377cfe459a584c1d65b', 'http://localhost:9000/word/第7章 项目总结.docx', '第7章 项目总结.docx', 'word', 'word', 2917387, 10485760, 1, 1, 1, '2023-05-18 09:17:34', NULL);
-INSERT INTO `sys_file` VALUES (300, NULL, 'e7aa824040cf0377cfe459a584c1d65b', 'http://localhost:9000/word/第7章 项目总结.docx', '第7章 项目总结.docx', 'word', 'word', 2917387, 10485760, 1, 1, 1, '2023-05-18 10:12:09', NULL);
-INSERT INTO `sys_file` VALUES (301, NULL, '9a800fdd4c9d5b5117f59568636477b4', 'http://localhost:9000/word/附件2：参赛题库.docx', '附件2：参赛题库.docx', 'word', 'word', 138148, 10485760, 1, 1, 1, '2023-05-18 10:13:19', NULL);
-INSERT INTO `sys_file` VALUES (302, NULL, 'e7aa824040cf0377cfe459a584c1d65b', 'http://localhost:9000/word/第7章 项目总结.docx', '第7章 项目总结.docx', 'word', 'word', 2917387, 10485760, 1, 0, 1, '2023-05-18 10:14:44', NULL);
-INSERT INTO `sys_file` VALUES (303, NULL, 'cc046ae0e15edcccaba1b8cd8c48f789', 'http://127.0.0.1:9000/image/1680498782594(1)(1).png', '1680498782594(1)(1).png', 'image', 'image', 301913, 10485760, 1, 0, 1, '2023-05-26 16:06:18', NULL);
-INSERT INTO `sys_file` VALUES (304, '7f773587-785e-4f90-bad2-61f69ebf9716', 'd2549e49792fd8a318ac53a6cad19f5e', 'http://127.0.0.1:9000/video/share_ee75f3c80f365477f4825173824fbde4.mp4', 'share_ee75f3c80f365477f4825173824fbde4.mp4', 'video', 'video', 21858927, 10485760, 3, 1, 1, '2023-05-26 16:13:51', NULL);
-
--- ----------------------------
--- Table structure for sys_file_user
--- ----------------------------
-DROP TABLE IF EXISTS `sys_file_user`;
-CREATE TABLE `sys_file_user`  (
-  `file_id` int(0) NOT NULL,
-  `user_id` int(0) NOT NULL,
-  PRIMARY KEY (`file_id`, `user_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
-
--- ----------------------------
--- Records of sys_file_user
--- ----------------------------
-INSERT INTO `sys_file_user` VALUES (285, 1);
-INSERT INTO `sys_file_user` VALUES (286, 1);
-INSERT INTO `sys_file_user` VALUES (287, 1);
-INSERT INTO `sys_file_user` VALUES (288, 1);
-INSERT INTO `sys_file_user` VALUES (289, 1);
-INSERT INTO `sys_file_user` VALUES (290, 1);
-INSERT INTO `sys_file_user` VALUES (291, 1);
-INSERT INTO `sys_file_user` VALUES (292, 1);
-INSERT INTO `sys_file_user` VALUES (293, 1);
-INSERT INTO `sys_file_user` VALUES (294, 1);
-INSERT INTO `sys_file_user` VALUES (295, 1);
-INSERT INTO `sys_file_user` VALUES (296, 1);
-INSERT INTO `sys_file_user` VALUES (297, 1);
-INSERT INTO `sys_file_user` VALUES (298, 1);
-INSERT INTO `sys_file_user` VALUES (299, 1);
-INSERT INTO `sys_file_user` VALUES (300, 1);
-INSERT INTO `sys_file_user` VALUES (301, 1);
-INSERT INTO `sys_file_user` VALUES (302, 1);
-INSERT INTO `sys_file_user` VALUES (303, 1);
-INSERT INTO `sys_file_user` VALUES (304, 1);
 
 -- ----------------------------
 -- Table structure for sys_login_log
@@ -421,438 +370,441 @@ INSERT INTO `sys_file_user` VALUES (304, 1);
 DROP TABLE IF EXISTS `sys_login_log`;
 CREATE TABLE `sys_login_log`  (
   `id` bigint(0) NOT NULL AUTO_INCREMENT COMMENT '访问ID',
-  `user_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '用户账号',
-  `ipaddr` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '登录IP地址',
-  `login_location` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '登录地点',
-  `browser` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '浏览器类型',
-  `os` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '操作系统',
-  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '登录状态（0成功 1失败）',
-  `msg` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '提示消息',
+  `user_name` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '用户账号',
+  `ipaddr` varchar(128) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '登录IP地址',
+  `login_location` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '登录地点',
+  `browser` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '浏览器类型',
+  `os` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '操作系统',
+  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '0' COMMENT '登录状态（0成功 1失败）',
+  `msg` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '提示消息',
   `login_time` datetime(0) NULL DEFAULT NULL COMMENT '访问时间',
+  `create_time` datetime(0) NULL DEFAULT NULL,
+  `update_time` datetime(0) NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_sys_logininfor_s`(`status`) USING BTREE,
   INDEX `idx_sys_logininfor_lt`(`login_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3953 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '系统访问记录' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 3954 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = '系统访问记录' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_login_log
 -- ----------------------------
-INSERT INTO `sys_login_log` VALUES (3538, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 18:28:48');
-INSERT INTO `sys_login_log` VALUES (3539, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 20:50:07');
-INSERT INTO `sys_login_log` VALUES (3540, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 21:27:30');
-INSERT INTO `sys_login_log` VALUES (3541, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 21:53:44');
-INSERT INTO `sys_login_log` VALUES (3542, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 22:28:54');
-INSERT INTO `sys_login_log` VALUES (3543, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 22:57:03');
-INSERT INTO `sys_login_log` VALUES (3544, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 14:43:02');
-INSERT INTO `sys_login_log` VALUES (3545, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 15:30:32');
-INSERT INTO `sys_login_log` VALUES (3546, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 15:46:07');
-INSERT INTO `sys_login_log` VALUES (3547, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 15:58:50');
-INSERT INTO `sys_login_log` VALUES (3548, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 16:36:00');
-INSERT INTO `sys_login_log` VALUES (3549, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 16:56:18');
-INSERT INTO `sys_login_log` VALUES (3550, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:00:02');
-INSERT INTO `sys_login_log` VALUES (3551, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:06:56');
-INSERT INTO `sys_login_log` VALUES (3552, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:39:13');
-INSERT INTO `sys_login_log` VALUES (3553, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:46:36');
-INSERT INTO `sys_login_log` VALUES (3554, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:53:18');
-INSERT INTO `sys_login_log` VALUES (3555, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-16 17:55:09');
-INSERT INTO `sys_login_log` VALUES (3556, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-16 17:55:16');
-INSERT INTO `sys_login_log` VALUES (3557, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-16 17:55:22');
-INSERT INTO `sys_login_log` VALUES (3558, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:55:48');
-INSERT INTO `sys_login_log` VALUES (3559, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-16 18:47:21');
-INSERT INTO `sys_login_log` VALUES (3560, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 18:49:10');
-INSERT INTO `sys_login_log` VALUES (3561, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:08:23');
-INSERT INTO `sys_login_log` VALUES (3562, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:44:37');
-INSERT INTO `sys_login_log` VALUES (3563, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:46:29');
-INSERT INTO `sys_login_log` VALUES (3564, 'LGY', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-17 10:46:43');
-INSERT INTO `sys_login_log` VALUES (3565, 'LGY', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-17 10:47:00');
-INSERT INTO `sys_login_log` VALUES (3566, 'LGY', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:47:08');
-INSERT INTO `sys_login_log` VALUES (3567, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:54:39');
-INSERT INTO `sys_login_log` VALUES (3568, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:55:08');
-INSERT INTO `sys_login_log` VALUES (3569, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:55:13');
-INSERT INTO `sys_login_log` VALUES (3570, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:55:48');
-INSERT INTO `sys_login_log` VALUES (3571, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:56:19');
-INSERT INTO `sys_login_log` VALUES (3572, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:56:55');
-INSERT INTO `sys_login_log` VALUES (3573, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:57:33');
-INSERT INTO `sys_login_log` VALUES (3574, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-17 11:00:36');
-INSERT INTO `sys_login_log` VALUES (3575, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:00:47');
-INSERT INTO `sys_login_log` VALUES (3576, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:02:43');
-INSERT INTO `sys_login_log` VALUES (3577, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:06:29');
-INSERT INTO `sys_login_log` VALUES (3578, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:07:04');
-INSERT INTO `sys_login_log` VALUES (3579, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:08:22');
-INSERT INTO `sys_login_log` VALUES (3580, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:08:34');
-INSERT INTO `sys_login_log` VALUES (3581, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:09:03');
-INSERT INTO `sys_login_log` VALUES (3582, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:13:23');
-INSERT INTO `sys_login_log` VALUES (3583, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:15:04');
-INSERT INTO `sys_login_log` VALUES (3584, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:15:16');
-INSERT INTO `sys_login_log` VALUES (3585, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:16:21');
-INSERT INTO `sys_login_log` VALUES (3586, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:16:41');
-INSERT INTO `sys_login_log` VALUES (3587, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:17:51');
-INSERT INTO `sys_login_log` VALUES (3588, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:22:11');
-INSERT INTO `sys_login_log` VALUES (3589, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:25:22');
-INSERT INTO `sys_login_log` VALUES (3590, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:25:54');
-INSERT INTO `sys_login_log` VALUES (3591, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:26:31');
-INSERT INTO `sys_login_log` VALUES (3592, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:34:05');
-INSERT INTO `sys_login_log` VALUES (3593, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:35:10');
-INSERT INTO `sys_login_log` VALUES (3594, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:35:38');
-INSERT INTO `sys_login_log` VALUES (3595, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:36:18');
-INSERT INTO `sys_login_log` VALUES (3596, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:37:16');
-INSERT INTO `sys_login_log` VALUES (3597, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:38:24');
-INSERT INTO `sys_login_log` VALUES (3598, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:44:05');
-INSERT INTO `sys_login_log` VALUES (3599, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:45:07');
-INSERT INTO `sys_login_log` VALUES (3600, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:55:23');
-INSERT INTO `sys_login_log` VALUES (3601, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:57:30');
-INSERT INTO `sys_login_log` VALUES (3602, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:58:18');
-INSERT INTO `sys_login_log` VALUES (3603, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:04:51');
-INSERT INTO `sys_login_log` VALUES (3604, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:05:19');
-INSERT INTO `sys_login_log` VALUES (3605, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:14:54');
-INSERT INTO `sys_login_log` VALUES (3606, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:15:00');
-INSERT INTO `sys_login_log` VALUES (3607, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:15:43');
-INSERT INTO `sys_login_log` VALUES (3608, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:16:19');
-INSERT INTO `sys_login_log` VALUES (3609, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:41:47');
-INSERT INTO `sys_login_log` VALUES (3610, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:54:11');
-INSERT INTO `sys_login_log` VALUES (3611, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:55:08');
-INSERT INTO `sys_login_log` VALUES (3612, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:55:46');
-INSERT INTO `sys_login_log` VALUES (3613, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 14:03:41');
-INSERT INTO `sys_login_log` VALUES (3614, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 14:06:10');
-INSERT INTO `sys_login_log` VALUES (3615, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 14:37:17');
-INSERT INTO `sys_login_log` VALUES (3616, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 14:38:51');
-INSERT INTO `sys_login_log` VALUES (3617, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 16:41:31');
-INSERT INTO `sys_login_log` VALUES (3618, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:08:33');
-INSERT INTO `sys_login_log` VALUES (3619, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:10:17');
-INSERT INTO `sys_login_log` VALUES (3620, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:11:20');
-INSERT INTO `sys_login_log` VALUES (3621, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:12:06');
-INSERT INTO `sys_login_log` VALUES (3622, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:13:42');
-INSERT INTO `sys_login_log` VALUES (3623, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:19:46');
-INSERT INTO `sys_login_log` VALUES (3624, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:46:44');
-INSERT INTO `sys_login_log` VALUES (3625, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:48:12');
-INSERT INTO `sys_login_log` VALUES (3626, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:58:20');
-INSERT INTO `sys_login_log` VALUES (3627, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:01:58');
-INSERT INTO `sys_login_log` VALUES (3628, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:02:46');
-INSERT INTO `sys_login_log` VALUES (3629, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:06:20');
-INSERT INTO `sys_login_log` VALUES (3630, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:06:35');
-INSERT INTO `sys_login_log` VALUES (3631, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:07:25');
-INSERT INTO `sys_login_log` VALUES (3632, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:07:25');
-INSERT INTO `sys_login_log` VALUES (3633, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-17 18:08:43');
-INSERT INTO `sys_login_log` VALUES (3634, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:08:56');
-INSERT INTO `sys_login_log` VALUES (3635, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:09:15');
-INSERT INTO `sys_login_log` VALUES (3636, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:09:19');
-INSERT INTO `sys_login_log` VALUES (3637, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:09:47');
-INSERT INTO `sys_login_log` VALUES (3638, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:10:18');
-INSERT INTO `sys_login_log` VALUES (3639, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:12:46');
-INSERT INTO `sys_login_log` VALUES (3640, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:32:44');
-INSERT INTO `sys_login_log` VALUES (3641, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:39:24');
-INSERT INTO `sys_login_log` VALUES (3642, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:46:51');
-INSERT INTO `sys_login_log` VALUES (3643, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:50:17');
-INSERT INTO `sys_login_log` VALUES (3644, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:55:10');
-INSERT INTO `sys_login_log` VALUES (3645, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:57:41');
-INSERT INTO `sys_login_log` VALUES (3646, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 07:55:06');
-INSERT INTO `sys_login_log` VALUES (3647, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:27:52');
-INSERT INTO `sys_login_log` VALUES (3648, '无所谓ㅍ_ㅍ', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:28:40');
-INSERT INTO `sys_login_log` VALUES (3649, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:30:54');
-INSERT INTO `sys_login_log` VALUES (3650, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:46:00');
-INSERT INTO `sys_login_log` VALUES (3651, '是强子啊', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:49:34');
-INSERT INTO `sys_login_log` VALUES (3652, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:50:45');
-INSERT INTO `sys_login_log` VALUES (3653, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 09:04:00');
-INSERT INTO `sys_login_log` VALUES (3654, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 09:27:01');
-INSERT INTO `sys_login_log` VALUES (3655, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 09:52:34');
-INSERT INTO `sys_login_log` VALUES (3656, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:08:56');
-INSERT INTO `sys_login_log` VALUES (3657, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:18:17');
-INSERT INTO `sys_login_log` VALUES (3658, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:22:05');
-INSERT INTO `sys_login_log` VALUES (3659, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:28:04');
-INSERT INTO `sys_login_log` VALUES (3660, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:30:48');
-INSERT INTO `sys_login_log` VALUES (3661, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:31:34');
-INSERT INTO `sys_login_log` VALUES (3662, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:32:51');
-INSERT INTO `sys_login_log` VALUES (3663, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:33:25');
-INSERT INTO `sys_login_log` VALUES (3664, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:38:31');
-INSERT INTO `sys_login_log` VALUES (3665, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:38:44');
-INSERT INTO `sys_login_log` VALUES (3666, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-18 10:43:49');
-INSERT INTO `sys_login_log` VALUES (3667, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-18 10:44:02');
-INSERT INTO `sys_login_log` VALUES (3668, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:54:26');
-INSERT INTO `sys_login_log` VALUES (3669, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:56:30');
-INSERT INTO `sys_login_log` VALUES (3670, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 11:18:27');
-INSERT INTO `sys_login_log` VALUES (3671, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 12:53:19');
-INSERT INTO `sys_login_log` VALUES (3672, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 13:14:46');
-INSERT INTO `sys_login_log` VALUES (3673, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 13:19:25');
-INSERT INTO `sys_login_log` VALUES (3674, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 13:34:39');
-INSERT INTO `sys_login_log` VALUES (3675, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 13:50:09');
-INSERT INTO `sys_login_log` VALUES (3676, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 12:03:14');
-INSERT INTO `sys_login_log` VALUES (3677, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 12:19:37');
-INSERT INTO `sys_login_log` VALUES (3678, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:06:46');
-INSERT INTO `sys_login_log` VALUES (3679, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:19:16');
-INSERT INTO `sys_login_log` VALUES (3680, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:20:19');
-INSERT INTO `sys_login_log` VALUES (3681, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:21:37');
-INSERT INTO `sys_login_log` VALUES (3682, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:34:04');
-INSERT INTO `sys_login_log` VALUES (3683, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:35:15');
-INSERT INTO `sys_login_log` VALUES (3684, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:35:47');
-INSERT INTO `sys_login_log` VALUES (3685, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:36:09');
-INSERT INTO `sys_login_log` VALUES (3686, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:38:06');
-INSERT INTO `sys_login_log` VALUES (3687, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:42:34');
-INSERT INTO `sys_login_log` VALUES (3688, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:42:58');
-INSERT INTO `sys_login_log` VALUES (3689, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:45:38');
-INSERT INTO `sys_login_log` VALUES (3690, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:47:23');
-INSERT INTO `sys_login_log` VALUES (3691, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:48:55');
-INSERT INTO `sys_login_log` VALUES (3692, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:49:20');
-INSERT INTO `sys_login_log` VALUES (3693, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:49:36');
-INSERT INTO `sys_login_log` VALUES (3694, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:52:45');
-INSERT INTO `sys_login_log` VALUES (3695, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:52:55');
-INSERT INTO `sys_login_log` VALUES (3696, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:53:38');
-INSERT INTO `sys_login_log` VALUES (3697, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:53:47');
-INSERT INTO `sys_login_log` VALUES (3698, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:55:06');
-INSERT INTO `sys_login_log` VALUES (3699, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:55:40');
-INSERT INTO `sys_login_log` VALUES (3700, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:56:56');
-INSERT INTO `sys_login_log` VALUES (3701, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:02:17');
-INSERT INTO `sys_login_log` VALUES (3702, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:03:46');
-INSERT INTO `sys_login_log` VALUES (3703, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:04:45');
-INSERT INTO `sys_login_log` VALUES (3704, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:06:45');
-INSERT INTO `sys_login_log` VALUES (3705, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:08:23');
-INSERT INTO `sys_login_log` VALUES (3706, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:09:21');
-INSERT INTO `sys_login_log` VALUES (3707, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:09:39');
-INSERT INTO `sys_login_log` VALUES (3708, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:10:05');
-INSERT INTO `sys_login_log` VALUES (3709, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:10:11');
-INSERT INTO `sys_login_log` VALUES (3710, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:10:20');
-INSERT INTO `sys_login_log` VALUES (3711, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:02:33');
-INSERT INTO `sys_login_log` VALUES (3712, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:37:29');
-INSERT INTO `sys_login_log` VALUES (3713, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:38:05');
-INSERT INTO `sys_login_log` VALUES (3714, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:40:12');
-INSERT INTO `sys_login_log` VALUES (3715, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:40:53');
-INSERT INTO `sys_login_log` VALUES (3716, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:54:35');
-INSERT INTO `sys_login_log` VALUES (3717, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 16:13:33');
-INSERT INTO `sys_login_log` VALUES (3718, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-21 22:18:53');
-INSERT INTO `sys_login_log` VALUES (3719, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 09:52:28');
-INSERT INTO `sys_login_log` VALUES (3720, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 10:51:43');
-INSERT INTO `sys_login_log` VALUES (3721, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 11:46:32');
-INSERT INTO `sys_login_log` VALUES (3722, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 11:50:37');
-INSERT INTO `sys_login_log` VALUES (3723, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 11:57:14');
-INSERT INTO `sys_login_log` VALUES (3724, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 11:59:53');
-INSERT INTO `sys_login_log` VALUES (3725, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 12:03:48');
-INSERT INTO `sys_login_log` VALUES (3726, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:30:06');
-INSERT INTO `sys_login_log` VALUES (3727, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:32:42');
-INSERT INTO `sys_login_log` VALUES (3728, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:32:52');
-INSERT INTO `sys_login_log` VALUES (3729, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:35:06');
-INSERT INTO `sys_login_log` VALUES (3730, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:46:35');
-INSERT INTO `sys_login_log` VALUES (3731, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:58:37');
-INSERT INTO `sys_login_log` VALUES (3732, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 15:12:16');
-INSERT INTO `sys_login_log` VALUES (3733, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 15:52:27');
-INSERT INTO `sys_login_log` VALUES (3734, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:01:41');
-INSERT INTO `sys_login_log` VALUES (3735, '无所谓ㅍ_ㅍ', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:02:14');
-INSERT INTO `sys_login_log` VALUES (3736, '无所谓ㅍ_ㅍ', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:03:00');
-INSERT INTO `sys_login_log` VALUES (3737, 'wusupweilgy', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:12:57');
-INSERT INTO `sys_login_log` VALUES (3738, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:13:45');
-INSERT INTO `sys_login_log` VALUES (3739, 'wusupweilgy', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:14:10');
-INSERT INTO `sys_login_log` VALUES (3740, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:16:40');
-INSERT INTO `sys_login_log` VALUES (3741, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:45:15');
-INSERT INTO `sys_login_log` VALUES (3742, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:45:21');
-INSERT INTO `sys_login_log` VALUES (3743, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:55:40');
-INSERT INTO `sys_login_log` VALUES (3744, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:57:41');
-INSERT INTO `sys_login_log` VALUES (3745, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:58:40');
-INSERT INTO `sys_login_log` VALUES (3746, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:58:48');
-INSERT INTO `sys_login_log` VALUES (3747, 'admin', '127.0.0.1,127.0.0.1', '未知', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:59:49');
-INSERT INTO `sys_login_log` VALUES (3748, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:00:10');
-INSERT INTO `sys_login_log` VALUES (3749, 'admin', '127.0.0.1,127.0.0.1', '未知', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:03:24');
-INSERT INTO `sys_login_log` VALUES (3750, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:03:40');
-INSERT INTO `sys_login_log` VALUES (3751, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-22 17:29:05');
-INSERT INTO `sys_login_log` VALUES (3752, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 17:29:25');
-INSERT INTO `sys_login_log` VALUES (3753, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 17:29:33');
-INSERT INTO `sys_login_log` VALUES (3754, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 17:29:41');
-INSERT INTO `sys_login_log` VALUES (3755, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 17:30:28');
-INSERT INTO `sys_login_log` VALUES (3756, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:38:43');
-INSERT INTO `sys_login_log` VALUES (3757, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:48:08');
-INSERT INTO `sys_login_log` VALUES (3758, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 17:54:35');
-INSERT INTO `sys_login_log` VALUES (3759, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:54:40');
-INSERT INTO `sys_login_log` VALUES (3760, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:00:50');
-INSERT INTO `sys_login_log` VALUES (3761, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:01:05');
-INSERT INTO `sys_login_log` VALUES (3762, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 18:08:19');
-INSERT INTO `sys_login_log` VALUES (3763, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:08:26');
-INSERT INTO `sys_login_log` VALUES (3764, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:12:04');
-INSERT INTO `sys_login_log` VALUES (3765, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:16:08');
-INSERT INTO `sys_login_log` VALUES (3766, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:18:44');
-INSERT INTO `sys_login_log` VALUES (3767, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:19:15');
-INSERT INTO `sys_login_log` VALUES (3768, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:25:18');
-INSERT INTO `sys_login_log` VALUES (3769, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-22 18:26:35');
-INSERT INTO `sys_login_log` VALUES (3770, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:26:51');
-INSERT INTO `sys_login_log` VALUES (3771, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-22 18:30:15');
-INSERT INTO `sys_login_log` VALUES (3772, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:30:28');
-INSERT INTO `sys_login_log` VALUES (3773, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-22 18:30:53');
-INSERT INTO `sys_login_log` VALUES (3774, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:31:01');
-INSERT INTO `sys_login_log` VALUES (3775, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-22 18:31:53');
-INSERT INTO `sys_login_log` VALUES (3776, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:32:00');
-INSERT INTO `sys_login_log` VALUES (3777, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 18:35:10');
-INSERT INTO `sys_login_log` VALUES (3778, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-22 18:35:15');
-INSERT INTO `sys_login_log` VALUES (3779, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:35:26');
-INSERT INTO `sys_login_log` VALUES (3780, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 18:36:27');
-INSERT INTO `sys_login_log` VALUES (3781, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:36:36');
-INSERT INTO `sys_login_log` VALUES (3782, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:38:48');
-INSERT INTO `sys_login_log` VALUES (3783, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 18:39:02');
-INSERT INTO `sys_login_log` VALUES (3784, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:39:07');
-INSERT INTO `sys_login_log` VALUES (3785, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:39:27');
-INSERT INTO `sys_login_log` VALUES (3786, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:40:23');
-INSERT INTO `sys_login_log` VALUES (3787, 'admin', '127.0.0.1,127.0.0.1', '未知', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:41:49');
-INSERT INTO `sys_login_log` VALUES (3788, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:46:50');
-INSERT INTO `sys_login_log` VALUES (3789, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', 'One record is expected, but the query result is multiple records', '2023-05-22 18:49:50');
-INSERT INTO `sys_login_log` VALUES (3790, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', 'One record is expected, but the query result is multiple records', '2023-05-22 18:51:29');
-INSERT INTO `sys_login_log` VALUES (3791, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', 'One record is expected, but the query result is multiple records', '2023-05-22 18:53:18');
-INSERT INTO `sys_login_log` VALUES (3792, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:55:34');
-INSERT INTO `sys_login_log` VALUES (3793, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 19:03:06');
-INSERT INTO `sys_login_log` VALUES (3794, '', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-22 19:09:44');
-INSERT INTO `sys_login_log` VALUES (3795, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 19:20:00');
-INSERT INTO `sys_login_log` VALUES (3796, 'wusupweilgy', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 19:21:53');
-INSERT INTO `sys_login_log` VALUES (3797, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 19:53:24');
-INSERT INTO `sys_login_log` VALUES (3798, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 20:11:03');
-INSERT INTO `sys_login_log` VALUES (3799, 'wusupweilgy', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 20:17:51');
-INSERT INTO `sys_login_log` VALUES (3800, '', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-22 20:25:13');
-INSERT INTO `sys_login_log` VALUES (3801, '', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-22 20:27:35');
-INSERT INTO `sys_login_log` VALUES (3802, '', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-22 20:29:38');
-INSERT INTO `sys_login_log` VALUES (3803, 'wusupweilgy', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 20:37:52');
-INSERT INTO `sys_login_log` VALUES (3804, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 21:32:45');
-INSERT INTO `sys_login_log` VALUES (3805, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 21:53:33');
-INSERT INTO `sys_login_log` VALUES (3806, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 21:53:57');
-INSERT INTO `sys_login_log` VALUES (3807, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 22:10:57');
-INSERT INTO `sys_login_log` VALUES (3808, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 22:40:14');
-INSERT INTO `sys_login_log` VALUES (3809, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 22:57:33');
-INSERT INTO `sys_login_log` VALUES (3810, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 23:16:29');
-INSERT INTO `sys_login_log` VALUES (3811, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 23:18:43');
-INSERT INTO `sys_login_log` VALUES (3812, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 23:22:25');
-INSERT INTO `sys_login_log` VALUES (3813, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 23:40:07');
-INSERT INTO `sys_login_log` VALUES (3814, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-23 17:38:15');
-INSERT INTO `sys_login_log` VALUES (3815, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 17:39:16');
-INSERT INTO `sys_login_log` VALUES (3816, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-23 19:15:05');
-INSERT INTO `sys_login_log` VALUES (3817, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 19:15:44');
-INSERT INTO `sys_login_log` VALUES (3818, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 19:16:07');
-INSERT INTO `sys_login_log` VALUES (3819, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 19:21:40');
-INSERT INTO `sys_login_log` VALUES (3820, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 20:54:23');
-INSERT INTO `sys_login_log` VALUES (3821, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 20:57:01');
-INSERT INTO `sys_login_log` VALUES (3822, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:10:00');
-INSERT INTO `sys_login_log` VALUES (3823, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 21:10:27');
-INSERT INTO `sys_login_log` VALUES (3824, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:10:32');
-INSERT INTO `sys_login_log` VALUES (3825, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:11:20');
-INSERT INTO `sys_login_log` VALUES (3826, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:12:04');
-INSERT INTO `sys_login_log` VALUES (3827, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 21:19:42');
-INSERT INTO `sys_login_log` VALUES (3828, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:19:46');
-INSERT INTO `sys_login_log` VALUES (3829, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:20:04');
-INSERT INTO `sys_login_log` VALUES (3830, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:52:23');
-INSERT INTO `sys_login_log` VALUES (3831, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号不存在', '2023-05-23 21:52:41');
-INSERT INTO `sys_login_log` VALUES (3832, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号不存在', '2023-05-23 21:52:49');
-INSERT INTO `sys_login_log` VALUES (3833, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-23 21:53:04');
-INSERT INTO `sys_login_log` VALUES (3834, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 21:53:09');
-INSERT INTO `sys_login_log` VALUES (3835, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-23 21:53:15');
-INSERT INTO `sys_login_log` VALUES (3836, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:53:48');
-INSERT INTO `sys_login_log` VALUES (3837, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:54:13');
-INSERT INTO `sys_login_log` VALUES (3838, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:54:33');
-INSERT INTO `sys_login_log` VALUES (3839, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 22:26:58');
-INSERT INTO `sys_login_log` VALUES (3840, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 22:44:42');
-INSERT INTO `sys_login_log` VALUES (3841, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号不存在', '2023-05-23 23:07:09');
-INSERT INTO `sys_login_log` VALUES (3842, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:07:21');
-INSERT INTO `sys_login_log` VALUES (3843, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:08:02');
-INSERT INTO `sys_login_log` VALUES (3844, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:09:19');
-INSERT INTO `sys_login_log` VALUES (3845, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:09:56');
-INSERT INTO `sys_login_log` VALUES (3846, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:10:26');
-INSERT INTO `sys_login_log` VALUES (3847, 'wusuowei', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-23 23:10:49');
-INSERT INTO `sys_login_log` VALUES (3848, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:11:00');
-INSERT INTO `sys_login_log` VALUES (3849, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:11:31');
-INSERT INTO `sys_login_log` VALUES (3850, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:11:45');
-INSERT INTO `sys_login_log` VALUES (3851, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:12:06');
-INSERT INTO `sys_login_log` VALUES (3852, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 23:12:25');
-INSERT INTO `sys_login_log` VALUES (3853, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:12:29');
-INSERT INTO `sys_login_log` VALUES (3854, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:13:25');
-INSERT INTO `sys_login_log` VALUES (3855, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:14:39');
-INSERT INTO `sys_login_log` VALUES (3856, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:15:17');
-INSERT INTO `sys_login_log` VALUES (3857, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:15:43');
-INSERT INTO `sys_login_log` VALUES (3858, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:16:29');
-INSERT INTO `sys_login_log` VALUES (3859, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:16:59');
-INSERT INTO `sys_login_log` VALUES (3860, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:24:55');
-INSERT INTO `sys_login_log` VALUES (3861, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:26:21');
-INSERT INTO `sys_login_log` VALUES (3862, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 23:26:59');
-INSERT INTO `sys_login_log` VALUES (3863, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:28:35');
-INSERT INTO `sys_login_log` VALUES (3864, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:34:14');
-INSERT INTO `sys_login_log` VALUES (3865, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:34:28');
-INSERT INTO `sys_login_log` VALUES (3866, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 23:34:46');
-INSERT INTO `sys_login_log` VALUES (3867, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:35:11');
-INSERT INTO `sys_login_log` VALUES (3868, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:38:57');
-INSERT INTO `sys_login_log` VALUES (3869, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:39:24');
-INSERT INTO `sys_login_log` VALUES (3870, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:40:31');
-INSERT INTO `sys_login_log` VALUES (3871, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:40:47');
-INSERT INTO `sys_login_log` VALUES (3872, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 00:02:49');
-INSERT INTO `sys_login_log` VALUES (3873, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 00:02:55');
-INSERT INTO `sys_login_log` VALUES (3874, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 00:03:10');
-INSERT INTO `sys_login_log` VALUES (3875, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 00:05:28');
-INSERT INTO `sys_login_log` VALUES (3876, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 00:05:34');
-INSERT INTO `sys_login_log` VALUES (3877, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:22:53');
-INSERT INTO `sys_login_log` VALUES (3878, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:23:16');
-INSERT INTO `sys_login_log` VALUES (3879, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 08:26:10');
-INSERT INTO `sys_login_log` VALUES (3880, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:26:20');
-INSERT INTO `sys_login_log` VALUES (3881, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:30:17');
-INSERT INTO `sys_login_log` VALUES (3882, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:33:33');
-INSERT INTO `sys_login_log` VALUES (3883, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:36:07');
-INSERT INTO `sys_login_log` VALUES (3884, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:38:25');
-INSERT INTO `sys_login_log` VALUES (3885, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:40:38');
-INSERT INTO `sys_login_log` VALUES (3886, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:14:01');
-INSERT INTO `sys_login_log` VALUES (3887, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:14:30');
-INSERT INTO `sys_login_log` VALUES (3888, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:14:54');
-INSERT INTO `sys_login_log` VALUES (3889, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:15:20');
-INSERT INTO `sys_login_log` VALUES (3890, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:16:02');
-INSERT INTO `sys_login_log` VALUES (3891, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:16:40');
-INSERT INTO `sys_login_log` VALUES (3892, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:20:10');
-INSERT INTO `sys_login_log` VALUES (3893, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:22:25');
-INSERT INTO `sys_login_log` VALUES (3894, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:26:21');
-INSERT INTO `sys_login_log` VALUES (3895, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:41:25');
-INSERT INTO `sys_login_log` VALUES (3896, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:43:19');
-INSERT INTO `sys_login_log` VALUES (3897, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:44:24');
-INSERT INTO `sys_login_log` VALUES (3898, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 10:00:03');
-INSERT INTO `sys_login_log` VALUES (3899, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 10:05:06');
-INSERT INTO `sys_login_log` VALUES (3900, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 15:50:36');
-INSERT INTO `sys_login_log` VALUES (3901, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:21:50');
-INSERT INTO `sys_login_log` VALUES (3902, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 16:31:36');
-INSERT INTO `sys_login_log` VALUES (3903, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:31:41');
-INSERT INTO `sys_login_log` VALUES (3904, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:40:07');
-INSERT INTO `sys_login_log` VALUES (3905, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:42:35');
-INSERT INTO `sys_login_log` VALUES (3906, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:43:36');
-INSERT INTO `sys_login_log` VALUES (3907, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:44:16');
-INSERT INTO `sys_login_log` VALUES (3908, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:44:36');
-INSERT INTO `sys_login_log` VALUES (3909, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:45:12');
-INSERT INTO `sys_login_log` VALUES (3910, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 16:49:50');
-INSERT INTO `sys_login_log` VALUES (3911, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 16:49:54');
-INSERT INTO `sys_login_log` VALUES (3912, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 16:50:00');
-INSERT INTO `sys_login_log` VALUES (3913, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:50:08');
-INSERT INTO `sys_login_log` VALUES (3914, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'One record is expected, but the query result is multiple records', '2023-05-24 17:04:57');
-INSERT INTO `sys_login_log` VALUES (3915, '2553229176@qq.com', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:09:30');
-INSERT INTO `sys_login_log` VALUES (3916, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:10:12');
-INSERT INTO `sys_login_log` VALUES (3917, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:10:25');
-INSERT INTO `sys_login_log` VALUES (3918, '2553229176@qq.com', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:12:17');
-INSERT INTO `sys_login_log` VALUES (3919, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 17:12:21');
-INSERT INTO `sys_login_log` VALUES (3920, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 17:12:44');
-INSERT INTO `sys_login_log` VALUES (3921, '2553229176@qq.com', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:13:54');
-INSERT INTO `sys_login_log` VALUES (3922, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:45:59');
-INSERT INTO `sys_login_log` VALUES (3923, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:46:11');
-INSERT INTO `sys_login_log` VALUES (3924, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:46:35');
-INSERT INTO `sys_login_log` VALUES (3925, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 21:46:29');
-INSERT INTO `sys_login_log` VALUES (3926, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 23:15:50');
-INSERT INTO `sys_login_log` VALUES (3927, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 23:19:08');
-INSERT INTO `sys_login_log` VALUES (3928, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 23:19:13');
-INSERT INTO `sys_login_log` VALUES (3929, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 23:22:16');
-INSERT INTO `sys_login_log` VALUES (3930, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-25 14:35:27');
-INSERT INTO `sys_login_log` VALUES (3931, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-25 14:37:09');
-INSERT INTO `sys_login_log` VALUES (3932, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-25 14:37:39');
-INSERT INTO `sys_login_log` VALUES (3933, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-26 16:03:56');
-INSERT INTO `sys_login_log` VALUES (3934, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:05:19');
-INSERT INTO `sys_login_log` VALUES (3935, 'vip', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:08:32');
-INSERT INTO `sys_login_log` VALUES (3936, '无所谓ㅍ_ㅍ', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:10:56');
-INSERT INTO `sys_login_log` VALUES (3937, '无所谓ㅍ_ㅍ', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:12:26');
-INSERT INTO `sys_login_log` VALUES (3938, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-26 16:13:29');
-INSERT INTO `sys_login_log` VALUES (3939, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:13:35');
-INSERT INTO `sys_login_log` VALUES (3940, 'vip', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:40:24');
-INSERT INTO `sys_login_log` VALUES (3941, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:40:43');
-INSERT INTO `sys_login_log` VALUES (3942, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:48:17');
-INSERT INTO `sys_login_log` VALUES (3943, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-18 16:29:02');
-INSERT INTO `sys_login_log` VALUES (3944, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-18 16:30:26');
-INSERT INTO `sys_login_log` VALUES (3945, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-18 16:30:39');
-INSERT INTO `sys_login_log` VALUES (3946, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-18 16:30:55');
-INSERT INTO `sys_login_log` VALUES (3947, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-18 16:31:41');
-INSERT INTO `sys_login_log` VALUES (3948, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-20 19:56:16');
-INSERT INTO `sys_login_log` VALUES (3949, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-07-12 11:14:25');
-INSERT INTO `sys_login_log` VALUES (3950, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-07-17 17:13:30');
-INSERT INTO `sys_login_log` VALUES (3951, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-07-17 17:14:17');
-INSERT INTO `sys_login_log` VALUES (3952, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-07-17 17:14:27');
-INSERT INTO `sys_login_log` VALUES (3953, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-07-17 17:16:37');
+INSERT INTO `sys_login_log` VALUES (3538, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 18:28:48', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3539, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 20:50:07', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3540, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 21:27:30', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3541, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 21:53:44', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3542, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 22:28:54', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3543, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-15 22:57:03', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3544, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 14:43:02', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3545, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 15:30:32', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3546, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 15:46:07', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3547, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 15:58:50', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3548, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 16:36:00', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3549, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 16:56:18', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3550, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:00:02', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3551, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:06:56', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3552, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:39:13', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3553, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:46:36', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3554, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:53:18', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3555, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-16 17:55:09', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3556, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-16 17:55:16', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3557, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-16 17:55:22', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3558, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 17:55:48', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3559, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-16 18:47:21', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3560, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-16 18:49:10', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3561, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:08:23', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3562, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:44:37', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3563, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:46:29', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3564, 'LGY', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-17 10:46:43', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3565, 'LGY', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-17 10:47:00', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3566, 'LGY', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:47:08', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3567, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:54:39', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3568, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:55:08', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3569, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:55:13', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3570, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:55:48', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3571, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:56:19', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3572, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:56:55', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3573, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 10:57:33', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3574, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-17 11:00:36', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3575, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:00:47', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3576, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:02:43', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3577, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:06:29', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3578, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:07:04', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3579, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:08:22', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3580, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:08:34', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3581, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:09:03', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3582, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:13:23', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3583, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:15:04', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3584, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:15:16', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3585, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:16:21', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3586, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:16:41', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3587, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:17:51', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3588, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:22:11', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3589, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:25:22', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3590, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:25:54', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3591, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 11:26:31', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3592, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:34:05', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3593, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:35:10', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3594, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:35:38', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3595, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:36:18', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3596, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:37:16', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3597, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:38:24', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3598, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:44:05', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3599, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:45:07', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3600, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:55:23', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3601, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:57:30', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3602, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 12:58:18', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3603, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:04:51', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3604, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:05:19', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3605, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:14:54', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3606, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:15:00', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3607, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:15:43', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3608, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:16:19', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3609, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:41:47', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3610, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:54:11', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3611, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:55:08', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3612, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 13:55:46', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3613, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 14:03:41', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3614, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 14:06:10', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3615, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 14:37:17', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3616, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 14:38:51', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3617, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 16:41:31', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3618, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:08:33', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3619, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:10:17', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3620, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:11:20', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3621, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:12:06', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3622, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:13:42', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3623, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:19:46', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3624, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:46:44', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3625, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:48:12', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3626, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 17:58:20', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3627, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:01:58', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3628, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:02:46', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3629, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:06:20', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3630, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:06:35', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3631, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:07:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3632, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:07:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3633, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-17 18:08:43', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3634, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:08:56', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3635, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:09:15', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3636, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:09:19', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3637, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:09:47', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3638, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'password cannot be null', '2023-05-17 18:10:18', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3639, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:12:46', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3640, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:32:44', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3641, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:39:24', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3642, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:46:51', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3643, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:50:17', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3644, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:55:10', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3645, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-17 18:57:41', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3646, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 07:55:06', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3647, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:27:52', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3648, '无所谓ㅍ_ㅍ', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:28:40', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3649, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:30:54', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3650, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:46:00', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3651, '是强子啊', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:49:34', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3652, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 08:50:45', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3653, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 09:04:00', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3654, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 09:27:01', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3655, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 09:52:34', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3656, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:08:56', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3657, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:18:17', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3658, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:22:05', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3659, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:28:04', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3660, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:30:48', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3661, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:31:34', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3662, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:32:51', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3663, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:33:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3664, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:38:31', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3665, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:38:44', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3666, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-18 10:43:49', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3667, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-18 10:44:02', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3668, 'wusupweilgy', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:54:26', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3669, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 10:56:30', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3670, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 11:18:27', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3671, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 12:53:19', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3672, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 13:14:46', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3673, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 13:19:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3674, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 13:34:39', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3675, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-18 13:50:09', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3676, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 12:03:14', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3677, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 12:19:37', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3678, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:06:46', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3679, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:19:16', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3680, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:20:19', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3681, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:21:37', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3682, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:34:04', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3683, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:35:15', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3684, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:35:47', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3685, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:36:09', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3686, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:38:06', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3687, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:42:34', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3688, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:42:58', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3689, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:45:38', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3690, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:47:23', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3691, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:48:55', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3692, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:49:20', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3693, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:49:36', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3694, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:52:45', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3695, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:52:55', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3696, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:53:38', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3697, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:53:47', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3698, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:55:06', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3699, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:55:40', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3700, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 13:56:56', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3701, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:02:17', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3702, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:03:46', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3703, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:04:45', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3704, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:06:45', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3705, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:08:23', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3706, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:09:21', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3707, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:09:39', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3708, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:10:05', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3709, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:10:11', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3710, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 14:10:20', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3711, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:02:33', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3712, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:37:29', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3713, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:38:05', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3714, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:40:12', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3715, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:40:53', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3716, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 15:54:35', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3717, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-19 16:13:33', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3718, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-21 22:18:53', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3719, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 09:52:28', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3720, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 10:51:43', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3721, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 11:46:32', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3722, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 11:50:37', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3723, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 11:57:14', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3724, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 11:59:53', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3725, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 12:03:48', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3726, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:30:06', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3727, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:32:42', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3728, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:32:52', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3729, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:35:06', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3730, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:46:35', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3731, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 14:58:37', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3732, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 15:12:16', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3733, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 15:52:27', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3734, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:01:41', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3735, '无所谓ㅍ_ㅍ', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:02:14', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3736, '无所谓ㅍ_ㅍ', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:03:00', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3737, 'wusupweilgy', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:12:57', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3738, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:13:45', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3739, 'wusupweilgy', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:14:10', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3740, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:16:40', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3741, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:45:15', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3742, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:45:21', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3743, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:55:40', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3744, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:57:41', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3745, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:58:40', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3746, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:58:48', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3747, 'admin', '127.0.0.1,127.0.0.1', '未知', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 16:59:49', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3748, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:00:10', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3749, 'admin', '127.0.0.1,127.0.0.1', '未知', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:03:24', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3750, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:03:40', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3751, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-22 17:29:05', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3752, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 17:29:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3753, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 17:29:33', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3754, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 17:29:41', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3755, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 17:30:28', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3756, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:38:43', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3757, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:48:08', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3758, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 17:54:35', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3759, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 17:54:40', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3760, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:00:50', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3761, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:01:05', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3762, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 18:08:19', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3763, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:08:26', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3764, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:12:04', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3765, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:16:08', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3766, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:18:44', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3767, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:19:15', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3768, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:25:18', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3769, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-22 18:26:35', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3770, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:26:51', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3771, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-22 18:30:15', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3772, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:30:28', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3773, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-22 18:30:53', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3774, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:31:01', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3775, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-22 18:31:53', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3776, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:32:00', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3777, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 18:35:10', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3778, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-22 18:35:15', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3779, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:35:26', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3780, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 18:36:27', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3781, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:36:36', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3782, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:38:48', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3783, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 18:39:02', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3784, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:39:07', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3785, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:39:27', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3786, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:40:23', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3787, 'admin', '127.0.0.1,127.0.0.1', '未知', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:41:49', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3788, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:46:50', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3789, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', 'One record is expected, but the query result is multiple records', '2023-05-22 18:49:50', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3790, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', 'One record is expected, but the query result is multiple records', '2023-05-22 18:51:29', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3791, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', 'One record is expected, but the query result is multiple records', '2023-05-22 18:53:18', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3792, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 18:55:34', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3793, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 19:03:06', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3794, '', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-22 19:09:44', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3795, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 19:20:00', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3796, 'wusupweilgy', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 19:21:53', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3797, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 19:53:24', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3798, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 20:11:03', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3799, 'wusupweilgy', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 20:17:51', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3800, '', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-22 20:25:13', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3801, '', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-22 20:27:35', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3802, '', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-22 20:29:38', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3803, 'wusupweilgy', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 20:37:52', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3804, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 21:32:45', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3805, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 21:53:33', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3806, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-22 21:53:57', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3807, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 22:10:57', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3808, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 22:40:14', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3809, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 22:57:33', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3810, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 23:16:29', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3811, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 23:18:43', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3812, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 23:22:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3813, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-22 23:40:07', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3814, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-23 17:38:15', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3815, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 17:39:16', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3816, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码为空', '2023-05-23 19:15:05', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3817, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 19:15:44', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3818, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 19:16:07', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3819, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 19:21:40', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3820, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 20:54:23', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3821, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 20:57:01', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3822, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:10:00', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3823, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 21:10:27', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3824, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:10:32', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3825, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:11:20', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3826, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:12:04', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3827, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 21:19:42', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3828, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:19:46', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3829, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:20:04', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3830, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:52:23', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3831, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号不存在', '2023-05-23 21:52:41', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3832, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号不存在', '2023-05-23 21:52:49', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3833, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-23 21:53:04', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3834, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 21:53:09', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3835, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-23 21:53:15', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3836, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:53:48', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3837, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:54:13', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3838, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 21:54:33', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3839, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 22:26:58', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3840, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 22:44:42', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3841, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号不存在', '2023-05-23 23:07:09', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3842, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:07:21', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3843, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:08:02', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3844, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:09:19', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3845, 'jjj', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:09:56', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3846, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:10:26', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3847, 'wusuowei', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '账号或密码错误', '2023-05-23 23:10:49', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3848, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:11:00', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3849, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:11:31', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3850, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:11:45', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3851, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:12:06', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3852, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 23:12:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3853, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:12:29', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3854, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:13:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3855, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:14:39', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3856, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:15:17', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3857, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:15:43', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3858, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:16:29', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3859, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:16:59', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3860, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:24:55', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3861, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:26:21', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3862, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 23:26:59', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3863, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:28:35', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3864, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:34:14', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3865, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:34:28', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3866, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-23 23:34:46', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3867, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:35:11', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3868, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:38:57', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3869, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:39:24', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3870, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:40:31', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3871, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-23 23:40:47', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3872, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 00:02:49', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3873, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 00:02:55', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3874, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 00:03:10', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3875, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 00:05:28', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3876, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 00:05:34', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3877, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:22:53', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3878, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:23:16', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3879, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 08:26:10', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3880, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:26:20', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3881, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:30:17', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3882, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:33:33', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3883, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:36:07', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3884, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:38:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3885, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 08:40:38', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3886, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:14:01', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3887, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:14:30', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3888, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:14:54', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3889, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:15:20', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3890, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:16:02', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3891, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:16:40', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3892, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:20:10', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3893, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:22:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3894, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:26:21', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3895, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:41:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3896, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:43:19', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3897, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 09:44:24', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3898, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 10:00:03', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3899, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 10:05:06', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3900, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 15:50:36', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3901, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:21:50', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3902, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 16:31:36', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3903, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:31:41', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3904, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:40:07', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3905, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:42:35', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3906, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:43:36', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3907, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:44:16', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3908, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:44:36', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3909, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:45:12', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3910, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 16:49:50', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3911, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 16:49:54', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3912, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 16:50:00', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3913, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 16:50:08', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3914, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', 'One record is expected, but the query result is multiple records', '2023-05-24 17:04:57', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3915, '2553229176@qq.com', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:09:30', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3916, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:10:12', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3917, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:10:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3918, '2553229176@qq.com', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:12:17', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3919, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 17:12:21', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3920, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 17:12:44', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3921, '2553229176@qq.com', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:13:54', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3922, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:45:59', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3923, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:46:11', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3924, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 17:46:35', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3925, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 21:46:29', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3926, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 23:15:50', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3927, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-24 23:19:08', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3928, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 23:19:13', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3929, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-24 23:22:16', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3930, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-25 14:35:27', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3931, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-25 14:37:09', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3932, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-25 14:37:39', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3933, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', 'org.bouncycastle.jcajce.provider.util.BadBlockException: unable to decrypt block', '2023-05-26 16:03:56', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3934, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:05:19', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3935, 'vip', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:08:32', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3936, '无所谓ㅍ_ㅍ', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:10:56', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3937, '无所谓ㅍ_ㅍ', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:12:26', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3938, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '1', '验证码错误', '2023-05-26 16:13:29', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3939, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:13:35', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3940, 'vip', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:40:24', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3941, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:40:43', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3942, 'admin', '127.0.0.1,127.0.0.1', ' 本机地址', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-05-26 16:48:17', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3943, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-18 16:29:02', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3944, 'vip', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-18 16:30:26', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3945, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-18 16:30:39', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3946, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-18 16:30:55', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3947, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-18 16:31:41', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3948, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-06-20 19:56:16', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3949, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-07-12 11:14:25', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3950, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-07-17 17:13:30', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3951, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-07-17 17:14:17', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3952, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-07-17 17:14:27', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3953, 'admin', '127.0.0.1', '内网', 'CHROME11', 'Windows 11', '0', '登录成功', '2023-07-17 17:16:37', NULL, NULL);
+INSERT INTO `sys_login_log` VALUES (3954, 'admin', '192.168.131.137', '内网', 'CHROME12', 'Windows 11', '0', '登录成功', '2024-03-10 15:15:09', NULL, NULL);
 
 -- ----------------------------
 -- Table structure for sys_menu
@@ -860,20 +812,20 @@ INSERT INTO `sys_login_log` VALUES (3953, 'admin', '127.0.0.1', '内网', 'CHROM
 DROP TABLE IF EXISTS `sys_menu`;
 CREATE TABLE `sys_menu`  (
   `id` int(0) NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `name` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `path` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '路径',
-  `icon` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '图标',
-  `description` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '描述',
-  `permission` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '权限标识',
+  `name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `path` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '路径',
+  `icon` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '图标',
+  `description` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '描述',
+  `permission` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '权限标识',
   `pid` int(0) NULL DEFAULT NULL COMMENT '父级id',
-  `page_path` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '页面路径',
+  `page_path` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '页面路径',
   `sort_num` int(0) NULL DEFAULT NULL COMMENT '排序',
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   `is_delete` tinyint(0) NULL DEFAULT 0 COMMENT '是否删除',
-  `menu_type` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '菜单类型（M目录 C菜单 F按钮）',
+  `menu_type` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '菜单类型（M目录 C菜单 F按钮）',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 105 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 106 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_menu
@@ -934,27 +886,27 @@ INSERT INTO `sys_menu` VALUES (105, '温湿度监控', '/dht11', 'iconfont icon-
 DROP TABLE IF EXISTS `sys_oper_log`;
 CREATE TABLE `sys_oper_log`  (
   `id` bigint(0) NOT NULL AUTO_INCREMENT COMMENT '日志主键',
-  `title` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '模块标题',
+  `title` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '模块标题',
   `business_type` int(0) NULL DEFAULT 0 COMMENT '业务类型（0其它 1新增 2修改 3删除）',
-  `method` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '方法名称',
-  `request_method` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '请求方式',
+  `method` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '方法名称',
+  `request_method` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '请求方式',
   `operator_type` int(0) NULL DEFAULT 0 COMMENT '操作类别（0其它 1后台用户 2手机端用户）',
-  `oper_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '操作人员',
-  `dept_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门名称',
-  `oper_url` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '请求URL',
-  `oper_ip` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '主机地址',
-  `oper_location` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '操作地点',
-  `oper_param` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '请求参数',
-  `json_result` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '返回参数',
+  `oper_name` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '操作人员',
+  `dept_name` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '部门名称',
+  `oper_url` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '请求URL',
+  `oper_ip` varchar(128) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '主机地址',
+  `oper_location` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '操作地点',
+  `oper_param` varchar(2000) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '请求参数',
+  `json_result` varchar(2000) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT '' COMMENT '返回参数',
   `status` int(0) NULL DEFAULT 0 COMMENT '操作状态（0正常 1异常）',
-  `error_msg` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '错误消息',
+  `error_msg` text CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL COMMENT '错误消息',
   `oper_time` datetime(0) NULL DEFAULT NULL COMMENT '操作时间',
   `cost_time` bigint(0) NULL DEFAULT 0 COMMENT '消耗时间（毫秒）',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_sys_oper_log_bt`(`business_type`) USING BTREE,
   INDEX `idx_sys_oper_log_s`(`status`) USING BTREE,
   INDEX `idx_sys_oper_log_ot`(`oper_time`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 532 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '操作日志记录' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 533 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = '操作日志记录' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_oper_log
@@ -1192,6 +1144,27 @@ INSERT INTO `sys_oper_log` VALUES (529, '菜单管理', 2, 'com.wusuowei.ucenter
 INSERT INTO `sys_oper_log` VALUES (530, '菜单管理', 2, 'com.wusuowei.ucenter.controller.SysMenuController.edit()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/menu', '127.0.0.1', '内网', '{\"menu\":{\"createTime\":\"2023-06-18 16:29:40\",\"icon\":\"iconfont icon-wenshidu\",\"id\":105,\"isDelete\":false,\"menuType\":\"C\",\"name\":\"温湿度监控\",\"pagePath\":\"/DHT11\",\"path\":\"/dht11\",\"permission\":\"monitor:dht11:list\",\"pid\":63,\"sortNum\":2,\"updateTime\":\"2023-06-18 16:31:31\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2023-06-20 19:56:08', 5);
 INSERT INTO `sys_oper_log` VALUES (531, '字典数据', 2, 'com.wusuowei.system.controller.SysDictDataController.edit()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/system/dict/data', '127.0.0.1', '内网', '{\"dict\":{\"createBy\":\"admin\",\"createTime\":\"2023-05-17 10:08:51\",\"cssClass\":\"custom-pink\",\"dictCode\":101,\"dictLabel\":\"图片\",\"dictSort\":0,\"dictType\":\"sys_file_type\",\"dictValue\":\"image\",\"isDefault\":\"N\",\"listClass\":\"primary\",\"status\":\"0\"}}', '{\"msg\":\"success\",\"code\":200,\"data\":1}', 0, NULL, '2023-07-12 12:50:45', 19);
 INSERT INTO `sys_oper_log` VALUES (532, '字典数据', 2, 'com.wusuowei.system.controller.SysDictDataController.edit()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/system/dict/data', '127.0.0.1', '内网', '{\"dict\":{\"createBy\":\"admin\",\"createTime\":\"2023-05-17 10:08:51\",\"cssClass\":\"custom-pink\",\"dictCode\":101,\"dictLabel\":\"图片\",\"dictSort\":0,\"dictType\":\"sys_file_type\",\"dictValue\":\"image\",\"isDefault\":\"N\",\"listClass\":\"primary\",\"status\":\"0\"}}', '{\"msg\":\"success\",\"code\":200,\"data\":1}', 0, NULL, '2023-07-12 12:59:53', 17);
+INSERT INTO `sys_oper_log` VALUES (533, '用户管理', 2, 'com.wusuowei.system.controller.SysUserController.edit()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/user', '192.168.131.137', '内网', '123', '234', 0, '', '2024-03-10 16:09:49', 14);
+INSERT INTO `sys_oper_log` VALUES (534, '用户管理', 2, 'com.wusuowei.system.controller.SysUserController.edit()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/user', '192.168.131.137', '内网', '{\"sysUser\":{\"address\":\"河南\",\"avatarUrl\":\"https://foruda.gitee.com/avatar/1677168816178868832/10095008_wusupweilgy_1677168816.png\",\"createTime\":\"2023-05-03 22:49:37\",\"email\":\"2553229176@qq.com\",\"id\":\"42\",\"isDelete\":false,\"loginTime\":\"2023-06-18 16:19:24\",\"nickname\":\"LGY\",\"phonenumber\":\"18337572656\",\"roleid\":[2],\"sex\":0,\"status\":\"0\",\"unionid\":\"10095008\",\"updateTime\":\"2023-05-03 23:11:02\",\"username\":\"wusu\"}}', '{\"msg\":\"success\",\"code\":200,\"data\":true}', 0, NULL, '2024-03-10 16:09:49', 14);
+INSERT INTO `sys_oper_log` VALUES (535, '用户管理', 2, 'com.wusuowei.system.controller.SysUserController.edit()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/user', '192.168.131.137', '内网', '{\"sysUser\":{\"address\":\"河南\",\"avatarUrl\":\"https://foruda.gitee.com/avatar/1677168816178868832/10095008_wusupweilgy_1677168816.png\",\"createTime\":\"2023-05-03 22:49:37\",\"email\":\"2553229176@qq.com\",\"id\":\"42\",\"isDelete\":false,\"loginTime\":\"2023-06-18 16:19:24\",\"nickname\":\"LGY\",\"phonenumber\":\"18337572656\",\"roleid\":[2],\"sex\":0,\"status\":\"0\",\"unionid\":\"10095008\",\"updateTime\":\"2023-05-03 23:11:02\",\"username\":\"wusu\"}}', '{\"msg\":\"success\",\"code\":200,\"data\":true}', 0, NULL, '2024-03-10 16:14:25', 15);
+INSERT INTO `sys_oper_log` VALUES (536, '用户管理', 2, 'com.wusuowei.system.controller.SysUserController.edit()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/user', '192.168.131.137', '内网', '{\"sysUser\":{\"address\":\"河南\",\"avatarUrl\":\"https://foruda.gitee.com/avatar/1677168816178868832/10095008_wusupweilgy_1677168816.png\",\"createTime\":\"2023-05-03 22:49:37\",\"email\":\"2553229176@qq.com\",\"id\":\"42\",\"isDelete\":false,\"loginTime\":\"2023-06-18 16:19:24\",\"nickname\":\"LGY\",\"phonenumber\":\"18337572656\",\"roleid\":[2],\"sex\":0,\"status\":\"0\",\"unionid\":\"10095008\",\"updateTime\":\"2023-05-03 23:11:02\",\"username\":\"wusuowei\"}}', '{\"msg\":\"success\",\"code\":200,\"data\":true}', 0, NULL, '2024-03-10 16:28:28', 21);
+INSERT INTO `sys_oper_log` VALUES (537, '角色管理', 2, 'com.wusuowei.system.controller.SysRoleController.edit()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/role', '192.168.131.137', '内网', '{\"role\":{\"createTime\":\"2023-05-07 18:31:45\",\"description\":\"sss334\",\"id\":3,\"isDelete\":false,\"name\":\"Vip用户\",\"roleKey\":\"vip\",\"updateTime\":\"2024-03-10 15:39:40\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 16:28:58', 7);
+INSERT INTO `sys_oper_log` VALUES (538, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createTime\":\"2024-03-10 19:19:28\",\"enable\":true,\"fileMd5\":\"ef5f45b70a4d6942ea49dda792bd316c\",\"fileName\":\"屏幕截图 2023-11-09 203211.png\",\"fileSize\":130703,\"fileType\":\"image\",\"id\":305,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/ef5f45b70a4d6942ea49dda792bd316c.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 19:38:50', 20);
+INSERT INTO `sys_oper_log` VALUES (539, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createTime\":\"2024-03-10 19:38:22\",\"enable\":true,\"fileMd5\":\"65671d60e96db0c2f12492d867e42589\",\"fileName\":\"屏幕截图 2023-11-16 211129.png\",\"fileSize\":3838,\"fileType\":\"image\",\"id\":306,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/65671d60e96db0c2f12492d867e42589.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 19:38:51', 12);
+INSERT INTO `sys_oper_log` VALUES (540, '用户管理', 2, 'com.wusuowei.system.controller.SysUserController.edit()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/user', '192.168.131.137', '内网', '{\"sysUser\":{\"address\":\"浙江省台1州市1\",\"avatarUrl\":\"http://47.96.133.5:9000/image/lgy.jpg\",\"createTime\":\"2022-01-22 21:10:27\",\"email\":\"2673152463@qq.com\",\"id\":\"1\",\"isDelete\":false,\"loginTime\":\"2024-03-10 15:15:09\",\"nickname\":\"无所谓^_^\",\"phonenumber\":\"18337572656\",\"roleid\":[1],\"status\":\"0\",\"updateTime\":\"2023-04-22 00:11:30\",\"username\":\"admin\"}}', '{\"msg\":\"管理员用户不能修改\",\"code\":500}', 0, NULL, '2024-03-10 19:54:41', 0);
+INSERT INTO `sys_oper_log` VALUES (541, '用户管理', 2, 'com.wusuowei.system.controller.SysUserController.edit()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/user', '192.168.131.137', '内网', '{\"sysUser\":{\"address\":\"浙江省台1州市1\",\"avatarUrl\":\"http://47.96.133.5:9000/image/lgy.jpg\",\"createTime\":\"2022-01-22 21:10:27\",\"email\":\"2673152463@qq.com\",\"id\":\"1\",\"isDelete\":false,\"loginTime\":\"2024-03-10 15:15:09\",\"nickname\":\"无所谓^_^\",\"phonenumber\":\"18337572656\",\"roleid\":[1],\"status\":\"0\",\"updateTime\":\"2023-04-22 00:11:30\",\"username\":\"admin\"}}', '{\"msg\":\"管理员用户不能修改\",\"code\":500}', 0, NULL, '2024-03-10 19:54:54', 0);
+INSERT INTO `sys_oper_log` VALUES (542, '用户管理', 2, 'com.wusuowei.system.controller.SysUserController.edit()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/user', '192.168.131.137', '内网', '{\"sysUser\":{\"address\":\"浙江省台1州市1\",\"avatarUrl\":\"http://47.96.133.5:9000/image/lgy.jpg\",\"createTime\":\"2022-01-22 21:10:27\",\"email\":\"2673152463@qq.com\",\"id\":\"1\",\"isDelete\":false,\"loginTime\":\"2024-03-10 15:15:09\",\"nickname\":\"无所谓^_^\",\"phonenumber\":\"18337572656\",\"roleid\":[1],\"status\":\"0\",\"updateTime\":\"2023-04-22 00:11:30\",\"username\":\"admin\"}}', '{\"msg\":\"管理员用户不能修改\",\"code\":500}', 0, NULL, '2024-03-10 19:57:48', 0);
+INSERT INTO `sys_oper_log` VALUES (543, '修改个人信息', 2, 'com.wusuowei.system.controller.SysUserController.updateUser()', 'PUT', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/user/updateUser', '192.168.131.137', '内网', '{\"sysUser\":{\"address\":\"浙江省台1州市1\",\"avatarUrl\":\"http://47.96.133.5:9000/image/lgy.jpg\",\"createTime\":\"2022-01-22 21:10:27\",\"email\":\"2673152463@qq.com\",\"id\":\"1\",\"isDelete\":false,\"loginTime\":\"2024-03-10 15:15:09\",\"nickname\":\"无所谓^_^\",\"phonenumber\":\"18337572656\",\"status\":\"0\",\"updateTime\":\"2023-04-22 00:11:30\",\"username\":\"admin\"}}', '{\"msg\":\"管理员用户不能修改\",\"code\":500}', 0, NULL, '2024-03-10 19:57:55', 0);
+INSERT INTO `sys_oper_log` VALUES (544, '用户管理', 3, 'com.wusuowei.system.controller.SysUserController.deleteBatch()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/user/1', '192.168.131.137', '内网', '{\"userIds\":[\"1\"]}', '{\"msg\":\"管理员用户不能删除\",\"code\":500}', 0, NULL, '2024-03-10 19:58:00', 0);
+INSERT INTO `sys_oper_log` VALUES (545, '角色管理', 1, 'com.wusuowei.system.controller.SysRoleController.roleMenu()', 'POST', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/role/roleMenu/1', '192.168.131.137', '内网', '{\"roleId\":1,\"menuIds\":[3,4,5,68,69,70,71,104,6,72,73,74,75,7,76,77,78,79,65,80,81,82,83,47,84,85,86,87,57,59,95,88,58,96,89,63,64,90,97,105,61,62,103,98,99,100,101,102,94]}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 19:58:22', 206);
+INSERT INTO `sys_oper_log` VALUES (546, '用户管理', 3, 'com.wusuowei.system.controller.SysUserController.deleteBatch()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/user/1', '192.168.131.137', '内网', '{\"userIds\":[\"1\"]}', '{\"msg\":\"管理员用户不能删除\",\"code\":500}', 0, NULL, '2024-03-10 19:59:39', 0);
+INSERT INTO `sys_oper_log` VALUES (547, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createBy\":\"1\",\"createTime\":\"2024-03-10 19:59:54\",\"enable\":true,\"fileMd5\":\"dc616931d7f291806536901a83ee4037\",\"fileName\":\"屏幕截图 2023-11-16 210739.png\",\"fileSize\":14089,\"fileType\":\"image\",\"id\":308,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/dc616931d7f291806536901a83ee4037.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 20:00:39', 24);
+INSERT INTO `sys_oper_log` VALUES (548, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createBy\":\"1\",\"createTime\":\"2024-03-10 20:02:13\",\"enable\":true,\"fileMd5\":\"2bd51e0ec643b207cd40270b6b2b37c8\",\"fileName\":\"屏幕截图 2023-11-09 203431.png\",\"fileSize\":479141,\"fileType\":\"image\",\"id\":309,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/2bd51e0ec643b207cd40270b6b2b37c8.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 20:02:41', 21);
+INSERT INTO `sys_oper_log` VALUES (549, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createBy\":\"1\",\"createTime\":\"2024-03-10 20:07:20\",\"enable\":true,\"fileMd5\":\"ef5f45b70a4d6942ea49dda792bd316c\",\"fileName\":\"屏幕截图 2023-11-09 203211.png\",\"fileSize\":130703,\"fileType\":\"image\",\"id\":311,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/ef5f45b70a4d6942ea49dda792bd316c.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 20:08:13', 17);
+INSERT INTO `sys_oper_log` VALUES (550, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createBy\":\"1\",\"createTime\":\"2024-03-10 20:08:21\",\"enable\":true,\"fileMd5\":\"ef5f45b70a4d6942ea49dda792bd316c\",\"fileName\":\"屏幕截图 2023-11-09 203211.png\",\"fileSize\":130703,\"fileType\":\"image\",\"id\":312,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/ef5f45b70a4d6942ea49dda792bd316c.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 20:09:05', 19);
+INSERT INTO `sys_oper_log` VALUES (551, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createBy\":\"1\",\"createTime\":\"2024-03-10 20:09:32\",\"enable\":true,\"fileMd5\":\"ef5f45b70a4d6942ea49dda792bd316c\",\"fileName\":\"屏幕截图 2023-11-09 203211.png\",\"fileSize\":130703,\"fileType\":\"image\",\"id\":313,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/ef5f45b70a4d6942ea49dda792bd316c.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 20:10:17', 17);
+INSERT INTO `sys_oper_log` VALUES (552, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createBy\":\"1\",\"createTime\":\"2024-03-10 20:10:27\",\"enable\":true,\"fileMd5\":\"ef5f45b70a4d6942ea49dda792bd316c\",\"fileName\":\"屏幕截图 2023-11-09 203211.png\",\"fileSize\":130703,\"fileType\":\"image\",\"id\":314,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/ef5f45b70a4d6942ea49dda792bd316c.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 20:10:52', 24);
+INSERT INTO `sys_oper_log` VALUES (553, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createBy\":\"1\",\"createTime\":\"2024-03-10 20:11:01\",\"enable\":true,\"fileMd5\":\"7ce70f96017028c63309848beaf63fba\",\"fileName\":\"屏幕截图 2023-11-09 203238.png\",\"fileSize\":91774,\"fileType\":\"image\",\"id\":315,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/7ce70f96017028c63309848beaf63fba.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 20:11:17', 25);
 
 -- ----------------------------
 -- Table structure for sys_role
@@ -1199,21 +1172,21 @@ INSERT INTO `sys_oper_log` VALUES (532, '字典数据', 2, 'com.wusuowei.system.
 DROP TABLE IF EXISTS `sys_role`;
 CREATE TABLE `sys_role`  (
   `id` int(0) NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `role_key` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '唯一标识',
-  `name` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '名称',
-  `description` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '描述',
+  `role_key` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '唯一标识',
+  `name` varchar(32) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '名称',
+  `description` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '描述',
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   `is_delete` tinyint(0) NULL DEFAULT 0 COMMENT '是否删除',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '角色表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 12 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = '角色表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_role
 -- ----------------------------
-INSERT INTO `sys_role` VALUES (1, 'admin', '超级管理员', '最高权限', '2023-05-03 18:31:29', '2023-04-20 09:32:12', 0);
-INSERT INTO `sys_role` VALUES (2, 'user', '普通用户', NULL, '2023-05-04 18:31:33', NULL, 0);
-INSERT INTO `sys_role` VALUES (3, 'vip', 'Vip用户', NULL, '2023-05-07 18:31:45', NULL, 0);
+INSERT INTO `sys_role` VALUES (1, 'admin2', '超级管理员', '最高权限', '2023-05-03 18:31:29', '2023-04-20 09:32:12', 0);
+INSERT INTO `sys_role` VALUES (2, 'user4', '普通用户', NULL, '2023-05-04 18:31:33', '2024-03-10 15:37:54', 0);
+INSERT INTO `sys_role` VALUES (3, 'vip', 'Vip用户', 'sss334', '2023-05-07 18:31:45', '2024-03-10 15:39:40', 0);
 INSERT INTO `sys_role` VALUES (10, 'aa', 'aaa', 'aaa', '2023-05-16 14:57:40', '2023-05-16 17:44:14', 1);
 INSERT INTO `sys_role` VALUES (11, 'aaa', 'aaa', 'aaaa', '2023-05-16 15:39:18', '2023-05-16 17:44:14', 1);
 
@@ -1222,65 +1195,65 @@ INSERT INTO `sys_role` VALUES (11, 'aaa', 'aaa', 'aaaa', '2023-05-16 15:39:18', 
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_role_menu`;
 CREATE TABLE `sys_role_menu`  (
-  `role_id` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '角色id',
-  `menu_id` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '菜单id',
+  `role_id` varchar(32) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL COMMENT '角色id',
+  `menu_id` varchar(32) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL COMMENT '菜单id',
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`role_id`, `menu_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '角色-菜单-关联表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = '角色-菜单-关联表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_role_menu
 -- ----------------------------
-INSERT INTO `sys_role_menu` VALUES ('1', '100', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '101', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '102', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '103', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '104', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '105', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '3', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '4', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '47', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '5', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '57', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '58', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '59', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '6', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '61', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '62', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '63', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '64', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '65', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '68', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '69', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '7', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '70', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '71', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '72', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '73', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '74', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '75', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '76', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '77', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '78', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '79', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '80', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '81', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '82', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '83', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '84', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '85', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '86', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '87', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '88', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '89', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '90', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '94', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '95', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '96', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '97', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '98', '2023-06-18 16:30:50', NULL);
-INSERT INTO `sys_role_menu` VALUES ('1', '99', '2023-06-18 16:30:50', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '100', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '101', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '102', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '103', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '104', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '105', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '3', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '4', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '47', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '5', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '57', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '58', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '59', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '6', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '61', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '62', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '63', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '64', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '65', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '68', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '69', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '7', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '70', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '71', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '72', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '73', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '74', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '75', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '76', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '77', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '78', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '79', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '80', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '81', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '82', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '83', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '84', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '85', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '86', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '87', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '88', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '89', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '90', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '94', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '95', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '96', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '97', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '98', '2024-03-10 19:58:22', NULL);
+INSERT INTO `sys_role_menu` VALUES ('1', '99', '2024-03-10 19:58:22', NULL);
 INSERT INTO `sys_role_menu` VALUES ('2', '100', '2023-05-26 16:48:29', NULL);
 INSERT INTO `sys_role_menu` VALUES ('2', '102', '2023-05-26 16:48:29', NULL);
 INSERT INTO `sys_role_menu` VALUES ('2', '103', '2023-05-26 16:48:28', NULL);
@@ -1350,27 +1323,27 @@ INSERT INTO `sys_role_menu` VALUES ('3', '99', '2023-05-24 17:52:25', NULL);
 DROP TABLE IF EXISTS `sys_user`;
 CREATE TABLE `sys_user`  (
   `id` int(0) NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `username` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '用户名',
-  `password` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '密码',
-  `nickname` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '昵称',
+  `username` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '用户名',
+  `password` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '密码',
+  `nickname` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '昵称',
   `sex` tinyint(0) NULL DEFAULT 0 COMMENT '性别（0男 1女）',
-  `email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮箱',
-  `phonenumber` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '电话',
-  `address` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '地址',
-  `unionID` varchar(45) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '微信开放平台unionID',
-  `avatar_url` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'https://lgy-edu.oss-cn-beijing.aliyuncs.com/wusuowei/image/lgy.jpg' COMMENT '头像',
+  `email` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '邮箱',
+  `phonenumber` varchar(20) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '电话',
+  `address` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '地址',
+  `unionID` varchar(45) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL COMMENT '微信开放平台unionID',
+  `avatar_url` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT 'https://lgy-edu.oss-cn-beijing.aliyuncs.com/wusuowei/image/lgy.jpg' COMMENT '头像',
   `is_delete` tinyint(0) NULL DEFAULT 0 COMMENT '是否删除',
-  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '0' COMMENT '帐号状态（0正常 1停用）',
+  `status` char(1) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL DEFAULT '0' COMMENT '帐号状态（0正常 1停用）',
   `login_time` datetime(0) NULL DEFAULT NULL COMMENT '最后登录时间',
   `create_time` datetime(0) NULL DEFAULT CURRENT_TIMESTAMP(0) COMMENT '创建时间',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 49 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 50 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 'admin', '$2a$10$fn8sAJzvVrF2xv7OQWpcxuz.EmHFTJoQamraD9dxP1ELXng5/E0ee', '无所谓^_^', NULL, '2673152463@qq.com', '18337572656', '浙江省台州市', NULL, 'http://47.96.133.5:9000/image/lgy.jpg', 0, '0', '2023-07-17 17:16:37', '2022-01-22 21:10:27', '2023-04-22 00:11:30');
+INSERT INTO `sys_user` VALUES (1, 'admin', '$2a$10$fn8sAJzvVrF2xv7OQWpcxuz.EmHFTJoQamraD9dxP1ELXng5/E0ee', '无所谓^_^', NULL, '2673152463@qq.com', '18337572656', '浙江省台1州市1', NULL, 'http://47.96.133.5:9000/image/lgy.jpg', 0, '0', '2024-03-10 19:59:35', '2022-01-22 21:10:27', '2023-04-22 00:11:30');
 INSERT INTO `sys_user` VALUES (16, 'vip', '$2a$10$Ifx96BpAuDUByb9T.gKUIO0NwqDb/DKpAXBcz3nEcQ34rEzXbowHm', '小黑子', NULL, '2553229176@qq.com', '18337572656', '河南', NULL, NULL, 0, '0', '2023-06-18 16:30:26', '2022-02-26 22:10:14', '2023-05-23 21:53:48');
 INSERT INTO `sys_user` VALUES (17, '333', '202cb962ac59075b964b07152d234b70', '我是三三哦豁', NULL, '3', '2673152463', '3', NULL, 'http://localhost:9090/files/20230409082108000000936.jpg', 1, '0', NULL, '2022-02-26 22:10:18', '2023-05-26 16:52:00');
 INSERT INTO `sys_user` VALUES (18, 'nzz', '202cb962ac59075b964b07152d234b70', '哪吒', NULL, '2', '2', '2', NULL, '', 1, '0', NULL, '2022-03-29 16:59:44', '2023-05-26 16:52:00');
@@ -1382,7 +1355,7 @@ INSERT INTO `sys_user` VALUES (36, 'aaa', '47bce5c74f589f4867dbd57e9ca9f808', NU
 INSERT INTO `sys_user` VALUES (37, 'fff', '343d9040a671c45832ee5381860e2996', NULL, NULL, NULL, NULL, NULL, NULL, 'http://localhost:9090/files/20230409082108000000936.jpg', 0, '0', NULL, '2023-04-21 23:02:56', '2023-05-18 10:31:02');
 INSERT INTO `sys_user` VALUES (39, '2553229176@qq.com', '$2a$10$Ifx96BpAuDUByb9T.gKUIO0NwqDb/DKpAXBcz3nEcQ34rEzXbowHm', '2553229176@qq.com', NULL, NULL, NULL, NULL, NULL, 'https://lgy-edu.oss-cn-beijing.aliyuncs.com/wusuowei/image/lgy.jpg', 0, '0', '2023-05-24 17:13:54', '2023-05-03 19:14:41', '2023-05-03 19:15:17');
 INSERT INTO `sys_user` VALUES (41, '无所谓ㅍ_ㅍ', 'o3_SC5-qtX6miSBpx1RmnLWTGDQU', '无所谓ㅍ_ㅍ', 0, NULL, NULL, NULL, 'o3_SC5-qtX6miSBpx1RmnLWTGDQU', 'https://lgy-edu.oss-cn-beijing.aliyuncs.com/wusuowei/image/lgy.jpg', 0, '0', '2023-06-18 16:14:59', '2023-05-03 19:33:36', '2023-05-03 22:41:49');
-INSERT INTO `sys_user` VALUES (42, 'wusupweilgy', '10095008', 'LGY', 0, '2553229176@qq.com', NULL, NULL, '10095008', 'https://foruda.gitee.com/avatar/1677168816178868832/10095008_wusupweilgy_1677168816.png', 0, '0', '2023-06-18 16:19:24', '2023-05-03 22:49:37', '2023-05-03 23:11:02');
+INSERT INTO `sys_user` VALUES (42, 'wusuowei', '10095008', 'LGY', 0, '2553229176@qq.com', '18337572656', '河南', '10095008', 'https://foruda.gitee.com/avatar/1677168816178868832/10095008_wusupweilgy_1677168816.png', 0, '0', '2023-06-18 16:19:24', '2023-05-03 22:49:37', '2023-05-03 23:11:02');
 INSERT INTO `sys_user` VALUES (43, 'LGY', '$2a$10$fd.CFEnZNkaGQkJFFCyMMuPCZ0dFXkDhJjFCUlbk4a3u47s9cFkWC', 'LGY', 0, NULL, NULL, NULL, NULL, 'https://lgy-edu.oss-cn-beijing.aliyuncs.com/wusuowei/image/lgy.jpg', 0, '0', '2023-05-17 10:47:08', '2023-05-11 12:43:42', '2023-05-11 12:43:49');
 INSERT INTO `sys_user` VALUES (46, '是强子啊', 'o3_SC5xQxsl3w9vEmHi0UYpw6o1E', '是强子啊', 0, NULL, NULL, NULL, 'o3_SC5xQxsl3w9vEmHi0UYpw6o1E', 'https://thirdwx.qlogo.cn/mmopen/vi_32/xRYuVOluJxeuRtmKPjwwkXFzIhfiaujQZpdLlcicK2ias8VRtia3FBpesticHTFDkcAz2GOowL3Y1hvdmDI2Z2EogPA/132', 0, '0', '2023-05-18 08:49:33', '2023-05-18 08:49:33', NULL);
 INSERT INTO `sys_user` VALUES (49, 'wusuowei', '$2a$10$fd.CFEnZNkaGQkJFFCyMMuPCZ0dFXkDhJjFCUlbk4a3u47s9cFkWC', 'wusuowei', 0, NULL, NULL, NULL, NULL, 'https://lgy-edu.oss-cn-beijing.aliyuncs.com/wusuowei/image/lgy.jpg', 0, '0', NULL, '2023-05-22 17:58:48', NULL);
@@ -1392,26 +1365,26 @@ INSERT INTO `sys_user` VALUES (49, 'wusuowei', '$2a$10$fd.CFEnZNkaGQkJFFCyMMuPCZ
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_user_role`;
 CREATE TABLE `sys_user_role`  (
-  `user_id` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '用户id',
-  `role_id` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '角色id',
+  `user_id` varchar(32) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL COMMENT '用户id',
+  `role_id` varchar(32) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL COMMENT '角色id',
   `create_time` datetime(0) NULL DEFAULT NULL COMMENT '创建时间',
   `update_time` datetime(0) NULL DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`user_id`, `role_id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户-角色关联表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = '用户-角色关联表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_user_role
 -- ----------------------------
-INSERT INTO `sys_user_role` VALUES ('1', '1', '2023-05-15 23:23:41', NULL);
+INSERT INTO `sys_user_role` VALUES ('1', '1', '2024-03-10 15:43:15', NULL);
 INSERT INTO `sys_user_role` VALUES ('16', '3', '2023-05-23 23:10:17', NULL);
 INSERT INTO `sys_user_role` VALUES ('39', '2', '2023-05-03 19:14:41', NULL);
 INSERT INTO `sys_user_role` VALUES ('41', '2', '2023-05-03 19:33:36', NULL);
-INSERT INTO `sys_user_role` VALUES ('42', '2', '2023-05-03 22:49:37', NULL);
+INSERT INTO `sys_user_role` VALUES ('42', '2', '2024-03-10 16:28:28', NULL);
 INSERT INTO `sys_user_role` VALUES ('43', '2', '2023-05-11 12:43:42', NULL);
 INSERT INTO `sys_user_role` VALUES ('46', '2', '2023-05-18 08:49:33', NULL);
 INSERT INTO `sys_user_role` VALUES ('47', '2', '2023-05-22 16:42:40', NULL);
 INSERT INTO `sys_user_role` VALUES ('48', '2', '2023-05-22 17:47:48', NULL);
 INSERT INTO `sys_user_role` VALUES ('49', '2', '2023-05-22 17:58:48', NULL);
-INSERT INTO `sys_user_role` VALUES ('6bf313c23a205c8d5d7d5bd1e9a1f637', '2', '2023-05-16 15:30:51', NULL);
+INSERT INTO `sys_user_role` VALUES ('50', '3', '2024-03-10 15:45:23', NULL);
 
 SET FOREIGN_KEY_CHECKS = 1;
