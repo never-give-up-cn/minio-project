@@ -56,7 +56,6 @@ request.interceptors.response.use(
             router.replace("/login")
         }
         if(res.code!==undefined && res.code!==200 && res.code >= 100){
-            alert(res.code)
             ElementUI.Message({
                 message: res.msg,
                 type: 'error'

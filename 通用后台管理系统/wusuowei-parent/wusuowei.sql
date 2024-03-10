@@ -11,7 +11,7 @@
  Target Server Version : 80030
  File Encoding         : 65001
 
- Date: 10/03/2024 20:12:26
+ Date: 10/03/2024 23:21:57
 */
 
 SET NAMES utf8mb4;
@@ -107,74 +107,75 @@ CREATE TABLE `sys_dht11`  (
   `temp` double NULL DEFAULT NULL,
   `humi` double NULL DEFAULT NULL,
   `create_time` datetime(0) NULL DEFAULT NULL,
+  `update_time` datetime(0) NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 702 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_dht11
 -- ----------------------------
-INSERT INTO `sys_dht11` VALUES (641, 24, 44, '2023-06-21 15:55:40');
-INSERT INTO `sys_dht11` VALUES (642, 24, 45, '2023-06-21 15:56:00');
-INSERT INTO `sys_dht11` VALUES (644, 24, 46, '2023-06-21 15:56:40');
-INSERT INTO `sys_dht11` VALUES (645, 24, 45, '2023-06-21 15:57:00');
-INSERT INTO `sys_dht11` VALUES (646, 24, 59, '2023-06-21 15:57:20');
-INSERT INTO `sys_dht11` VALUES (647, 24, 73, '2023-06-21 15:57:40');
-INSERT INTO `sys_dht11` VALUES (648, 24, 63, '2023-06-21 15:58:00');
-INSERT INTO `sys_dht11` VALUES (649, 23, 54, '2023-06-21 15:58:20');
-INSERT INTO `sys_dht11` VALUES (650, 23, 51, '2023-06-21 15:58:40');
-INSERT INTO `sys_dht11` VALUES (651, 23, 49, '2023-06-21 15:59:00');
-INSERT INTO `sys_dht11` VALUES (652, 23, 49, '2023-06-21 15:59:20');
-INSERT INTO `sys_dht11` VALUES (653, 23, 49, '2023-06-21 15:59:40');
-INSERT INTO `sys_dht11` VALUES (654, 23, 49, '2023-06-21 16:00:00');
-INSERT INTO `sys_dht11` VALUES (655, 0, 0, '2023-06-21 16:00:20');
-INSERT INTO `sys_dht11` VALUES (656, 23, 49, '2023-06-21 16:00:40');
-INSERT INTO `sys_dht11` VALUES (657, 23, 49, '2023-06-21 16:01:00');
-INSERT INTO `sys_dht11` VALUES (658, 23, 49, '2023-06-21 16:01:20');
-INSERT INTO `sys_dht11` VALUES (659, 23, 48, '2023-06-21 16:01:40');
-INSERT INTO `sys_dht11` VALUES (660, 23, 48, '2023-06-21 16:02:10');
-INSERT INTO `sys_dht11` VALUES (661, 23, 49, '2023-06-21 16:03:10');
-INSERT INTO `sys_dht11` VALUES (662, 23, 48, '2023-06-21 16:04:06');
-INSERT INTO `sys_dht11` VALUES (663, 23, 48, '2023-06-21 16:04:20');
-INSERT INTO `sys_dht11` VALUES (664, 23, 48, '2023-06-21 16:04:40');
-INSERT INTO `sys_dht11` VALUES (665, 23, 48, '2023-06-21 16:05:00');
-INSERT INTO `sys_dht11` VALUES (666, 0, 0, '2023-06-21 16:05:20');
-INSERT INTO `sys_dht11` VALUES (667, 23, 48, '2023-06-21 16:05:40');
-INSERT INTO `sys_dht11` VALUES (668, 23, 47, '2023-06-21 16:06:00');
-INSERT INTO `sys_dht11` VALUES (669, 23, 47, '2023-06-21 16:06:20');
-INSERT INTO `sys_dht11` VALUES (670, 23, 47, '2023-06-21 16:07:10');
-INSERT INTO `sys_dht11` VALUES (671, 23, 47, '2023-06-21 16:08:10');
-INSERT INTO `sys_dht11` VALUES (672, 23, 47, '2023-06-21 16:09:10');
-INSERT INTO `sys_dht11` VALUES (673, 0, 0, '2023-06-21 16:10:10');
-INSERT INTO `sys_dht11` VALUES (674, 0, 0, '2023-06-21 16:11:10');
-INSERT INTO `sys_dht11` VALUES (675, 0, 0, '2023-06-21 16:11:55');
-INSERT INTO `sys_dht11` VALUES (676, 23, 48, '2023-06-21 16:12:00');
-INSERT INTO `sys_dht11` VALUES (677, 23, 71, '2023-06-21 16:12:20');
-INSERT INTO `sys_dht11` VALUES (678, 0, 0, '2023-06-21 16:12:40');
-INSERT INTO `sys_dht11` VALUES (679, 0, 0, '2023-06-21 16:13:00');
-INSERT INTO `sys_dht11` VALUES (680, 24, 81, '2023-06-21 16:13:20');
-INSERT INTO `sys_dht11` VALUES (681, 23, 75, '2023-06-21 16:13:40');
-INSERT INTO `sys_dht11` VALUES (682, 23, 64, '2023-06-21 16:14:00');
-INSERT INTO `sys_dht11` VALUES (683, 23, 58, '2023-06-21 16:14:20');
-INSERT INTO `sys_dht11` VALUES (684, 23, 54, '2023-06-21 16:14:40');
-INSERT INTO `sys_dht11` VALUES (685, 23, 51, '2023-06-21 16:15:00');
-INSERT INTO `sys_dht11` VALUES (686, 23, 50, '2023-06-21 16:15:20');
-INSERT INTO `sys_dht11` VALUES (687, 23, 49, '2023-06-21 16:15:40');
-INSERT INTO `sys_dht11` VALUES (688, 24, 49, '2023-06-21 16:16:00');
-INSERT INTO `sys_dht11` VALUES (689, 23, 49, '2023-06-21 16:16:20');
-INSERT INTO `sys_dht11` VALUES (690, 24, 48, '2023-06-21 16:16:40');
-INSERT INTO `sys_dht11` VALUES (691, 24, 48, '2023-06-21 16:17:00');
-INSERT INTO `sys_dht11` VALUES (692, 24, 53, '2023-06-21 16:17:20');
-INSERT INTO `sys_dht11` VALUES (693, 26, 81, '2023-06-21 16:17:40');
-INSERT INTO `sys_dht11` VALUES (694, 26, 81, '2023-06-21 16:18:00');
-INSERT INTO `sys_dht11` VALUES (695, 28, 80, '2023-06-21 16:18:20');
-INSERT INTO `sys_dht11` VALUES (696, 31, 81, '2023-06-21 16:18:40');
-INSERT INTO `sys_dht11` VALUES (697, 32, 83, '2023-06-21 16:19:00');
-INSERT INTO `sys_dht11` VALUES (698, 33, 82, '2023-06-21 16:19:20');
-INSERT INTO `sys_dht11` VALUES (699, 33, 50, '2023-06-21 16:19:40');
-INSERT INTO `sys_dht11` VALUES (700, 32, 41, '2023-06-21 16:20:00');
-INSERT INTO `sys_dht11` VALUES (701, 31, 38, '2023-06-21 16:20:20');
-INSERT INTO `sys_dht11` VALUES (702, 29, 37, '2024-03-10 15:37:34');
-INSERT INTO `sys_dht11` VALUES (703, 29, 37, '2024-03-10 15:37:37');
+INSERT INTO `sys_dht11` VALUES (641, 24, 44, '2023-06-21 15:55:40', NULL);
+INSERT INTO `sys_dht11` VALUES (642, 24, 45, '2023-06-21 15:56:00', NULL);
+INSERT INTO `sys_dht11` VALUES (644, 24, 46, '2023-06-21 15:56:40', NULL);
+INSERT INTO `sys_dht11` VALUES (645, 24, 45, '2023-06-21 15:57:00', NULL);
+INSERT INTO `sys_dht11` VALUES (646, 24, 59, '2023-06-21 15:57:20', NULL);
+INSERT INTO `sys_dht11` VALUES (647, 24, 73, '2023-06-21 15:57:40', NULL);
+INSERT INTO `sys_dht11` VALUES (648, 24, 63, '2023-06-21 15:58:00', NULL);
+INSERT INTO `sys_dht11` VALUES (649, 23, 54, '2023-06-21 15:58:20', NULL);
+INSERT INTO `sys_dht11` VALUES (650, 23, 51, '2023-06-21 15:58:40', NULL);
+INSERT INTO `sys_dht11` VALUES (651, 23, 49, '2023-06-21 15:59:00', NULL);
+INSERT INTO `sys_dht11` VALUES (652, 23, 49, '2023-06-21 15:59:20', NULL);
+INSERT INTO `sys_dht11` VALUES (653, 23, 49, '2023-06-21 15:59:40', NULL);
+INSERT INTO `sys_dht11` VALUES (654, 23, 49, '2023-06-21 16:00:00', NULL);
+INSERT INTO `sys_dht11` VALUES (655, 0, 0, '2023-06-21 16:00:20', NULL);
+INSERT INTO `sys_dht11` VALUES (656, 23, 49, '2023-06-21 16:00:40', NULL);
+INSERT INTO `sys_dht11` VALUES (657, 23, 49, '2023-06-21 16:01:00', NULL);
+INSERT INTO `sys_dht11` VALUES (658, 23, 49, '2023-06-21 16:01:20', NULL);
+INSERT INTO `sys_dht11` VALUES (659, 23, 48, '2023-06-21 16:01:40', NULL);
+INSERT INTO `sys_dht11` VALUES (660, 23, 48, '2023-06-21 16:02:10', NULL);
+INSERT INTO `sys_dht11` VALUES (661, 23, 49, '2023-06-21 16:03:10', NULL);
+INSERT INTO `sys_dht11` VALUES (662, 23, 48, '2023-06-21 16:04:06', NULL);
+INSERT INTO `sys_dht11` VALUES (663, 23, 48, '2023-06-21 16:04:20', NULL);
+INSERT INTO `sys_dht11` VALUES (664, 23, 48, '2023-06-21 16:04:40', NULL);
+INSERT INTO `sys_dht11` VALUES (665, 23, 48, '2023-06-21 16:05:00', NULL);
+INSERT INTO `sys_dht11` VALUES (666, 0, 0, '2023-06-21 16:05:20', NULL);
+INSERT INTO `sys_dht11` VALUES (667, 23, 48, '2023-06-21 16:05:40', NULL);
+INSERT INTO `sys_dht11` VALUES (668, 23, 47, '2023-06-21 16:06:00', NULL);
+INSERT INTO `sys_dht11` VALUES (669, 23, 47, '2023-06-21 16:06:20', NULL);
+INSERT INTO `sys_dht11` VALUES (670, 23, 47, '2023-06-21 16:07:10', NULL);
+INSERT INTO `sys_dht11` VALUES (671, 23, 47, '2023-06-21 16:08:10', NULL);
+INSERT INTO `sys_dht11` VALUES (672, 23, 47, '2023-06-21 16:09:10', NULL);
+INSERT INTO `sys_dht11` VALUES (673, 0, 0, '2023-06-21 16:10:10', NULL);
+INSERT INTO `sys_dht11` VALUES (674, 0, 0, '2023-06-21 16:11:10', NULL);
+INSERT INTO `sys_dht11` VALUES (675, 0, 0, '2023-06-21 16:11:55', NULL);
+INSERT INTO `sys_dht11` VALUES (676, 23, 48, '2023-06-21 16:12:00', NULL);
+INSERT INTO `sys_dht11` VALUES (677, 23, 71, '2023-06-21 16:12:20', NULL);
+INSERT INTO `sys_dht11` VALUES (678, 0, 0, '2023-06-21 16:12:40', NULL);
+INSERT INTO `sys_dht11` VALUES (679, 0, 0, '2023-06-21 16:13:00', NULL);
+INSERT INTO `sys_dht11` VALUES (680, 24, 81, '2023-06-21 16:13:20', NULL);
+INSERT INTO `sys_dht11` VALUES (681, 23, 75, '2023-06-21 16:13:40', NULL);
+INSERT INTO `sys_dht11` VALUES (682, 23, 64, '2023-06-21 16:14:00', NULL);
+INSERT INTO `sys_dht11` VALUES (683, 23, 58, '2023-06-21 16:14:20', NULL);
+INSERT INTO `sys_dht11` VALUES (684, 23, 54, '2023-06-21 16:14:40', NULL);
+INSERT INTO `sys_dht11` VALUES (685, 23, 51, '2023-06-21 16:15:00', NULL);
+INSERT INTO `sys_dht11` VALUES (686, 23, 50, '2023-06-21 16:15:20', NULL);
+INSERT INTO `sys_dht11` VALUES (687, 23, 49, '2023-06-21 16:15:40', NULL);
+INSERT INTO `sys_dht11` VALUES (688, 24, 49, '2023-06-21 16:16:00', NULL);
+INSERT INTO `sys_dht11` VALUES (689, 23, 49, '2023-06-21 16:16:20', NULL);
+INSERT INTO `sys_dht11` VALUES (690, 24, 48, '2023-06-21 16:16:40', NULL);
+INSERT INTO `sys_dht11` VALUES (691, 24, 48, '2023-06-21 16:17:00', NULL);
+INSERT INTO `sys_dht11` VALUES (692, 24, 53, '2023-06-21 16:17:20', NULL);
+INSERT INTO `sys_dht11` VALUES (693, 26, 81, '2023-06-21 16:17:40', NULL);
+INSERT INTO `sys_dht11` VALUES (694, 26, 81, '2023-06-21 16:18:00', NULL);
+INSERT INTO `sys_dht11` VALUES (695, 28, 80, '2023-06-21 16:18:20', NULL);
+INSERT INTO `sys_dht11` VALUES (696, 31, 81, '2023-06-21 16:18:40', NULL);
+INSERT INTO `sys_dht11` VALUES (697, 32, 83, '2023-06-21 16:19:00', NULL);
+INSERT INTO `sys_dht11` VALUES (698, 33, 82, '2023-06-21 16:19:20', NULL);
+INSERT INTO `sys_dht11` VALUES (699, 33, 50, '2023-06-21 16:19:40', NULL);
+INSERT INTO `sys_dht11` VALUES (700, 32, 41, '2023-06-21 16:20:00', NULL);
+INSERT INTO `sys_dht11` VALUES (701, 31, 38, '2023-06-21 16:20:20', NULL);
+INSERT INTO `sys_dht11` VALUES (702, 29, 37, '2024-03-10 15:37:34', NULL);
+INSERT INTO `sys_dht11` VALUES (703, 29, 37, '2024-03-10 15:37:37', NULL);
 
 -- ----------------------------
 -- Table structure for sys_dict
@@ -184,61 +185,63 @@ CREATE TABLE `sys_dict`  (
   `name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL COMMENT '名称',
   `value` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL COMMENT '内容',
   `type` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL DEFAULT 'icon' COMMENT '类型',
+  `create_time` datetime(0) NULL DEFAULT NULL,
+  `update_time` datetime(0) NULL DEFAULT NULL,
   PRIMARY KEY (`name`, `value`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_dict
 -- ----------------------------
-INSERT INTO `sys_dict` VALUES ('chat-dot-round', 'el-icon-chat-dot-round', 'icon');
-INSERT INTO `sys_dict` VALUES ('coffee', 'el-icon-coffee\r\n', 'icon');
-INSERT INTO `sys_dict` VALUES ('cpu', 'el-icon-cpu', 'icon');
-INSERT INTO `sys_dict` VALUES ('daima', 'iconfont icon-daima', 'icon');
-INSERT INTO `sys_dict` VALUES ('delete', 'el-icon-delete\r\n', 'icon');
-INSERT INTO `sys_dict` VALUES ('document', 'el-icon-document', 'icon');
-INSERT INTO `sys_dict` VALUES ('edit-outline', 'el-icon-edit-outline', 'icon');
-INSERT INTO `sys_dict` VALUES ('files', 'el-icon-files', 'icon');
-INSERT INTO `sys_dict` VALUES ('folder-opened', 'el-icon-folder-opened', 'icon');
-INSERT INTO `sys_dict` VALUES ('help', 'el-icon-help', 'icon');
-INSERT INTO `sys_dict` VALUES ('house', 'el-icon-house', 'icon');
-INSERT INTO `sys_dict` VALUES ('info', 'el-icon-info\r\n', 'icon');
-INSERT INTO `sys_dict` VALUES ('jiaosequnti', 'iconfont icon-jiaosequnti', 'icon');
-INSERT INTO `sys_dict` VALUES ('location-outline', 'el-icon-location-outline', 'icon');
-INSERT INTO `sys_dict` VALUES ('map-location', 'el-icon-map-location', 'icon');
-INSERT INTO `sys_dict` VALUES ('menu', 'el-icon-menu', 'icon');
-INSERT INTO `sys_dict` VALUES ('message', 'el-icon-message', 'icon');
-INSERT INTO `sys_dict` VALUES ('message-solid', 'el-icon-message-solid', 'icon');
-INSERT INTO `sys_dict` VALUES ('more', 'el-icon-more', 'icon');
-INSERT INTO `sys_dict` VALUES ('phone', 'el-icon-phone\r\n', 'icon');
-INSERT INTO `sys_dict` VALUES ('phone-outline', 'el-icon-phone-outline', 'icon');
-INSERT INTO `sys_dict` VALUES ('plane\r\n', 'iconfont icon-7', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-claim', 'el-icon-s-claim', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-cooperation', 'el-icon-s-cooperation', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-custom', 'el-icon-s-custom', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-data', 'el-icon-s-data', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-goods', 'el-icon-s-goods', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-grid', 'el-icon-s-grid', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-help', 'el-icon-s-help', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-home', 'el-icon-s-home', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-management', 'el-icon-s-management', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-marketing', 'el-icon-s-marketing', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-operation', 'el-icon-s-operation', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-opportunity', 'el-icon-s-opportunity\r\n', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-order', 'el-icon-s-order\r\n ', 'icon');
-INSERT INTO `sys_dict` VALUES ('s-tools', 'el-icon-s-tools', 'icon');
-INSERT INTO `sys_dict` VALUES ('setting', 'el-icon-setting', 'icon');
-INSERT INTO `sys_dict` VALUES ('share', 'el-icon-share\r\n', 'icon');
-INSERT INTO `sys_dict` VALUES ('shopping-cart-2', 'el-icon-shopping-cart-2', 'icon');
-INSERT INTO `sys_dict` VALUES ('star-off', 'el-icon-star-off', 'icon');
-INSERT INTO `sys_dict` VALUES ('suitcase-1', 'el-icon-suitcase-1', 'icon');
-INSERT INTO `sys_dict` VALUES ('upload', 'el-icon-upload', 'icon');
-INSERT INTO `sys_dict` VALUES ('user', 'el-icon-user', 'icon');
-INSERT INTO `sys_dict` VALUES ('user-solid', 'el-icon-user-solid', 'icon');
-INSERT INTO `sys_dict` VALUES ('warning', 'el-icon-warning', 'icon');
-INSERT INTO `sys_dict` VALUES ('wenshidu', 'iconfont icon-wenshidu', 'icon');
-INSERT INTO `sys_dict` VALUES ('xitongjiankong', 'iconfont icon-xitongjiankong', 'icon');
-INSERT INTO `sys_dict` VALUES ('zaixianyonhu', 'iconfont icon-zaixianyonhu', 'icon');
-INSERT INTO `sys_dict` VALUES ('zidianguanli', 'iconfont icon-zidianguanli', 'icon');
+INSERT INTO `sys_dict` VALUES ('chat-dot-round', 'el-icon-chat-dot-round', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('coffee', 'el-icon-coffee\r\n', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('cpu', 'el-icon-cpu', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('daima', 'iconfont icon-daima', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('delete', 'el-icon-delete\r\n', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('document', 'el-icon-document', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('edit-outline', 'el-icon-edit-outline', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('files', 'el-icon-files', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('folder-opened', 'el-icon-folder-opened', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('help', 'el-icon-help', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('house', 'el-icon-house', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('info', 'el-icon-info\r\n', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('jiaosequnti', 'iconfont icon-jiaosequnti', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('location-outline', 'el-icon-location-outline', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('map-location', 'el-icon-map-location', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('menu', 'el-icon-menu', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('message', 'el-icon-message', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('message-solid', 'el-icon-message-solid', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('more', 'el-icon-more', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('phone', 'el-icon-phone\r\n', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('phone-outline', 'el-icon-phone-outline', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('plane\r\n', 'iconfont icon-7', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-claim', 'el-icon-s-claim', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-cooperation', 'el-icon-s-cooperation', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-custom', 'el-icon-s-custom', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-data', 'el-icon-s-data', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-goods', 'el-icon-s-goods', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-grid', 'el-icon-s-grid', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-help', 'el-icon-s-help', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-home', 'el-icon-s-home', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-management', 'el-icon-s-management', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-marketing', 'el-icon-s-marketing', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-operation', 'el-icon-s-operation', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-opportunity', 'el-icon-s-opportunity\r\n', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-order', 'el-icon-s-order\r\n ', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('s-tools', 'el-icon-s-tools', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('setting', 'el-icon-setting', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('share', 'el-icon-share\r\n', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('shopping-cart-2', 'el-icon-shopping-cart-2', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('star-off', 'el-icon-star-off', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('suitcase-1', 'el-icon-suitcase-1', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('upload', 'el-icon-upload', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('user', 'el-icon-user', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('user-solid', 'el-icon-user-solid', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('warning', 'el-icon-warning', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('wenshidu', 'iconfont icon-wenshidu', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('xitongjiankong', 'iconfont icon-xitongjiankong', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('zaixianyonhu', 'iconfont icon-zaixianyonhu', 'icon', NULL, NULL);
+INSERT INTO `sys_dict` VALUES ('zidianguanli', 'iconfont icon-zidianguanli', 'icon', NULL, NULL);
 
 -- ----------------------------
 -- Table structure for sys_dict_data
@@ -1165,6 +1168,8 @@ INSERT INTO `sys_oper_log` VALUES (550, '文件管理', 3, 'com.wusuowei.system.
 INSERT INTO `sys_oper_log` VALUES (551, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createBy\":\"1\",\"createTime\":\"2024-03-10 20:09:32\",\"enable\":true,\"fileMd5\":\"ef5f45b70a4d6942ea49dda792bd316c\",\"fileName\":\"屏幕截图 2023-11-09 203211.png\",\"fileSize\":130703,\"fileType\":\"image\",\"id\":313,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/ef5f45b70a4d6942ea49dda792bd316c.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 20:10:17', 17);
 INSERT INTO `sys_oper_log` VALUES (552, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createBy\":\"1\",\"createTime\":\"2024-03-10 20:10:27\",\"enable\":true,\"fileMd5\":\"ef5f45b70a4d6942ea49dda792bd316c\",\"fileName\":\"屏幕截图 2023-11-09 203211.png\",\"fileSize\":130703,\"fileType\":\"image\",\"id\":314,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/ef5f45b70a4d6942ea49dda792bd316c.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 20:10:52', 24);
 INSERT INTO `sys_oper_log` VALUES (553, '文件管理', 3, 'com.wusuowei.system.controller.SysFileController.delete()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/system/file/', '192.168.131.137', '内网', '{\"sysFile\":{\"bucketName\":\"image\",\"chunkNum\":1,\"chunkSize\":10485760,\"createBy\":\"1\",\"createTime\":\"2024-03-10 20:11:01\",\"enable\":true,\"fileMd5\":\"7ce70f96017028c63309848beaf63fba\",\"fileName\":\"屏幕截图 2023-11-09 203238.png\",\"fileSize\":91774,\"fileType\":\"image\",\"id\":315,\"isDelete\":false,\"url\":\"http://127.0.0.1:9000/image/admin/7ce70f96017028c63309848beaf63fba.png\"}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 20:11:17', 25);
+INSERT INTO `sys_oper_log` VALUES (554, '菜单管理`', 1, 'com.wusuowei.system.controller.SysMenuController.add()', 'POST', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/menu', '192.168.131.137', '内网', '{\"menu\":{\"icon\":\"el-icon-chat-dot-round\",\"menuType\":\"M\",\"name\":\"测试\",\"path\":\"/aa\",\"sortNum\":1}}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 23:20:29', 8);
+INSERT INTO `sys_oper_log` VALUES (555, '菜单管理', 3, 'com.wusuowei.system.controller.SysMenuController.deleteBatch()', 'DELETE', 0, 'admin', '超级管理员', 'http://localhost:8160/auth/menu/106', '192.168.131.137', '内网', '{\"menuId\":106}', '{\"msg\":\"success\",\"code\":200}', 0, NULL, '2024-03-10 23:20:32', 20);
 
 -- ----------------------------
 -- Table structure for sys_role
@@ -1343,7 +1348,7 @@ CREATE TABLE `sys_user`  (
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 'admin', '$2a$10$fn8sAJzvVrF2xv7OQWpcxuz.EmHFTJoQamraD9dxP1ELXng5/E0ee', '无所谓^_^', NULL, '2673152463@qq.com', '18337572656', '浙江省台1州市1', NULL, 'http://47.96.133.5:9000/image/lgy.jpg', 0, '0', '2024-03-10 19:59:35', '2022-01-22 21:10:27', '2023-04-22 00:11:30');
+INSERT INTO `sys_user` VALUES (1, 'admin', '$2a$10$fn8sAJzvVrF2xv7OQWpcxuz.EmHFTJoQamraD9dxP1ELXng5/E0ee', '无所谓^_^', NULL, '2673152463@qq.com', '18337572656', '浙江省台1州市1', NULL, 'http://47.96.133.5:9000/image/lgy.jpg', 0, '0', '2024-03-10 23:14:16', '2022-01-22 21:10:27', '2023-04-22 00:11:30');
 INSERT INTO `sys_user` VALUES (16, 'vip', '$2a$10$Ifx96BpAuDUByb9T.gKUIO0NwqDb/DKpAXBcz3nEcQ34rEzXbowHm', '小黑子', NULL, '2553229176@qq.com', '18337572656', '河南', NULL, NULL, 0, '0', '2023-06-18 16:30:26', '2022-02-26 22:10:14', '2023-05-23 21:53:48');
 INSERT INTO `sys_user` VALUES (17, '333', '202cb962ac59075b964b07152d234b70', '我是三三哦豁', NULL, '3', '2673152463', '3', NULL, 'http://localhost:9090/files/20230409082108000000936.jpg', 1, '0', NULL, '2022-02-26 22:10:18', '2023-05-26 16:52:00');
 INSERT INTO `sys_user` VALUES (18, 'nzz', '202cb962ac59075b964b07152d234b70', '哪吒', NULL, '2', '2', '2', NULL, '', 1, '0', NULL, '2022-03-29 16:59:44', '2023-05-26 16:52:00');
