@@ -52,14 +52,11 @@ request.interceptors.response.use(
             console.log("token续期成功")
         }
 
-        if (res.code===403) {
-            ElementUI.Message({
-                message: res.msg,
-                type: 'error'
-            });
+        if(res.code===401){
+            router.replace("/login")
         }
-
-        if (res.code === 401||res.code===4001) {
+        if(res.code!==undefined && res.code!==200 && res.code >= 100){
+            alert(res.code)
             ElementUI.Message({
                 message: res.msg,
                 type: 'error'

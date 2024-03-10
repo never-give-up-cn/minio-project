@@ -8,9 +8,7 @@ import com.wusuowei.common.model.po.ComUser;
 import com.wusuowei.common.utils.RespEnum;
 import com.wusuowei.common.utils.SecurityUserUtil;
 import com.wusuowei.system.mapper.SysFileMapper;
-import com.wusuowei.system.mapper.SysFileUserMapper;
 import com.wusuowei.system.model.po.SysFile;
-import com.wusuowei.system.model.po.SysFileUser;
 import com.wusuowei.system.model.vo.FileUploadInfo;
 import com.wusuowei.system.service.UploadService;
 import com.wusuowei.utils.MinioUtils;
@@ -29,8 +27,6 @@ import java.util.concurrent.TimeUnit;
 @Service
 public class UploadServiceImpl implements UploadService {
 
-    @Autowired
-    private SysFileUserMapper sysFileUserMapper;
     @Autowired
     private SysFileMapper sysFileMapper;
     @Autowired
@@ -157,13 +153,9 @@ public class UploadServiceImpl implements UploadService {
         BeanUtils.copyProperties(fileUploadInfo, files);
         files.setBucketName(fileUploadInfo.getFileType());
         files.setUrl(url);
+        files.setCreateBy(user.getId());
         sysFileMapper.insert(files);
 
-        //存入sys_file_user数据库
-        SysFileUser sysFileUser = new SysFileUser();
-        sysFileUser.setFileId(files.getId());
-        sysFileUser.setUserId(user.getId());
-        sysFileUserMapper.insert(sysFileUser);
         return files;
     }
 }

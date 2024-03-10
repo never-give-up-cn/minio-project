@@ -103,6 +103,10 @@ public class SysUserController {
     @PutMapping
     public R edit(@RequestBody SysUser sysUser)
     {
+        ComUser securityUser = SecurityUserUtil.getSecurityUser();
+        if("admin".equals(securityUser.getUsername())){
+            return R.error("管理员用户不能修改");
+        }
         SysUserRole sysUserRole = new SysUserRole();
         sysUserRole.setUserId(sysUser.getId());
         if(sysUser.getRoleid()!=null){
@@ -122,6 +126,10 @@ public class SysUserController {
     @PutMapping("/updateUser")
     public R updateUser(@RequestBody SysUser sysUser)
     {
+        ComUser securityUser = SecurityUserUtil.getSecurityUser();
+        if("admin".equals(securityUser.getUsername())){
+            return R.error("管理员用户不能修改");
+        }
         SysUserRole sysUserRole = new SysUserRole();
         sysUserRole.setUserId(sysUser.getId());
         return R.ok().setData(userService.updateById(sysUser));
@@ -137,6 +145,10 @@ public class SysUserController {
     @Log(title = "用户管理", businessType = BusinessTypeEnum.DELETE)
     @DeleteMapping("/{userIds}")
     public R deleteBatch(@PathVariable List<String> userIds) {
+        ComUser securityUser = SecurityUserUtil.getSecurityUser();
+        if("admin".equals(securityUser.getUsername())){
+            return R.error("管理员用户不能删除");
+        }
         userService.removeBatchByIds(userIds);
         userRoleService.remove(new LambdaQueryWrapper<SysUserRole>().in(SysUserRole::getUserId,userIds));
         return R.ok();

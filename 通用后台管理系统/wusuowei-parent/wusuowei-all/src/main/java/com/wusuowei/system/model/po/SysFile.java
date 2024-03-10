@@ -5,7 +5,6 @@ import com.wusuowei.common.web.domain.BaseEntity;
 import lombok.Data;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
 
 /**
  * <p>
@@ -56,8 +55,8 @@ public class SysFile extends BaseEntity implements Serializable {
 
     @TableField("enable")
     private Boolean enable;
-
-
+    @TableField("create_by")
+    private String createBy;
     @TableField(exist = false)
     private String nickName;
 }
